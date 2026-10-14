@@ -1,6 +1,6 @@
 # Self-hosting
 
-EchoDump is meant to be self-hostable with one command. Status: the API, Postgres and object storage run today; the PowerSync service joins in Phase 2, after which the app can sync against your instance.
+EchoDump is meant to be self-hostable with one command. The stack is the API, Postgres, PowerSync and S3 compatible storage; the app syncs against your instance once `API_PUBLIC_URL` and `POWERSYNC_URL` point at addresses your devices can reach.
 
 ## Quick start
 

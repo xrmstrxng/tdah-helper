@@ -1,6 +1,6 @@
 # Sync and offline
 
-Status: server and device sync run (Phase 2). Decisions: [ADR 0006](../adr/0006-local-first-sqlite-powersync.md), [ADR 0027](../adr/0027-powersync-self-hosted-with-postgres-storage.md). Rules for users are in [offline-behavior](../domain/offline-behavior.md).
+Status: running since Phase 2. Decisions: [ADR 0006](../adr/0006-local-first-sqlite-powersync.md), [ADR 0027](../adr/0027-powersync-self-hosted-with-postgres-storage.md). Rules for users are in [offline-behavior](../domain/offline-behavior.md).
 
 ## Flow
 

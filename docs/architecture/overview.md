@@ -21,7 +21,7 @@ flowchart LR
   Core2 --> Contracts
 ```
 
-PowerSync joins in Phase 2. Until then the API talks only to Postgres and object storage.
+PowerSync streams rows to devices and the API receives uploads (see [sync](sync.md)).
 
 ## Packages and dependency rule
 
@@ -108,10 +108,10 @@ Only where two real implementations exist: storage (native vs web SQLite), notif
 | Layer       | Choice                                                                                              | ADR                                                                                                      |
 | ----------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | App         | Expo SDK 57 with Expo Router, TypeScript, iOS, Android, web; development builds (`expo-dev-client`) | [0002](../adr/0002-expo-react-native.md)                                                                 |
-| Device data | SQLite + PowerSync (Phase 2)                                                                        | [0006](../adr/0006-local-first-sqlite-powersync.md)                                                      |
+| Device data | SQLite + PowerSync (OP-SQLite on native, WebAssembly on web)                                        | [0006](../adr/0006-local-first-sqlite-powersync.md)                                                      |
 | Backend     | NestJS 12 modular monolith (ESM)                                                                    | [0004](../adr/0004-nestjs-modular-monolith-no-serverless.md)                                             |
 | Database    | PostgreSQL 18 with JSONB                                                                            | [0005](../adr/0005-postgres-with-jsonb.md)                                                               |
-| Jobs        | pg-boss inside the API process (Phase 2)                                                            | [0007](../adr/0007-pg-boss-for-jobs.md)                                                                  |
+| Jobs        | pg-boss inside the API process (Trash purge)                                                        | [0007](../adr/0007-pg-boss-for-jobs.md)                                                                  |
 | Files       | S3 compatible storage: SeaweedFS locally, R2 or S3 in production                                    | [0008](../adr/0008-s3-compatible-storage.md), [0024](../adr/0024-seaweedfs-for-local-object-storage.md)  |
 | Monorepo    | pnpm workspaces + Turborepo                                                                         | [0001](../adr/0001-monorepo.md)                                                                          |
 | Validation  | Zod 4, shared                                                                                       | [0003](../adr/0003-typescript-end-to-end.md)                                                             |
