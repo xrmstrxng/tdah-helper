@@ -53,7 +53,7 @@ App: sign up, close the app, reopen: still signed in. Sign out works.
 
 ## Progress log
 
-_No entries yet._
+- **2026-10-14**: Phase started after Phase 0 approval. The maintainer chose Better Auth over custom auth: a revocable 7-day session plus a 15-minute JWT replaces the rotating refresh token from the brief (recorded in ADR 0026 with the auth task).
 
 ## Review summary
 

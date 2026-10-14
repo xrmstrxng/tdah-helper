@@ -100,3 +100,7 @@ pnpm --filter @echodump/mobile web
 2. Is `xrmstrxng` the right GitHub owner for links, security reports and the code of conduct contact?
 3. Bundle identifier: keep `com.echodump.app` until the final name, or prefer something tied to the repository?
 4. Turn on GitHub private vulnerability reporting and protect `main` in the repository settings (cannot be done from code).
+
+### Approval
+
+Approved by the maintainer on 2026-10-14. Questions 1 to 3 were approved as proposed together with the phase; question 4 is a repository setting for the maintainer.
