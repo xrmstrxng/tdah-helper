@@ -40,6 +40,7 @@ export function SignInForm() {
       <Button label={t('auth.signIn')} onPress={submit} disabled={form.isSubmitting} />
       <Button
         label={t('auth.goToSignUp')}
+        testID="sign-in-go-to-sign-up"
         variant="quiet"
         onPress={() => {
           router.replace('/sign-up');

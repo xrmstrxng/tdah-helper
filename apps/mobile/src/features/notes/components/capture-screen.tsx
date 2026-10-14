@@ -26,7 +26,12 @@ export function CaptureScreen() {
       <Stack.Screen
         options={{
           headerRight: () => (
-            <Button label={t('capture.done')} variant="quiet" onPress={() => void finish()} />
+            <Button
+              testID="capture-done"
+              label={t('capture.done')}
+              variant="quiet"
+              onPress={() => void finish()}
+            />
           ),
         }}
       />
@@ -45,6 +50,7 @@ export function CaptureScreen() {
           />
           <TextInput
             value={capture.content}
+            testID="capture-content"
             onChangeText={capture.setContent}
             placeholder={t('capture.contentPlaceholder')}
             placeholderTextColor={colors.muted}

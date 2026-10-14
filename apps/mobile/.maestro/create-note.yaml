@@ -1,0 +1,39 @@
+# Phase 2: capture a note and find it in the Inbox (docs/guides/testing.md).
+# Needs a development build of the app, the docker compose stack, and EXPO_PUBLIC_API_URL
+# pointing at an address the device can reach. Run: maestro test apps/mobile/.maestro
+appId: com.echodump.app
+name: Create a note
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: sign-in-go-to-sign-up
+- tapOn:
+    id: sign-up-name
+- inputText: Maestro
+- tapOn:
+    id: sign-up-email
+- inputRandomEmail
+- tapOn:
+    id: sign-up-password
+- inputText: correct horse battery
+- tapOn:
+    id: sign-up-confirm-password
+- inputText: correct horse battery
+- hideKeyboard
+- tapOn:
+    id: sign-up-submit
+- extendedWaitUntil:
+    visible:
+      id: home-create-note
+    timeout: 20000
+- tapOn:
+    id: home-create-note
+- inputText: Buy bread before 6pm
+- tapOn:
+    id: capture-done
+- tapOn:
+    id: home-browse
+- tapOn:
+    id: browse-inbox
+- assertVisible: Buy bread before 6pm

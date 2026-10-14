@@ -34,7 +34,7 @@ Sub-collections, people, tags, links, search, events, attachments.
 - [x] Create note screen with draft autosave
 - [x] Inbox list and Trash
 - [x] Offline indicator and pending counter
-- [ ] Maestro create note flow
+- [x] Maestro create note flow (written, not run: no simulator here) and a web end-to-end test (`pnpm e2e:web`, run)
 - [ ] Docs audit and review summary
 
 ## Acceptance criteria

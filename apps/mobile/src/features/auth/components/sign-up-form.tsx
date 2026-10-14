@@ -15,6 +15,7 @@ export function SignUpForm() {
     <AuthScreen title={t('auth.signUpTitle')} subtitle={t('auth.signUpSubtitle')}>
       <TextField
         label={t('auth.name')}
+        testID="sign-up-name"
         value={form.name}
         onChangeText={form.setName}
         error={form.fieldErrors.name}
@@ -24,6 +25,7 @@ export function SignUpForm() {
       />
       <TextField
         label={t('auth.email')}
+        testID="sign-up-email"
         value={form.email}
         onChangeText={form.setEmail}
         error={form.fieldErrors.email}
@@ -35,6 +37,7 @@ export function SignUpForm() {
       />
       <PasswordField
         label={t('auth.password')}
+        testID="sign-up-password"
         showLabel={t('auth.showPassword')}
         hideLabel={t('auth.hidePassword')}
         value={form.password}
@@ -47,6 +50,7 @@ export function SignUpForm() {
       />
       <PasswordField
         label={t('auth.confirmPassword')}
+        testID="sign-up-confirm-password"
         showLabel={t('auth.showPassword')}
         hideLabel={t('auth.hidePassword')}
         value={form.confirmPassword}
@@ -58,7 +62,12 @@ export function SignUpForm() {
         onSubmitEditing={submit}
       />
       <FormError message={form.formError} />
-      <Button label={t('auth.signUp')} onPress={submit} disabled={form.isSubmitting} />
+      <Button
+        label={t('auth.signUp')}
+        testID="sign-up-submit"
+        onPress={submit}
+        disabled={form.isSubmitting}
+      />
       <Button
         label={t('auth.goToSignIn')}
         variant="quiet"

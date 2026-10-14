@@ -11,6 +11,7 @@ export function BrowseLinks() {
     <View style={styles.links}>
       <Button
         label={t('collections.inbox')}
+        testID="browse-inbox"
         variant="secondary"
         onPress={() => {
           router.push('/inbox');
