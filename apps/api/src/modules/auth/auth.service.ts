@@ -4,6 +4,7 @@ import {
   supportedLocaleSchema,
   type AuthSession,
   type Me,
+  type SyncCredentials,
   type signInRequestSchema,
   type signUpRequestSchema,
 } from '@echodump/contracts';
@@ -11,8 +12,12 @@ import { APIError } from 'better-auth';
 import { decodeJwt } from 'jose';
 import type { z } from 'zod';
 import { AuthRepository } from './auth.repository.js';
+import { ENV, type Env } from '../../shared/config/env.js';
 import { BETTER_AUTH, type BetterAuth } from './better-auth.js';
 import { callBetterAuth } from './better-auth-errors.js';
+
+/** Must match client_auth.audience in infra/powersync/service.yaml. */
+const SYNC_TOKEN_AUDIENCE = 'powersync';
 
 type SignUpInput = z.output<typeof signUpRequestSchema>;
 type SignInInput = z.output<typeof signInRequestSchema>;
@@ -43,6 +48,7 @@ function toBearerHeaders(sessionToken: string): Headers {
 export class AuthService {
   constructor(
     @Inject(BETTER_AUTH) private readonly auth: BetterAuth,
+    @Inject(ENV) private readonly env: Env,
     private readonly repository: AuthRepository,
   ) {}
 
@@ -81,6 +87,28 @@ export class AuthService {
       // Better Auth rejects a session that expired or was already revoked: nothing to end.
       if (!(error instanceof APIError)) throw error;
     }
+  }
+
+  /**
+   * A token only PowerSync accepts (audience `powersync`), signed with the same keys as access
+   * tokens. PowerSync requires `iat`, which Better Auth only sets when given.
+   */
+  async issueSyncCredentials(userId: string): Promise<SyncCredentials> {
+    const issuedAt = Math.floor(Date.now() / 1000);
+    const { token } = await this.auth.api.signJWT({
+      body: { payload: { sub: userId, aud: SYNC_TOKEN_AUDIENCE, iat: issuedAt } },
+    });
+    const { exp = issuedAt } = decodeJwt(token);
+    return {
+      endpoint: this.env.POWERSYNC_URL,
+      token,
+      expiresAt: new Date(exp * 1000).toISOString(),
+    };
+  }
+
+  /** Public keys that verify access and sync tokens, for PowerSync's `jwks_uri`. */
+  loadPublicKeys(): Promise<unknown> {
+    return this.auth.api.getJwks();
   }
 
   private async createAuthSession(

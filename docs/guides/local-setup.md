@@ -26,6 +26,7 @@ docker compose -f infra/docker-compose.yml up --build
 | ------------------------------------------- | ---------------------------------------------------------------------------- |
 | API                                         | http://localhost:3000 (`/health/live`, `/health/ready`, `/docs`)             |
 | Postgres 18 (with `unaccent` and `pg_trgm`) | `postgres://echodump:echodump@localhost:5432/echodump`                       |
+| PowerSync                                   | http://localhost:8080 (devices sync here)                                    |
 | Object storage (SeaweedFS, S3 API)          | http://localhost:8333, bucket `echodump`, key `echodump` / `echodump-secret` |
 
 To run the API from source with hot reload instead of the container, start only the dependencies and use `pnpm dev`:

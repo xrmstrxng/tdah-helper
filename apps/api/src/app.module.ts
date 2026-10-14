@@ -3,6 +3,7 @@ import { Module, type DynamicModule } from '@nestjs/common';
 import { APP_FILTER } from '@nestjs/core';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { HealthModule } from './modules/health/health.module.js';
+import { SyncModule } from './modules/sync/sync.module.js';
 import { ConfigModule } from './shared/config/config.module.js';
 import type { Env } from './shared/config/env.js';
 import { DatabaseModule } from './shared/db/database.module.js';
@@ -22,6 +23,7 @@ export class AppModule {
         StorageModule,
         HealthModule,
         AuthModule,
+        SyncModule,
       ],
       providers: [{ provide: APP_FILTER, useClass: ProblemDetailsFilter }],
     };

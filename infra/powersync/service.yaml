@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://unpkg.com/@powersync/service-schema@latest/json-schema/powersync-config.json
+# PowerSync service (ADR 0027). Values written as `!env PS_...` come from infra/docker-compose.yml.
+_type: self-hosted
+
+telemetry:
+  disable_telemetry_sharing: true
+
+# Reads changes from the application database through the `powersync` publication.
+replication:
+  connections:
+    - type: postgresql
+      uri: !env PS_DATA_SOURCE_URI
+      # Local network only. Use verify-full with a certificate in production.
+      sslmode: disable
+
+# Sync buckets live in their own database on the same Postgres server: no MongoDB needed.
+storage:
+  type: postgresql
+  uri: !env PS_STORAGE_SOURCE_URI
+  sslmode: disable
+
+port: !env PS_PORT
+
+sync_config:
+  path: sync-config.yaml
+
+# Devices authenticate with the short-lived token from POST /v1/sync/token, signed by the API's
+# keys and verified against the API's public JWKS.
+client_auth:
+  jwks_uri: !env PS_JWKS_URL
+  audience: ['powersync']
+
+api:
+  tokens:
+    - !env PS_ADMIN_TOKEN
+
+system:
+  logging:
+    level: info
+    format: json

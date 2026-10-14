@@ -4,6 +4,7 @@ import { ACCESS_TOKEN_SCHEME } from './security.js';
 import { registerAuthPaths } from '../modules/auth/auth.openapi.js';
 import { registerMePaths } from '../modules/auth/me.openapi.js';
 import { registerHealthPaths } from '../modules/health/health.openapi.js';
+import { registerSyncPaths } from '../modules/sync/sync.openapi.js';
 
 // The OpenAPI document is generated from the Zod schemas in contracts; nothing is declared twice.
 // info.version is the API surface version (the /v1 prefix), not the package version, so a
@@ -22,6 +23,7 @@ export function buildOpenApiDocument() {
   registerHealthPaths(registry, problem);
   registerAuthPaths(registry, problem);
   registerMePaths(registry, problem);
+  registerSyncPaths(registry, problem);
 
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({
     openapi: '3.1.0',

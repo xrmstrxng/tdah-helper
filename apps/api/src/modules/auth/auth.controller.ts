@@ -1,5 +1,5 @@
-import { Body, Controller, HttpCode, HttpStatus, Post, UseGuards } from '@nestjs/common';
-import { ThrottlerGuard } from '@nestjs/throttler';
+import { Body, Controller, Get, HttpCode, HttpStatus, Post, UseGuards } from '@nestjs/common';
+import { SkipThrottle, ThrottlerGuard } from '@nestjs/throttler';
 import {
   sessionTokenRequestSchema,
   signInRequestSchema,
@@ -52,5 +52,12 @@ export class AuthController {
     @Body(new ZodValidationPipe(sessionTokenRequestSchema)) body: SessionTokenRequest,
   ): Promise<void> {
     return this.authService.signOut(body.sessionToken);
+  }
+
+  /** Public keys for verifying tokens. Not rate limited: PowerSync fetches it. */
+  @Get('jwks')
+  @SkipThrottle()
+  jwks(): Promise<unknown> {
+    return this.authService.loadPublicKeys();
   }
 }

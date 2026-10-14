@@ -26,8 +26,8 @@ Sub-collections, people, tags, links, search, events, attachments.
 
 - [x] Shared row schemas, tables and migrations for collections, notes and note_collections, with the PowerSync publication
 - [x] System collections created on sign-up (rules in `core`)
-- [ ] PowerSync service in docker compose with per-user sync streams
-- [ ] `/v1/sync/token` and a public JWKS route for PowerSync
+- [x] PowerSync service in docker compose with per-user sync streams
+- [x] `/v1/sync/token` and a public JWKS route for PowerSync
 - [ ] `/v1/sync/upload` with validation, ownership and per-operation results
 - [ ] Trash purge job with pg-boss
 - [ ] Device database, PowerSync connector and live queries (native, Expo Go, web)
@@ -51,6 +51,7 @@ Sub-collections, people, tags, links, search, events, attachments.
 
 - **2026-10-14**: Phase started after Phase 1 approval. Checked the current PowerSync docs and the official self-host demo: `journeyapps/powersync-service`, Postgres bucket storage (no MongoDB needed), Sync Streams (`edition: 3`), JWKS client auth with EdDSA support. In Expo Go PowerSync only runs on an in-memory alpha adapter, so persistence must be tested on web or a development build.
 - **2026-10-14**: The Inbox is every note with no live collection membership, so a note captured offline before the first sync still lands in the Inbox (notes and collections rule 2).
+- **2026-10-14**: PowerSync 1.27.0 runs in docker compose with Postgres bucket storage (ADR 0027). Verified end to end: a user's sync stream carries their 6 system collections and none of another user's rows. The existing local volume upgraded without a wipe thanks to the idempotent `postgres-setup` step.
 
 ## Review summary
 

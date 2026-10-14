@@ -24,6 +24,8 @@ export const envSchema = z
     API_DOCS_ENABLED: booleanFlag.optional(),
     /** Public base URL of this API. Issuer and audience of access tokens. */
     API_PUBLIC_URL: z.url().default('http://localhost:3000'),
+    /** Where devices reach the PowerSync service. Returned by POST /v1/sync/token. */
+    POWERSYNC_URL: z.url().default('http://localhost:8080'),
     /** Signs sessions and encrypts the access token signing keys. At least 32 characters. */
     BETTER_AUTH_SECRET: z.string().min(32),
     /** Requests per minute per client IP on each auth route. */

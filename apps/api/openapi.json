@@ -227,8 +227,8 @@
           },
           "name": {
             "type": "string",
-            "maxLength": 100,
-            "default": ""
+            "minLength": 1,
+            "maxLength": 100
           },
           "timezone": {
             "type": "string",
@@ -246,6 +246,7 @@
         "required": [
           "email",
           "password",
+          "name",
           "timezone",
           "locale"
         ]
@@ -313,6 +314,27 @@
           "name",
           "timezone",
           "locale"
+        ]
+      },
+      "SyncCredentials": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "format": "uri"
+          },
+          "token": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "endpoint",
+          "token",
+          "expiresAt"
         ]
       }
     },
@@ -564,6 +586,20 @@
         }
       }
     },
+    "/v1/auth/jwks": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "security": [],
+        "summary": "Public keys that verify access and sync tokens (JWKS)",
+        "responses": {
+          "200": {
+            "description": "JSON Web Key Set"
+          }
+        }
+      }
+    },
     "/v1/me": {
       "get": {
         "tags": [
@@ -583,6 +619,36 @@
           },
           "401": {
             "description": "UNAUTHENTICATED, or SESSION_EXPIRED when the access token expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sync/token": {
+      "post": {
+        "tags": [
+          "sync"
+        ],
+        "summary": "Credentials for the PowerSync connection: endpoint and a 15 minute token",
+        "responses": {
+          "200": {
+            "description": "Credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncCredentials"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED or SESSION_EXPIRED",
             "content": {
               "application/problem+json": {
                 "schema": {

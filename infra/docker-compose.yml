@@ -1,10 +1,12 @@
 # Local stack: `docker compose -f infra/docker-compose.yml up --build`
-# The PowerSync service joins in Phase 2. See docs/guides/local-setup.md.
+# See docs/guides/local-setup.md and docs/guides/self-hosting.md.
 name: echodump
 
 services:
   postgres:
     image: postgres:18-alpine
+    # PowerSync reads changes through logical replication.
+    command: ['postgres', '-c', 'wal_level=logical']
     environment:
       POSTGRES_USER: echodump
       POSTGRES_PASSWORD: echodump
@@ -20,7 +22,24 @@ services:
       timeout: 3s
       retries: 10
 
-  # S3 compatible object storage. MinIO no longer publishes community images (ADR 0023).
+  # Init scripts run only on an empty volume. This one-shot step also prepares databases
+  # created before PowerSync joined (idempotent).
+  postgres-setup:
+    image: postgres:18-alpine
+    environment:
+      PGPASSWORD: echodump
+    command:
+      - sh
+      - -c
+      - >-
+        echo "SELECT 'CREATE DATABASE powersync_storage'
+        WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'powersync_storage')\gexec"
+        | psql -h postgres -U echodump -d echodump
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # S3 compatible object storage. MinIO no longer publishes community images (ADR 0024).
   storage:
     image: chrislusf/seaweedfs:4.48
     command: mini -dir=/data
@@ -44,6 +63,8 @@ services:
       CORS_ORIGINS: http://localhost:8081
       API_DOCS_ENABLED: 'true'
       API_PUBLIC_URL: http://localhost:3000
+      # Where devices reach PowerSync. Use your LAN address to test on a phone.
+      POWERSYNC_URL: http://localhost:8080
       # Local only. Use a long random value in any real deployment.
       BETTER_AUTH_SECRET: local-development-secret-change-me-0123456789
       DATABASE_URL: postgres://echodump:echodump@postgres:5432/echodump
@@ -60,6 +81,40 @@ services:
         condition: service_healthy
       storage:
         condition: service_started
+
+  # Streams each user's rows to their devices (ADR 0006, ADR 0027).
+  powersync:
+    image: journeyapps/powersync-service:1.27.0
+    command: ['start', '-r', 'unified']
+    environment:
+      POWERSYNC_CONFIG_PATH: /config/service.yaml
+      PS_PORT: 8080
+      PS_DATA_SOURCE_URI: postgres://echodump:echodump@postgres:5432/echodump
+      PS_STORAGE_SOURCE_URI: postgres://echodump:echodump@postgres:5432/powersync_storage
+      # Inside the compose network the API is `api`.
+      PS_JWKS_URL: http://api:3000/v1/auth/jwks
+      # Local only. Protects PowerSync's admin routes.
+      PS_ADMIN_TOKEN: local-powersync-admin-token
+      NODE_OPTIONS: --max-old-space-size=1000
+    volumes:
+      - ./powersync:/config:ro
+    ports:
+      - '8080:8080'
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://localhost:8080/probes/liveness').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 5s
+      timeout: 2s
+      retries: 20
+    depends_on:
+      postgres-setup:
+        condition: service_completed_successfully
+      # The API applies the migration that creates the `powersync` publication.
+      api:
+        condition: service_healthy
 
 volumes:
   postgres-data:

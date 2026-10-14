@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://unpkg.com/@powersync/service-sync-rules@latest/schema/sync_rules.json
+# What each device downloads: only its own user's rows (docs/architecture/sync.md).
+# Soft-deleted rows are included on purpose: they are the Trash and the deletion tombstones.
+# Restart the powersync service after editing this file.
+config:
+  edition: 3
+
+streams:
+  user_data:
+    auto_subscribe: true
+    queries:
+      - SELECT * FROM collections WHERE user_id = auth.user_id()
+      - SELECT * FROM notes WHERE user_id = auth.user_id()
+      - SELECT * FROM note_collections WHERE user_id = auth.user_id()

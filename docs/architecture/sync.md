@@ -1,6 +1,6 @@
 # Sync and offline
 
-Status: designed, implemented in Phase 2. Rules for users are in [offline-behavior](../domain/offline-behavior.md).
+Status: the server side runs (Phase 2); the device side is being built. Decisions: [ADR 0006](../adr/0006-local-first-sqlite-powersync.md), [ADR 0027](../adr/0027-powersync-self-hosted-with-postgres-storage.md). Rules for users are in [offline-behavior](../domain/offline-behavior.md).
 
 ## Flow
 
@@ -26,7 +26,7 @@ sequenceDiagram
 
 1. **Reads always come from local SQLite**; screens update through live queries.
 2. **Writes go to SQLite immediately** and into PowerSync's upload queue. Uploads go to `/v1/sync/upload` when online. The API re-validates with the same `core` rules the device used.
-3. **Per-user scoping:** sync rules (or sync streams, whichever the current PowerSync version recommends) send each device only its user's rows.
+3. **Per-user scoping:** one auto-subscribed Sync Stream (`infra/powersync/sync-config.yaml`) selects every synced table `WHERE user_id = auth.user_id()`. Soft-deleted rows are included as Trash and tombstones.
 4. Collections with `offline_attachments` also download full attachments; other attachments download on open and are cached with `expo-image`.
 5. **Conflicts:** last write wins, per row.
 6. **Upload errors:** the error catalog's `retryable` flag decides. Retryable: retry later. Not retryable: drop the change, show a notice, continue. The queue never blocks forever.
@@ -37,6 +37,9 @@ sequenceDiagram
 
 PowerSync has a Web SDK backed by SQLite in WebAssembly. Its maturity, the storage backend it uses and any required headers (for example COOP and COEP for `SharedArrayBuffer`) must be verified against the current docs at the start of Phase 2, and the hosting implications recorded here and in [self-hosting](../guides/self-hosting.md).
 
-## Local service
+## Service
 
-The PowerSync service is added to [`infra/docker-compose.yml`](../../infra/docker-compose.yml) in Phase 2.
+- `journeyapps/powersync-service` runs in [`infra/docker-compose.yml`](../../infra/docker-compose.yml) with [`infra/powersync/service.yaml`](../../infra/powersync/service.yaml).
+- It replicates the tables in the `powersync` publication (created by an API migration; Postgres runs with `wal_level=logical`) and keeps its buckets in the `powersync_storage` database on the same server.
+- Devices call `POST /v1/sync/token` for credentials. PowerSync verifies the token against `GET /v1/auth/jwks`.
+- Rows arrive in SQLite format: UUIDs and timestamps as text (ISO 8601), booleans as 0 or 1, JSON as text. The row schemas in `packages/contracts` read exactly this format.
