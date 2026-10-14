@@ -1,5 +1,6 @@
 import request from 'supertest';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { Database } from '../../shared/db/database.js';
 import { createIntegrationApp, type IntegrationApp } from '../../testing/create-integration-app.js';
 
 const password = 'correct horse battery staple';
@@ -8,81 +9,137 @@ function signUpBody(email: string) {
   return { email, password, name: 'Ana', timezone: 'America/Sao_Paulo', locale: 'pt-BR' };
 }
 
+interface SessionBody {
+  sessionToken: string;
+  accessToken: string;
+}
+
 describe('auth (Postgres)', () => {
-  let it_: IntegrationApp;
+  let harness: IntegrationApp;
+  let ana: SessionBody;
 
   beforeAll(async () => {
-    it_ = await createIntegrationApp();
+    harness = await createIntegrationApp();
   }, 180_000);
 
   afterAll(async () => {
-    await it_.close();
+    await harness.close();
   });
 
-  it('signs up with 201 and returns a session and an access token', async () => {
-    const response = await request(it_.server)
-      .post('/v1/auth/sign-up')
-      .send(signUpBody('Ana@Example.com'));
-    expect(response.status).toBe(201);
-    expect(response.body).toMatchObject({
-      user: {
-        email: 'ana@example.com',
-        name: 'Ana',
-        timezone: 'America/Sao_Paulo',
-        locale: 'pt-BR',
-      },
-      sessionToken: expect.any(String) as string,
-      accessToken: expect.stringMatching(/^ey/) as string,
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  describe('sign-up and sign-in', () => {
+    it('signs up with 201 and returns a session and an access token', async () => {
+      const response = await request(harness.server)
+        .post('/v1/auth/sign-up')
+        .send(signUpBody('Ana@Example.com'));
+      expect(response.status).toBe(201);
+      expect(response.body).toMatchObject({
+        user: {
+          email: 'ana@example.com',
+          name: 'Ana',
+          timezone: 'America/Sao_Paulo',
+          locale: 'pt-BR',
+        },
+        sessionToken: expect.any(String) as string,
+        accessToken: expect.stringMatching(/^ey/) as string,
+      });
+      ana = response.body as SessionBody;
+    });
+
+    it('rejects a duplicate email with 409 EMAIL_TAKEN', async () => {
+      const response = await request(harness.server)
+        .post('/v1/auth/sign-up')
+        .send(signUpBody('ana@example.com'));
+      expect(response.status).toBe(409);
+      expect(response.body).toMatchObject({ code: 'EMAIL_TAKEN' });
+    });
+
+    it('signs in with the right password', async () => {
+      const response = await request(harness.server)
+        .post('/v1/auth/sign-in')
+        .send({ email: 'ana@example.com', password });
+      expect(response.status).toBe(200);
+      expect(response.body).toHaveProperty('accessToken');
+    });
+
+    it('rejects a wrong password with 401 INVALID_CREDENTIALS', async () => {
+      const response = await request(harness.server)
+        .post('/v1/auth/sign-in')
+        .send({ email: 'ana@example.com', password: 'wrong password!' });
+      expect(response.status).toBe(401);
+      expect(response.body).toMatchObject({ code: 'INVALID_CREDENTIALS' });
+    });
+
+    it('answers an unknown email exactly like a wrong password', async () => {
+      const response = await request(harness.server)
+        .post('/v1/auth/sign-in')
+        .send({ email: 'nobody@example.com', password });
+      expect(response.status).toBe(401);
+      expect(response.body).toMatchObject({ code: 'INVALID_CREDENTIALS' });
+    });
+
+    it('validates the body with VALIDATION_FAILED', async () => {
+      const response = await request(harness.server)
+        .post('/v1/auth/sign-up')
+        .send({ ...signUpBody('x@example.com'), password: 'short', timezone: 'Mars/Base' });
+      expect(response.status).toBe(422);
+      expect(response.body).toMatchObject({ code: 'VALIDATION_FAILED' });
+      const paths = (response.body as { errors: { path: string }[] }).errors.map((e) => e.path);
+      expect(paths).toEqual(expect.arrayContaining(['password', 'timezone']));
+    });
+
+    it('stores the password as an Argon2id hash', async () => {
+      const { rows } = await harness.app
+        .get(Database)
+        .pool.query<{ password: string }>('select password from auth_accounts limit 1');
+      expect(rows[0]?.password).toMatch(/^\$argon2id\$/);
     });
   });
 
-  it('rejects a duplicate email with 409 EMAIL_TAKEN', async () => {
-    const response = await request(it_.server)
-      .post('/v1/auth/sign-up')
-      .send(signUpBody('ana@example.com'));
-    expect(response.status).toBe(409);
-    expect(response.body).toMatchObject({ code: 'EMAIL_TAKEN' });
-  });
+  describe('protected routes', () => {
+    it('return 401 UNAUTHENTICATED without a token', async () => {
+      const response = await request(harness.server).get('/v1/me');
+      expect(response.status).toBe(401);
+      expect(response.body).toMatchObject({ code: 'UNAUTHENTICATED' });
+    });
 
-  it('signs in with the right password', async () => {
-    const response = await request(it_.server)
-      .post('/v1/auth/sign-in')
-      .send({ email: 'ana@example.com', password });
-    expect(response.status).toBe(200);
-    expect(response.body).toHaveProperty('accessToken');
-  });
+    it('return 401 UNAUTHENTICATED for a forged token', async () => {
+      const response = await request(harness.server)
+        .get('/v1/me')
+        .set('authorization', 'Bearer eyJhbGciOiJFZERTQSJ9.eyJzdWIiOiJ4In0.c2lnbmF0dXJl');
+      expect(response.status).toBe(401);
+      expect(response.body).toMatchObject({ code: 'UNAUTHENTICATED' });
+    });
 
-  it('rejects a wrong password with 401 INVALID_CREDENTIALS', async () => {
-    const response = await request(it_.server)
-      .post('/v1/auth/sign-in')
-      .send({ email: 'ana@example.com', password: 'wrong password!' });
-    expect(response.status).toBe(401);
-    expect(response.body).toMatchObject({ code: 'INVALID_CREDENTIALS' });
-  });
+    it('do not accept the session token as an access token', async () => {
+      const response = await request(harness.server)
+        .get('/v1/me')
+        .set('authorization', `Bearer ${ana.sessionToken}`);
+      expect(response.status).toBe(401);
+    });
 
-  it('answers an unknown email exactly like a wrong password', async () => {
-    const response = await request(it_.server)
-      .post('/v1/auth/sign-in')
-      .send({ email: 'nobody@example.com', password });
-    expect(response.status).toBe(401);
-    expect(response.body).toMatchObject({ code: 'INVALID_CREDENTIALS' });
-  });
+    it('GET /v1/me returns the signed-in user', async () => {
+      const response = await request(harness.server)
+        .get('/v1/me')
+        .set('authorization', `Bearer ${ana.accessToken}`);
+      expect(response.status).toBe(200);
+      expect(response.body).toMatchObject({ email: 'ana@example.com', locale: 'pt-BR' });
+    });
 
-  it('validates the body with VALIDATION_FAILED', async () => {
-    const response = await request(it_.server)
-      .post('/v1/auth/sign-up')
-      .send({ ...signUpBody('x@example.com'), password: 'short', timezone: 'Mars/Base' });
-    expect(response.status).toBe(422);
-    expect(response.body).toMatchObject({ code: 'VALIDATION_FAILED' });
-    expect((response.body as { errors: { path: string }[] }).errors.map((e) => e.path)).toEqual(
-      expect.arrayContaining(['password', 'timezone']),
-    );
-  });
+    it('return 401 SESSION_EXPIRED once the access token is older than 15 minutes', async () => {
+      vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 16 * 60 * 1000 });
+      const response = await request(harness.server)
+        .get('/v1/me')
+        .set('authorization', `Bearer ${ana.accessToken}`);
+      expect(response.status).toBe(401);
+      expect(response.body).toMatchObject({ code: 'SESSION_EXPIRED' });
+    });
 
-  it('stores the password as an Argon2id hash', async () => {
-    const { rows } = await it_.app
-      .get((await import('../../shared/db/database.js')).Database)
-      .pool.query<{ password: string }>('select password from auth_accounts limit 1');
-    expect(rows[0]?.password).toMatch(/^\$argon2id\$/);
+    it('keep health checks public', async () => {
+      expect((await request(harness.server).get('/health/live')).status).toBe(200);
+    });
   });
 });

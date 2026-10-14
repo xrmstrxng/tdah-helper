@@ -1,6 +1,12 @@
 import type { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
-import { authSessionSchema, signInRequestSchema, signUpRequestSchema } from '@echodump/contracts';
+import {
+  authSessionSchema,
+  meSchema,
+  signInRequestSchema,
+  signUpRequestSchema,
+} from '@echodump/contracts';
 import type { ZodType } from 'zod';
+import { PUBLIC_ROUTE } from '../../openapi/security.js';
 
 export function registerAuthPaths(registry: OpenAPIRegistry, problem: ZodType): void {
   const session = authSessionSchema.meta({ id: 'AuthSession' });
@@ -13,6 +19,7 @@ export function registerAuthPaths(registry: OpenAPIRegistry, problem: ZodType): 
     method: 'post',
     path: '/v1/auth/sign-up',
     tags: ['auth'],
+    ...PUBLIC_ROUTE,
     summary: 'Create an account with email and password and start a session',
     request: {
       body: {
@@ -33,6 +40,7 @@ export function registerAuthPaths(registry: OpenAPIRegistry, problem: ZodType): 
     method: 'post',
     path: '/v1/auth/sign-in',
     tags: ['auth'],
+    ...PUBLIC_ROUTE,
     summary: 'Start a session with email and password',
     request: {
       body: {
@@ -46,6 +54,20 @@ export function registerAuthPaths(registry: OpenAPIRegistry, problem: ZodType): 
       401: problemResponse('INVALID_CREDENTIALS'),
       422: problemResponse('VALIDATION_FAILED'),
       429: problemResponse('RATE_LIMITED'),
+    },
+  });
+
+  registry.registerPath({
+    method: 'get',
+    path: '/v1/me',
+    tags: ['account'],
+    summary: 'The signed-in user',
+    responses: {
+      200: {
+        description: 'The user',
+        content: { 'application/json': { schema: meSchema.meta({ id: 'Me' }) } },
+      },
+      401: problemResponse('UNAUTHENTICATED, or SESSION_EXPIRED when the access token expired'),
     },
   });
 }

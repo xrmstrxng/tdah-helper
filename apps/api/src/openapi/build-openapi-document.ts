@@ -1,5 +1,6 @@
 import { OpenAPIRegistry, OpenApiGeneratorV31 } from '@asteasolutions/zod-to-openapi';
 import { problemDetailsSchema } from '@echodump/contracts';
+import { ACCESS_TOKEN_SCHEME } from './security.js';
 import { registerAuthPaths } from '../modules/auth/auth.openapi.js';
 import { registerHealthPaths } from '../modules/health/health.openapi.js';
 
@@ -9,12 +10,20 @@ import { registerHealthPaths } from '../modules/health/health.openapi.js';
 export function buildOpenApiDocument() {
   const registry = new OpenAPIRegistry();
   const problem = problemDetailsSchema.meta({ id: 'ProblemDetails' });
+  // Every route needs this unless its registration sets `security: []` (public routes).
+  registry.registerComponent('securitySchemes', ACCESS_TOKEN_SCHEME, {
+    type: 'http',
+    scheme: 'bearer',
+    bearerFormat: 'JWT',
+    description: 'Access token from sign-up, sign-in or refresh. Valid for 15 minutes.',
+  });
 
   registerHealthPaths(registry, problem);
   registerAuthPaths(registry, problem);
 
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({
     openapi: '3.1.0',
+    security: [{ [ACCESS_TOKEN_SCHEME]: [] }],
     info: {
       title: 'EchoDump API',
       version: 'v1',

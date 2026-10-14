@@ -1,5 +1,10 @@
 {
   "openapi": "3.1.0",
+  "security": [
+    {
+      "accessToken": []
+    }
+  ],
   "info": {
     "title": "EchoDump API",
     "version": "v1",
@@ -10,6 +15,14 @@
     }
   },
   "components": {
+    "securitySchemes": {
+      "accessToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Access token from sign-up, sign-in or refresh. Valid for 15 minutes."
+      }
+    },
     "schemas": {
       "HealthResult": {
         "type": "object",
@@ -255,6 +268,39 @@
           "email",
           "password"
         ]
+      },
+      "Me": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "name": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en",
+              "pt-BR"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "name",
+          "timezone",
+          "locale"
+        ]
       }
     },
     "parameters": {}
@@ -265,6 +311,7 @@
         "tags": [
           "health"
         ],
+        "security": [],
         "summary": "Liveness: the process is serving HTTP",
         "responses": {
           "200": {
@@ -285,6 +332,7 @@
         "tags": [
           "health"
         ],
+        "security": [],
         "summary": "Readiness: Postgres and object storage answer",
         "responses": {
           "200": {
@@ -315,6 +363,7 @@
         "tags": [
           "auth"
         ],
+        "security": [],
         "summary": "Create an account with email and password and start a session",
         "requestBody": {
           "content": {
@@ -374,6 +423,7 @@
         "tags": [
           "auth"
         ],
+        "security": [],
         "summary": "Start a session with email and password",
         "requestBody": {
           "content": {
@@ -417,6 +467,36 @@
           },
           "429": {
             "description": "RATE_LIMITED",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "summary": "The signed-in user",
+        "responses": {
+          "200": {
+            "description": "The user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED, or SESSION_EXPIRED when the access token expired",
             "content": {
               "application/problem+json": {
                 "schema": {

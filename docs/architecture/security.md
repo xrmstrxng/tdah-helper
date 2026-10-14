@@ -20,7 +20,11 @@ Decision: [ADR 0026](../adr/0026-better-auth-sessions-and-short-lived-jwt.md). B
 - **Access token:** EdDSA JWT valid 15 minutes; `sub` is the user ID and nothing else personal is in it. Signing keys live in `auth_jwks`, private keys encrypted with `BETTER_AUTH_SECRET`.
 - A wrong password and an unknown email return the same `INVALID_CREDENTIALS` response.
 
-Still to come in Phase 1: the global guard with `@Public()`, refresh and sign-out, throttling on auth routes, token storage in the app (`expo-secure-store` on native).
+- **Global guard:** every route requires `Authorization: Bearer <access token>` unless the controller or handler is marked `@Public()` (health checks, sign-up, sign-in). The guard verifies the JWT signature, issuer, audience and expiry locally against the cached JWKS; an unknown key ID reloads the keys once.
+- Missing, malformed or forged token: `401 UNAUTHENTICATED`. Expired access token: `401 SESSION_EXPIRED`, the signal for the client to refresh once. The session token is never accepted as an access token.
+- Handlers read the caller with `@CurrentUserId()` and pass it to every repository call.
+
+Still to come in Phase 1: refresh and sign-out, throttling on auth routes, token storage in the app (`expo-secure-store` on native).
 
 ## Authorization model: ownership
 

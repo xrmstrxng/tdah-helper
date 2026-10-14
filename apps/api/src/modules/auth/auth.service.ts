@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import {
+  AppError,
   supportedLocaleSchema,
   type AuthSession,
   type Me,
@@ -8,6 +9,7 @@ import {
 } from '@echodump/contracts';
 import { decodeJwt } from 'jose';
 import type { z } from 'zod';
+import { AuthRepository } from './auth.repository.js';
 import { BETTER_AUTH, type BetterAuth } from './better-auth.js';
 import { callBetterAuth } from './better-auth-errors.js';
 
@@ -38,7 +40,17 @@ function toBearerHeaders(sessionToken: string): Headers {
 
 @Injectable()
 export class AuthService {
-  constructor(@Inject(BETTER_AUTH) private readonly auth: BetterAuth) {}
+  constructor(
+    @Inject(BETTER_AUTH) private readonly auth: BetterAuth,
+    private readonly repository: AuthRepository,
+  ) {}
+
+  async loadMe(userId: string): Promise<Me> {
+    const user = await this.repository.findUserById(userId);
+    // A valid token for a user that no longer exists.
+    if (!user) throw new AppError('UNAUTHENTICATED');
+    return toMe(user);
+  }
 
   async signUp(input: SignUpInput): Promise<AuthSession> {
     const result = await callBetterAuth(() => this.auth.api.signUpEmail({ body: input }));

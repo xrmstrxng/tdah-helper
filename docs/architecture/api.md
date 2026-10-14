@@ -13,7 +13,7 @@ A small **REST API**. The app reads and writes its local SQLite and PowerSync sy
 | `POST /v1/auth/sign-up`                 | Creates an account (email, password, optional name, timezone, locale) and returns a session (201)                     | Phase 1 |
 | `POST /v1/auth/sign-in`                 | Starts a session (200)                                                                                                | Phase 1 |
 | `/v1/auth/refresh`, `/v1/auth/sign-out` | New access token from the session token; end the session                                                              | Phase 1 |
-| `GET /v1/me`                            | Basic account info                                                                                                    | Phase 1 |
+| `GET /v1/me`                            | The signed-in user: id, email, name, timezone, locale                                                                 | Phase 1 |
 | `POST /v1/sync/token`                   | Issues the token PowerSync uses to identify the user                                                                  | Phase 2 |
 | `POST /v1/sync/upload`                  | Receives device changes; each one is validated with `contracts` and `core` and applied by the owning module's service | Phase 2 |
 | `POST /v1/attachments/presign`          | Presigned upload URL to object storage                                                                                | Phase 7 |
@@ -22,7 +22,7 @@ Health endpoints live outside the `/v1` prefix so infrastructure probes never ch
 
 ## Conventions
 
-- Every route requires authentication unless marked `@Public()` (from Phase 1; see [security](security.md)).
+- Every route requires `Authorization: Bearer <access token>` unless marked `@Public()` ([security](security.md)). In the OpenAPI document the bearer requirement is global and public routes register `...PUBLIC_ROUTE`.
 - Request bodies are validated with Zod schemas from `contracts`. A failure becomes `VALIDATION_FAILED` with `errors[]`.
 - Every error is RFC 9457 Problem Details ([errors](errors.md)).
 - Every response carries `x-request-id`; send one in the request to correlate client and server logs.

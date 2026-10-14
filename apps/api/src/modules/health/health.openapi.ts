@@ -1,6 +1,7 @@
 import type { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import type { ZodType } from 'zod';
 import { z } from 'zod';
+import { PUBLIC_ROUTE } from '../../openapi/security.js';
 
 const indicatorSchema = z.record(z.string(), z.object({ status: z.enum(['up', 'down']) }).loose());
 
@@ -18,6 +19,7 @@ export function registerHealthPaths(registry: OpenAPIRegistry, problem: ZodType)
     method: 'get',
     path: '/health/live',
     tags: ['health'],
+    ...PUBLIC_ROUTE,
     summary: 'Liveness: the process is serving HTTP',
     responses: {
       200: { description: 'Alive', content: { 'application/json': { schema: healthResult } } },
@@ -28,6 +30,7 @@ export function registerHealthPaths(registry: OpenAPIRegistry, problem: ZodType)
     method: 'get',
     path: '/health/ready',
     tags: ['health'],
+    ...PUBLIC_ROUTE,
     summary: 'Readiness: Postgres and object storage answer',
     responses: {
       200: { description: 'Ready', content: { 'application/json': { schema: healthResult } } },
