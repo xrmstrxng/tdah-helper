@@ -7,6 +7,7 @@ import {
   type signInRequestSchema,
   type signUpRequestSchema,
 } from '@echodump/contracts';
+import { APIError } from 'better-auth';
 import { decodeJwt } from 'jose';
 import type { z } from 'zod';
 import { AuthRepository } from './auth.repository.js';
@@ -61,6 +62,25 @@ export class AuthService {
   async signIn(input: SignInInput): Promise<AuthSession> {
     const result = await callBetterAuth(() => this.auth.api.signInEmail({ body: input }));
     return this.createAuthSession(result.token, result.user);
+  }
+
+  /** A new access token for a live session. Also extends the session (at most once a day). */
+  async refresh(sessionToken: string): Promise<AuthSession> {
+    const session = await callBetterAuth(() =>
+      this.auth.api.getSession({ headers: toBearerHeaders(sessionToken) }),
+    );
+    if (!session) throw new AppError('SESSION_EXPIRED');
+    return this.createAuthSession(sessionToken, session.user);
+  }
+
+  /** Ends the session. Signing out of a session that already ended is not an error. */
+  async signOut(sessionToken: string): Promise<void> {
+    try {
+      await this.auth.api.signOut({ headers: toBearerHeaders(sessionToken) });
+    } catch (error) {
+      // Better Auth rejects a session that expired or was already revoked: nothing to end.
+      if (!(error instanceof APIError)) throw error;
+    }
   }
 
   private async createAuthSession(

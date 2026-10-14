@@ -1,5 +1,11 @@
 import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
-import { signInRequestSchema, signUpRequestSchema, type AuthSession } from '@echodump/contracts';
+import {
+  sessionTokenRequestSchema,
+  signInRequestSchema,
+  signUpRequestSchema,
+  type AuthSession,
+  type SessionTokenRequest,
+} from '@echodump/contracts';
 import type { z } from 'zod';
 import { Public } from '../../shared/auth/public.decorator.js';
 import { ZodValidationPipe } from '../../shared/validation/zod-validation.pipe.js';
@@ -26,5 +32,21 @@ export class AuthController {
     body: z.output<typeof signInRequestSchema>,
   ): Promise<AuthSession> {
     return this.authService.signIn(body);
+  }
+
+  @Post('refresh')
+  @HttpCode(HttpStatus.OK)
+  refresh(
+    @Body(new ZodValidationPipe(sessionTokenRequestSchema)) body: SessionTokenRequest,
+  ): Promise<AuthSession> {
+    return this.authService.refresh(body.sessionToken);
+  }
+
+  @Post('sign-out')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  signOut(
+    @Body(new ZodValidationPipe(sessionTokenRequestSchema)) body: SessionTokenRequest,
+  ): Promise<void> {
+    return this.authService.signOut(body.sessionToken);
   }
 }

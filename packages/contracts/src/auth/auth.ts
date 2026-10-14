@@ -60,3 +60,9 @@ export const authSessionSchema = z.object({
   accessTokenExpiresAt: z.iso.datetime(),
 });
 export type AuthSession = z.infer<typeof authSessionSchema>;
+
+/** Body of /v1/auth/refresh and /v1/auth/sign-out. */
+export const sessionTokenRequestSchema = z.object({
+  sessionToken: z.string().min(1).max(512),
+});
+export type SessionTokenRequest = z.infer<typeof sessionTokenRequestSchema>;

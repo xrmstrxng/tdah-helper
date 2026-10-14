@@ -1,7 +1,7 @@
 import type { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import {
   authSessionSchema,
-  meSchema,
+  sessionTokenRequestSchema,
   signInRequestSchema,
   signUpRequestSchema,
 } from '@echodump/contracts';
@@ -57,17 +57,37 @@ export function registerAuthPaths(registry: OpenAPIRegistry, problem: ZodType): 
     },
   });
 
-  registry.registerPath({
-    method: 'get',
-    path: '/v1/me',
-    tags: ['account'],
-    summary: 'The signed-in user',
-    responses: {
-      200: {
-        description: 'The user',
-        content: { 'application/json': { schema: meSchema.meta({ id: 'Me' }) } },
+  const sessionTokenBody = {
+    body: {
+      content: {
+        'application/json': {
+          schema: sessionTokenRequestSchema.meta({ id: 'SessionTokenRequest' }),
+        },
       },
-      401: problemResponse('UNAUTHENTICATED, or SESSION_EXPIRED when the access token expired'),
     },
+  };
+
+  registry.registerPath({
+    method: 'post',
+    path: '/v1/auth/refresh',
+    tags: ['auth'],
+    ...PUBLIC_ROUTE,
+    summary: 'A new access token for a live session (call once after SESSION_EXPIRED)',
+    request: sessionTokenBody,
+    responses: {
+      200: { description: 'Refreshed', content: { 'application/json': { schema: session } } },
+      401: problemResponse('SESSION_EXPIRED: sign in again'),
+      429: problemResponse('RATE_LIMITED'),
+    },
+  });
+
+  registry.registerPath({
+    method: 'post',
+    path: '/v1/auth/sign-out',
+    tags: ['auth'],
+    ...PUBLIC_ROUTE,
+    summary: 'End the session. Succeeds even if it already ended.',
+    request: sessionTokenBody,
+    responses: { 204: { description: 'Signed out' } },
   });
 }

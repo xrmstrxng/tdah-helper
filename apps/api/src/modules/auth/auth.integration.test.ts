@@ -142,4 +142,63 @@ describe('auth (Postgres)', () => {
       expect((await request(harness.server).get('/health/live')).status).toBe(200);
     });
   });
+
+  describe('refresh and sign-out', () => {
+    const minutes = (count: number) => count * 60 * 1000;
+
+    it('refreshes an expired access token once with the session token', async () => {
+      vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + minutes(16) });
+      const refreshed = await request(harness.server)
+        .post('/v1/auth/refresh')
+        .send({ sessionToken: ana.sessionToken });
+      expect(refreshed.status).toBe(200);
+      const { accessToken } = refreshed.body as SessionBody;
+      expect(accessToken).not.toBe(ana.accessToken);
+
+      const me = await request(harness.server)
+        .get('/v1/me')
+        .set('authorization', `Bearer ${accessToken}`);
+      expect(me.status).toBe(200);
+    });
+
+    it('rejects an unknown session token with SESSION_EXPIRED', async () => {
+      const response = await request(harness.server)
+        .post('/v1/auth/refresh')
+        .send({ sessionToken: 'not-a-session' });
+      expect(response.status).toBe(401);
+      expect(response.body).toMatchObject({ code: 'SESSION_EXPIRED' });
+    });
+
+    it('rejects a session older than 7 days with SESSION_EXPIRED', async () => {
+      const signIn = await request(harness.server)
+        .post('/v1/auth/sign-in')
+        .send({ email: 'ana@example.com', password });
+      vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + minutes(8 * 24 * 60) });
+      const response = await request(harness.server)
+        .post('/v1/auth/refresh')
+        .send({ sessionToken: (signIn.body as SessionBody).sessionToken });
+      expect(response.status).toBe(401);
+      expect(response.body).toMatchObject({ code: 'SESSION_EXPIRED' });
+    });
+
+    it('signs out with 204, and the session can no longer refresh', async () => {
+      const signOut = await request(harness.server)
+        .post('/v1/auth/sign-out')
+        .send({ sessionToken: ana.sessionToken });
+      expect(signOut.status).toBe(204);
+
+      const refresh = await request(harness.server)
+        .post('/v1/auth/refresh')
+        .send({ sessionToken: ana.sessionToken });
+      expect(refresh.status).toBe(401);
+      expect(refresh.body).toMatchObject({ code: 'SESSION_EXPIRED' });
+    });
+
+    it('treats signing out twice as success', async () => {
+      const response = await request(harness.server)
+        .post('/v1/auth/sign-out')
+        .send({ sessionToken: ana.sessionToken });
+      expect(response.status).toBe(204);
+    });
+  });
 });

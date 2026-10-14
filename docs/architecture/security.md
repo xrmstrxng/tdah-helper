@@ -24,7 +24,9 @@ Decision: [ADR 0026](../adr/0026-better-auth-sessions-and-short-lived-jwt.md). B
 - Missing, malformed or forged token: `401 UNAUTHENTICATED`. Expired access token: `401 SESSION_EXPIRED`, the signal for the client to refresh once. The session token is never accepted as an access token.
 - Handlers read the caller with `@CurrentUserId()` and pass it to every repository call.
 
-Still to come in Phase 1: refresh and sign-out, throttling on auth routes, token storage in the app (`expo-secure-store` on native).
+- **Refresh and sign-out** take the session token in the request body, never in a header, so it cannot be confused with an access token. After sign-out the session cannot refresh; an access token already issued stays valid until it expires (at most 15 minutes).
+
+Still to come in Phase 1: throttling on auth routes, token storage in the app (`expo-secure-store` on native).
 
 ## Authorization model: ownership
 

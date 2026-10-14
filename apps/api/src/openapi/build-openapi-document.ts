@@ -2,6 +2,7 @@ import { OpenAPIRegistry, OpenApiGeneratorV31 } from '@asteasolutions/zod-to-ope
 import { problemDetailsSchema } from '@echodump/contracts';
 import { ACCESS_TOKEN_SCHEME } from './security.js';
 import { registerAuthPaths } from '../modules/auth/auth.openapi.js';
+import { registerMePaths } from '../modules/auth/me.openapi.js';
 import { registerHealthPaths } from '../modules/health/health.openapi.js';
 
 // The OpenAPI document is generated from the Zod schemas in contracts; nothing is declared twice.
@@ -20,6 +21,7 @@ export function buildOpenApiDocument() {
 
   registerHealthPaths(registry, problem);
   registerAuthPaths(registry, problem);
+  registerMePaths(registry, problem);
 
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({
     openapi: '3.1.0',
