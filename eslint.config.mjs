@@ -36,6 +36,8 @@ export default tseslint.config(
       'apps/mobile/ios/**',
       'apps/mobile/android/**',
       'apps/mobile/expo-env.d.ts',
+      // Copied from @powersync/web by the app's postinstall script.
+      'apps/mobile/public/@powersync/**',
       'scripts/fixtures/**',
     ],
   },

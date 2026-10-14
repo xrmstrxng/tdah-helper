@@ -67,7 +67,8 @@ module.exports = {
     doNotFollow: { path: 'node_modules' },
     // node_modules must stay visible (doNotFollow only stops descending into it), otherwise
     // imports of react, expo or nestjs vanish before the rules above can see them.
-    exclude: { path: '(^|/)(dist|\\.expo|ios|android|coverage)/' },
+    // apps/mobile/public holds third party files copied by postinstall (PowerSync workers).
+    exclude: { path: ['(^|/)(dist|\\.expo|ios|android|coverage)/', '^apps/mobile/public/'] },
     tsPreCompilationDeps: true,
     combinedDependencies: true,
     enhancedResolveOptions: {
