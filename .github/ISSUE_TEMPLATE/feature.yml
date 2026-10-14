@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest an idea or improvement.
+labels: [feature]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the situation. For example, "I forget X when Y happens".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+    validations:
+      required: true
+  - type: dropdown
+    id: principle
+    attributes:
+      label: Which principle does it serve?
+      description: Every feature traces back to at least one (docs/product/vision.md).
+      multiple: true
+      options:
+        - Capture in under 3 seconds
+        - Organizing is optional and can happen later
+        - The note comes back to you
+        - Time is visible
+        - Queue instead of block
+        - Not sure
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
