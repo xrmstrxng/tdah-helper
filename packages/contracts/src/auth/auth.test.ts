@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest';
+import { signInRequestSchema, signUpRequestSchema, timezoneSchema } from './auth.js';
+
+const validSignUp = {
+  email: 'Ana@Example.com',
+  password: 'correct horse battery',
+  timezone: 'America/Sao_Paulo',
+  locale: 'pt-BR',
+};
+
+describe('signUpRequestSchema', () => {
+  it('lowercases the email and defaults the name to empty', () => {
+    expect(signUpRequestSchema.parse(validSignUp)).toMatchObject({
+      email: 'ana@example.com',
+      name: '',
+    });
+  });
+
+  it('requires at least 8 characters of password', () => {
+    expect(signUpRequestSchema.safeParse({ ...validSignUp, password: 'short' }).success).toBe(
+      false,
+    );
+  });
+
+  it('rejects an unsupported locale', () => {
+    expect(signUpRequestSchema.safeParse({ ...validSignUp, locale: 'fr' }).success).toBe(false);
+  });
+});
+
+describe('timezoneSchema', () => {
+  it('accepts IANA zones and rejects anything else', () => {
+    expect(timezoneSchema.safeParse('Europe/Lisbon').success).toBe(true);
+    expect(timezoneSchema.safeParse('Mars/Olympus').success).toBe(false);
+  });
+});
+
+describe('signInRequestSchema', () => {
+  it('accepts any non-empty password so wrong ones fail the same way', () => {
+    expect(signInRequestSchema.safeParse({ email: 'a@b.co', password: 'x' }).success).toBe(true);
+  });
+});

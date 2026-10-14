@@ -4,21 +4,12 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AppModule } from './app.module.js';
 import { configureApp } from './configure-app.js';
-import { parseEnv } from './shared/config/env.js';
 import { Database } from './shared/db/database.js';
 import { ObjectStorage } from './shared/storage/object-storage.js';
+import { createTestEnv } from './testing/test-env.js';
 
 // HTTP pipeline test with fake dependencies. Postgres backed tests use Testcontainers (Phase 1).
-const env = parseEnv({
-  NODE_ENV: 'test',
-  LOG_LEVEL: 'silent',
-  API_DOCS_ENABLED: 'true',
-  DATABASE_URL: 'postgres://user:pass@localhost:5432/db',
-  S3_ENDPOINT: 'http://localhost:8333',
-  S3_BUCKET: 'echodump',
-  S3_ACCESS_KEY_ID: 'key',
-  S3_SECRET_ACCESS_KEY: 'secret',
-});
+const env = createTestEnv({ API_DOCS_ENABLED: 'true' });
 
 const fakeDatabase = {
   isUp: true,

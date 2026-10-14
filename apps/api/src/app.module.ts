@@ -1,5 +1,7 @@
+import type { Writable } from 'node:stream';
 import { Module, type DynamicModule } from '@nestjs/common';
 import { APP_FILTER } from '@nestjs/core';
+import { AuthModule } from './modules/auth/auth.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { ConfigModule } from './shared/config/config.module.js';
 import type { Env } from './shared/config/env.js';
@@ -10,15 +12,16 @@ import { StorageModule } from './shared/storage/storage.module.js';
 
 @Module({})
 export class AppModule {
-  static register(env: Env): DynamicModule {
+  static register(env: Env, options: { logDestination?: Writable } = {}): DynamicModule {
     return {
       module: AppModule,
       imports: [
         ConfigModule.register(env),
-        LoggingModule.register(env),
+        LoggingModule.register(env, options.logDestination),
         DatabaseModule,
         StorageModule,
         HealthModule,
+        AuthModule,
       ],
       providers: [{ provide: APP_FILTER, useClass: ProblemDetailsFilter }],
     };

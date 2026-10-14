@@ -1,7 +1,7 @@
 import type { StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startPostgres } from '../../testing/start-postgres.js';
-import { parseEnv } from '../config/env.js';
+import { createTestEnv } from '../../testing/test-env.js';
 import { Database } from './database.js';
 import { applyMigrations } from './migrate.js';
 
@@ -11,15 +11,7 @@ describe('database migrations', () => {
 
   beforeAll(async () => {
     container = await startPostgres();
-    database = new Database(
-      parseEnv({
-        DATABASE_URL: container.getConnectionUri(),
-        S3_ENDPOINT: 'http://localhost:8333',
-        S3_BUCKET: 'unused',
-        S3_ACCESS_KEY_ID: 'unused',
-        S3_SECRET_ACCESS_KEY: 'unused',
-      }),
-    );
+    database = new Database(createTestEnv({ DATABASE_URL: container.getConnectionUri() }));
     await applyMigrations(database.db);
   }, 180_000);
 

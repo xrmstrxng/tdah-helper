@@ -7,6 +7,7 @@ const validEnv = {
   S3_BUCKET: 'echodump',
   S3_ACCESS_KEY_ID: 'storage',
   S3_SECRET_ACCESS_KEY: 'storage-secret',
+  BETTER_AUTH_SECRET: 'a-secret-that-is-at-least-32-characters-long',
 };
 
 describe('parseEnv', () => {
@@ -34,6 +35,12 @@ describe('parseEnv', () => {
   it('fails fast naming the missing variable', () => {
     const { DATABASE_URL: _omitted, ...withoutDatabase } = validEnv;
     expect(() => parseEnv(withoutDatabase)).toThrow(/DATABASE_URL/);
+  });
+
+  it('requires a long auth secret', () => {
+    expect(() => parseEnv({ ...validEnv, BETTER_AUTH_SECRET: 'short' })).toThrow(
+      /BETTER_AUTH_SECRET/,
+    );
   });
 
   it('rejects a database URL that is not Postgres', () => {

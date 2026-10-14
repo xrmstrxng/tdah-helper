@@ -10,12 +10,17 @@
 - **Logs never contain** bodies, headers, query strings, note content, field values or tokens ([observability](observability.md)).
 - **No internals leak:** unknown errors become `INTERNAL_ERROR` without detail ([errors](errors.md)).
 
-## Planned (Phase 1)
+## Authentication
 
-- **Email and password first**, through **Better Auth** (or an equivalent, verified against current NestJS and Expo integration), so adding Google sign-in later is configuration. Argon2 hashing via the library.
-- Short-lived access token and rotating refresh token. On the device, tokens live in `expo-secure-store` (never AsyncStorage or localStorage on native); on web, follow the library's recommendation.
-- **Global auth guard:** every route requires authentication by default; public routes opt out with `@Public()`.
-- **Rate limiting** on auth routes with `@nestjs/throttler` (429 `RATE_LIMITED` with `Retry-After`).
+Decision: [ADR 0026](../adr/0026-better-auth-sessions-and-short-lived-jwt.md). Better Auth runs as a library inside the auth module; its HTTP handler is not mounted.
+
+- **Email and password.** Emails are lowercased. Passwords need 8 to 128 characters (length only, no composition rules) and are hashed with **Argon2id** (19 MiB, 2 iterations).
+- **Sign-up and sign-in** (`POST /v1/auth/sign-up`, `POST /v1/auth/sign-in`) return a **session token** and an **access token**.
+- **Session token:** opaque, stored in `auth_sessions`, valid 7 days and extended (at most once a day) while used. It is the credential for refresh and sign-out only.
+- **Access token:** EdDSA JWT valid 15 minutes; `sub` is the user ID and nothing else personal is in it. Signing keys live in `auth_jwks`, private keys encrypted with `BETTER_AUTH_SECRET`.
+- A wrong password and an unknown email return the same `INVALID_CREDENTIALS` response.
+
+Still to come in Phase 1: the global guard with `@Public()`, refresh and sign-out, throttling on auth routes, token storage in the app (`expo-secure-store` on native).
 
 ## Authorization model: ownership
 

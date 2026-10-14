@@ -4,17 +4,19 @@ A small **REST API**. The app reads and writes its local SQLite and PowerSync sy
 
 ## Endpoints
 
-| Endpoint                       | Purpose                                                                                                               | Status  |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ------- |
-| `GET /health/live`             | Process is up. Never touches dependencies.                                                                            | Phase 0 |
-| `GET /health/ready`            | Postgres and object storage answer (2 s timeout each). 503 `SERVICE_UNAVAILABLE` otherwise.                           | Phase 0 |
-| `GET /docs`                    | Scalar API reference. On in development, elsewhere only with `API_DOCS_ENABLED=true`.                                 | Phase 0 |
-| `GET /openapi.json`            | The OpenAPI document. Same flag as `/docs`.                                                                           | Phase 0 |
-| `/v1/auth/*`                   | Sign up, sign in, refresh, sign out (email and password)                                                              | Phase 1 |
-| `GET /v1/me`                   | Basic account info                                                                                                    | Phase 1 |
-| `POST /v1/sync/token`          | Issues the token PowerSync uses to identify the user                                                                  | Phase 2 |
-| `POST /v1/sync/upload`         | Receives device changes; each one is validated with `contracts` and `core` and applied by the owning module's service | Phase 2 |
-| `POST /v1/attachments/presign` | Presigned upload URL to object storage                                                                                | Phase 7 |
+| Endpoint                                | Purpose                                                                                                               | Status  |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------- |
+| `GET /health/live`                      | Process is up. Never touches dependencies.                                                                            | Phase 0 |
+| `GET /health/ready`                     | Postgres and object storage answer (2 s timeout each). 503 `SERVICE_UNAVAILABLE` otherwise.                           | Phase 0 |
+| `GET /docs`                             | Scalar API reference. On in development, elsewhere only with `API_DOCS_ENABLED=true`.                                 | Phase 0 |
+| `GET /openapi.json`                     | The OpenAPI document. Same flag as `/docs`.                                                                           | Phase 0 |
+| `POST /v1/auth/sign-up`                 | Creates an account (email, password, optional name, timezone, locale) and returns a session (201)                     | Phase 1 |
+| `POST /v1/auth/sign-in`                 | Starts a session (200)                                                                                                | Phase 1 |
+| `/v1/auth/refresh`, `/v1/auth/sign-out` | New access token from the session token; end the session                                                              | Phase 1 |
+| `GET /v1/me`                            | Basic account info                                                                                                    | Phase 1 |
+| `POST /v1/sync/token`                   | Issues the token PowerSync uses to identify the user                                                                  | Phase 2 |
+| `POST /v1/sync/upload`                  | Receives device changes; each one is validated with `contracts` and `core` and applied by the owning module's service | Phase 2 |
+| `POST /v1/attachments/presign`          | Presigned upload URL to object storage                                                                                | Phase 7 |
 
 Health endpoints live outside the `/v1` prefix so infrastructure probes never change with API versions.
 

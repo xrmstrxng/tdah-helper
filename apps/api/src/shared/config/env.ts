@@ -22,6 +22,10 @@ export const envSchema = z
       .default('info'),
     CORS_ORIGINS: commaSeparatedList,
     API_DOCS_ENABLED: booleanFlag.optional(),
+    /** Public base URL of this API. Issuer and audience of access tokens. */
+    API_PUBLIC_URL: z.url().default('http://localhost:3000'),
+    /** Signs sessions and encrypts the access token signing keys. At least 32 characters. */
+    BETTER_AUTH_SECRET: z.string().min(32),
     DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
     S3_ENDPOINT: z.url(),
     S3_REGION: z.string().min(1).default('us-east-1'),
