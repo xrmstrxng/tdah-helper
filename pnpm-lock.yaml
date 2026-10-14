@@ -397,6 +397,12 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
 
+  packages/core:
+    dependencies:
+      '@echodump/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+
   packages/ui:
     dependencies:
       '@expo-google-fonts/geist':
