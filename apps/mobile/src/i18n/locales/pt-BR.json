@@ -1,0 +1,30 @@
+{
+  "home": {
+    "createNote": "Criar nota",
+    "createNoteHint": "Abre uma nota em branco com o teclado pronto",
+    "browse": "Explorar",
+    "browseHint": "Hoje, coleções, pessoas e busca"
+  },
+  "createNote": {
+    "title": "Nova nota"
+  },
+  "browse": {
+    "title": "Explorar"
+  },
+  "placeholder": {
+    "comingSoon": "Esta tela chega em uma próxima fase."
+  },
+  "errors": {
+    "internalError": "Algo deu errado do nosso lado. Tente de novo daqui a pouco.",
+    "malformedRequest": "O app enviou algo que o servidor não conseguiu ler. Tente atualizar o app.",
+    "validationFailed": "Algumas informações não são válidas. Confira e tente de novo.",
+    "resourceNotFound": "Não encontramos o que você procurava.",
+    "rateLimited": "Muitas tentativas. Espere um pouco e tente de novo.",
+    "serviceUnavailable": "O servidor não está disponível agora. Suas alterações estão seguras neste aparelho.",
+    "unauthenticated": "Entre na sua conta para continuar.",
+    "sessionExpired": "Sua sessão terminou. Entre de novo.",
+    "forbidden": "Você não tem acesso a isso.",
+    "emailTaken": "Já existe uma conta com este email.",
+    "invalidCredentials": "Email ou senha incorretos."
+  }
+}

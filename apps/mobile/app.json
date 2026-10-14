@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "EchoDump",
+    "slug": "echodump",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "echodump",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F5F5F2",
+    "ios": {
+      "bundleIdentifier": "com.echodump.app",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.echodump.app",
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F5F5F2",
+          "dark": { "backgroundColor": "#0E0E10" }
+        }
+      ],
+      "expo-status-bar",
+      "expo-localization",
+      "expo-dev-client"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

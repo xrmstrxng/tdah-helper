@@ -1,0 +1,30 @@
+{
+  "home": {
+    "createNote": "Create note",
+    "createNoteHint": "Opens a blank note with the keyboard ready",
+    "browse": "Browse",
+    "browseHint": "Today, collections, people and search"
+  },
+  "createNote": {
+    "title": "New note"
+  },
+  "browse": {
+    "title": "Browse"
+  },
+  "placeholder": {
+    "comingSoon": "This screen arrives in a later phase."
+  },
+  "errors": {
+    "internalError": "Something went wrong on our side. Try again in a moment.",
+    "malformedRequest": "The app sent something the server could not read. Try updating the app.",
+    "validationFailed": "Some information is not valid. Check it and try again.",
+    "resourceNotFound": "We could not find what you were looking for.",
+    "rateLimited": "Too many attempts. Wait a moment and try again.",
+    "serviceUnavailable": "The server is not available right now. Your changes are safe on this device.",
+    "unauthenticated": "Please sign in to continue.",
+    "sessionExpired": "Your session ended. Please sign in again.",
+    "forbidden": "You do not have access to this.",
+    "emailTaken": "There is already an account with this email.",
+    "invalidCredentials": "Email or password is not right."
+  }
+}
