@@ -8,7 +8,7 @@ module.exports = {
       from: { path: '^packages/core/' },
       to: {
         path: [
-          '^(node_modules/)?(react|react-native|react-dom|expo|expo-[^/]+|@expo/[^/]+|@nestjs/[^/]+|drizzle-orm|pg|@powersync/[^/]+)(/|$)',
+          '(^|/)(node_modules/)?(react|react-native|react-dom|expo|expo-[^/]+|@expo/[^/]+|@nestjs/[^/]+|drizzle-orm|pg|@powersync/[^/]+)(/|$)',
           '^apps/',
           '^packages/(ui)/',
         ],
@@ -65,7 +65,9 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: 'node_modules' },
-    exclude: { path: '(node_modules|dist|\\.expo|ios|android|coverage)/' },
+    // node_modules must stay visible (doNotFollow only stops descending into it), otherwise
+    // imports of react, expo or nestjs vanish before the rules above can see them.
+    exclude: { path: '(^|/)(dist|\\.expo|ios|android|coverage)/' },
     tsPreCompilationDeps: true,
     combinedDependencies: true,
     enhancedResolveOptions: {

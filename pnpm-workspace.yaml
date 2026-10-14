@@ -1,5 +1,7 @@
 packages:
   - apps/*
   - packages/*
+# Expo and Metro resolve packages more reliably from a flat node_modules.
+nodeLinker: hoisted
 allowBuilds:
   unrs-resolver: true
