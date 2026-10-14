@@ -38,6 +38,8 @@ export function configureApp(app: NestExpressApplication, env: Env): void {
   app.useLogger(app.get(Logger));
   if (env.TRUST_PROXY) app.set('trust proxy', 1);
   app.use(assignRequestId);
+  // A sync upload carries up to 100 changes of up to 100 KB of note text each.
+  app.useBodyParser('json', { limit: '12mb' });
   app.use(helmet());
   app.enableCors({ origin: env.CORS_ORIGINS, exposedHeaders: ['x-request-id', 'retry-after'] });
   app.setGlobalPrefix('v1', {

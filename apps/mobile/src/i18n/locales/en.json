@@ -50,6 +50,9 @@
     "forbidden": "You do not have access to this.",
     "emailTaken": "There is already an account with this email.",
     "invalidCredentials": "Email or password is not right.",
-    "networkError": "Could not reach the server. Check your connection and try again."
+    "networkError": "Could not reach the server. Check your connection and try again.",
+    "noteNotFound": "This note no longer exists.",
+    "collectionNotFound": "This collection no longer exists.",
+    "syncInvalidOperation": "A change could not be saved to your account and was undone on this device."
   }
 }

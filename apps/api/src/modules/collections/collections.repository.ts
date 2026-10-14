@@ -1,14 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import type { PlannedSystemCollection } from '@echodump/core';
-import { eq } from 'drizzle-orm';
 import { Database } from '../../shared/db/database.js';
 import { collections } from '../../shared/db/schema/index.js';
-
-export type CollectionRecord = typeof collections.$inferSelect;
+import type { SyncedRowRepository } from '../../shared/sync/apply-row-operation.js';
+import { createSyncedTableRepository } from '../../shared/sync/synced-table-repository.js';
 
 @Injectable()
 export class CollectionsRepository {
-  constructor(private readonly database: Database) {}
+  readonly rows: SyncedRowRepository;
+
+  constructor(private readonly database: Database) {
+    this.rows = createSyncedTableRepository(database.db, collections);
+  }
 
   /** Idempotent: a user never gets two collections with the same system key. */
   async insertSystemCollections(
@@ -31,13 +34,5 @@ export class CollectionsRepository {
         })),
       )
       .onConflictDoNothing();
-  }
-
-  async findById(id: string): Promise<CollectionRecord | undefined> {
-    const [collection] = await this.database.db
-      .select()
-      .from(collections)
-      .where(eq(collections.id, id));
-    return collection;
   }
 }

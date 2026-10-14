@@ -1,9 +1,13 @@
 import { authErrors } from './auth.js';
 import { generalErrors } from './general.js';
+import { notesErrors } from './notes.js';
+import { syncErrors } from './sync.js';
 
 export const errorCatalog = {
   ...generalErrors,
   ...authErrors,
+  ...notesErrors,
+  ...syncErrors,
 } as const;
 
 export type ErrorCode = keyof typeof errorCatalog;

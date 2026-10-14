@@ -67,6 +67,19 @@ Decision: [ADR 0011](../adr/0011-error-catalog-rfc9457.md). Each error `type` UR
 | <a id="email-taken"></a>`EMAIL_TAKEN`                 | 409    | no        | An account with this email already exists.                                     |
 | <a id="invalid-credentials"></a>`INVALID_CREDENTIALS` | 401    | no        | Email or password is wrong; the response never says which.                     |
 
+### Notes and collections
+
+| Code                                                    | Status | Retryable | Meaning                                                                           |
+| ------------------------------------------------------- | ------ | --------- | --------------------------------------------------------------------------------- |
+| <a id="note-not-found"></a>`NOTE_NOT_FOUND`             | 404    | no        | The note does not exist, was purged from Trash, or belongs to someone else.       |
+| <a id="collection-not-found"></a>`COLLECTION_NOT_FOUND` | 404    | no        | The collection does not exist, was purged from Trash, or belongs to someone else. |
+
+### Sync
+
+| Code                                                        | Status | Retryable | Meaning                                                                   |
+| ----------------------------------------------------------- | ------ | --------- | ------------------------------------------------------------------------- |
+| <a id="sync-invalid-operation"></a>`SYNC_INVALID_OPERATION` | 422    | no        | An uploaded change targets an unknown table or cannot be applied as sent. |
+
 ### Planned (added in the phase that needs them)
 
-`NOTE_NOT_FOUND` 404 · `NOTE_LINK_TO_SELF` 422 · `COLLECTION_NOT_FOUND` 404 · `COLLECTION_DEPTH_EXCEEDED` 422 · `COLLECTION_CYCLE` 422 · `SYSTEM_COLLECTION_PROTECTED` 409 · `TAG_NAME_TAKEN` 409 · `EVENT_NOT_FOUND` 404 · `INVALID_RECURRENCE_RULE` 422 · `OCCURRENCE_NOT_IN_SERIES` 422 · `ATTACHMENT_NOT_FOUND` 404 · `ATTACHMENT_TOO_LARGE` 413 · `UNSUPPORTED_MEDIA_TYPE` 415 · `SYNC_INVALID_OPERATION` 422 · `SYNC_SCHEMA_OUTDATED` 426
+`NOTE_LINK_TO_SELF` 422 · `COLLECTION_DEPTH_EXCEEDED` 422 · `COLLECTION_CYCLE` 422 · `SYSTEM_COLLECTION_PROTECTED` 409 · `TAG_NAME_TAKEN` 409 · `EVENT_NOT_FOUND` 404 · `INVALID_RECURRENCE_RULE` 422 · `OCCURRENCE_NOT_IN_SERIES` 422 · `ATTACHMENT_NOT_FOUND` 404 · `ATTACHMENT_TOO_LARGE` 413 · `UNSUPPORTED_MEDIA_TYPE` 415 · `SYNC_SCHEMA_OUTDATED` 426

@@ -50,6 +50,9 @@
     "forbidden": "Você não tem acesso a isso.",
     "emailTaken": "Já existe uma conta com este email.",
     "invalidCredentials": "Email ou senha incorretos.",
-    "networkError": "Não foi possível falar com o servidor. Confira sua conexão e tente de novo."
+    "networkError": "Não foi possível falar com o servidor. Confira sua conexão e tente de novo.",
+    "noteNotFound": "Esta nota não existe mais.",
+    "collectionNotFound": "Esta coleção não existe mais.",
+    "syncInvalidOperation": "Uma alteração não pôde ser salva na sua conta e foi desfeita neste aparelho."
   }
 }
