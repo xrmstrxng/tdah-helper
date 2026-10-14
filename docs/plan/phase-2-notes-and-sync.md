@@ -32,8 +32,8 @@ Sub-collections, people, tags, links, search, events, attachments.
 - [x] Trash purge job with pg-boss
 - [x] Device database, PowerSync connector and live queries (native, Expo Go, web)
 - [x] Create note screen with draft autosave
-- [ ] Inbox list and Trash
-- [ ] Offline indicator and pending counter
+- [x] Inbox list and Trash
+- [x] Offline indicator and pending counter
 - [ ] Maestro create note flow
 - [ ] Docs audit and review summary
 
@@ -53,6 +53,7 @@ Sub-collections, people, tags, links, search, events, attachments.
 - **2026-10-14**: The Inbox is every note with no live collection membership, so a note captured offline before the first sync still lands in the Inbox (notes and collections rule 2).
 - **2026-10-14**: PowerSync 1.27.0 runs in docker compose with Postgres bucket storage (ADR 0027). Verified end to end: a user's sync stream carries their 6 system collections and none of another user's rows. The existing local volume upgraded without a wipe thanks to the idempotent `postgres-setup` step.
 - **2026-10-14**: Device database on PowerSync 2.x SDKs. The current API passes a custom adapter as `factory`, not `database`. No polyfills needed (live queries use callbacks). Web verified in a browser: a new user's device downloaded their 6 system collections; no COOP or COEP headers needed. Stopped the maintainer's hung Expo server (with permission) because it locked `node_modules` files and broke `pnpm add` on Windows.
+- **2026-10-14**: Capture, Inbox and Trash verified end to end on web against the docker stack: a note captured offline stays on the device with "1 change waiting", is absent from Postgres, and arrives after reconnecting; trash and restore sync both ways. Found and fixed: leaving the capture screen inside the 300 ms debounce dropped the last words; the offline label never showed because PowerSync reports "connecting" while retrying.
 
 ## Review summary
 

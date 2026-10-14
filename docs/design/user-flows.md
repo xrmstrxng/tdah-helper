@@ -32,7 +32,7 @@ flowchart TD
   Home -.->|summary item, optional| Note[Note]
 ```
 
-Phase 0 ships Home with both buttons; the two destinations are placeholders.
+Create note opens the capture screen. Browse lists Random stuff (the Inbox) and Trash for now, with the account and sign-out at the bottom.
 
 ## Create note
 

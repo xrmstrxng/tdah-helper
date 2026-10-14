@@ -1,15 +1,16 @@
 import { useTheme } from '@echodump/ui';
-import { View } from 'react-native';
+import { ScrollView } from 'react-native';
 import { AccountSummary } from '../src/features/auth/components/account-summary';
-import { PlaceholderScreen } from '../src/shared/layout/placeholder-screen';
+import { BrowseLinks } from '../src/features/browse/components/browse-links';
+import { SyncStatus } from '../src/shared/sync/sync-status';
 
-// Phases 3 and 4 replace the placeholder with Today, collections, people and search.
 export default function BrowseScreen() {
   const { colors } = useTheme();
   return (
-    <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <PlaceholderScreen />
+    <ScrollView style={{ backgroundColor: colors.bg }}>
+      <SyncStatus />
+      <BrowseLinks />
       <AccountSummary />
-    </View>
+    </ScrollView>
   );
 }

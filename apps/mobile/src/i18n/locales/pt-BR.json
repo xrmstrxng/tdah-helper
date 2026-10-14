@@ -11,9 +11,6 @@
   "browse": {
     "title": "Explorar"
   },
-  "placeholder": {
-    "comingSoon": "Esta tela chega em uma próxima fase."
-  },
   "auth": {
     "signInTitle": "Que bom te ver de novo",
     "signUpTitle": "Crie sua conta",
@@ -36,7 +33,9 @@
     "confirmPassword": "Confirmar senha",
     "passwordMismatch": "As senhas não são iguais",
     "showPassword": "Mostrar senha",
-    "hidePassword": "Ocultar senha"
+    "hidePassword": "Ocultar senha",
+    "signOutLosesChanges_one": "{{count}} alteração ainda não sincronizou e será perdida se você sair agora.",
+    "signOutLosesChanges_other": "{{count}} alterações ainda não sincronizaram e serão perdidas se você sair agora."
   },
   "capture": {
     "titlePlaceholder": "Título (opcional)",
@@ -48,6 +47,21 @@
     "pending_one": "{{count}} alteração aguardando sincronização",
     "pending_other": "{{count}} alterações aguardando sincronização",
     "dismissHint": "Esconde esta mensagem"
+  },
+  "collections": {
+    "inbox": "Coisas aleatórias"
+  },
+  "inbox": {
+    "empty": "Nada aqui ainda. As notas que você captura sem coleção aparecem aqui."
+  },
+  "trash": {
+    "title": "Lixeira",
+    "empty": "A lixeira está vazia.",
+    "retention": "As notas ficam na lixeira por 30 dias e depois somem de vez."
+  },
+  "notes": {
+    "moveToTrash": "Mover para a lixeira",
+    "restore": "Restaurar"
   },
   "errors": {
     "internalError": "Algo deu errado do nosso lado. Tente de novo daqui a pouco.",

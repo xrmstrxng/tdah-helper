@@ -36,6 +36,8 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
           <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen name="notes/new" options={{ title: t('createNote.title') }} />
           <Stack.Screen name="browse" options={{ title: t('browse.title') }} />
+          <Stack.Screen name="inbox" options={{ title: t('collections.inbox') }} />
+          <Stack.Screen name="trash" options={{ title: t('trash.title') }} />
         </Stack.Protected>
         <Stack.Protected guard={!isSignedIn}>
           <Stack.Screen name="sign-in" options={{ headerShown: false }} />

@@ -3,7 +3,10 @@ import type { ErrorTranslationKey } from '../api/api-error';
 import { useSyncNotice } from './sync-notices';
 
 export interface SyncState {
-  /** Not connected and not trying right now. Never shown during the first connection. */
+  /**
+   * Not connected, after having synced before or after a failed attempt. A first connection
+   * that is simply still opening does not count, so the app never flashes "offline" on start.
+   */
   isOffline: boolean;
   /** Local changes waiting in the upload queue. */
   pendingChanges: number;
@@ -17,7 +20,8 @@ export function useSyncState(): SyncState {
   const { data } = useQuery<{ count: number }>('SELECT COUNT(*) AS count FROM ps_crud');
   const notice = useSyncNotice();
   return {
-    isOffline: !status.connected && !status.connecting,
+    isOffline:
+      !status.connected && (status.hasSynced === true || status.downloadError !== undefined),
     pendingChanges: data[0]?.count ?? 0,
     notice,
   };

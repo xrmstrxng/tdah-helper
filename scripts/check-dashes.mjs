@@ -3,7 +3,7 @@
 // source comments). Source files are checked entirely: UI text lives in locale files, so a
 // dash in code is either a comment or a string that should not exist.
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const FORBIDDEN = /[\u2013\u2014]/;
@@ -25,7 +25,11 @@ function listRepositoryFiles() {
   const output = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], {
     encoding: 'utf8',
   });
-  return output.split('\n').filter(Boolean);
+  // The index still lists files deleted in the working tree until the deletion is committed.
+  return output
+    .split('\n')
+    .filter(Boolean)
+    .filter((path) => existsSync(path));
 }
 
 function main(paths) {
