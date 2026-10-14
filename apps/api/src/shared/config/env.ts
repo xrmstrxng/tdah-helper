@@ -1,0 +1,50 @@
+import { z } from 'zod';
+
+const booleanFlag = z.enum(['true', 'false']).transform((value) => value === 'true');
+
+const commaSeparatedList = z
+  .string()
+  .default('')
+  .transform((value) =>
+    value
+      .split(',')
+      .map((item) => item.trim())
+      .filter((item) => item.length > 0),
+  );
+
+/** Every environment variable the API reads. Documented in docs/guides/self-hosting.md. */
+export const envSchema = z
+  .object({
+    NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+    PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+    LOG_LEVEL: z
+      .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'])
+      .default('info'),
+    CORS_ORIGINS: commaSeparatedList,
+    API_DOCS_ENABLED: booleanFlag.optional(),
+    DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+    S3_ENDPOINT: z.url(),
+    S3_REGION: z.string().min(1).default('us-east-1'),
+    S3_BUCKET: z.string().min(1),
+    S3_ACCESS_KEY_ID: z.string().min(1),
+    S3_SECRET_ACCESS_KEY: z.string().min(1),
+    S3_FORCE_PATH_STYLE: booleanFlag.default(true),
+  })
+  .transform(({ API_DOCS_ENABLED, ...env }) => ({
+    ...env,
+    API_DOCS_ENABLED: API_DOCS_ENABLED ?? env.NODE_ENV === 'development',
+  }));
+
+export type Env = z.output<typeof envSchema>;
+
+/** Injection token for the validated environment. */
+export const ENV = Symbol('ENV');
+
+/** Fails fast at boot: a missing or invalid variable stops the process with a clear message. */
+export function parseEnv(source: Record<string, string | undefined>): Env {
+  const result = envSchema.safeParse(source);
+  if (!result.success) {
+    throw new Error(`Invalid environment variables:\n${z.prettifyError(result.error)}`);
+  }
+  return result.data;
+}
