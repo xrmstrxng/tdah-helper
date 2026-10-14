@@ -96,3 +96,7 @@ pnpm test                                   # needs Docker running for the integ
 1. Rate limit default of 10 requests per minute per IP and route: fine, or stricter for sign-in?
 2. ~~Optional name on sign-up?~~ Answered: the name is required (changed on 2026-10-14).
 3. Password rule is length only (8 to 128). Do you also want a check against known breached passwords (post-MVP candidate)?
+
+### Approval
+
+Approved by the maintainer on 2026-10-14 after testing on an iPhone with Expo Go. Follow-ups done before approval: name required on sign-up, password confirmation, show and hide password, smaller centered home buttons with rounded corners. Questions 1 and 3 stay open; the defaults (10 requests per minute, length-only passwords) remain.

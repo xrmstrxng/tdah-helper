@@ -5,8 +5,8 @@ Delivery happens phase by phase. Each phase has its own file in [docs/plan](../p
 | Phase                                                                      | Goal                                                                               | Status      |
 | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------- |
 | [0. Foundation](../plan/phase-0-foundation.md)                             | A repository where everything runs, with complete documentation and the base theme | Done        |
-| [1. Auth and security](../plan/phase-1-auth-and-security.md)               | Sign up, sign in and stay signed in; every route protected by default              | In review   |
-| [2. Notes and sync](../plan/phase-2-notes-and-sync.md)                     | Capture a note in seconds, online or offline, and see it synced                    | Not started |
+| [1. Auth and security](../plan/phase-1-auth-and-security.md)               | Sign up, sign in and stay signed in; every route protected by default              | Done        |
+| [2. Notes and sync](../plan/phase-2-notes-and-sync.md)                     | Capture a note in seconds, online or offline, and see it synced                    | In progress |
 | [3. Organization](../plan/phase-3-organization.md)                         | Collections, people, tags, links and search                                        | Not started |
 | [4. Scheduling](../plan/phase-4-scheduling.md)                             | Commitments, repetition, reminders and Today                                       | Not started |
 | [5. Priority and preferences](../plan/phase-5-priority-and-preferences.md) | What matters stands out; the user controls notifications and appearance            | Not started |
