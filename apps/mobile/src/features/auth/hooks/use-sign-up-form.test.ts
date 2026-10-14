@@ -38,10 +38,23 @@ describe('useSignUpForm', () => {
     });
   });
 
+  it('asks for a name', async () => {
+    const session = fakeSession();
+    const { result } = await renderHook(() => useSignUpForm(session));
+    await act(() => {
+      result.current.setEmail('ana@example.com');
+      result.current.setPassword('correct horse');
+    });
+    await act(() => result.current.submit());
+    expect(result.current.fieldErrors).toEqual({ name: 'Digite seu nome' });
+    expect(session.signUp).not.toHaveBeenCalled();
+  });
+
   it('asks for at least 8 characters of password', async () => {
     const session = fakeSession();
     const { result } = await renderHook(() => useSignUpForm(session));
     await act(() => {
+      result.current.setName('Ana');
       result.current.setEmail('ana@example.com');
       result.current.setPassword('short');
     });
@@ -55,6 +68,7 @@ describe('useSignUpForm', () => {
     session.signUp.mockRejectedValueOnce(new ApiError('EMAIL_TAKEN', 409));
     const { result } = await renderHook(() => useSignUpForm(session));
     await act(() => {
+      result.current.setName('Ana');
       result.current.setEmail('ana@example.com');
       result.current.setPassword('correct horse');
     });

@@ -9,7 +9,7 @@ flowchart TD
   Open([Open app]) --> Stored{Session stored?}
   Stored -->|yes| Home[Home]
   Stored -->|no| SignIn[Sign in]
-  SignIn <-->|"Create an account / I already have an account"| SignUp[Sign up: name optional, email, password]
+  SignIn <-->|"Create an account / I already have an account"| SignUp[Sign up: name, email, password]
   SignIn -->|success| Home
   SignUp -->|success| Home
   Home -.->|"access token expired: refresh once"| Refresh{Session still valid?}

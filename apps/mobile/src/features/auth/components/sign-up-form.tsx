@@ -17,6 +17,7 @@ export function SignUpForm() {
         label={t('auth.name')}
         value={form.name}
         onChangeText={form.setName}
+        error={form.fieldErrors.name}
         autoComplete="name"
         textContentType="name"
         returnKeyType="next"

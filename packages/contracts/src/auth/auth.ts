@@ -28,7 +28,7 @@ export const passwordSchema = z.string().min(8).max(128);
 export const signUpRequestSchema = z.object({
   email: emailSchema,
   password: passwordSchema,
-  name: z.string().trim().max(100).default(''),
+  name: z.string().trim().min(1).max(100),
   timezone: timezoneSchema,
   locale: supportedLocaleSchema,
 });

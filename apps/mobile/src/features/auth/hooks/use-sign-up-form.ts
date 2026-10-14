@@ -8,7 +8,7 @@ import type { AuthSession } from '../../../shared/auth/auth-session';
 import { authSession } from '../../../shared/auth/auth-session-instance';
 import { getFieldErrorKeys } from '../field-errors';
 
-type Field = 'email' | 'password';
+type Field = 'name' | 'email' | 'password';
 
 const DEFAULT_TIMEZONE = 'America/Sao_Paulo';
 
@@ -36,10 +36,12 @@ export function useSignUpForm(session: Pick<AuthSession, 'signUp'> = authSession
     });
     if (!parsed.success) {
       const keys = getFieldErrorKeys(parsed.error, {
+        name: 'auth.nameRequired',
         email: 'auth.emailInvalid',
         password: getPasswordErrorKey,
       } as const);
       setFieldErrors({
+        ...(keys.name && { name: t(keys.name) }),
         ...(keys.email && { email: t(keys.email) }),
         ...(keys.password && { password: t(keys.password) }),
       });

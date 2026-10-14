@@ -6,14 +6,19 @@ const validSignUp = {
   password: 'correct horse battery',
   timezone: 'America/Sao_Paulo',
   locale: 'pt-BR',
+  name: 'Ana',
 };
 
 describe('signUpRequestSchema', () => {
-  it('lowercases the email and defaults the name to empty', () => {
-    expect(signUpRequestSchema.parse(validSignUp)).toMatchObject({
+  it('lowercases the email and trims the name', () => {
+    expect(signUpRequestSchema.parse({ ...validSignUp, name: '  Ana ' })).toMatchObject({
       email: 'ana@example.com',
-      name: '',
+      name: 'Ana',
     });
+  });
+
+  it('requires a name', () => {
+    expect(signUpRequestSchema.safeParse({ ...validSignUp, name: '   ' }).success).toBe(false);
   });
 
   it('requires at least 8 characters of password', () => {

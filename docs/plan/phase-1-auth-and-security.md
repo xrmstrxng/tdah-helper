@@ -94,5 +94,5 @@ pnpm test                                   # needs Docker running for the integ
 ### Open questions for the maintainer
 
 1. Rate limit default of 10 requests per minute per IP and route: fine, or stricter for sign-in?
-2. Sign-up asks for an optional name. Keep it, or drop it to make sign-up even shorter?
+2. ~~Optional name on sign-up?~~ Answered: the name is required (changed on 2026-10-14).
 3. Password rule is length only (8 to 128). Do you also want a check against known breached passwords (post-MVP candidate)?

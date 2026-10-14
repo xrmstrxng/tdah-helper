@@ -10,7 +10,7 @@ A small **REST API**. The app reads and writes its local SQLite and PowerSync sy
 | `GET /health/ready`            | Postgres and object storage answer (2 s timeout each). 503 `SERVICE_UNAVAILABLE` otherwise.                                   | Phase 0 |
 | `GET /docs`                    | Scalar API reference. On in development, elsewhere only with `API_DOCS_ENABLED=true`.                                         | Phase 0 |
 | `GET /openapi.json`            | The OpenAPI document. Same flag as `/docs`.                                                                                   | Phase 0 |
-| `POST /v1/auth/sign-up`        | Creates an account (email, password, optional name, timezone, locale) and returns a session (201)                             | Phase 1 |
+| `POST /v1/auth/sign-up`        | Creates an account (name, email, password, timezone, locale) and returns a session (201)                                      | Phase 1 |
 | `POST /v1/auth/sign-in`        | Starts a session (200)                                                                                                        | Phase 1 |
 | `POST /v1/auth/refresh`        | Body `{ sessionToken }`. A new access token for a live session; extends the session. `SESSION_EXPIRED` when the session ended | Phase 1 |
 | `POST /v1/auth/sign-out`       | Body `{ sessionToken }`. Ends the session (204, also when it already ended)                                                   | Phase 1 |
