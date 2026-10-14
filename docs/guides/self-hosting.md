@@ -15,26 +15,29 @@ The compose file is tuned for local use (default passwords, docs enabled). For a
 
 Validated at boot ([`env.ts`](../../apps/api/src/shared/config/env.ts)); the process exits with a clear message when one is missing or invalid.
 
-| Variable               | Required | Default                                  | Notes                                                                                                        |
-| ---------------------- | -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `NODE_ENV`             | no       | `development`                            | `development`, `test` or `production`                                                                        |
-| `PORT`                 | no       | `3000`                                   |                                                                                                              |
-| `LOG_LEVEL`            | no       | `info`                                   | `fatal`, `error`, `warn`, `info`, `debug`, `trace`, `silent`                                                 |
-| `CORS_ORIGINS`         | no       | empty (no browser origin allowed)        | Comma separated, for example the web app origin                                                              |
-| `API_DOCS_ENABLED`     | no       | `true` in development, `false` otherwise | Serves `/docs` and `/openapi.json`                                                                           |
-| `API_PUBLIC_URL`       | no       | `http://localhost:3000`                  | Public base URL of the API; issuer and audience of access tokens                                             |
-| `BETTER_AUTH_SECRET`   | yes      |                                          | At least 32 random characters (`openssl rand -base64 32`). Changing it invalidates sessions and signing keys |
-| `DATABASE_URL`         | yes      |                                          | `postgres://user:password@host:5432/db`                                                                      |
-| `S3_ENDPOINT`          | yes      |                                          | For example `https://<account>.r2.cloudflarestorage.com`                                                     |
-| `S3_REGION`            | no       | `us-east-1`                              | `auto` for R2                                                                                                |
-| `S3_BUCKET`            | yes      |                                          | Must exist; `/health/ready` checks it                                                                        |
-| `S3_ACCESS_KEY_ID`     | yes      |                                          |                                                                                                              |
-| `S3_SECRET_ACCESS_KEY` | yes      |                                          |                                                                                                              |
-| `S3_FORCE_PATH_STYLE`  | no       | `true`                                   | `true` for SeaweedFS and most self-hosted stores, `false` for AWS S3                                         |
+| Variable                     | Required | Default                                  | Notes                                                                                                        |
+| ---------------------------- | -------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `NODE_ENV`                   | no       | `development`                            | `development`, `test` or `production`                                                                        |
+| `PORT`                       | no       | `3000`                                   |                                                                                                              |
+| `LOG_LEVEL`                  | no       | `info`                                   | `fatal`, `error`, `warn`, `info`, `debug`, `trace`, `silent`                                                 |
+| `CORS_ORIGINS`               | no       | empty (no browser origin allowed)        | Comma separated, for example the web app origin                                                              |
+| `API_DOCS_ENABLED`           | no       | `true` in development, `false` otherwise | Serves `/docs` and `/openapi.json`                                                                           |
+| `API_PUBLIC_URL`             | no       | `http://localhost:3000`                  | Public base URL of the API; issuer and audience of access tokens                                             |
+| `BETTER_AUTH_SECRET`         | yes      |                                          | At least 32 random characters (`openssl rand -base64 32`). Changing it invalidates sessions and signing keys |
+| `AUTH_RATE_LIMIT_PER_MINUTE` | no       | `10`                                     | Requests per minute per client IP on each auth route                                                         |
+| `TRUST_PROXY`                | no       | `false`                                  | Set `true` behind a reverse proxy so rate limits see the client IP                                           |
+| `DATABASE_URL`               | yes      |                                          | `postgres://user:password@host:5432/db`                                                                      |
+| `S3_ENDPOINT`                | yes      |                                          | For example `https://<account>.r2.cloudflarestorage.com`                                                     |
+| `S3_REGION`                  | no       | `us-east-1`                              | `auto` for R2                                                                                                |
+| `S3_BUCKET`                  | yes      |                                          | Must exist; `/health/ready` checks it                                                                        |
+| `S3_ACCESS_KEY_ID`           | yes      |                                          |                                                                                                              |
+| `S3_SECRET_ACCESS_KEY`       | yes      |                                          |                                                                                                              |
+| `S3_FORCE_PATH_STYLE`        | no       | `true`                                   | `true` for SeaweedFS and most self-hosted stores, `false` for AWS S3                                         |
 
 ## Production checklist
 
-- Put the API behind a reverse proxy that terminates **HTTPS** (Caddy, Traefik, nginx). Never expose it over plain HTTP.
+- Put the API behind a reverse proxy that terminates **HTTPS** (Caddy, Traefik, nginx) and set `TRUST_PROXY=true`. Never expose it over plain HTTP.
+- Generate `BETTER_AUTH_SECRET` with `openssl rand -base64 32` and keep it stable: changing it signs everyone out.
 - Set `NODE_ENV=production`, strong database and storage credentials, and an explicit `CORS_ORIGINS`.
 - Create the Postgres extensions `unaccent` and `pg_trgm` (the compose file does this through `infra/postgres/init`).
 - Back up the Postgres volume and the object storage bucket.

@@ -29,7 +29,7 @@ Google sign-in, password reset by email, account deletion, roles, row level secu
 - [x] Auth library with email and password and Argon2 (sign-up and sign-in endpoints, Zod validation pipe)
 - [x] Global guard, `@Public()` and the Zod validation pipe
 - [x] Refresh and sign-out (no rotation, see ADR 0026)
-- [ ] Throttling on auth routes
+- [x] Throttling on auth routes
 - [ ] Ownership helpers for repositories
 - [x] `GET /v1/me`
 - [ ] Testcontainers integration tests

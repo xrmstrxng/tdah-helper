@@ -1,4 +1,4 @@
-import type { INestApplication } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -18,7 +18,7 @@ const fakeDatabase = {
 const fakeStorage = { ping: () => Promise.resolve() };
 
 describe('API HTTP pipeline', () => {
-  let app: INestApplication;
+  let app: NestExpressApplication;
   let server: Parameters<typeof request>[0];
 
   beforeAll(async () => {
@@ -28,10 +28,10 @@ describe('API HTTP pipeline', () => {
       .overrideProvider(ObjectStorage)
       .useValue(fakeStorage)
       .compile();
-    app = moduleRef.createNestApplication({ bufferLogs: true });
+    app = moduleRef.createNestApplication<NestExpressApplication>({ bufferLogs: true });
     configureApp(app, env);
     await app.init();
-    server = app.getHttpServer() as typeof server;
+    server = app.getHttpServer();
   });
 
   afterAll(async () => {

@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
+import { ThrottlerModule } from '@nestjs/throttler';
 import { ENV, type Env } from '../../shared/config/env.js';
 import { Database } from '../../shared/db/database.js';
 import { AccessTokenVerifier } from './access-token-verifier.js';
@@ -11,6 +12,14 @@ import { BETTER_AUTH, createBetterAuth } from './better-auth.js';
 import { MeController } from './me.controller.js';
 
 @Module({
+  imports: [
+    ThrottlerModule.forRootAsync({
+      inject: [ENV],
+      useFactory: (env: Env) => ({
+        throttlers: [{ ttl: 60_000, limit: env.AUTH_RATE_LIMIT_PER_MINUTE }],
+      }),
+    }),
+  ],
   controllers: [AuthController, MeController],
   providers: [
     {

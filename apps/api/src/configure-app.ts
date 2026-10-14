@@ -1,4 +1,5 @@
-import { RequestMethod, type INestApplication } from '@nestjs/common';
+import { RequestMethod } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { apiReference } from '@scalar/nestjs-api-reference';
 import helmet from 'helmet';
 import { Logger } from 'nestjs-pino';
@@ -24,7 +25,7 @@ const docsContentSecurityPolicy = helmet({
   },
 });
 
-function mountApiDocs(app: INestApplication): void {
+function mountApiDocs(app: NestExpressApplication): void {
   const document = buildOpenApiDocument();
   app.use('/openapi.json', (_req: unknown, res: { json: (body: unknown) => void }) => {
     res.json(document);
@@ -33,8 +34,9 @@ function mountApiDocs(app: INestApplication): void {
 }
 
 /** HTTP setup shared by main.ts and the tests, so tests exercise the real pipeline. */
-export function configureApp(app: INestApplication, env: Env): void {
+export function configureApp(app: NestExpressApplication, env: Env): void {
   app.useLogger(app.get(Logger));
+  if (env.TRUST_PROXY) app.set('trust proxy', 1);
   app.use(assignRequestId);
   app.use(helmet());
   app.enableCors({ origin: env.CORS_ORIGINS, exposedHeaders: ['x-request-id', 'retry-after'] });

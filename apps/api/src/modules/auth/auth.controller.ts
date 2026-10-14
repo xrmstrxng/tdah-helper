@@ -1,4 +1,5 @@
-import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import { Body, Controller, HttpCode, HttpStatus, Post, UseGuards } from '@nestjs/common';
+import { ThrottlerGuard } from '@nestjs/throttler';
 import {
   sessionTokenRequestSchema,
   signInRequestSchema,
@@ -11,7 +12,10 @@ import { Public } from '../../shared/auth/public.decorator.js';
 import { ZodValidationPipe } from '../../shared/validation/zod-validation.pipe.js';
 import { AuthService } from './auth.service.js';
 
+// Each route has its own counter per client IP (AUTH_RATE_LIMIT_PER_MINUTE), so a burst
+// of wrong passwords gets 429 RATE_LIMITED with Retry-After.
 @Public()
+@UseGuards(ThrottlerGuard)
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}

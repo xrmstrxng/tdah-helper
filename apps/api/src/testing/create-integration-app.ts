@@ -1,5 +1,5 @@
 import { Writable } from 'node:stream';
-import type { INestApplication } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Test } from '@nestjs/testing';
 import type { StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import type request from 'supertest';
@@ -12,7 +12,7 @@ import { startPostgres } from './start-postgres.js';
 import { createTestEnv } from './test-env.js';
 
 export interface IntegrationApp {
-  app: INestApplication;
+  app: NestExpressApplication;
   server: Parameters<typeof request>[0];
   /** Every log line written while the app ran, for "no secrets in logs" assertions. */
   logs: string[];
@@ -33,6 +33,8 @@ export async function createIntegrationApp(
   });
   const env = createTestEnv({
     LOG_LEVEL: 'info',
+    // Tests send many auth requests from one IP; the throttling test lowers this.
+    AUTH_RATE_LIMIT_PER_MINUTE: '1000',
     DATABASE_URL: container.getConnectionUri(),
     ...envOverrides,
   });
@@ -42,7 +44,7 @@ export async function createIntegrationApp(
     .overrideProvider(ObjectStorage)
     .useValue({ ping: () => Promise.resolve() })
     .compile();
-  const app = moduleRef.createNestApplication({ bufferLogs: true });
+  const app = moduleRef.createNestApplication<NestExpressApplication>({ bufferLogs: true });
   configureApp(app, env);
   await applyMigrations(app.get(Database).db);
   await app.init();

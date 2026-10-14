@@ -26,7 +26,9 @@ Decision: [ADR 0026](../adr/0026-better-auth-sessions-and-short-lived-jwt.md). B
 
 - **Refresh and sign-out** take the session token in the request body, never in a header, so it cannot be confused with an access token. After sign-out the session cannot refresh; an access token already issued stays valid until it expires (at most 15 minutes).
 
-Still to come in Phase 1: throttling on auth routes, token storage in the app (`expo-secure-store` on native).
+- **Rate limiting:** each auth route allows `AUTH_RATE_LIMIT_PER_MINUTE` requests (default 10) per client IP per minute, counted separately per route. Over the limit: `429 RATE_LIMITED` with `Retry-After` in seconds. Behind a reverse proxy set `TRUST_PROXY=true`, or every client shares the proxy's IP and limit. Counters live in memory, per API process.
+
+Still to come in Phase 1: token storage in the app (`expo-secure-store` on native).
 
 ## Authorization model: ownership
 

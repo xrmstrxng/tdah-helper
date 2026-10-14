@@ -26,6 +26,10 @@ export const envSchema = z
     API_PUBLIC_URL: z.url().default('http://localhost:3000'),
     /** Signs sessions and encrypts the access token signing keys. At least 32 characters. */
     BETTER_AUTH_SECRET: z.string().min(32),
+    /** Requests per minute per client IP on each auth route. */
+    AUTH_RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(1).default(10),
+    /** Set when a reverse proxy sits in front, so rate limits see the client IP. */
+    TRUST_PROXY: booleanFlag.default(false),
     DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
     S3_ENDPOINT: z.url(),
     S3_REGION: z.string().min(1).default('us-east-1'),
