@@ -48,6 +48,8 @@ The app uses a **development build** (`expo-dev-client`), not Expo Go, because i
 
 The app talks to the API at `EXPO_PUBLIC_API_URL` (default `http://localhost:3000`). On an Android emulator use `http://10.0.2.2:3000`; on a physical device use your computer's LAN address, for example `EXPO_PUBLIC_API_URL=http://192.168.0.10:3000 pnpm --filter @echodump/mobile dev`. The web app at `http://localhost:8081` is already allowed by the API's `CORS_ORIGINS`.
 
+**Quick check on a phone with Expo Go** (no native build): install Expo Go for the same SDK, put the phone on the same Wi-Fi, then run `EXPO_PUBLIC_API_URL=http://<your LAN IP>:3000 npx expo start --go` inside `apps/mobile` and scan the QR code. Expo Go covers every native module the app uses today; once a module outside Expo Go is added, use a development build. If the phone cannot reach your computer (VPN, guest network), add `--tunnel` for Metro, but the API still has to be reachable at that URL.
+
 To check the Portuguese UI, set the device or browser language to Portuguese. The app follows the system light or dark setting.
 
 ## Everyday commands
