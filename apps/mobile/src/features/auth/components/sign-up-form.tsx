@@ -1,4 +1,4 @@
-import { Button, TextField } from '@echodump/ui';
+import { Button, PasswordField, TextField } from '@echodump/ui';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSignUpForm } from '../hooks/use-sign-up-form';
@@ -33,13 +33,25 @@ export function SignUpForm() {
         textContentType="emailAddress"
         returnKeyType="next"
       />
-      <TextField
+      <PasswordField
         label={t('auth.password')}
+        showLabel={t('auth.showPassword')}
+        hideLabel={t('auth.hidePassword')}
         value={form.password}
         onChangeText={form.setPassword}
         error={form.fieldErrors.password}
         hint={t('auth.passwordHint')}
-        secureTextEntry
+        autoComplete="new-password"
+        textContentType="newPassword"
+        returnKeyType="next"
+      />
+      <PasswordField
+        label={t('auth.confirmPassword')}
+        showLabel={t('auth.showPassword')}
+        hideLabel={t('auth.hidePassword')}
+        value={form.confirmPassword}
+        onChangeText={form.setConfirmPassword}
+        error={form.fieldErrors.confirmPassword}
         autoComplete="new-password"
         textContentType="newPassword"
         returnKeyType="go"

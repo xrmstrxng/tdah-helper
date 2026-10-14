@@ -8,7 +8,7 @@ import type { AuthSession } from '../../../shared/auth/auth-session';
 import { authSession } from '../../../shared/auth/auth-session-instance';
 import { getFieldErrorKeys } from '../field-errors';
 
-type Field = 'name' | 'email' | 'password';
+type Field = 'name' | 'email' | 'password' | 'confirmPassword';
 
 const DEFAULT_TIMEZONE = 'America/Sao_Paulo';
 
@@ -22,6 +22,7 @@ export function useSignUpForm(session: Pick<AuthSession, 'signUp'> = authSession
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<Field, string>>>({});
   const [formError, setFormError] = useState<string>();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -34,16 +35,21 @@ export function useSignUpForm(session: Pick<AuthSession, 'signUp'> = authSession
       timezone: getCalendars()[0].timeZone ?? DEFAULT_TIMEZONE,
       locale: resolveLocale([i18n.language]),
     });
-    if (!parsed.success) {
-      const keys = getFieldErrorKeys(parsed.error, {
-        name: 'auth.nameRequired',
-        email: 'auth.emailInvalid',
-        password: getPasswordErrorKey,
-      } as const);
+    // Checked on the device only: the API never sees the confirmation.
+    const isMismatch = confirmPassword !== password;
+    if (!parsed.success || isMismatch) {
+      const keys = parsed.success
+        ? {}
+        : getFieldErrorKeys(parsed.error, {
+            name: 'auth.nameRequired',
+            email: 'auth.emailInvalid',
+            password: getPasswordErrorKey,
+          } as const);
       setFieldErrors({
         ...(keys.name && { name: t(keys.name) }),
         ...(keys.email && { email: t(keys.email) }),
         ...(keys.password && { password: t(keys.password) }),
+        ...(isMismatch && { confirmPassword: t('auth.passwordMismatch') }),
       });
       return;
     }
@@ -66,6 +72,8 @@ export function useSignUpForm(session: Pick<AuthSession, 'signUp'> = authSession
     setEmail,
     password,
     setPassword,
+    confirmPassword,
+    setConfirmPassword,
     fieldErrors,
     formError,
     isSubmitting,

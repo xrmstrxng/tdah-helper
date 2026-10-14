@@ -22,7 +22,7 @@ Sign-out lives at the bottom of Browse until a settings screen exists.
 
 ## Home
 
-Home shows only **Create note** and **Browse**. Optionally (off by default) a summary of at most 3 items sits above them, smaller than the buttons, and disappears when nothing is due today.
+Home shows only **Create note** and **Browse**: two medium buttons of the same size, centered on the screen with calm space around them (not filling it). Optionally (off by default) a summary of at most 3 items sits above them, smaller than the buttons, and disappears when nothing is due today.
 
 ```mermaid
 flowchart TD

@@ -27,6 +27,7 @@ describe('useSignUpForm', () => {
       result.current.setName('Ana');
       result.current.setEmail('ana@example.com');
       result.current.setPassword('correct horse');
+      result.current.setConfirmPassword('correct horse');
     });
     await act(() => result.current.submit());
     expect(session.signUp).toHaveBeenCalledWith({
@@ -44,6 +45,7 @@ describe('useSignUpForm', () => {
     await act(() => {
       result.current.setEmail('ana@example.com');
       result.current.setPassword('correct horse');
+      result.current.setConfirmPassword('correct horse');
     });
     await act(() => result.current.submit());
     expect(result.current.fieldErrors).toEqual({ name: 'Digite seu nome' });
@@ -57,9 +59,24 @@ describe('useSignUpForm', () => {
       result.current.setName('Ana');
       result.current.setEmail('ana@example.com');
       result.current.setPassword('short');
+      result.current.setConfirmPassword('short');
     });
     await act(() => result.current.submit());
     expect(result.current.fieldErrors).toEqual({ password: 'Use pelo menos 8 caracteres' });
+    expect(session.signUp).not.toHaveBeenCalled();
+  });
+
+  it('asks to type the same password twice', async () => {
+    const session = fakeSession();
+    const { result } = await renderHook(() => useSignUpForm(session));
+    await act(() => {
+      result.current.setName('Ana');
+      result.current.setEmail('ana@example.com');
+      result.current.setPassword('correct horse');
+      result.current.setConfirmPassword('correct hors');
+    });
+    await act(() => result.current.submit());
+    expect(result.current.fieldErrors).toEqual({ confirmPassword: 'As senhas não são iguais' });
     expect(session.signUp).not.toHaveBeenCalled();
   });
 
@@ -71,6 +88,7 @@ describe('useSignUpForm', () => {
       result.current.setName('Ana');
       result.current.setEmail('ana@example.com');
       result.current.setPassword('correct horse');
+      result.current.setConfirmPassword('correct horse');
     });
     await act(() => result.current.submit());
     expect(result.current.formError).toBe('Já existe uma conta com este email.');

@@ -15,19 +15,17 @@ export function HomeScreen() {
       <View style={styles.actions}>
         <Button
           label={t('home.createNote')}
-          size="block"
+          size="large"
           accessibilityHint={t('home.createNoteHint')}
-          style={styles.createNote}
           onPress={() => {
             router.push('/notes/new');
           }}
         />
         <Button
           label={t('home.browse')}
-          size="block"
-          accessibilityHint={t('home.browseHint')}
+          size="large"
           variant="secondary"
-          style={styles.browse}
+          accessibilityHint={t('home.browseHint')}
           onPress={() => {
             router.push('/browse');
           }}
@@ -39,7 +37,14 @@ export function HomeScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  actions: { flex: 1, padding: 16, gap: 12, maxWidth: 640, width: '100%', alignSelf: 'center' },
-  createNote: { flex: 3 },
-  browse: { flex: 2 },
+  // Same size, centered, with calm space around: the two actions and nothing else.
+  actions: {
+    flex: 1,
+    justifyContent: 'center',
+    gap: 16,
+    paddingHorizontal: 24,
+    maxWidth: 440,
+    width: '100%',
+    alignSelf: 'center',
+  },
 });

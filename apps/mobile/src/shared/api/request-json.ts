@@ -1,8 +1,7 @@
 import { ApiError, NETWORK_ERROR, toApiErrorCode } from './api-error';
 
 // Android emulators reach the host machine at 10.0.2.2; set EXPO_PUBLIC_API_URL for devices.
-export const API_URL =
-  (process.env.EXPO_PUBLIC_API_URL as string | undefined) ?? 'http://localhost:3000';
+export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000';
 
 interface RequestOptions {
   method?: 'GET' | 'POST';

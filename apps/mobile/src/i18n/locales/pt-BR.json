@@ -32,7 +32,11 @@
     "passwordTooShort": "Use pelo menos 8 caracteres",
     "passwordTooLong": "Use no máximo 128 caracteres",
     "signOut": "Sair",
-    "signedInAs": "Conta: {{email}}"
+    "signedInAs": "Conta: {{email}}",
+    "confirmPassword": "Confirmar senha",
+    "passwordMismatch": "As senhas não são iguais",
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha"
   },
   "errors": {
     "internalError": "Algo deu errado do nosso lado. Tente de novo daqui a pouco.",

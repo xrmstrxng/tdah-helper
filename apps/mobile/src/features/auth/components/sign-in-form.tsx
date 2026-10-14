@@ -1,4 +1,4 @@
-import { Button, TextField } from '@echodump/ui';
+import { Button, PasswordField, TextField } from '@echodump/ui';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSignInForm } from '../hooks/use-sign-in-form';
@@ -24,12 +24,13 @@ export function SignInForm() {
         textContentType="emailAddress"
         returnKeyType="next"
       />
-      <TextField
+      <PasswordField
         label={t('auth.password')}
+        showLabel={t('auth.showPassword')}
+        hideLabel={t('auth.hidePassword')}
         value={form.password}
         onChangeText={form.setPassword}
         error={form.fieldErrors.password}
-        secureTextEntry
         autoComplete="current-password"
         textContentType="password"
         returnKeyType="go"
