@@ -32,7 +32,8 @@ Still to come in Phase 1: token storage in the app (`expo-secure-store` on nativ
 
 ## Authorization model: ownership
 
-- Every query filters by `user_id`.
+- Every query filters by `user_id` with `ownedBy(table, userId)` ([`ownership.ts`](../../apps/api/src/shared/db/ownership.ts)).
+- Before writing a row sent by a client, the service loads the existing row and calls `assertOwnedBy(existing, userId)`, which throws `FORBIDDEN` for someone else's row.
 - Sync rules scope data per user.
 - The upload handler rejects rows not owned by the caller with `FORBIDDEN` and does not apply them.
 - No roles in the MVP. Postgres row level security and an admin role are post-MVP.

@@ -30,7 +30,7 @@ Google sign-in, password reset by email, account deletion, roles, row level secu
 - [x] Global guard, `@Public()` and the Zod validation pipe
 - [x] Refresh and sign-out (no rotation, see ADR 0026)
 - [x] Throttling on auth routes
-- [ ] Ownership helpers for repositories
+- [x] Ownership helpers for repositories
 - [x] `GET /v1/me`
 - [ ] Testcontainers integration tests
 - [ ] Mobile sign-up and sign-in screens
