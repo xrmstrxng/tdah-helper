@@ -31,7 +31,8 @@ Auth, tables, sync, PowerSync, any business rule in `core`, the other themes in 
 - [x] `apps/mobile`: Expo app with home, i18n and light and dark (`7cd5732`)
 - [x] CI and release-please workflows (`6be19ae`)
 - [x] Empty `packages/core` package (`4891a23`)
-- [x] Documentation, ADRs, agent files, community files and templates
+- [x] Documentation, ADRs, agent files, community files and templates (`48b5b14`, `1fb89cf`)
+- [x] Longer timeouts for cold test runs (`a6bba3c`)
 
 ## Acceptance criteria
 
@@ -58,6 +59,7 @@ Auth, tables, sync, PowerSync, any business rule in `core`, the other themes in 
 - **2026-10-14**: Docker compose. MinIO no longer publishes community images; SeaweedFS replaces it ([ADR 0024](../adr/0024-seaweedfs-for-local-object-storage.md)).
 - **2026-10-14**: Expo SDK 57 app. Tests cannot live in `app/` (routes), so the home screen lives in `src/features/home`.
 - **2026-10-14**: CI, empty `core` package, documentation.
+- **2026-10-14**: A clean clone exposed a flaky first run: the API HTTP suite hit the 10 s hook timeout while turbo ran suites in parallel. Raised the API hook timeout and the Jest test timeout to 30 s; a second clean clone passes install, lint, typecheck and test on the first try.
 
 ## Review summary
 
