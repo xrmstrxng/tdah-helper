@@ -3,7 +3,10 @@ import type { PlannedSystemCollection } from '@echodump/core';
 import { Database } from '../../shared/db/database.js';
 import { collections } from '../../shared/db/schema/index.js';
 import type { SyncedRowRepository } from '../../shared/sync/apply-row-operation.js';
-import { createSyncedTableRepository } from '../../shared/sync/synced-table-repository.js';
+import {
+  createSyncedTableRepository,
+  purgeDeletedBefore,
+} from '../../shared/sync/synced-table-repository.js';
 
 @Injectable()
 export class CollectionsRepository {
@@ -34,5 +37,10 @@ export class CollectionsRepository {
         })),
       )
       .onConflictDoNothing();
+  }
+
+  /** A purged collection's memberships go too (cascade); its notes stay and fall back to the Inbox. */
+  purgeTrashedBefore(cutoff: Date): Promise<number> {
+    return purgeDeletedBefore(this.database.db, collections, cutoff);
   }
 }

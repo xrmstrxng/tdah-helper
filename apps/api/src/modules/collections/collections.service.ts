@@ -25,6 +25,10 @@ export class CollectionsService {
     });
   }
 
+  purgeTrashedBefore(cutoff: Date): Promise<number> {
+    return this.repository.purgeTrashedBefore(cutoff);
+  }
+
   async assertOwnsCollection(userId: string, collectionId: string): Promise<void> {
     const ownerId = await this.repository.rows.findOwnerId(collectionId);
     // Someone else's collection looks exactly like a missing one.

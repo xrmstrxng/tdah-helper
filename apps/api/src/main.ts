@@ -6,6 +6,7 @@ import { configureApp } from './configure-app.js';
 import { parseEnv } from './shared/config/env.js';
 import { Database } from './shared/db/database.js';
 import { applyMigrations } from './shared/db/migrate.js';
+import { Jobs } from './shared/jobs/jobs.js';
 
 async function bootstrap(): Promise<void> {
   const env = parseEnv(process.env);
@@ -14,6 +15,7 @@ async function bootstrap(): Promise<void> {
   });
   configureApp(app, env);
   await applyMigrations(app.get(Database).db);
+  await app.get(Jobs).start();
   await app.listen(env.PORT, '0.0.0.0');
 }
 

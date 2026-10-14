@@ -1,4 +1,4 @@
-import { and, eq } from 'drizzle-orm';
+import { and, eq, lt } from 'drizzle-orm';
 import type { Db } from '../db/database.js';
 import type { collections, noteCollections, notes } from '../db/schema/index.js';
 import type { SyncedRowRepository } from './apply-row-operation.js';
@@ -32,4 +32,21 @@ export function createSyncedTableRepository(db: Db, table: SyncedTable): SyncedR
       await db.update(table).set({ deletedAt: now, updatedAt: now }).where(isOwnedRow(userId, id));
     },
   };
+}
+
+/**
+ * Permanently removes rows soft-deleted before `cutoff`, for every user: the one query that
+ * does not filter by user_id, because it is system maintenance (the Trash purge job).
+ * Returns how many rows were removed.
+ */
+export async function purgeDeletedBefore(
+  db: Db,
+  table: SyncedTable,
+  cutoff: Date,
+): Promise<number> {
+  const removed = await db
+    .delete(table)
+    .where(lt(table.deletedAt, cutoff))
+    .returning({ id: table.id });
+  return removed.length;
 }

@@ -41,6 +41,11 @@ export class NotesService {
     });
   }
 
+  /** Removes notes and memberships that stayed in Trash past the cutoff. */
+  purgeTrashedBefore(cutoff: Date): Promise<number> {
+    return this.repository.purgeTrashedBefore(cutoff);
+  }
+
   private async assertOwnsNote(userId: string, noteId: string): Promise<void> {
     const ownerId = await this.repository.notes.findOwnerId(noteId);
     // Someone else's note looks exactly like a missing one.

@@ -16,6 +16,8 @@ NestJS 12 (ESM) modular monolith. Read the root [AGENTS.md](../../AGENTS.md) fir
 
 Tests: Vitest. `src/app.test.ts` runs the real HTTP pipeline (`configureApp`) with fake dependencies; `*.integration.test.ts` use a real Postgres through Testcontainers (`src/testing/start-postgres.ts`; Docker must be running).
 
+Background jobs: register them in `onModuleInit` with `Jobs.register({ name, cron, run })` (`src/shared/jobs/`); pg-boss starts in `main.ts` after migrations, so HTTP tests never start it.
+
 Schema changes: edit `src/shared/db/schema/`, run `pnpm db:generate`, commit the migration in `drizzle/`. Migrations run on boot.
 
 Adding a synced table: Drizzle schema with `syncedColumns()`, a migration that also runs `ALTER PUBLICATION powersync ADD TABLE`, a row schema in `contracts` (device SQLite format), the table in `syncedTables` and `SyncService.dispatch`, a query in `infra/powersync/sync-config.yaml`, and the table in the app's PowerSync schema.

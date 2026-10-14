@@ -44,6 +44,6 @@
 ## Trash
 
 24. Deleting a note or collection is a soft delete: `deleted_at` is set and the item moves to Trash.
-25. Items in Trash can be restored for **30 days**. After that a server job purges them permanently.
+25. Items in Trash can be restored for **30 days**. After that a server job purges them permanently (daily at 03:00 UTC; `calculateTrashPurgeCutoff` in `core`). The removal syncs to every device.
 26. Deleting a collection does not delete its notes. Notes that belong to no other collection return to the Inbox.
 27. Soft deletes are synced as tombstones so every device removes the item.
