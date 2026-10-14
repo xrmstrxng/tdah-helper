@@ -25,12 +25,15 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#F5F5F2",
-          "dark": { "backgroundColor": "#0E0E10" }
+          "dark": {
+            "backgroundColor": "#0E0E10"
+          }
         }
       ],
       "expo-status-bar",
       "expo-localization",
-      "expo-dev-client"
+      "expo-dev-client",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -34,7 +34,7 @@ Google sign-in, password reset by email, account deletion, roles, row level secu
 - [x] `GET /v1/me`
 - [x] Testcontainers integration tests
 - [ ] Mobile sign-up and sign-in screens
-- [ ] Token storage and auth state handling in the app
+- [x] Token storage and auth state handling in the app
 - [ ] Docs audit and review summary
 
 ## Acceptance criteria

@@ -28,7 +28,13 @@ Decision: [ADR 0026](../adr/0026-better-auth-sessions-and-short-lived-jwt.md). B
 
 - **Rate limiting:** each auth route allows `AUTH_RATE_LIMIT_PER_MINUTE` requests (default 10) per client IP per minute, counted separately per route. Over the limit: `429 RATE_LIMITED` with `Retry-After` in seconds. Behind a reverse proxy set `TRUST_PROXY=true`, or every client shares the proxy's IP and limit. Counters live in memory, per API process.
 
-Still to come in Phase 1: token storage in the app (`expo-secure-store` on native).
+### In the app
+
+- The **session token** and the user summary are stored with `expo-secure-store` on iOS and Android (Keychain, Keystore), never AsyncStorage. On web they go to `localStorage`, which any script on the page can read; the web build must therefore keep a strict Content Security Policy. The **access token** is kept in memory only.
+- After a restart the app is signed in straight from storage, even offline (local-first). It refreshes the access token when it first needs one.
+- [`AuthSession`](../../apps/mobile/src/shared/auth/auth-session.ts) refreshes an access token 30 seconds before it expires and shares one refresh between concurrent requests. [`requestAuthorized`](../../apps/mobile/src/shared/api/request-authorized.ts) retries once after `SESSION_EXPIRED`.
+- Only a `SESSION_EXPIRED` answer to a refresh signs the user out. A network failure never does.
+- Signing out clears local storage first, then tells the API; if the API cannot be reached the session still ends locally and expires on the server within 7 days.
 
 ## Authorization model: ownership
 

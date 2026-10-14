@@ -25,6 +25,7 @@
     "sessionExpired": "Your session ended. Please sign in again.",
     "forbidden": "You do not have access to this.",
     "emailTaken": "There is already an account with this email.",
-    "invalidCredentials": "Email or password is not right."
+    "invalidCredentials": "Email or password is not right.",
+    "networkError": "Could not reach the server. Check your connection and try again."
   }
 }

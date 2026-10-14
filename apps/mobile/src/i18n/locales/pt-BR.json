@@ -25,6 +25,7 @@
     "sessionExpired": "Sua sessão terminou. Entre de novo.",
     "forbidden": "Você não tem acesso a isso.",
     "emailTaken": "Já existe uma conta com este email.",
-    "invalidCredentials": "Email ou senha incorretos."
+    "invalidCredentials": "Email ou senha incorretos.",
+    "networkError": "Não foi possível falar com o servidor. Confira sua conexão e tente de novo."
   }
 }

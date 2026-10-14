@@ -7,7 +7,7 @@ Decision: [ADR 0011](../adr/0011-error-catalog-rfc9457.md). Each error `type` UR
 1. Business code throws only **`AppError(code, { detail?, errors?, meta?, cause? })`** with a code from the catalog. Never `throw new Error()` in business code. (Boot code, such as invalid environment variables, may throw a plain `Error` because it never reaches a client.)
 2. The **global error catalog** lives in [`packages/contracts/src/errors/`](../../packages/contracts/src/errors/), split by domain. Each entry has `status`, `description` (developer facing, English), `i18nKey` and `retryable`.
 3. Every error leaves the API as **RFC 9457 Problem Details** with content type `application/problem+json`, produced by the global `ProblemDetailsFilter`.
-4. The app **never shows server text**. It translates `code` through `errors.<i18nKey>` in the locale files.
+4. The app **never shows server text**. It translates `code` through `errors.<i18nKey>` in the locale files. A request that never reaches the API (offline, server down) becomes the app-only code `NETWORK_ERROR`, translated as `errors.networkError`.
 5. Adding an error means: catalog entry, English and Portuguese translations, and a test. The mobile test [`locales.test.ts`](../../apps/mobile/src/i18n/locales.test.ts) fails when a catalog key has no translation.
 6. Codes are added only in the phase that needs them.
 
