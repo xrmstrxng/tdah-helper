@@ -31,7 +31,7 @@ Sub-collections, people, tags, links, search, events, attachments.
 - [x] `/v1/sync/upload` with validation, ownership and per-operation results
 - [x] Trash purge job with pg-boss
 - [x] Device database, PowerSync connector and live queries (native, Expo Go, web)
-- [ ] Create note screen with draft autosave
+- [x] Create note screen with draft autosave
 - [ ] Inbox list and Trash
 - [ ] Offline indicator and pending counter
 - [ ] Maestro create note flow

@@ -38,6 +38,17 @@
     "showPassword": "Mostrar senha",
     "hidePassword": "Ocultar senha"
   },
+  "capture": {
+    "titlePlaceholder": "Título (opcional)",
+    "contentPlaceholder": "O que está na sua cabeça?",
+    "done": "Concluir"
+  },
+  "sync": {
+    "offline": "Offline, salvo neste aparelho",
+    "pending_one": "{{count}} alteração aguardando sincronização",
+    "pending_other": "{{count}} alterações aguardando sincronização",
+    "dismissHint": "Esconde esta mensagem"
+  },
   "errors": {
     "internalError": "Algo deu errado do nosso lado. Tente de novo daqui a pouco.",
     "malformedRequest": "O app enviou algo que o servidor não conseguiu ler. Tente atualizar o app.",

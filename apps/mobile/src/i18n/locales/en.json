@@ -38,6 +38,17 @@
     "showPassword": "Show password",
     "hidePassword": "Hide password"
   },
+  "capture": {
+    "titlePlaceholder": "Title (optional)",
+    "contentPlaceholder": "What is on your mind?",
+    "done": "Done"
+  },
+  "sync": {
+    "offline": "Offline, saved on this device",
+    "pending_one": "{{count}} change waiting to sync",
+    "pending_other": "{{count}} changes waiting to sync",
+    "dismissHint": "Hides this message"
+  },
   "errors": {
     "internalError": "Something went wrong on our side. Try again in a moment.",
     "malformedRequest": "The app sent something the server could not read. Try updating the app.",

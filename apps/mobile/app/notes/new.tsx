@@ -1,4 +1,3 @@
-import { PlaceholderScreen } from '../../src/shared/layout/placeholder-screen';
+import { CaptureScreen } from '../../src/features/notes/components/capture-screen';
 
-// Phase 2 replaces this with the capture screen.
-export default PlaceholderScreen;
+export default CaptureScreen;
