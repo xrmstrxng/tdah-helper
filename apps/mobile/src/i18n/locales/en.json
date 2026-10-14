@@ -14,6 +14,25 @@
   "placeholder": {
     "comingSoon": "This screen arrives in a later phase."
   },
+  "auth": {
+    "signInTitle": "Welcome back",
+    "signUpTitle": "Create your account",
+    "signUpSubtitle": "Your notes stay on this device and sync to your account.",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "name": "Name (optional)",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "goToSignUp": "Create an account",
+    "goToSignIn": "I already have an account",
+    "emailInvalid": "Enter an email like name@example.com",
+    "passwordRequired": "Enter your password",
+    "passwordTooShort": "Use at least 8 characters",
+    "passwordTooLong": "Use at most 128 characters",
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as {{email}}"
+  },
   "errors": {
     "internalError": "Something went wrong on our side. Try again in a moment.",
     "malformedRequest": "The app sent something the server could not read. Try updating the app.",

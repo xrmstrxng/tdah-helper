@@ -14,6 +14,25 @@
   "placeholder": {
     "comingSoon": "Esta tela chega em uma próxima fase."
   },
+  "auth": {
+    "signInTitle": "Que bom te ver de novo",
+    "signUpTitle": "Crie sua conta",
+    "signUpSubtitle": "Suas notas ficam neste aparelho e sincronizam com a sua conta.",
+    "email": "Email",
+    "password": "Senha",
+    "passwordHint": "Pelo menos 8 caracteres",
+    "name": "Nome (opcional)",
+    "signIn": "Entrar",
+    "signUp": "Criar conta",
+    "goToSignUp": "Criar uma conta",
+    "goToSignIn": "Já tenho uma conta",
+    "emailInvalid": "Digite um email como nome@exemplo.com",
+    "passwordRequired": "Digite sua senha",
+    "passwordTooShort": "Use pelo menos 8 caracteres",
+    "passwordTooLong": "Use no máximo 128 caracteres",
+    "signOut": "Sair",
+    "signedInAs": "Conta: {{email}}"
+  },
   "errors": {
     "internalError": "Algo deu errado do nosso lado. Tente de novo daqui a pouco.",
     "malformedRequest": "O app enviou algo que o servidor não conseguiu ler. Tente atualizar o app.",

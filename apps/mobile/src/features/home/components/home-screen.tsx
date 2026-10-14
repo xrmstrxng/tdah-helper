@@ -15,6 +15,7 @@ export function HomeScreen() {
       <View style={styles.actions}>
         <Button
           label={t('home.createNote')}
+          size="block"
           accessibilityHint={t('home.createNoteHint')}
           style={styles.createNote}
           onPress={() => {
@@ -23,6 +24,7 @@ export function HomeScreen() {
         />
         <Button
           label={t('home.browse')}
+          size="block"
           accessibilityHint={t('home.browseHint')}
           variant="secondary"
           style={styles.browse}

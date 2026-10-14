@@ -1,5 +1,25 @@
 # User flows
 
+## Signing in
+
+The app opens on Home when a session is stored, even offline. Without one it opens on Sign in. Signing in, signing up or signing out swaps the available screens; there is no separate "logged out" home.
+
+```mermaid
+flowchart TD
+  Open([Open app]) --> Stored{Session stored?}
+  Stored -->|yes| Home[Home]
+  Stored -->|no| SignIn[Sign in]
+  SignIn <-->|"Create an account / I already have an account"| SignUp[Sign up: name optional, email, password]
+  SignIn -->|success| Home
+  SignUp -->|success| Home
+  Home -.->|"access token expired: refresh once"| Refresh{Session still valid?}
+  Refresh -->|yes| Home
+  Refresh -->|no: SESSION_EXPIRED| SignIn
+  Home -->|"Browse, Sign out"| SignIn
+```
+
+Sign-out lives at the bottom of Browse until a settings screen exists.
+
 ## Home
 
 Home shows only **Create note** and **Browse**. Optionally (off by default) a summary of at most 3 items sits above them, smaller than the buttons, and disappears when nothing is due today.

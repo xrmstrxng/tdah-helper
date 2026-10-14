@@ -17,7 +17,10 @@ export interface ColorTokens {
   /** "Attention" level: text `att` on background `attBg`. */
   attBg: string;
   att: string;
-  /** Overdue: text `late` on background `lateBg`, always paired with an icon or text. */
+  /**
+   * Overdue and errors: text `late` on background `lateBg`, always paired with an icon or
+   * text. Never use `late` as text on `bg` or `surface`: it is unreadable in some dark themes.
+   */
   lateBg: string;
   late: string;
   done: string;

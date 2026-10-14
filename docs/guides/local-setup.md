@@ -46,6 +46,8 @@ pnpm --filter @echodump/mobile ios       # macOS only
 
 The app uses a **development build** (`expo-dev-client`), not Expo Go, because it needs native modules. The first `android` or `ios` run compiles the native project (it creates `apps/mobile/android` or `ios`, which are git ignored). After that, `pnpm --filter @echodump/mobile dev` starts Metro and the installed development client connects to it.
 
+The app talks to the API at `EXPO_PUBLIC_API_URL` (default `http://localhost:3000`). On an Android emulator use `http://10.0.2.2:3000`; on a physical device use your computer's LAN address, for example `EXPO_PUBLIC_API_URL=http://192.168.0.10:3000 pnpm --filter @echodump/mobile dev`. The web app at `http://localhost:8081` is already allowed by the API's `CORS_ORIGINS`.
+
 To check the Portuguese UI, set the device or browser language to Portuguese. The app follows the system light or dark setting.
 
 ## Everyday commands

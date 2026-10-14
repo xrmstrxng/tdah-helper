@@ -5,6 +5,11 @@ export const NETWORK_ERROR = 'NETWORK_ERROR';
 
 export type ApiErrorCode = ErrorCode | typeof NETWORK_ERROR;
 
+type CatalogTranslationKey = (typeof errorCatalog)[ErrorCode]['i18nKey'];
+
+/** A key of the locale files, so t() type checks it. */
+export type ErrorTranslationKey = `errors.${CatalogTranslationKey | 'networkError'}`;
+
 /** A failed API call. The UI translates `code`; it never shows server text. */
 export class ApiError extends Error {
   constructor(
@@ -20,11 +25,11 @@ export function isApiError(error: unknown, code?: ApiErrorCode): error is ApiErr
   return error instanceof ApiError && (code === undefined || error.code === code);
 }
 
-/** Translation key under `errors.` for any error the UI may show. */
-export function getErrorTranslationKey(error: unknown): string {
-  if (!(error instanceof ApiError)) return 'internalError';
-  if (error.code === NETWORK_ERROR) return 'networkError';
-  return errorCatalog[error.code].i18nKey;
+/** Translation key for any error the UI may show. */
+export function getErrorTranslationKey(error: unknown): ErrorTranslationKey {
+  if (!(error instanceof ApiError)) return 'errors.internalError';
+  if (error.code === NETWORK_ERROR) return 'errors.networkError';
+  return `errors.${errorCatalog[error.code].i18nKey}`;
 }
 
 export function toApiErrorCode(value: unknown): ErrorCode {

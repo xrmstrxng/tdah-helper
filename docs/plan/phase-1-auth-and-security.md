@@ -33,7 +33,7 @@ Google sign-in, password reset by email, account deletion, roles, row level secu
 - [x] Ownership helpers for repositories
 - [x] `GET /v1/me`
 - [x] Testcontainers integration tests
-- [ ] Mobile sign-up and sign-in screens
+- [x] Mobile sign-up and sign-in screens
 - [x] Token storage and auth state handling in the app
 - [ ] Docs audit and review summary
 

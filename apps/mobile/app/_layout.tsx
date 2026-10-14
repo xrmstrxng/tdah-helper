@@ -6,12 +6,14 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { initI18n } from '../src/i18n/i18n';
+import { authSession } from '../src/shared/auth/auth-session-instance';
+import { useAuthState } from '../src/shared/auth/use-auth-state';
 import { useAppearance } from '../src/shared/theme/use-appearance';
 
 initI18n();
 void SplashScreen.preventAutoHideAsync();
 
-function ThemedStack() {
+function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
   const { t } = useTranslation();
   const { colors, fonts, appearance } = useTheme();
   return (
@@ -26,9 +28,16 @@ function ThemedStack() {
           headerShadowVisible: false,
         }}
       >
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="notes/new" options={{ title: t('createNote.title') }} />
-        <Stack.Screen name="browse" options={{ title: t('browse.title') }} />
+        {/* Signing in or out swaps these groups; the router redirects to the first allowed screen. */}
+        <Stack.Protected guard={isSignedIn}>
+          <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen name="notes/new" options={{ title: t('createNote.title') }} />
+          <Stack.Screen name="browse" options={{ title: t('browse.title') }} />
+        </Stack.Protected>
+        <Stack.Protected guard={!isSignedIn}>
+          <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+          <Stack.Screen name="sign-up" options={{ headerShown: false }} />
+        </Stack.Protected>
       </Stack>
     </>
   );
@@ -36,9 +45,14 @@ function ThemedStack() {
 
 export default function RootLayout() {
   const appearance = useAppearance();
+  const auth = useAuthState();
   // A font that fails to load falls back to the system font instead of blocking the app.
   const [fontsLoaded, fontError] = useFonts(minimalFontAssets);
-  const isReady = fontsLoaded || fontError !== null;
+  const isReady = (fontsLoaded || fontError !== null) && auth.status !== 'restoring';
+
+  useEffect(() => {
+    void authSession.restore();
+  }, []);
 
   useEffect(() => {
     if (isReady) void SplashScreen.hideAsync();
@@ -48,7 +62,7 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider appearance={appearance}>
-      <ThemedStack />
+      <ThemedStack isSignedIn={auth.status === 'signed-in'} />
     </ThemeProvider>
   );
 }
