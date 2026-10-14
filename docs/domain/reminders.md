@@ -1,0 +1,34 @@
+# Reminders and notifications
+
+## Reminders
+
+1. A reminder is an offset in minutes before an event (`reminders.offset_minutes`). An event can have several.
+2. Each notification type (`commitment`, `bill`, `birthday`, `resurfacing`) has default offsets in `notification_settings`. A new event gets its type's defaults; the user can edit them per event.
+3. Reminders fire per occurrence. A done or skipped occurrence fires nothing; a snoozed one fires at `snoozed_until`.
+4. **Time to leave:** with `travel_minutes`, the time to leave is `starts_at - travel_minutes`, and each reminder fires at `time to leave - offset`.
+5. **Nag until done:** with `nag_until_done` (or the type's insistence set to `until_done`), the notification repeats every `repeat_every_minutes` until the occurrence is marked done, snoozed or skipped.
+
+## Notification actions
+
+6. A notification offers actions without opening the app: "Done" (or "Paid" for bills), "Snooze 1 day", and tapping opens the note directly.
+7. Actions write to the local database like any other change and sync later.
+
+## User controls
+
+8. Each type can be turned on or off.
+9. **Quiet hours** (`quiet_start` to `quiet_end`, in local time) suppress notifications in that window. With `quiet_allows_important`, Important items still notify. Suppressed notifications are moved to the end of the quiet window, not dropped.
+10. **Resurfacing daily limit:** at most `resurfacing_daily_limit` "remember this?" notifications per local day.
+11. Tone is discreet or prominent per type.
+
+## Scheduling on the device
+
+12. Notifications are **local**: scheduled on the device, so they fire without connectivity.
+13. iOS allows at most **64 pending local notifications**. The scheduler keeps a **rolling window**: it schedules only the soonest notifications up to the limit (with a safety margin) and recomputes the window when the app opens or goes to the background.
+14. The scheduling function in `core` is pure: it takes events, settings, `now` and the timezone and returns the list to schedule. The platform adapter only applies the list.
+15. Notification texts are built on the device in the current locale.
+
+## Resurfacing ("remember this?")
+
+16. Only notes from collections marked `resurfacing` are resurfaced. Archived notes are included.
+17. Resurfacing rotates content: a note shown recently is not shown again before the others in the pool.
+18. Spaced repetition is out of the MVP.

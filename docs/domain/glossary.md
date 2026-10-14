@@ -1,0 +1,28 @@
+# Glossary (ubiquitous language)
+
+Use these names everywhere: code, docs, UI translation keys, commits. Do not invent synonyms. Each concept's rules are numbered in its own file so tests and code can cite them ("scheduling rule 4").
+
+| Term                   | Meaning                                                                                                      | Rules                                             |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| **Note**               | The atomic unit. Optional title, content, optional fields.                                                   | [notes-and-collections](notes-and-collections.md) |
+| **Collection**         | A container of notes. Has a `model`. Can be nested.                                                          | [notes-and-collections](notes-and-collections.md) |
+| **Collection model**   | `notes`, `checklist` or `person`. Defines suggested fields and extra behaviors. Models are data, not tables. | [people-and-tags](people-and-tags.md)             |
+| **Person**             | A collection with `model = 'person'`.                                                                        | [people-and-tags](people-and-tags.md)             |
+| **Section**            | A sub-collection inside a person or collection.                                                              | [people-and-tags](people-and-tags.md)             |
+| **Tag**                | User-created label grouping people and collections.                                                          | [people-and-tags](people-and-tags.md)             |
+| **Field suggestion**   | A suggested, never mandatory, field for a collection model.                                                  | [people-and-tags](people-and-tags.md)             |
+| **Inbox**              | System collection for unsorted notes. UI name "Random stuff" / "Coisas aleatórias".                          | [notes-and-collections](notes-and-collections.md) |
+| **Event**              | Scheduling data attached to a note (date and time, repeat, location, travel time).                           | [scheduling](scheduling.md)                       |
+| **Occurrence**         | One instance of a repeating event.                                                                           | [scheduling](scheduling.md)                       |
+| **Reminder**           | An offset before an event when a notification fires.                                                         | [reminders](reminders.md)                         |
+| **Priority**           | `high` (Important), `normal`, `low` (Can wait).                                                              | [priority](priority.md)                           |
+| **Archive**            | Automatic state for untouched notes; still searchable.                                                       | [auto-archive](auto-archive.md)                   |
+| **Trash**              | Soft-deleted items, purged after 30 days.                                                                    | [notes-and-collections](notes-and-collections.md) |
+| **Resurfacing**        | "Remember this?", bringing old notes back.                                                                   | [reminders](reminders.md)                         |
+| **Comfort collection** | Collection shown in "hard day" mode.                                                                         | [notes-and-collections](notes-and-collections.md) |
+
+## Naming notes
+
+- In code, priority values are `high`, `normal`, `low`. In the UI they are "Important", "Normal", "Can wait".
+- "Commitment" is a UI word for a note that has an event. There is no separate commitment entity.
+- "Bill" is a commitment in a collection whose default priority is Important (for example a "Bills to pay" section). The `bill` notification type applies to events in collections marked as bills (defined in Phase 4).

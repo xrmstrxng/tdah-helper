@@ -1,0 +1,44 @@
+# People and tags
+
+## Collection models are data
+
+1. A collection model (`notes`, `checklist`, `person`) is a value, not a table. Adding a model means inserting its field suggestions and, if it needs special behavior, adding a rule in `packages/core`. No migration.
+2. User-defined models are out of the MVP.
+
+## People
+
+3. A person is a collection with `model = 'person'`. Creating a person only requires a name.
+4. Person data (birthday, favorite color, address...) lives in the collection's `fields` (JSONB on the server, JSON on the device).
+5. Only filled fields are shown on a person's page. Empty suggested fields are invisible.
+6. A person can have **sections**: sub-collections such as Gifts, Bills to pay or any custom name. Sections follow the collection depth rule (notes and collections rule 9).
+7. A person can be locked; opening a locked person requires biometrics (Phase 7).
+
+## Field suggestions
+
+8. Field suggestions are **never mandatory**. No flow blocks because a field is empty.
+9. Suggestions are offered as a dismissible invite card, **one question at a time**, each with "skip". Skipping a field does not ask it again in the same card session.
+10. Suggestions are also offered in context, for example "Save her birthday?" when the user creates a birthday reminder for a person.
+11. Each suggestion has a `key` (stored), a `label_key` (translated by the app), a `type` (`text`, `date`, `list`, `number`), a `group` and a `sort_order`.
+12. App defaults have `user_id = null`. The user can edit, deactivate or add suggestions; those rows carry the user's ID and take precedence over the defaults with the same key.
+13. A suggestion with `creates_event = true` (for example `birthday`) creates a yearly event when filled (see [scheduling](scheduling.md) rule 13).
+
+Default person suggestions: birthday, favorite color, pets, address, clothing size, shoe size, favorite series, favorite food, allergies, gift ideas.
+
+## Tags
+
+14. Tags are created by the user: name, color (palette key) and optional emoji.
+15. Tag names are unique per user among non-deleted tags (`TAG_NAME_TAKEN`). Comparison ignores case and accents.
+16. A person or collection can have many tags, and a tag can be on many people and collections (`collection_tags`).
+17. Tags can be created inline while tagging.
+18. Tags are filters in Browse, People. They do not apply to notes in the MVP.
+
+## Worked example: a `pet` model (documentation only, not implemented)
+
+To add a pet model after the MVP:
+
+1. Allow `pet` in the collection model schema in `contracts`.
+2. Insert default field suggestions for `model = 'pet'`: `species` (text), `birthday` (date, `creates_event = true`), `vet` (text), `vaccines` (list), `food` (text).
+3. Add translation keys for the model name and each `label_key` in every locale.
+4. If pets need special behavior (for example a vaccine reminder every year from the last vaccine date), add a pure rule in `packages/core` and test it.
+
+No table, column or migration is needed. This is why models are data.

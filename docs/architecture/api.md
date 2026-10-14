@@ -1,0 +1,33 @@
+# API
+
+A small **REST API**. The app reads and writes its local SQLite and PowerSync syncs it, so there is **no CRUD endpoint per entity** ([ADR 0018](../adr/0018-sync-based-api-surface-openapi.md)).
+
+## Endpoints
+
+| Endpoint                       | Purpose                                                                                                               | Status  |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ------- |
+| `GET /health/live`             | Process is up. Never touches dependencies.                                                                            | Phase 0 |
+| `GET /health/ready`            | Postgres and object storage answer (2 s timeout each). 503 `SERVICE_UNAVAILABLE` otherwise.                           | Phase 0 |
+| `GET /docs`                    | Scalar API reference. On in development, elsewhere only with `API_DOCS_ENABLED=true`.                                 | Phase 0 |
+| `GET /openapi.json`            | The OpenAPI document. Same flag as `/docs`.                                                                           | Phase 0 |
+| `/v1/auth/*`                   | Sign up, sign in, refresh, sign out (email and password)                                                              | Phase 1 |
+| `GET /v1/me`                   | Basic account info                                                                                                    | Phase 1 |
+| `POST /v1/sync/token`          | Issues the token PowerSync uses to identify the user                                                                  | Phase 2 |
+| `POST /v1/sync/upload`         | Receives device changes; each one is validated with `contracts` and `core` and applied by the owning module's service | Phase 2 |
+| `POST /v1/attachments/presign` | Presigned upload URL to object storage                                                                                | Phase 7 |
+
+Health endpoints live outside the `/v1` prefix so infrastructure probes never change with API versions.
+
+## Conventions
+
+- Every route requires authentication unless marked `@Public()` (from Phase 1; see [security](security.md)).
+- Request bodies are validated with Zod schemas from `contracts`. A failure becomes `VALIDATION_FAILED` with `errors[]`.
+- Every error is RFC 9457 Problem Details ([errors](errors.md)).
+- Every response carries `x-request-id`; send one in the request to correlate client and server logs.
+
+## OpenAPI
+
+- Generated from the Zod schemas in `contracts` with `@asteasolutions/zod-to-openapi` (OpenAPI 3.1). No decorator DTOs, nothing declared twice ([ADR 0025](../adr/0025-openapi-without-nestjs-zod.md)).
+- Each module registers its paths in `<module>.openapi.ts`; [`apps/api/src/openapi/build-openapi-document.ts`](../../apps/api/src/openapi/build-openapi-document.ts) assembles them.
+- `pnpm openapi` writes [`apps/api/openapi.json`](../../apps/api/openapi.json). It is committed so API changes show up in pull request diffs, and CI fails when it is stale.
+- `info.version` is the API surface version (`v1`), not the package version, so releases do not make the file stale.

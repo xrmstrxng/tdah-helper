@@ -1,0 +1,44 @@
+# Self-hosting
+
+EchoDump is meant to be self-hostable with one command. Status: the API, Postgres and object storage run today; the PowerSync service joins in Phase 2, after which the app can sync against your instance.
+
+## Quick start
+
+```sh
+docker compose -f infra/docker-compose.yml up -d --build
+curl http://localhost:3000/health/ready
+```
+
+The compose file is tuned for local use (default passwords, docs enabled). For a real deployment, copy it and change the values below.
+
+## API environment variables
+
+Validated at boot ([`env.ts`](../../apps/api/src/shared/config/env.ts)); the process exits with a clear message when one is missing or invalid.
+
+| Variable               | Required | Default                                  | Notes                                                                |
+| ---------------------- | -------- | ---------------------------------------- | -------------------------------------------------------------------- |
+| `NODE_ENV`             | no       | `development`                            | `development`, `test` or `production`                                |
+| `PORT`                 | no       | `3000`                                   |                                                                      |
+| `LOG_LEVEL`            | no       | `info`                                   | `fatal`, `error`, `warn`, `info`, `debug`, `trace`, `silent`         |
+| `CORS_ORIGINS`         | no       | empty (no browser origin allowed)        | Comma separated, for example the web app origin                      |
+| `API_DOCS_ENABLED`     | no       | `true` in development, `false` otherwise | Serves `/docs` and `/openapi.json`                                   |
+| `DATABASE_URL`         | yes      |                                          | `postgres://user:password@host:5432/db`                              |
+| `S3_ENDPOINT`          | yes      |                                          | For example `https://<account>.r2.cloudflarestorage.com`             |
+| `S3_REGION`            | no       | `us-east-1`                              | `auto` for R2                                                        |
+| `S3_BUCKET`            | yes      |                                          | Must exist; `/health/ready` checks it                                |
+| `S3_ACCESS_KEY_ID`     | yes      |                                          |                                                                      |
+| `S3_SECRET_ACCESS_KEY` | yes      |                                          |                                                                      |
+| `S3_FORCE_PATH_STYLE`  | no       | `true`                                   | `true` for SeaweedFS and most self-hosted stores, `false` for AWS S3 |
+
+## Production checklist
+
+- Put the API behind a reverse proxy that terminates **HTTPS** (Caddy, Traefik, nginx). Never expose it over plain HTTP.
+- Set `NODE_ENV=production`, strong database and storage credentials, and an explicit `CORS_ORIGINS`.
+- Create the Postgres extensions `unaccent` and `pg_trgm` (the compose file does this through `infra/postgres/init`).
+- Back up the Postgres volume and the object storage bucket.
+- Use `/health/live` for the container health check and `/health/ready` for load balancer readiness.
+- Keep secrets in environment variables or your platform's secret store, never in the repository.
+
+## Web app hosting
+
+The web build is a static single page app (`npx expo export --platform web`). Hosting requirements for the PowerSync Web SDK (for example COOP and COEP headers) are documented here in Phase 2.
