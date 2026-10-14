@@ -106,6 +106,10 @@ High contrast and the readable font are accessibility toggles that work on top o
 | lateBg / late | `#F3D5D5` / `#5B052C` | `#F0E6D0` / `#5B052C` |
 | done          | `#4A5E28`             | `#C2CF8F`             |
 
+## Shape
+
+Corners are soft in every theme ([`shape.ts`](../../packages/ui/src/theme/shape.ts)): `radius.control` (14) for inputs, regular buttons and inline messages, `radius.card` (22) for large buttons and cards. The maintainer asked for rounder shapes after the first device test (2026-10-14).
+
 ## Fonts
 
 Loaded with `expo-font` from `@expo-google-fonts/*` packages, one weight per subpath import so unused weights are not bundled ([`fonts.ts`](../../packages/ui/src/theme/fonts.ts)). Geist and Geist Mono are verified available. The other families are verified when Phase 6 adds them; any family missing from `@expo-google-fonts` is bundled from its OFL files.

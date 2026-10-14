@@ -5,13 +5,14 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
+import { radius } from '../theme/shape';
 import type { ColorTokens } from '../theme/tokens';
 import { useTheme } from '../theme/theme-provider';
 import { Text } from './text';
 
 type ButtonVariant = 'primary' | 'secondary' | 'quiet';
-/** `block`: the big home actions. `regular`: forms and screens. */
-type ButtonSize = 'block' | 'regular';
+/** `large`: the main actions on Home. `regular`: forms and screens. */
+type ButtonSize = 'large' | 'regular';
 
 export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   label: string;
@@ -62,9 +63,15 @@ export function Button({
       {...props}
     >
       <Text
-        variant={size === 'block' ? 'title' : 'body'}
+        variant={size === 'large' ? 'title' : 'body'}
         font="bodyStrong"
-        style={[{ color: variantColors.text }, variant === 'quiet' && styles.quietText]}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        style={[
+          styles.label,
+          { color: variantColors.text },
+          variant === 'quiet' && styles.quietText,
+        ]}
       >
         {label}
       </Text>
@@ -73,12 +80,13 @@ export function Button({
 }
 
 const styles = StyleSheet.create({
-  base: { borderRadius: 4 },
-  block: { minHeight: 112, paddingHorizontal: 24, paddingVertical: 20, justifyContent: 'flex-end' },
+  base: { alignItems: 'center', justifyContent: 'center' },
+  large: { minHeight: 96, paddingHorizontal: 24, borderRadius: radius.card },
   // 48 is the minimum comfortable touch target.
-  regular: { minHeight: 48, paddingHorizontal: 20, justifyContent: 'center', alignItems: 'center' },
-  quiet: { paddingHorizontal: 0, alignItems: 'flex-start' },
+  regular: { minHeight: 52, paddingHorizontal: 20, borderRadius: radius.control },
+  quiet: { minHeight: 44, paddingHorizontal: 0, alignSelf: 'center' },
+  label: { textAlign: 'center' },
   quietText: { textDecorationLine: 'underline' },
-  pressed: { opacity: 0.85, transform: [{ scale: 0.99 }] },
+  pressed: { opacity: 0.85, transform: [{ scale: 0.98 }] },
   disabled: { opacity: 0.5 },
 });

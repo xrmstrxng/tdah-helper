@@ -1,5 +1,6 @@
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
+import { radius } from '../theme/shape';
 import { useTheme } from '../theme/theme-provider';
 import { typeScale } from '../theme/typography';
 import { Text } from './text';
@@ -9,9 +10,11 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style'> {
   /** Already translated. Shown under the field and announced by screen readers. */
   error?: string | undefined;
   hint?: string | undefined;
+  /** Rendered inside the field, after the text (for example a show password button). */
+  accessory?: ReactNode;
 }
 
-export function TextField({ label, error, hint, ...props }: TextFieldProps) {
+export function TextField({ label, error, hint, accessory, ...props }: TextFieldProps) {
   const { colors, fonts } = useTheme();
   const describedBy = useId();
   const message = error ?? hint;
@@ -20,27 +23,29 @@ export function TextField({ label, error, hint, ...props }: TextFieldProps) {
       <Text variant="caption" font="bodyStrong">
         {label}
       </Text>
-      <TextInput
-        accessibilityLabel={label}
-        accessibilityHint={message}
-        aria-describedby={message ? describedBy : undefined}
-        aria-invalid={Boolean(error)}
-        placeholderTextColor={colors.muted}
+      <View
         style={[
-          styles.input,
-          typeScale.body,
+          styles.box,
           {
-            color: colors.text,
             backgroundColor: colors.surface,
             // Error state does not rely on color alone: thicker border plus a message.
             borderColor: error ? colors.text : colors.border,
             borderWidth: error ? 2 : 1,
-            fontFamily: fonts.body,
           },
         ]}
-        maxFontSizeMultiplier={2}
-        {...props}
-      />
+      >
+        <TextInput
+          accessibilityLabel={label}
+          accessibilityHint={message}
+          aria-describedby={message ? describedBy : undefined}
+          aria-invalid={Boolean(error)}
+          placeholderTextColor={colors.muted}
+          style={[styles.input, typeScale.body, { color: colors.text, fontFamily: fonts.body }]}
+          maxFontSizeMultiplier={2}
+          {...props}
+        />
+        {accessory}
+      </View>
       {error ? (
         // `late` text is only legible on `lateBg` (contrast.test.ts checks that pair).
         <Text
@@ -63,6 +68,19 @@ export function TextField({ label, error, hint, ...props }: TextFieldProps) {
 
 const styles = StyleSheet.create({
   container: { gap: 6 },
-  input: { minHeight: 48, borderRadius: 4, paddingHorizontal: 14 },
-  error: { alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 4 },
+  box: {
+    minHeight: 52,
+    borderRadius: radius.control,
+    flexDirection: 'row',
+    alignItems: 'center',
+    overflow: 'hidden',
+  },
+  input: { flex: 1, alignSelf: 'stretch', paddingHorizontal: 16 },
+  error: {
+    alignSelf: 'flex-start',
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: radius.control,
+    overflow: 'hidden',
+  },
 });
