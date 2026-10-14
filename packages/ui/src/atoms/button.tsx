@@ -1,4 +1,10 @@
-import { Pressable, StyleSheet, type PressableProps } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  type PressableProps,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 import { useTheme } from '../theme/theme-provider';
 import { Text } from './text';
 
@@ -7,9 +13,11 @@ type ButtonVariant = 'primary' | 'secondary';
 export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   label: string;
   variant?: ButtonVariant;
+  /** Layout only (flex, margins). Colors and shape come from the theme. */
+  style?: StyleProp<ViewStyle>;
 }
 
-export function Button({ label, variant = 'primary', ...props }: ButtonProps) {
+export function Button({ label, variant = 'primary', style, ...props }: ButtonProps) {
   const { colors } = useTheme();
   const isPrimary = variant === 'primary';
   return (
@@ -22,6 +30,7 @@ export function Button({ label, variant = 'primary', ...props }: ButtonProps) {
           ? { backgroundColor: colors.now }
           : { backgroundColor: colors.surface, borderColor: colors.text, borderWidth: 2 },
         pressed && styles.pressed,
+        style,
       ]}
       {...props}
     >
