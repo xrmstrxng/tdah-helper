@@ -1,0 +1,5 @@
+{
+  "*.{ts,tsx,js,mjs,cjs,json,md,yml,yaml}": "prettier --write --ignore-unknown",
+  "*.{ts,tsx}": "eslint --fix --no-warn-ignored",
+  "*.{md,ts,tsx,js,mjs,cjs,json}": "node scripts/check-dashes.mjs"
+}

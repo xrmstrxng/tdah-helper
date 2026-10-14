@@ -1,0 +1,85 @@
+// @ts-check
+import js from '@eslint/js';
+import { builtinRules } from 'eslint/use-at-your-own-risk';
+import i18next from 'eslint-plugin-i18next';
+import { importX } from 'eslint-plugin-import-x';
+import reactHooks from 'eslint-plugin-react-hooks';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
+
+// ESLint allows one severity per rule, so the warn level of max-lines is an alias of the
+// core rule. Warn at 500 asks "does this file have two responsibilities?", error at 800 blocks.
+const sizePlugin = {
+  rules: { 'max-lines-warn': /** @type {any} */ (builtinRules.get('max-lines')) },
+};
+
+const sizeLimits = {
+  plugins: { size: sizePlugin },
+  rules: {
+    'size/max-lines-warn': ['warn', { max: 500, skipBlankLines: true, skipComments: true }],
+    'max-lines': ['error', { max: 800, skipBlankLines: true, skipComments: true }],
+    'max-lines-per-function': ['warn', { max: 80, skipBlankLines: true, skipComments: true }],
+    complexity: ['error', 15],
+    'max-depth': ['error', 4],
+    'max-params': ['error', 4],
+  },
+};
+
+export default tseslint.config(
+  {
+    ignores: [
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/.expo/**',
+      '**/.turbo/**',
+      '**/coverage/**',
+      'apps/mobile/ios/**',
+      'apps/mobile/android/**',
+      'apps/mobile/expo-env.d.ts',
+      'scripts/fixtures/**',
+    ],
+  },
+  js.configs.recommended,
+  ...tseslint.configs.strictTypeChecked,
+  {
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+      globals: { ...globals.node },
+    },
+    plugins: { 'import-x': importX },
+    rules: {
+      'import-x/no-cycle': 'error',
+      '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+    },
+  },
+  sizeLimits,
+  {
+    files: ['**/*.{js,mjs,cjs}'],
+    ...tseslint.configs.disableTypeChecked,
+  },
+  {
+    files: ['apps/mobile/**/*.{ts,tsx}', 'packages/ui/**/*.{ts,tsx}'],
+    plugins: { 'react-hooks': reactHooks },
+    rules: reactHooks.configs.recommended.rules,
+  },
+  {
+    // Every visible string goes through t(). Tests and config files are exempt.
+    files: ['apps/mobile/**/*.tsx'],
+    ignores: ['**/*.test.tsx'],
+    plugins: { i18next },
+    rules: { 'i18next/no-literal-string': ['error', { mode: 'jsx-text-only' }] },
+  },
+  {
+    // Test files describe many cases in one block; the function size alarm is noise there.
+    files: ['**/*.test.{ts,tsx}'],
+    rules: { 'max-lines-per-function': 'off' },
+  },
+  {
+    // Explicit size exceptions (§ code quality rules): files whose length is data, not logic.
+    files: ['packages/ui/src/theme/palettes.ts'],
+    rules: { 'size/max-lines-warn': 'off' },
+  },
+);
