@@ -50,15 +50,16 @@ To check the Portuguese UI, set the device or browser language to Portuguese. Th
 
 ## Everyday commands
 
-| Command          | What it does                                            |
-| ---------------- | ------------------------------------------------------- |
-| `pnpm dev`       | API and app in watch mode                               |
-| `pnpm lint`      | ESLint, dependency rules and the dash check             |
-| `pnpm typecheck` | TypeScript in every package                             |
-| `pnpm test`      | All tests (see [testing](testing.md))                   |
-| `pnpm build`     | Builds packages and the API                             |
-| `pnpm openapi`   | Regenerates `apps/api/openapi.json` (commit the result) |
-| `pnpm format`    | Prettier                                                |
+| Command                                   | What it does                                             |
+| ----------------------------------------- | -------------------------------------------------------- |
+| `pnpm dev`                                | API and app in watch mode                                |
+| `pnpm lint`                               | ESLint, dependency rules and the dash check              |
+| `pnpm typecheck`                          | TypeScript in every package                              |
+| `pnpm test`                               | All tests (see [testing](testing.md))                    |
+| `pnpm build`                              | Builds packages and the API                              |
+| `pnpm openapi`                            | Regenerates `apps/api/openapi.json` (commit the result)  |
+| `pnpm --filter @echodump/api db:generate` | Writes a SQL migration after a schema change (commit it) |
+| `pnpm format`                             | Prettier                                                 |
 
 ## Git hooks
 

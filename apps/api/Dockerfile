@@ -24,6 +24,7 @@ COPY --from=build /repo/packages/contracts/package.json packages/contracts/packa
 COPY --from=build /repo/packages/contracts/dist packages/contracts/dist
 COPY --from=build /repo/apps/api/package.json apps/api/package.json
 COPY --from=build /repo/apps/api/dist apps/api/dist
+COPY --from=build /repo/apps/api/drizzle apps/api/drizzle
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=10s --timeout=3s --start-period=10s \

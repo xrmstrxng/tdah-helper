@@ -45,7 +45,9 @@ export default tseslint.config(
     languageOptions: {
       parserOptions: {
         // Config files outside each package's tsconfig get the default project.
-        projectService: { allowDefaultProject: ['apps/*/vitest.config.ts'] },
+        projectService: {
+          allowDefaultProject: ['apps/*/vitest.config.ts', 'apps/*/drizzle.config.ts'],
+        },
         tsconfigRootDir: import.meta.dirname,
       },
       globals: { ...globals.node },

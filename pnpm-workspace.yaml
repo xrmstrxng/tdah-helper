@@ -3,5 +3,11 @@ packages:
   - packages/*
 # Expo and Metro resolve packages more reliably from a flat node_modules.
 nodeLinker: hoisted
+# Install scripts run only when listed as true. The others ship prebuilt binaries through
+# optional dependencies (esbuild) or have JavaScript fallbacks (ssh2, cpu-features).
 allowBuilds:
   unrs-resolver: true
+  cpu-features: false
+  esbuild: false
+  protobufjs: false
+  ssh2: false

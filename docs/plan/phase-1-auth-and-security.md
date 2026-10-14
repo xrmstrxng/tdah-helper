@@ -25,7 +25,7 @@ Google sign-in, password reset by email, account deletion, roles, row level secu
 
 ## Tasks
 
-- [ ] Drizzle and migrations with the `users` table
+- [x] Drizzle and migrations with the `users` table
 - [ ] Auth library with email and password and Argon2
 - [ ] Global guard, `@Public()` and the Zod validation pipe
 - [ ] Refresh token rotation

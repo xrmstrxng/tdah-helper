@@ -13,4 +13,6 @@ NestJS 12 (ESM) modular monolith. Read the root [AGENTS.md](../../AGENTS.md) fir
 - **Logs never contain** request bodies, headers, query strings, note content, field values, passwords or tokens.
 - Imports use the `.js` extension (NodeNext ESM).
 
-Tests: Vitest. `src/app.test.ts` runs the real HTTP pipeline (`configureApp`) with fake dependencies; integration tests with Testcontainers start in Phase 1.
+Tests: Vitest. `src/app.test.ts` runs the real HTTP pipeline (`configureApp`) with fake dependencies; `*.integration.test.ts` use a real Postgres through Testcontainers (`src/testing/start-postgres.ts`; Docker must be running).
+
+Schema changes: edit `src/shared/db/schema/`, run `pnpm db:generate`, commit the migration in `drizzle/`. Migrations run on boot.
