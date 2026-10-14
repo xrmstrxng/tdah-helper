@@ -8,6 +8,20 @@
       "when": 1791993583261,
       "tag": "0000_create_users_and_auth",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792007426208,
+      "tag": "0001_create_notes_and_collections",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792007428874,
+      "tag": "0002_create_powersync_publication",
+      "breakpoints": true
     }
   ]
 }

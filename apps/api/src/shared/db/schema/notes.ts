@@ -1,0 +1,48 @@
+import {
+  boolean,
+  doublePrecision,
+  index,
+  jsonb,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+  uuid,
+} from 'drizzle-orm/pg-core';
+import { collections } from './collections.js';
+import { syncedColumns } from './synced-columns.js';
+
+export const notes = pgTable(
+  'notes',
+  {
+    ...syncedColumns(),
+    kind: text('kind').notNull().default('note'),
+    title: text('title'),
+    content: text('content').notNull().default(''),
+    fields: jsonb('fields').$type<Record<string, unknown>>().notNull().default({}),
+    priority: text('priority').notNull().default('normal'),
+    sortOrder: doublePrecision('sort_order').notNull().default(0),
+    locked: boolean('locked').notNull().default(false),
+    archivedAt: timestamp('archived_at', { withTimezone: true }),
+    lastTouchedAt: timestamp('last_touched_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index('notes_user_id_idx').on(table.userId)],
+);
+
+/** A note in a collection. A note with no live membership belongs to the Inbox. */
+export const noteCollections = pgTable(
+  'note_collections',
+  {
+    ...syncedColumns(),
+    noteId: uuid('note_id')
+      .notNull()
+      .references(() => notes.id, { onDelete: 'cascade' }),
+    collectionId: uuid('collection_id')
+      .notNull()
+      .references(() => collections.id, { onDelete: 'cascade' }),
+  },
+  (table) => [
+    index('note_collections_user_id_idx').on(table.userId),
+    uniqueIndex('note_collections_note_collection_unique').on(table.noteId, table.collectionId),
+  ],
+);

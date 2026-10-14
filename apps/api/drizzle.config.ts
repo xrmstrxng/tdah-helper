@@ -4,6 +4,6 @@ import { defineConfig } from 'drizzle-kit';
 // The API applies pending migrations on boot (src/shared/db/migrate.ts).
 export default defineConfig({
   dialect: 'postgresql',
-  schema: './src/shared/db/schema/*.ts',
+  schema: './src/shared/db/schema/index.ts',
   out: './drizzle',
 });

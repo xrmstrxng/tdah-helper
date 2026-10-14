@@ -24,16 +24,15 @@ Sub-collections, people, tags, links, search, events, attachments.
 
 ## Tasks
 
-- [ ] Tables and migrations for collections, notes and note_collections
-- [ ] System collections seeded on sign up
-- [ ] PowerSync service and per-user sync rules
-- [ ] `/v1/sync/token`
-- [ ] `/v1/sync/upload` with validation, ownership and error handling
-- [ ] Device schema, PowerSync client and live queries (native and web)
-- [ ] Create note screen
-- [ ] Draft autosave
-- [ ] Inbox list
-- [ ] Trash and the pg-boss purge job
+- [x] Shared row schemas, tables and migrations for collections, notes and note_collections, with the PowerSync publication
+- [x] System collections created on sign-up (rules in `core`)
+- [ ] PowerSync service in docker compose with per-user sync streams
+- [ ] `/v1/sync/token` and a public JWKS route for PowerSync
+- [ ] `/v1/sync/upload` with validation, ownership and per-operation results
+- [ ] Trash purge job with pg-boss
+- [ ] Device database, PowerSync connector and live queries (native, Expo Go, web)
+- [ ] Create note screen with draft autosave
+- [ ] Inbox list and Trash
 - [ ] Offline indicator and pending counter
 - [ ] Maestro create note flow
 - [ ] Docs audit and review summary
@@ -50,7 +49,8 @@ Sub-collections, people, tags, links, search, events, attachments.
 
 ## Progress log
 
-_No entries yet._
+- **2026-10-14**: Phase started after Phase 1 approval. Checked the current PowerSync docs and the official self-host demo: `journeyapps/powersync-service`, Postgres bucket storage (no MongoDB needed), Sync Streams (`edition: 3`), JWKS client auth with EdDSA support. In Expo Go PowerSync only runs on an in-memory alpha adapter, so persistence must be tested on web or a development build.
+- **2026-10-14**: The Inbox is every note with no live collection membership, so a note captured offline before the first sync still lands in the Inbox (notes and collections rule 2).
 
 ## Review summary
 

@@ -16,11 +16,16 @@ import { hashPassword, isPasswordValid } from './password-hashing.js';
 const DAY_SECONDS = 24 * 60 * 60;
 export const ACCESS_TOKEN_LIFETIME = '15m';
 
+export interface AuthLifecycle {
+  /** Runs after a user row is created, before sign-up returns. */
+  onUserCreated: (userId: string) => Promise<void>;
+}
+
 /**
  * Better Auth used as a library (ADR 0026): its HTTP handler is never mounted, our
  * controllers call `auth.api.*` so responses keep our validation, errors and docs.
  */
-export function createBetterAuth(env: Env, db: Db) {
+export function createBetterAuth(env: Env, db: Db, lifecycle: AuthLifecycle) {
   return betterAuth({
     appName: 'EchoDump',
     baseURL: env.API_PUBLIC_URL,
@@ -54,6 +59,9 @@ export function createBetterAuth(env: Env, db: Db) {
     // @nestjs/throttler limits the auth routes instead.
     rateLimit: { enabled: false },
     telemetry: { enabled: false },
+    databaseHooks: {
+      user: { create: { after: (user) => lifecycle.onUserCreated(user.id) } },
+    },
     plugins: [
       bearer(),
       jwt({

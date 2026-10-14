@@ -3,7 +3,7 @@
 ## Notes
 
 1. A note has an optional title and free content. Nothing else is required to save it.
-2. A note saved without a collection belongs to the **Inbox**.
+2. A note saved without a collection belongs to the **Inbox**. The Inbox list shows every note with no live collection membership, so no membership row is needed and capture works before the first sync. The `inbox` collection row exists so the user can rename it.
 3. A note can belong to **many collections** at once (`note_collections`). Editing the note changes it everywhere it appears; there are no copies.
 4. A note's `kind` (`note`, `shopping_item`, `idea`, `artwork`) is set by the collection model it was created in and only changes which optional `fields` apply. Kinds are validated by Zod in `contracts`, not by a database enum.
 5. Kind specific fields live in `fields`: `shopping_item` has `checked`, `link`, `price`, `status`; `idea` has `status` (`idea`, `want`, `doing`, `done`); `artwork` has `type` (series, film, music, book) and `status`. There is no rating in the MVP.

@@ -91,6 +91,27 @@ describe('auth (Postgres)', () => {
       expect(paths).toEqual(expect.arrayContaining(['password', 'timezone']));
     });
 
+    it('gives the new user the system collections (notes and collections rule 13)', async () => {
+      const { rows } = await harness.app
+        .get(Database)
+        .pool.query<{ system_key: string; model: string; parent_key: string | null }>(
+          `select c.system_key, c.model, p.system_key as parent_key
+             from collections c
+             join users u on u.id = c.user_id
+             left join collections p on p.id = c.parent_id
+            where u.email = 'ana@example.com'
+            order by c.system_key`,
+        );
+      expect(rows).toEqual([
+        { system_key: 'art', model: 'notes', parent_key: null },
+        { system_key: 'grocery', model: 'checklist', parent_key: 'shopping' },
+        { system_key: 'ideas', model: 'notes', parent_key: null },
+        { system_key: 'inbox', model: 'notes', parent_key: null },
+        { system_key: 'online', model: 'checklist', parent_key: 'shopping' },
+        { system_key: 'shopping', model: 'checklist', parent_key: null },
+      ]);
+    });
+
     it('stores the password as an Argon2id hash', async () => {
       const { rows } = await harness.app
         .get(Database)

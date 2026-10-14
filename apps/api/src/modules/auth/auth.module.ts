@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { ENV, type Env } from '../../shared/config/env.js';
+import { CollectionsModule } from '../collections/collections.module.js';
+import { CollectionsService } from '../collections/collections.service.js';
 import { Database } from '../../shared/db/database.js';
 import { AccessTokenVerifier } from './access-token-verifier.js';
 import { AccessTokenGuard } from './access-token.guard.js';
@@ -13,6 +15,7 @@ import { MeController } from './me.controller.js';
 
 @Module({
   imports: [
+    CollectionsModule,
     ThrottlerModule.forRootAsync({
       inject: [ENV],
       useFactory: (env: Env) => ({
@@ -24,8 +27,11 @@ import { MeController } from './me.controller.js';
   providers: [
     {
       provide: BETTER_AUTH,
-      inject: [ENV, Database],
-      useFactory: (env: Env, database: Database) => createBetterAuth(env, database.db),
+      inject: [ENV, Database, CollectionsService],
+      useFactory: (env: Env, database: Database, collections: CollectionsService) =>
+        createBetterAuth(env, database.db, {
+          onUserCreated: (userId) => collections.createSystemCollections(userId),
+        }),
     },
     AuthService,
     AuthRepository,
