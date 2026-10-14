@@ -8,7 +8,7 @@ EchoDump is an open source, local-first note app designed for people with ADHD. 
 
 > **EchoDump is a support tool, not a treatment.** It does not diagnose or treat ADHD and does not replace professional care. Its design draws on evidence-informed strategies for adult ADHD ([sources](docs/product/adhd-principles.md)).
 
-**Status:** early development. Phase 0 (foundation) is done; nothing is usable as a note app yet. See the [roadmap](docs/product/roadmap.md).
+**Status:** early development. Phase 0 (foundation) is done and Phase 1 (accounts: sign up, sign in, stay signed in) is in review; nothing is usable as a note app yet. See the [roadmap](docs/product/roadmap.md).
 
 ## Principles
 

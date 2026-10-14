@@ -70,11 +70,11 @@ apps/api/src/
     <module>.repository.ts   Drizzle queries, always filtered by user_id
     <module>.module.ts
     <module>.service.test.ts
-  shared/  config/ db/ errors/ logging/ storage/ (jobs/ from Phase 2)
+  shared/  auth/ config/ db/ errors/ logging/ storage/ validation/ (jobs/ from Phase 2)
   openapi/ OpenAPI document built from the contracts schemas
 ```
 
-Modules are lightweight bounded contexts: each owns its tables; other modules go through its exported service. Planned modules: auth, notes, collections, tags, scheduling, attachments, preferences, mood, sync, health. Only `health` exists today.
+Modules are lightweight bounded contexts: each owns its tables; other modules go through its exported service. Planned modules: auth, notes, collections, tags, scheduling, attachments, preferences, mood, sync, health. Today `health` and `auth` (sign-up, sign-in, refresh, sign-out, `/v1/me`, the global access token guard) exist.
 
 ## App shell
 

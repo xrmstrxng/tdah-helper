@@ -6,18 +6,18 @@ Source of truth for values: [`packages/ui/src/theme/palettes.ts`](../../packages
 
 ## Token roles
 
-| Role              | Use                                                           |
-| ----------------- | ------------------------------------------------------------- |
-| `bg`              | Screen background                                             |
-| `surface`         | Cards, sheets, inputs                                         |
-| `text`            | Main text                                                     |
-| `muted`           | Secondary text                                                |
-| `border`          | Hairlines and outlines (decorative, not text)                 |
-| `now` / `onNow`   | The single "now" highlight and the text on it                 |
-| `attBg` / `att`   | "Attention" background and its text                           |
-| `lateBg` / `late` | Overdue background and its text (always with an icon or text) |
-| `done`            | Completed state text and icons                                |
-| `collection.*`    | Collection color blocks (added in Phase 6)                    |
+| Role              | Use                                                                                                                                                                                       |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bg`              | Screen background                                                                                                                                                                         |
+| `surface`         | Cards, sheets, inputs                                                                                                                                                                     |
+| `text`            | Main text                                                                                                                                                                                 |
+| `muted`           | Secondary text                                                                                                                                                                            |
+| `border`          | Hairlines and outlines (decorative, not text)                                                                                                                                             |
+| `now` / `onNow`   | The single "now" highlight and the text on it                                                                                                                                             |
+| `attBg` / `att`   | "Attention" background and its text                                                                                                                                                       |
+| `lateBg` / `late` | Overdue and error background and its text (always with an icon or text). `late` is only ever used as text on `lateBg`: on `bg` it is unreadable in the dark Editorial and Red Wine themes |
+| `done`            | Completed state text and icons                                                                                                                                                            |
+| `collection.*`    | Collection color blocks (added in Phase 6)                                                                                                                                                |
 
 ## Contrast test
 

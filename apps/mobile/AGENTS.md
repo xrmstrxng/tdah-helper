@@ -11,7 +11,8 @@ Expo app for iOS, Android and web. Read the root [AGENTS.md](../../AGENTS.md) fi
 - **Features are independent:** `src/features/<feature>/{components,hooks,repository.ts}`. A feature never imports another feature; shared code goes to `src/shared/`.
 - Colors, fonts and spacing come from `useTheme()` (`@echodump/ui`), never hardcoded.
 - Each user action declares `requires: 'none' | 'queue' | 'online'` (from Phase 2); do not sprinkle `if (offline)` in screens.
-- Tokens only in `expo-secure-store` on native (Phase 1).
+- Auth: the session token lives only in `expo-secure-store` on native (`localStorage` on web), the access token only in memory. Call the API as the user through `requestAuthorized(authSession, ...)` (`src/shared/api/`), which refreshes once on `SESSION_EXPIRED`. Being offline never signs the user out.
+- Show API failures with `t(getErrorTranslationKey(error))`, never the server text.
 - Native modules need a development build (`pnpm android` or `pnpm ios`); keep versions aligned with `npx expo install --check`.
 
 Tests: Jest with `jest-expo` and React Native Testing Library (`render` is async in v14: `await render(...)`).

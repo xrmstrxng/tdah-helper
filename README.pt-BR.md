@@ -8,7 +8,7 @@ EchoDump é um app de notas de código aberto e local-first, pensado para pessoa
 
 > **O EchoDump é uma ferramenta de apoio, não um tratamento.** Ele não diagnostica nem trata TDAH e não substitui acompanhamento profissional. O design se baseia em estratégias com base em evidências para TDAH em adultos ([fontes](docs/product/adhd-principles.md), em inglês).
 
-**Status:** início do desenvolvimento. A Fase 0 (fundação) está pronta; ainda não dá para usar como app de notas. Veja o [roadmap](docs/product/roadmap.md).
+**Status:** início do desenvolvimento. A Fase 0 (fundação) está pronta e a Fase 1 (contas: criar conta, entrar e continuar conectado) está em revisão; ainda não dá para usar como app de notas. Veja o [roadmap](docs/product/roadmap.md).
 
 ## Princípios
 
