@@ -201,4 +201,23 @@ describe('auth (Postgres)', () => {
       expect(response.status).toBe(204);
     });
   });
+
+  // Runs last: by now the app has logged sign-ups, sign-ins, failures, refreshes and sign-outs.
+  describe('logs', () => {
+    it('were captured, with a traceId on request lines', () => {
+      const requestLines = harness.logs.filter((line) => line.includes('"request completed"'));
+      expect(requestLines.length).toBeGreaterThan(10);
+      for (const line of requestLines) expect(line).toContain('"traceId"');
+    });
+
+    it('contain no passwords, tokens or authorization headers', () => {
+      const allLogs = harness.logs.join('\n');
+      expect(allLogs).not.toContain(password);
+      expect(allLogs).not.toContain('wrong password!');
+      expect(allLogs).not.toContain(ana.sessionToken);
+      expect(allLogs).not.toContain(ana.accessToken);
+      expect(allLogs.toLowerCase()).not.toContain('bearer ');
+      expect(allLogs).not.toContain('$argon2id$');
+    });
+  });
 });
