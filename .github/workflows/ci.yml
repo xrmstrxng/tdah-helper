@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Commit messages follow Conventional Commits without dashes
+        if: github.event_name == 'pull_request'
+        run: >
+          pnpm exec commitlint
+          --from ${{ github.event.pull_request.base.sha }}
+          --to ${{ github.event.pull_request.head.sha }}
+
+      - name: Formatting
+        run: pnpm format:check
+      # Includes ESLint, dependency rules and the em/en dash check.
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      # Includes the WCAG contrast test for every theme and appearance.
+      - name: Test
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+      - name: OpenAPI document is up to date
+        run: |
+          pnpm openapi
+          git diff --exit-code -- apps/api/openapi.json || {
+            echo "::error::apps/api/openapi.json is stale. Run 'pnpm openapi' and commit the result."
+            exit 1
+          }
