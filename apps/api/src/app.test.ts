@@ -14,7 +14,7 @@ const env = parseEnv({
   LOG_LEVEL: 'silent',
   API_DOCS_ENABLED: 'true',
   DATABASE_URL: 'postgres://user:pass@localhost:5432/db',
-  S3_ENDPOINT: 'http://localhost:9000',
+  S3_ENDPOINT: 'http://localhost:8333',
   S3_BUCKET: 'echodump',
   S3_ACCESS_KEY_ID: 'key',
   S3_SECRET_ACCESS_KEY: 'secret',
