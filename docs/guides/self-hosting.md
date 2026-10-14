@@ -49,4 +49,4 @@ Validated at boot ([`env.ts`](../../apps/api/src/shared/config/env.ts)); the pro
 
 ## Web app hosting
 
-The web build is a static single page app (`npx expo export --platform web`). Hosting requirements for the PowerSync Web SDK (for example COOP and COEP headers) are documented here in Phase 2.
+The web build is a static single page app (`npx expo export --platform web`). It needs no special headers. Serve the `@powersync/` folder that the build contains at the site root (the PowerSync web worker lives there).

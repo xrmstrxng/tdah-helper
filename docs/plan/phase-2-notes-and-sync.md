@@ -30,7 +30,7 @@ Sub-collections, people, tags, links, search, events, attachments.
 - [x] `/v1/sync/token` and a public JWKS route for PowerSync
 - [x] `/v1/sync/upload` with validation, ownership and per-operation results
 - [x] Trash purge job with pg-boss
-- [ ] Device database, PowerSync connector and live queries (native, Expo Go, web)
+- [x] Device database, PowerSync connector and live queries (native, Expo Go, web)
 - [ ] Create note screen with draft autosave
 - [ ] Inbox list and Trash
 - [ ] Offline indicator and pending counter
@@ -52,6 +52,7 @@ Sub-collections, people, tags, links, search, events, attachments.
 - **2026-10-14**: Phase started after Phase 1 approval. Checked the current PowerSync docs and the official self-host demo: `journeyapps/powersync-service`, Postgres bucket storage (no MongoDB needed), Sync Streams (`edition: 3`), JWKS client auth with EdDSA support. In Expo Go PowerSync only runs on an in-memory alpha adapter, so persistence must be tested on web or a development build.
 - **2026-10-14**: The Inbox is every note with no live collection membership, so a note captured offline before the first sync still lands in the Inbox (notes and collections rule 2).
 - **2026-10-14**: PowerSync 1.27.0 runs in docker compose with Postgres bucket storage (ADR 0027). Verified end to end: a user's sync stream carries their 6 system collections and none of another user's rows. The existing local volume upgraded without a wipe thanks to the idempotent `postgres-setup` step.
+- **2026-10-14**: Device database on PowerSync 2.x SDKs. The current API passes a custom adapter as `factory`, not `database`. No polyfills needed (live queries use callbacks). Web verified in a browser: a new user's device downloaded their 6 system collections; no COOP or COEP headers needed. Stopped the maintainer's hung Expo server (with permission) because it locked `node_modules` files and broke `pnpm add` on Windows.
 
 ## Review summary
 

@@ -1,4 +1,5 @@
 import { ThemeProvider, minimalFontAssets, useTheme } from '@echodump/ui';
+import { PowerSyncContext } from '@powersync/react';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -8,6 +9,8 @@ import { useTranslation } from 'react-i18next';
 import { initI18n } from '../src/i18n/i18n';
 import { authSession } from '../src/shared/auth/auth-session-instance';
 import { useAuthState } from '../src/shared/auth/use-auth-state';
+import { localDatabase } from '../src/shared/sync/local-database';
+import { useSyncConnection } from '../src/shared/sync/use-sync-connection';
 import { useAppearance } from '../src/shared/theme/use-appearance';
 
 initI18n();
@@ -48,6 +51,7 @@ export default function RootLayout() {
   const auth = useAuthState();
   // A font that fails to load falls back to the system font instead of blocking the app.
   const [fontsLoaded, fontError] = useFonts(minimalFontAssets);
+  useSyncConnection(auth.status);
   const isReady = (fontsLoaded || fontError !== null) && auth.status !== 'restoring';
 
   useEffect(() => {
@@ -61,8 +65,10 @@ export default function RootLayout() {
   if (!isReady) return null;
 
   return (
-    <ThemeProvider appearance={appearance}>
-      <ThemedStack isSignedIn={auth.status === 'signed-in'} />
-    </ThemeProvider>
+    <PowerSyncContext.Provider value={localDatabase}>
+      <ThemeProvider appearance={appearance}>
+        <ThemedStack isSignedIn={auth.status === 'signed-in'} />
+      </ThemeProvider>
+    </PowerSyncContext.Provider>
   );
 }

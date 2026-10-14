@@ -1,6 +1,6 @@
 # Sync and offline
 
-Status: the server side runs (Phase 2); the device side is being built. Decisions: [ADR 0006](../adr/0006-local-first-sqlite-powersync.md), [ADR 0027](../adr/0027-powersync-self-hosted-with-postgres-storage.md). Rules for users are in [offline-behavior](../domain/offline-behavior.md).
+Status: server and device sync run (Phase 2). Decisions: [ADR 0006](../adr/0006-local-first-sqlite-powersync.md), [ADR 0027](../adr/0027-powersync-self-hosted-with-postgres-storage.md). Rules for users are in [offline-behavior](../domain/offline-behavior.md).
 
 ## Flow
 
@@ -35,9 +35,17 @@ sequenceDiagram
 7. **Local-only data:** drafts, `pending_jobs` (attachment uploads), secure-store values.
 8. **Durability:** SQLite writes are atomic. Only text being typed is at risk, and autosave covers it (300 ms debounce, save on background, restore on reopen).
 
+## On the device
+
+- [`app-schema.ts`](../../apps/mobile/src/shared/sync/app-schema.ts) declares the synced tables plus the device-only `drafts` table.
+- [`open-database.ts`](../../apps/mobile/src/shared/sync/open-database.ts) picks the SQLite engine: **OP-SQLite** in development and production builds; **Expo Go** gets PowerSync's JavaScript adapter, which keeps data **in memory only** (notes vanish when Expo Go closes). The web build uses [`open-database.web.ts`](../../apps/mobile/src/shared/sync/open-database.web.ts).
+- [`backend-connector.ts`](../../apps/mobile/src/shared/sync/backend-connector.ts) fetches credentials from `/v1/sync/token` and uploads each queued transaction to `/v1/sync/upload` in batches of at most 100. Rejected changes raise a notice ([`sync-notices.ts`](../../apps/mobile/src/shared/sync/sync-notices.ts)); any thrown error leaves the transaction queued for a later retry.
+- Sync starts when someone is signed in and stops on sign-out, which also erases the local database ([`use-sync-connection.ts`](../../apps/mobile/src/shared/sync/use-sync-connection.ts)).
+- Screens read with `useQuery` from `@powersync/react` (live queries) and write through feature repositories.
+
 ## Web
 
-PowerSync has a Web SDK backed by SQLite in WebAssembly. Its maturity, the storage backend it uses and any required headers (for example COOP and COEP for `SharedArrayBuffer`) must be verified against the current docs at the start of Phase 2, and the hosting implications recorded here and in [self-hosting](../guides/self-hosting.md).
+The PowerSync Web SDK runs SQLite compiled to WebAssembly in a web worker. Verified 2026-10-14 (`@powersync/web` 2.4.2) in Edge: it works with the default storage and **needs no COOP or COEP headers**. The worker files are copied from the package into `apps/mobile/public/@powersync` by the app's `postinstall` script (git ignored) and must be served at `/@powersync/` next to the web build.
 
 ## Service
 

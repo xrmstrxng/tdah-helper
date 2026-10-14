@@ -17,3 +17,6 @@ expo-env.d.ts
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Copied from @powersync/web by apps/mobile postinstall
+apps/mobile/public/@powersync/

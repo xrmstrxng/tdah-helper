@@ -12,6 +12,7 @@ Expo app for iOS, Android and web. Read the root [AGENTS.md](../../AGENTS.md) fi
 - Colors, fonts and spacing come from `useTheme()` (`@echodump/ui`), never hardcoded.
 - Each user action declares `requires: 'none' | 'queue' | 'online'` (from Phase 2); do not sprinkle `if (offline)` in screens.
 - Auth: the session token lives only in `expo-secure-store` on native (`localStorage` on web), the access token only in memory. Call the API as the user through `requestAuthorized(authSession, ...)` (`src/shared/api/`), which refreshes once on `SESSION_EXPIRED`. Being offline never signs the user out.
+- Local data: read with `useQuery` (`@powersync/react`), write through the feature's `repository.ts` using `localDatabase` (`src/shared/sync/`). Generate IDs with `generateId()` (UUID v7). Never call the API for data: PowerSync syncs it.
 - Show API failures with `t(getErrorTranslationKey(error))`, never the server text.
 - Native modules need a development build (`pnpm android` or `pnpm ios`); keep versions aligned with `npx expo install --check`.
 

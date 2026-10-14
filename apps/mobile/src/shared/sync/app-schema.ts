@@ -1,0 +1,64 @@
+import { column, Schema, Table } from '@powersync/common';
+
+// The device's SQLite tables (docs/architecture/data-model.md). PowerSync adds the `id`
+// column. Booleans are integers (0 or 1), JSON and timestamps are text, as in contracts.
+
+const syncedColumns = {
+  created_at: column.text,
+  updated_at: column.text,
+  deleted_at: column.text,
+};
+
+const collections = new Table(
+  {
+    parent_id: column.text,
+    system_key: column.text,
+    model: column.text,
+    name: column.text,
+    emoji: column.text,
+    color: column.text,
+    fields: column.text,
+    default_priority: column.text,
+    sort_order: column.real,
+    pinned: column.integer,
+    comfort: column.integer,
+    resurfacing: column.integer,
+    offline_attachments: column.integer,
+    locked: column.integer,
+    ...syncedColumns,
+  },
+  { indexes: { system_key: ['system_key'] } },
+);
+
+const notes = new Table(
+  {
+    kind: column.text,
+    title: column.text,
+    content: column.text,
+    fields: column.text,
+    priority: column.text,
+    sort_order: column.real,
+    locked: column.integer,
+    archived_at: column.text,
+    last_touched_at: column.text,
+    ...syncedColumns,
+  },
+  { indexes: { last_touched: ['last_touched_at'] } },
+);
+
+const note_collections = new Table(
+  { note_id: column.text, collection_id: column.text, ...syncedColumns },
+  { indexes: { note: ['note_id'] } },
+);
+
+/** The note being typed. Device only: never uploaded (autosave, docs/architecture/sync.md). */
+const drafts = new Table(
+  { title: column.text, content: column.text, updated_at: column.text },
+  { localOnly: true },
+);
+
+export const AppSchema = new Schema({ collections, notes, note_collections, drafts });
+
+export type LocalDatabase = (typeof AppSchema)['types'];
+export type NoteRecord = LocalDatabase['notes'];
+export type DraftRecord = LocalDatabase['drafts'];

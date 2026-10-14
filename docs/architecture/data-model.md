@@ -44,7 +44,7 @@ PostgreSQL on the server (Drizzle ORM), SQLite on the device (PowerSync). Each t
 
 ## Local-only data on the device
 
-- Draft table (the note being typed, see autosave in [mvp-scope](../product/mvp-scope.md)).
+- `drafts` (PowerSync local-only table): the note being typed, see autosave in [mvp-scope](../product/mvp-scope.md).
 - `pending_jobs`: local queue for attachment uploads.
 - Secure store values: tokens, biometric settings.
 
