@@ -74,7 +74,7 @@ apps/api/src/
   openapi/ OpenAPI document built from the contracts schemas
 ```
 
-Modules are lightweight bounded contexts: each owns its tables; other modules go through its exported service. Planned modules: auth, notes, collections, tags, scheduling, attachments, preferences, mood, sync, health. Today `health`, `auth` (sign-up, sign-in, refresh, sign-out, `/v1/me`, the global access token guard) and `collections` exist.
+Modules are lightweight bounded contexts: each owns its tables; other modules go through its exported service. Planned modules: auth, notes, collections, tags, scheduling, attachments, preferences, mood, sync, health. Today `health`, `auth` (sign-up, sign-in, refresh, sign-out, `/v1/me`, the global access token guard) `collections`, `notes` and `sync` (token and upload) exist.
 
 ## App shell
 

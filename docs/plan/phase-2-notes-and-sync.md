@@ -28,7 +28,7 @@ Sub-collections, people, tags, links, search, events, attachments.
 - [x] System collections created on sign-up (rules in `core`)
 - [x] PowerSync service in docker compose with per-user sync streams
 - [x] `/v1/sync/token` and a public JWKS route for PowerSync
-- [ ] `/v1/sync/upload` with validation, ownership and per-operation results
+- [x] `/v1/sync/upload` with validation, ownership and per-operation results
 - [ ] Trash purge job with pg-boss
 - [ ] Device database, PowerSync connector and live queries (native, Expo Go, web)
 - [ ] Create note screen with draft autosave
