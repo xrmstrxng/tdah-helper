@@ -4,9 +4,7 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module.js';
 import { configureApp } from './configure-app.js';
 import { parseEnv } from './shared/config/env.js';
-import { Database } from './shared/db/database.js';
-import { applyMigrations } from './shared/db/migrate.js';
-import { Jobs } from './shared/jobs/jobs.js';
+import { startApp } from './start-app.js';
 
 async function bootstrap(): Promise<void> {
   const env = parseEnv(process.env);
@@ -14,8 +12,7 @@ async function bootstrap(): Promise<void> {
     bufferLogs: true,
   });
   configureApp(app, env);
-  await applyMigrations(app.get(Database).db);
-  await app.get(Jobs).start();
+  await startApp(app);
   await app.listen(env.PORT, '0.0.0.0');
 }
 

@@ -16,7 +16,7 @@ NestJS 12 (ESM) modular monolith. Read the root [AGENTS.md](../../AGENTS.md) fir
 
 Tests: Vitest. `src/app.test.ts` runs the real HTTP pipeline (`configureApp`) with fake dependencies; `*.integration.test.ts` use a real Postgres through Testcontainers (`src/testing/start-postgres.ts`; Docker must be running).
 
-Background jobs: register them in `onModuleInit` with `Jobs.register({ name, cron, run })` (`src/shared/jobs/`); pg-boss starts in `main.ts` after migrations, so HTTP tests never start it.
+Background jobs: register them in `onModuleInit` with `Jobs.register({ name, cron, run })` (`src/shared/jobs/`). `startApp` (`src/start-app.ts`) migrates, runs init hooks, then starts pg-boss; HTTP tests never start it.
 
 Schema changes: edit `src/shared/db/schema/`, run `pnpm db:generate`, commit the migration in `drizzle/`. Migrations run on boot.
 
