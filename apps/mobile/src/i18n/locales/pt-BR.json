@@ -143,5 +143,50 @@
       "done": "Terminei"
     },
     "chooseType": "Escolher tipo"
+  },
+  "fieldSuggestions": {
+    "birthday": "Aniversário",
+    "favoriteColor": "Cor favorita",
+    "favoriteFood": "Comida favorita",
+    "favoriteSeries": "Séries favoritas",
+    "giftIdeas": "Ideias de presente",
+    "pets": "Pets",
+    "address": "Endereço",
+    "allergies": "Alergias",
+    "clothingSize": "Tamanho de roupa",
+    "shoeSize": "Número do sapato"
+  },
+  "people": {
+    "title": "Pessoas",
+    "new": "Nova pessoa",
+    "name": "Nome",
+    "nameRequired": "Digite um nome",
+    "create": "Adicionar",
+    "empty": "Nenhuma pessoa ainda. Adicione alguém sobre quem você quer lembrar coisas.",
+    "noMatches": "Ninguém com esta tag ainda.",
+    "newSection": "Nova seção",
+    "sectionGifts": "Presentes",
+    "sectionBills": "Contas a pagar",
+    "details": "Detalhes",
+    "edit": "Editar",
+    "save": "Salvar",
+    "remove": "Remover",
+    "invalidValue": "Isso não parece certo. Tente de novo.",
+    "inviteTitle": "Quer adicionar isto?",
+    "skip": "Pular",
+    "neverAsk": "Não perguntar de novo",
+    "dateHint": "Dia e mês, o ano é opcional",
+    "listHint": "Separe os itens com vírgulas",
+    "addField": "Adicionar um detalhe",
+    "fieldName": "O que é?",
+    "fieldValue": "Valor"
+  },
+  "tags": {
+    "title": "Tags",
+    "all": "Todos",
+    "edit": "Mudar tags",
+    "newTag": "Nova tag",
+    "create": "Criar tag",
+    "none": "Nenhuma tag ainda."
   }
 }

@@ -143,5 +143,50 @@
       "done": "Finished"
     },
     "chooseType": "Choose type"
+  },
+  "fieldSuggestions": {
+    "birthday": "Birthday",
+    "favoriteColor": "Favorite color",
+    "favoriteFood": "Favorite food",
+    "favoriteSeries": "Favorite series",
+    "giftIdeas": "Gift ideas",
+    "pets": "Pets",
+    "address": "Address",
+    "allergies": "Allergies",
+    "clothingSize": "Clothing size",
+    "shoeSize": "Shoe size"
+  },
+  "people": {
+    "title": "People",
+    "new": "New person",
+    "name": "Name",
+    "nameRequired": "Enter a name",
+    "create": "Add",
+    "empty": "No people yet. Add someone you want to remember things about.",
+    "noMatches": "Nobody with this tag yet.",
+    "newSection": "New section",
+    "sectionGifts": "Gifts",
+    "sectionBills": "Bills to pay",
+    "details": "Details",
+    "edit": "Edit",
+    "save": "Save",
+    "remove": "Remove",
+    "invalidValue": "This does not look right. Try again.",
+    "inviteTitle": "Want to add this?",
+    "skip": "Skip",
+    "neverAsk": "Don't ask again",
+    "dateHint": "Day and month, the year is optional",
+    "listHint": "Separate items with commas",
+    "addField": "Add a detail",
+    "fieldName": "What is it?",
+    "fieldValue": "Value"
+  },
+  "tags": {
+    "title": "Tags",
+    "all": "Everyone",
+    "edit": "Change tags",
+    "newTag": "New tag",
+    "create": "Create tag",
+    "none": "No tags yet."
   }
 }

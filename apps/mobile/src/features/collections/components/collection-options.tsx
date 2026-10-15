@@ -49,13 +49,16 @@ export function CollectionOptions({ collection }: CollectionOptionsProps) {
         variant="secondary"
         onPress={() => void run(collection.togglePinned)}
       />
-      <Button
-        label={t('collections.move')}
-        variant="secondary"
-        onPress={() => {
-          setIsMoving(!isMoving);
-        }}
-      />
+      {/* People stay at the top level; their sections live inside them. */}
+      {collection.isPerson ? null : (
+        <Button
+          label={t('collections.move')}
+          variant="secondary"
+          onPress={() => {
+            setIsMoving(!isMoving);
+          }}
+        />
+      )}
       {isMoving ? (
         <MoveCollectionPicker
           targets={collection.moveTargets}

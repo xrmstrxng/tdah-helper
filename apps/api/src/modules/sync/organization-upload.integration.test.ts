@@ -176,6 +176,32 @@ describe('organization rules on upload (Postgres)', () => {
     expect(results).toEqual(['FORBIDDEN']);
   });
 
+  it('ignores a user_id sent by the device: the row always belongs to the caller', async () => {
+    const id = uuidv7();
+    const results = await upload([
+      {
+        op: 'PUT',
+        table: 'field_suggestions',
+        id,
+        data: {
+          user_id: '00000000-0000-7000-8000-0000000000ff',
+          model: 'person',
+          key: 'pets',
+          label_key: 'fieldSuggestions.pets',
+          type: 'list',
+          active: 0,
+          ...stamps,
+        },
+      },
+    ]);
+    expect(results).toEqual(['applied']);
+    const [row] = await query<{ user_id: string; email: string }>(
+      'select f.user_id, u.email from field_suggestions f join users u on u.id = f.user_id where f.id = $1',
+      [id],
+    );
+    expect(row?.email).toBe('ana@example.com');
+  });
+
   it('finds "aniversário" on the server by "aniversario" and by a typo', async () => {
     await upload([
       {

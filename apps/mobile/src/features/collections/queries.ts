@@ -38,3 +38,7 @@ export const TRASHED_COLLECTIONS_SQL = `
   WHERE c.deleted_at IS NOT NULL
     AND (parent.id IS NULL OR parent.deleted_at IS NULL OR parent.deleted_at <> c.deleted_at)
   ORDER BY c.deleted_at DESC`;
+
+/** Collections carrying a tag, for the Browse filter (people and tags rule 18). */
+export const TAGGED_COLLECTION_IDS_SQL = `
+  SELECT collection_id AS id FROM collection_tags WHERE tag_id = ? AND deleted_at IS NULL`;

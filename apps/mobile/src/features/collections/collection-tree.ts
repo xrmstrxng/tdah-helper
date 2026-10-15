@@ -1,3 +1,4 @@
+import { getAncestorIds } from '@echodump/core';
 import type { CollectionRow } from './queries';
 
 export interface TreeItem {
@@ -21,4 +22,15 @@ export function flattenTree(rows: readonly CollectionRow[]): TreeItem[] {
     ...childrenOf(row.id).flatMap((child) => visit(child, depth + 1)),
   ];
   return childrenOf(null).flatMap((row) => visit(row, 0));
+}
+
+/** People and their sections have their own screens, so collection lists leave them out. */
+export function excludePeople(rows: readonly CollectionRow[]): CollectionRow[] {
+  const nodes = rows.map((row) => ({ id: row.id, parentId: row.parent_id }));
+  const personIds = new Set(rows.filter((row) => row.model === 'person').map((row) => row.id));
+  return rows.filter(
+    (row) =>
+      !personIds.has(row.id) &&
+      !getAncestorIds(row.parent_id, nodes).some((id) => personIds.has(id)),
+  );
 }

@@ -1,19 +1,17 @@
-import { Button, Chip, Text, useTheme } from '@echodump/ui';
+import { Button, Chip, Text } from '@echodump/ui';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { getCollectionName } from '../../../shared/collections/collection-name';
-import { SyncStatus } from '../../../shared/sync/sync-status';
 import { useCollections } from '../hooks/use-collections';
 import type { CollectionRow as Row } from '../queries';
 import { CollectionRow } from './collection-row';
 
 /** Every collection as an indented tree, pinned ones first (rule 11). */
-export function CollectionsScreen() {
+export function CollectionList({ tagId }: { tagId: string | null }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const router = useRouter();
-  const collections = useCollections();
+  const collections = useCollections(tagId);
   const open = (row: Row) => {
     // The Inbox has its own list: notes that are in no other collection (rule 2).
     if (row.system_key === 'inbox') router.push('/inbox');
@@ -21,8 +19,7 @@ export function CollectionsScreen() {
   };
 
   return (
-    <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={styles.content}>
-      <SyncStatus />
+    <View style={styles.content}>
       {collections.pinned.length > 0 ? (
         <View style={styles.section}>
           <Text font="bodyStrong">{t('collections.pinned')}</Text>
@@ -59,12 +56,12 @@ export function CollectionsScreen() {
           router.push('/collections/new');
         }}
       />
-    </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, gap: 20, maxWidth: 640, width: '100%', alignSelf: 'center' },
+  content: { gap: 20 },
   section: { gap: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

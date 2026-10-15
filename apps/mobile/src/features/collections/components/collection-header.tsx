@@ -43,7 +43,7 @@ export function CollectionHeader({ collectionId }: { collectionId: string }) {
       <View style={styles.row}>
         {collection.canAddChild ? (
           <Button
-            label={t('collections.newSub')}
+            label={collection.isPerson ? t('people.newSection') : t('collections.newSub')}
             variant="quiet"
             onPress={() => {
               router.push({ pathname: '/collections/new', params: { parentId: collectionId } });

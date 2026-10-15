@@ -26,6 +26,14 @@ export function BrowseLinks() {
         }}
       />
       <Button
+        label={t('people.title')}
+        testID="browse-people"
+        variant="secondary"
+        onPress={() => {
+          router.push('/people');
+        }}
+      />
+      <Button
         label={t('trash.title')}
         variant="secondary"
         onPress={() => {
