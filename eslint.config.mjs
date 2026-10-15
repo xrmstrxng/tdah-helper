@@ -89,6 +89,11 @@ export default tseslint.config(
     rules: { 'i18next/no-literal-string': ['error', { mode: 'jsx-text-only' }] },
   },
   {
+    // Metro loads its config as CommonJS.
+    files: ['apps/mobile/metro.config.js'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  {
     // Test files describe many cases in one block; the function size alarm is noise there.
     files: ['**/*.test.{ts,tsx}'],
     rules: { 'max-lines-per-function': 'off' },
