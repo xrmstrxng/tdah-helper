@@ -78,6 +78,11 @@
     "networkError": "Could not reach the server. Check your connection and try again.",
     "noteNotFound": "This note no longer exists.",
     "collectionNotFound": "This collection no longer exists.",
-    "syncInvalidOperation": "A change could not be saved to your account and was undone on this device."
+    "syncInvalidOperation": "A change could not be saved to your account and was undone on this device.",
+    "noteLinkToSelf": "A note cannot link to itself.",
+    "collectionDepthExceeded": "Collections can only go three levels deep.",
+    "collectionCycle": "A collection cannot go inside itself.",
+    "systemCollectionProtected": "This collection comes with the app. You can rename it, but not delete it.",
+    "tagNameTaken": "You already have a tag with this name."
   }
 }

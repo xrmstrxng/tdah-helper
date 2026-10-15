@@ -27,21 +27,15 @@ Events and reminders, priority escalation, attachments, user-defined models.
 
 ## Tasks
 
-- [ ] Collection tree rules in `core` and sub-collections
-- [ ] Multi-collection membership
-- [ ] Default collections with their models
-- [ ] Person model, field suggestions table and invite card
-- [ ] Sections
-- [ ] Tags
-- [ ] Inline shortcuts
-- [ ] Links, backlinks and person mentions
-- [ ] One-tap suggestions after save
-- [ ] Automatic views
-- [ ] Offline fuzzy search and server search
-- [ ] Pinned collections
-- [ ] Auto-archive
-- [ ] Optional review of 5 notes
-- [ ] Docs audit and review summary
+- [ ] Rules in `core`: collection tree, inline shortcuts and links, person mention suggestions, fuzzy search, auto-archive
+- [ ] Server: tags, collection tags, note links and field suggestions tables; upload rules (cycle, depth, protected system collections, self link, tag names); sync streams; server search column
+- [ ] App: local schema, note screen (edit, collections, links and backlinks), multi-collection membership
+- [ ] Collections: list, sub-collections, create, rename, move, delete, pin; default collection models (Ideas status, Shopping checklist, Art)
+- [ ] People: list, create, person page with sections and mentioning notes, field suggestion invite card, tags and tag filter
+- [ ] Capture: inline shortcuts (`#`, `@`, `[[`) and one-tap suggestions after save
+- [ ] Automatic views and offline search
+- [ ] Auto-archive and the optional review of 5 notes
+- [ ] Docs audit, browser end-to-end test and review summary
 
 ## Acceptance criteria
 
@@ -55,7 +49,7 @@ Events and reminders, priority escalation, attachments, user-defined models.
 
 ## Progress log
 
-_No entries yet._
+- **2026-10-15**: Phase started. The maintainer asked to start before testing Phase 2 on the phone and to test both phases together later. Phase 2's open questions stay open; current behavior is kept until answered.
 
 ## Review summary
 

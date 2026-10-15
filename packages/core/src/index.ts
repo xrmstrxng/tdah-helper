@@ -1,3 +1,9 @@
 // Public API of the functional core.
+export * from './archive/auto-archive.js';
+export * from './capture/mentions.js';
+export * from './capture/shortcuts.js';
 export * from './collections/system-collections.js';
+export * from './collections/tree.js';
+export * from './search/fuzzy.js';
+export * from './shared/text.js';
 export * from './trash/purge.js';

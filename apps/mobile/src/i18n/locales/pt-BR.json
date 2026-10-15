@@ -78,6 +78,11 @@
     "networkError": "Não foi possível falar com o servidor. Confira sua conexão e tente de novo.",
     "noteNotFound": "Esta nota não existe mais.",
     "collectionNotFound": "Esta coleção não existe mais.",
-    "syncInvalidOperation": "Uma alteração não pôde ser salva na sua conta e foi desfeita neste aparelho."
+    "syncInvalidOperation": "Uma alteração não pôde ser salva na sua conta e foi desfeita neste aparelho.",
+    "noteLinkToSelf": "Uma nota não pode ter link para ela mesma.",
+    "collectionDepthExceeded": "As coleções podem ter no máximo três níveis.",
+    "collectionCycle": "Uma coleção não pode ficar dentro dela mesma.",
+    "systemCollectionProtected": "Esta coleção vem com o app. Você pode renomear, mas não apagar.",
+    "tagNameTaken": "Você já tem uma tag com esse nome."
   }
 }
