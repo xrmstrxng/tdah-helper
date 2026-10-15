@@ -49,7 +49,12 @@
     "dismissHint": "Hides this message"
   },
   "collections": {
-    "inbox": "Random stuff"
+    "inbox": "Random stuff",
+    "ideas": "Ideas",
+    "shopping": "Shopping",
+    "grocery": "Grocery",
+    "online": "Online",
+    "art": "Art"
   },
   "inbox": {
     "empty": "Nothing here yet. Notes you capture without a collection land here."
@@ -84,5 +89,20 @@
     "collectionCycle": "A collection cannot go inside itself.",
     "systemCollectionProtected": "This collection comes with the app. You can rename it, but not delete it.",
     "tagNameTaken": "You already have a tag with this name."
+  },
+  "note": {
+    "title": "Note",
+    "collections": "Collections",
+    "noCollections": "Not in a collection yet.",
+    "editCollections": "Change collections",
+    "links": "Links",
+    "noLinks": "No links yet.",
+    "addLink": "Link to a note",
+    "link": "Link",
+    "unlink": "Unlink",
+    "cancel": "Cancel",
+    "searchNotes": "Search notes",
+    "noLinkMatches": "No notes found.",
+    "backlinks": "Notes linking here"
   }
 }

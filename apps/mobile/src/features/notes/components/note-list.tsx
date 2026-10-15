@@ -10,10 +10,18 @@ interface NoteListProps {
   emptyMessage: string;
   actionLabel: string;
   onAction: (id: string) => void;
+  onOpen?: (id: string) => void;
   footer?: ReactNode;
 }
 
-export function NoteList({ notes, emptyMessage, actionLabel, onAction, footer }: NoteListProps) {
+export function NoteList({
+  notes,
+  emptyMessage,
+  actionLabel,
+  onAction,
+  onOpen,
+  footer,
+}: NoteListProps) {
   const { colors } = useTheme();
   return (
     <FlatList
@@ -31,9 +39,17 @@ export function NoteList({ notes, emptyMessage, actionLabel, onAction, footer }:
       renderItem={({ item }) => (
         <NoteListItem
           note={item}
-          actionLabel={actionLabel}
-          onAction={() => {
-            onAction(item.id);
+          onOpen={
+            onOpen &&
+            (() => {
+              onOpen(item.id);
+            })
+          }
+          action={{
+            label: actionLabel,
+            onPress: () => {
+              onAction(item.id);
+            },
           }}
         />
       )}

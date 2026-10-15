@@ -353,6 +353,9 @@ importers:
       '@echodump/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@echodump/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@echodump/ui':
         specifier: workspace:*
         version: link:../../packages/ui

@@ -51,13 +51,54 @@ const note_collections = new Table(
   { indexes: { note: ['note_id'] } },
 );
 
+const note_links = new Table(
+  { from_note_id: column.text, to_note_id: column.text, ...syncedColumns },
+  { indexes: { from_note: ['from_note_id'], to_note: ['to_note_id'] } },
+);
+
+const tags = new Table({
+  name: column.text,
+  color: column.text,
+  emoji: column.text,
+  ...syncedColumns,
+});
+
+const collection_tags = new Table(
+  { collection_id: column.text, tag_id: column.text, ...syncedColumns },
+  { indexes: { collection: ['collection_id'], tag: ['tag_id'] } },
+);
+
+/** App defaults have no `user_id`; the user's own rows override them by `key`. */
+const field_suggestions = new Table({
+  user_id: column.text,
+  model: column.text,
+  key: column.text,
+  label_key: column.text,
+  label: column.text,
+  type: column.text,
+  group: column.text,
+  sort_order: column.real,
+  active: column.integer,
+  creates_event: column.integer,
+  ...syncedColumns,
+});
+
 /** The note being typed. Device only: never uploaded (autosave, docs/architecture/sync.md). */
 const drafts = new Table(
   { title: column.text, content: column.text, updated_at: column.text },
   { localOnly: true },
 );
 
-export const AppSchema = new Schema({ collections, notes, note_collections, drafts });
+export const AppSchema = new Schema({
+  collections,
+  notes,
+  note_collections,
+  note_links,
+  tags,
+  collection_tags,
+  field_suggestions,
+  drafts,
+});
 
 export type LocalDatabase = (typeof AppSchema)['types'];
 export type NoteRecord = LocalDatabase['notes'];

@@ -1,0 +1,78 @@
+import { NOTE_CONTENT_MAX, NOTE_TITLE_MAX } from '@echodump/contracts';
+import { Text, typeScale, useTheme } from '@echodump/ui';
+import { useTranslation } from 'react-i18next';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput } from 'react-native';
+import { SyncStatus } from '../../../shared/sync/sync-status';
+import { useNoteEditor } from '../hooks/use-note-editor';
+import { NoteCollectionsSection } from './note-collections-section';
+import { NoteLinksSection } from './note-links-section';
+
+/** One note, edited in place: text, the collections it is in, its links and backlinks. */
+export function NoteScreen({ noteId }: { noteId: string }) {
+  const { t } = useTranslation();
+  const { colors, fonts } = useTheme();
+  const editor = useNoteEditor(noteId);
+
+  if (editor.isLoading) return null;
+  if (editor.isMissing) {
+    return (
+      <Text tone="muted" style={[styles.missing, { backgroundColor: colors.bg }]}>
+        {t('errors.noteNotFound')}
+      </Text>
+    );
+  }
+
+  return (
+    <KeyboardAvoidingView
+      style={[styles.screen, { backgroundColor: colors.bg }]}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <SyncStatus />
+        <TextInput
+          value={editor.title}
+          onChangeText={editor.setTitle}
+          placeholder={t('capture.titlePlaceholder')}
+          placeholderTextColor={colors.muted}
+          accessibilityLabel={t('capture.titlePlaceholder')}
+          maxLength={NOTE_TITLE_MAX}
+          style={[typeScale.title, styles.field, { color: colors.text, fontFamily: fonts.title }]}
+        />
+        <TextInput
+          testID="note-content"
+          value={editor.content}
+          onChangeText={editor.setContent}
+          placeholder={t('capture.contentPlaceholder')}
+          placeholderTextColor={colors.muted}
+          accessibilityLabel={t('capture.contentPlaceholder')}
+          maxLength={NOTE_CONTENT_MAX}
+          multiline
+          textAlignVertical="top"
+          style={[
+            typeScale.body,
+            styles.field,
+            styles.body,
+            { color: colors.text, fontFamily: fonts.body },
+          ]}
+        />
+        <NoteCollectionsSection noteId={noteId} />
+        <NoteLinksSection noteId={noteId} />
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  content: {
+    paddingHorizontal: 24,
+    paddingBottom: 48,
+    gap: 20,
+    maxWidth: 640,
+    width: '100%',
+    alignSelf: 'center',
+  },
+  field: { paddingVertical: 8 },
+  body: { minHeight: 160 },
+  missing: { flex: 1, padding: 24, textAlign: 'center' },
+});

@@ -1,6 +1,7 @@
-import { noteRowSchema } from '@echodump/contracts';
-import type { CommonPowerSyncDatabase } from '@powersync/common';
+import { AppError, noteRowSchema } from '@echodump/contracts';
+import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
 import { generateId } from '../../shared/ids/generate-id';
+import { attachPair, detachPair } from '../../shared/sync/pair-rows';
 
 /** The capture draft lives in one local-only row. */
 const CAPTURE_DRAFT_ID = 'capture';
@@ -83,4 +84,83 @@ export async function saveDraft(db: CommonPowerSyncDatabase, draft: Draft, now: 
 
 export async function clearDraft(db: CommonPowerSyncDatabase) {
   await db.execute('DELETE FROM drafts WHERE id = ?', [CAPTURE_DRAFT_ID]);
+}
+
+/** Auto-archive rules 1, 2 and 5: a change touches the note and brings it out of the archive. */
+async function touchNote(tx: LockContext, id: string, at: string) {
+  await tx.execute(
+    'UPDATE notes SET last_touched_at = ?, updated_at = ?, archived_at = NULL WHERE id = ?',
+    [at, at, id],
+  );
+}
+
+/** Saves an edit to the title and content (the note shows the change everywhere, rule 3). */
+export async function updateNote(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  input: NoteInput,
+  now: Date,
+): Promise<void> {
+  const title = input.title.trim();
+  const row = noteRowSchema
+    .pick({ title: true, content: true })
+    .parse({ title: title === '' ? null : title, content: input.content });
+  await db.writeTransaction(async (tx) => {
+    await tx.execute('UPDATE notes SET title = ?, content = ? WHERE id = ?', [
+      row.title,
+      row.content,
+      id,
+    ]);
+    await touchNote(tx, id, now.toISOString());
+  });
+}
+
+export async function addNoteToCollection(
+  db: CommonPowerSyncDatabase,
+  noteId: string,
+  collectionId: string,
+  now: Date,
+): Promise<void> {
+  await db.writeTransaction(async (tx) => {
+    await attachPair(tx, 'note_collections', [noteId, collectionId], now);
+    await touchNote(tx, noteId, now.toISOString());
+  });
+}
+
+export async function removeNoteFromCollection(
+  db: CommonPowerSyncDatabase,
+  noteId: string,
+  collectionId: string,
+  now: Date,
+): Promise<void> {
+  await db.writeTransaction(async (tx) => {
+    await detachPair(tx, 'note_collections', [noteId, collectionId], now);
+    await touchNote(tx, noteId, now.toISOString());
+  });
+}
+
+/** Links two notes (rule 17). The link touches the note it starts from. */
+export async function linkNotes(
+  db: CommonPowerSyncDatabase,
+  fromNoteId: string,
+  toNoteId: string,
+  now: Date,
+): Promise<void> {
+  if (fromNoteId === toNoteId) throw new AppError('NOTE_LINK_TO_SELF');
+  await db.writeTransaction(async (tx) => {
+    await attachPair(tx, 'note_links', [fromNoteId, toNoteId], now);
+    await touchNote(tx, fromNoteId, now.toISOString());
+  });
+}
+
+export async function unlinkNotes(
+  db: CommonPowerSyncDatabase,
+  fromNoteId: string,
+  toNoteId: string,
+  now: Date,
+): Promise<void> {
+  await db.writeTransaction(async (tx) => {
+    await detachPair(tx, 'note_links', [fromNoteId, toNoteId], now);
+    await touchNote(tx, fromNoteId, now.toISOString());
+  });
 }

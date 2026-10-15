@@ -1,10 +1,11 @@
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useInbox } from '../hooks/use-inbox';
 import { NoteList } from './note-list';
 
 export function InboxScreen() {
   const { t } = useTranslation();
+  const router = useRouter();
   const inbox = useInbox();
   return (
     <>
@@ -14,6 +15,9 @@ export function InboxScreen() {
         emptyMessage={inbox.isLoading ? '' : t('inbox.empty')}
         actionLabel={t('notes.moveToTrash')}
         onAction={(id) => void inbox.moveToTrash(id)}
+        onOpen={(id) => {
+          router.push({ pathname: '/notes/[id]', params: { id } });
+        }}
       />
     </>
   );

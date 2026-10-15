@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@echodump/contracts": "workspace:*",
+    "@echodump/core": "workspace:*",
     "@echodump/ui": "workspace:*",
     "@expo/vector-icons": "^15.1.1",
     "@op-engineering/op-sqlite": "^18.2.5",

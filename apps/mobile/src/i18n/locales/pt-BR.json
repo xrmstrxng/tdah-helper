@@ -49,7 +49,12 @@
     "dismissHint": "Esconde esta mensagem"
   },
   "collections": {
-    "inbox": "Coisas aleatórias"
+    "inbox": "Coisas aleatórias",
+    "ideas": "Ideias",
+    "shopping": "Compras",
+    "grocery": "Mercado",
+    "online": "Online",
+    "art": "Arte"
   },
   "inbox": {
     "empty": "Nada aqui ainda. As notas que você captura sem coleção aparecem aqui."
@@ -84,5 +89,20 @@
     "collectionCycle": "Uma coleção não pode ficar dentro dela mesma.",
     "systemCollectionProtected": "Esta coleção vem com o app. Você pode renomear, mas não apagar.",
     "tagNameTaken": "Você já tem uma tag com esse nome."
+  },
+  "note": {
+    "title": "Nota",
+    "collections": "Coleções",
+    "noCollections": "Ainda não está em nenhuma coleção.",
+    "editCollections": "Mudar coleções",
+    "links": "Links",
+    "noLinks": "Nenhum link ainda.",
+    "addLink": "Ligar a uma nota",
+    "link": "Ligar",
+    "unlink": "Desligar",
+    "cancel": "Cancelar",
+    "searchNotes": "Buscar notas",
+    "noLinkMatches": "Nenhuma nota encontrada.",
+    "backlinks": "Notas que ligam aqui"
   }
 }

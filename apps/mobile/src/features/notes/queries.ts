@@ -37,3 +37,56 @@ export const TRASH_NOTES_SQL = `
 /** The user's name for the Inbox, if they renamed it (rule 14). */
 export const INBOX_NAME_SQL = `
   SELECT name FROM collections WHERE system_key = 'inbox' AND deleted_at IS NULL LIMIT 1`;
+
+export interface NoteRow extends NoteListRow {
+  deleted_at: string | null;
+}
+
+export const NOTE_SQL = `SELECT id, title, content, deleted_at FROM notes WHERE id = ?`;
+
+export interface CollectionOptionRow {
+  id: string;
+  name: string | null;
+  system_key: string | null;
+}
+
+/** The note's live collections, shown as chips. The Inbox is implied, never a chip (rule 2). */
+export const NOTE_COLLECTIONS_SQL = `
+  SELECT c.id, c.name, c.system_key
+  FROM note_collections nc
+  JOIN collections c ON c.id = nc.collection_id
+  WHERE nc.note_id = ?
+    AND nc.deleted_at IS NULL
+    AND c.deleted_at IS NULL
+    AND (c.system_key IS NULL OR c.system_key <> 'inbox')
+  ORDER BY c.sort_order, c.name`;
+
+/** Every collection a note can be added to. */
+export const COLLECTION_OPTIONS_SQL = `
+  SELECT id, name, system_key
+  FROM collections
+  WHERE deleted_at IS NULL AND (system_key IS NULL OR system_key <> 'inbox')
+  ORDER BY sort_order, name`;
+
+/** Notes this note links to. Archived notes still show (auto-archive rule 4). */
+export const NOTE_LINKS_SQL = `
+  SELECT n.id, n.title, n.content
+  FROM note_links l
+  JOIN notes n ON n.id = l.to_note_id
+  WHERE l.from_note_id = ? AND l.deleted_at IS NULL AND n.deleted_at IS NULL
+  ORDER BY n.last_touched_at DESC`;
+
+/** Notes that link to this one (rule 18). */
+export const NOTE_BACKLINKS_SQL = `
+  SELECT n.id, n.title, n.content
+  FROM note_links l
+  JOIN notes n ON n.id = l.from_note_id
+  WHERE l.to_note_id = ? AND l.deleted_at IS NULL AND n.deleted_at IS NULL
+  ORDER BY n.last_touched_at DESC`;
+
+/** Notes this note could link to: every other live note, archived ones included. */
+export const LINK_OPTIONS_SQL = `
+  SELECT id, title, content
+  FROM notes
+  WHERE deleted_at IS NULL AND id <> ?
+  ORDER BY last_touched_at DESC`;
