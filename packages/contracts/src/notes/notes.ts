@@ -39,3 +39,11 @@ export const noteCollectionRowSchema = z.object({
   ...syncedColumnsShape,
 });
 export type NoteCollectionRow = z.output<typeof noteCollectionRowSchema>;
+
+/** A link between two notes; never from a note to itself (rule 17). */
+export const noteLinkRowSchema = z.object({
+  from_note_id: z.uuid(),
+  to_note_id: z.uuid(),
+  ...syncedColumnsShape,
+});
+export type NoteLinkRow = z.output<typeof noteLinkRowSchema>;

@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import {
   AppError,
   noteCollectionRowSchema,
+  noteLinkRowSchema,
   noteRowSchema,
   type SyncOperation,
 } from '@echodump/contracts';
@@ -41,7 +42,23 @@ export class NotesService {
     });
   }
 
-  /** Removes notes and memberships that stayed in Trash past the cutoff. */
+  /** A link joins two of the caller's notes and never a note to itself (rule 17). */
+  applyLinkChange(userId: string, operation: SyncOperation, now: Date): Promise<void> {
+    return applyRowOperation(operation, {
+      userId,
+      now,
+      schema: noteLinkRowSchema,
+      repository: this.repository.links,
+      notFoundCode: 'NOTE_NOT_FOUND',
+      check: async ({ from_note_id: fromId, to_note_id: toId }) => {
+        if (fromId !== undefined && fromId === toId) throw new AppError('NOTE_LINK_TO_SELF');
+        if (fromId) await this.assertOwnsNote(userId, fromId);
+        if (toId) await this.assertOwnsNote(userId, toId);
+      },
+    });
+  }
+
+  /** Removes notes, memberships and links that stayed in Trash past the cutoff. */
   purgeTrashedBefore(cutoff: Date): Promise<number> {
     return this.repository.purgeTrashedBefore(cutoff);
   }

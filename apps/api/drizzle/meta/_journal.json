@@ -22,6 +22,20 @@
       "when": 1792007428874,
       "tag": "0002_create_powersync_publication",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792100110006,
+      "tag": "0003_create_tags_links_and_field_suggestions",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792100113005,
+      "tag": "0004_sync_search_and_default_suggestions",
+      "breakpoints": true
     }
   ]
 }

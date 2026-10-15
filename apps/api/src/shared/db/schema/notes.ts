@@ -46,3 +46,21 @@ export const noteCollections = pgTable(
     uniqueIndex('note_collections_note_collection_unique').on(table.noteId, table.collectionId),
   ],
 );
+
+/** A link from one note to another; the target shows it as a backlink (rules 17 and 18). */
+export const noteLinks = pgTable(
+  'note_links',
+  {
+    ...syncedColumns(),
+    fromNoteId: uuid('from_note_id')
+      .notNull()
+      .references(() => notes.id, { onDelete: 'cascade' }),
+    toNoteId: uuid('to_note_id')
+      .notNull()
+      .references(() => notes.id, { onDelete: 'cascade' }),
+  },
+  (table) => [
+    index('note_links_user_id_idx').on(table.userId),
+    uniqueIndex('note_links_from_to_unique').on(table.fromNoteId, table.toNoteId),
+  ],
+);

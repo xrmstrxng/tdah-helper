@@ -38,7 +38,7 @@ export function registerSyncPaths(registry: OpenAPIRegistry, problem: ZodType): 
     responses: {
       200: {
         description:
-          'Per change result. Rejected changes carry a catalog code (VALIDATION_FAILED, FORBIDDEN, NOTE_NOT_FOUND, COLLECTION_NOT_FOUND, SYNC_INVALID_OPERATION) and must not be retried.',
+          'Per change result. A rejected change carries a non retryable catalog code (for example VALIDATION_FAILED, FORBIDDEN, COLLECTION_CYCLE or TAG_NAME_TAKEN) and must not be retried.',
         content: jsonContent(syncUploadResponseSchema.meta({ id: 'SyncUploadResponse' })),
       },
       401: problemResponse(problem, 'UNAUTHENTICATED or SESSION_EXPIRED'),

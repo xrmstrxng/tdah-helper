@@ -3,7 +3,7 @@ import { Test } from '@nestjs/testing';
 import type { StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AppModule } from './app.module.js';
-import { TRASH_PURGE_JOB } from './modules/trash/trash.service.js';
+import { TRASH_PURGE_JOB } from './modules/trash/trash-purge.job.js';
 import { Database } from './shared/db/database.js';
 import { ObjectStorage } from './shared/storage/object-storage.js';
 import { startApp } from './start-app.js';

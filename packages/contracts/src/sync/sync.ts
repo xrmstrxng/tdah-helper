@@ -1,7 +1,15 @@
 import { z } from 'zod';
 
 /** Tables a device may write. Everything else is server-only. */
-export const syncedTables = ['notes', 'note_collections', 'collections'] as const;
+export const syncedTables = [
+  'notes',
+  'note_collections',
+  'note_links',
+  'collections',
+  'tags',
+  'collection_tags',
+  'field_suggestions',
+] as const;
 export const syncedTableSchema = z.enum(syncedTables);
 export type SyncedTable = z.infer<typeof syncedTableSchema>;
 

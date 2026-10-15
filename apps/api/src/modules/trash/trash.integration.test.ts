@@ -4,7 +4,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Database } from '../../shared/db/database.js';
 import { Jobs } from '../../shared/jobs/jobs.js';
 import { createIntegrationApp, type IntegrationApp } from '../../testing/create-integration-app.js';
-import { TRASH_PURGE_JOB, TrashService } from './trash.service.js';
+import { TRASH_PURGE_JOB } from './trash-purge.job.js';
+import { TrashService } from './trash.service.js';
 
 const now = new Date('2026-11-30T12:00:00.000Z');
 const daysAgo = (days: number) => new Date(now.getTime() - days * 86_400_000).toISOString();

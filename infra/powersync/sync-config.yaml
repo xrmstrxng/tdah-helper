@@ -12,3 +12,13 @@ streams:
       - SELECT * FROM collections WHERE user_id = auth.user_id()
       - SELECT * FROM notes WHERE user_id = auth.user_id()
       - SELECT * FROM note_collections WHERE user_id = auth.user_id()
+      - SELECT * FROM note_links WHERE user_id = auth.user_id()
+      - SELECT * FROM tags WHERE user_id = auth.user_id()
+      - SELECT * FROM collection_tags WHERE user_id = auth.user_id()
+      - SELECT * FROM field_suggestions WHERE user_id = auth.user_id()
+
+  # The app's default field suggestions (no owner): the same for everyone.
+  app_defaults:
+    auto_subscribe: true
+    queries:
+      - SELECT * FROM field_suggestions WHERE user_id IS NULL
