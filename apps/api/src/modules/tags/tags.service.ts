@@ -7,6 +7,7 @@ import {
 } from '@echodump/contracts';
 import { normalizeForMatching } from '@echodump/core';
 import { applyRowOperation } from '../../shared/sync/apply-row-operation.js';
+import { assertSamePairRow } from '../../shared/sync/assert-same-pair-row.js';
 import { CollectionsService } from '../collections/collections.service.js';
 import { TagsRepository } from './tags.repository.js';
 
@@ -44,10 +45,13 @@ export class TagsService {
       schema: collectionTagRowSchema,
       repository: this.repository.collectionTags,
       notFoundCode: 'SYNC_INVALID_OPERATION',
-      check: async ({ collection_id: collectionId, tag_id: tagId }) => {
+      check: async ({ collection_id: collectionId, tag_id: tagId }, id) => {
         if (collectionId) await this.collections.assertOwnsCollection(userId, collectionId);
         if (tagId && (await this.repository.tags.findOwnerId(tagId)) !== userId) {
           throw new AppError('SYNC_INVALID_OPERATION');
+        }
+        if (collectionId && tagId) {
+          assertSamePairRow(id, await this.repository.findCollectionTagId(collectionId, tagId));
         }
       },
     });

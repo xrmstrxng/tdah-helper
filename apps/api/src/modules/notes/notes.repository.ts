@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { and, eq } from 'drizzle-orm';
 import { Database } from '../../shared/db/database.js';
 import { noteCollections, noteLinks, notes } from '../../shared/db/schema/index.js';
 import type { SyncedRowRepository } from '../../shared/sync/apply-row-operation.js';
@@ -18,6 +19,26 @@ export class NotesRepository {
     this.notes = createSyncedTableRepository(database.db, notes);
     this.memberships = createSyncedTableRepository(database.db, noteCollections);
     this.links = createSyncedTableRepository(database.db, noteLinks);
+  }
+
+  /** The row already joining this note and collection, live or in Trash. */
+  async findMembershipId(noteId: string, collectionId: string): Promise<string | undefined> {
+    const [row] = await this.database.db
+      .select({ id: noteCollections.id })
+      .from(noteCollections)
+      .where(
+        and(eq(noteCollections.noteId, noteId), eq(noteCollections.collectionId, collectionId)),
+      );
+    return row?.id;
+  }
+
+  /** The row already linking these two notes, live or in Trash. */
+  async findLinkId(fromNoteId: string, toNoteId: string): Promise<string | undefined> {
+    const [row] = await this.database.db
+      .select({ id: noteLinks.id })
+      .from(noteLinks)
+      .where(and(eq(noteLinks.fromNoteId, fromNoteId), eq(noteLinks.toNoteId, toNoteId)));
+    return row?.id;
   }
 
   /** Memberships and links first; purging a note also removes them (cascade). */

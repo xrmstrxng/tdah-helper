@@ -7,6 +7,7 @@ import {
   type SyncOperation,
 } from '@echodump/contracts';
 import { applyRowOperation } from '../../shared/sync/apply-row-operation.js';
+import { assertSamePairRow } from '../../shared/sync/assert-same-pair-row.js';
 import { CollectionsService } from '../collections/collections.service.js';
 import { NotesRepository } from './notes.repository.js';
 
@@ -35,9 +36,12 @@ export class NotesService {
       schema: noteCollectionRowSchema,
       repository: this.repository.memberships,
       notFoundCode: 'NOTE_NOT_FOUND',
-      check: async ({ note_id: noteId, collection_id: collectionId }) => {
+      check: async ({ note_id: noteId, collection_id: collectionId }, id) => {
         if (noteId) await this.assertOwnsNote(userId, noteId);
         if (collectionId) await this.collections.assertOwnsCollection(userId, collectionId);
+        if (noteId && collectionId) {
+          assertSamePairRow(id, await this.repository.findMembershipId(noteId, collectionId));
+        }
       },
     });
   }
@@ -50,10 +54,11 @@ export class NotesService {
       schema: noteLinkRowSchema,
       repository: this.repository.links,
       notFoundCode: 'NOTE_NOT_FOUND',
-      check: async ({ from_note_id: fromId, to_note_id: toId }) => {
+      check: async ({ from_note_id: fromId, to_note_id: toId }, id) => {
         if (fromId !== undefined && fromId === toId) throw new AppError('NOTE_LINK_TO_SELF');
         if (fromId) await this.assertOwnsNote(userId, fromId);
         if (toId) await this.assertOwnsNote(userId, toId);
+        if (fromId && toId) assertSamePairRow(id, await this.repository.findLinkId(fromId, toId));
       },
     });
   }

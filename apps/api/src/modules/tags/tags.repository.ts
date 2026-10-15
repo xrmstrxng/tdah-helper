@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { and, isNull } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import { Database } from '../../shared/db/database.js';
 import { ownedBy } from '../../shared/db/ownership.js';
 import { collectionTags, tags } from '../../shared/db/schema/index.js';
@@ -25,6 +25,15 @@ export class TagsRepository {
       .select({ id: tags.id, name: tags.name })
       .from(tags)
       .where(and(ownedBy(tags, userId), isNull(tags.deletedAt)));
+  }
+
+  /** The row already tagging this collection with this tag, live or in Trash. */
+  async findCollectionTagId(collectionId: string, tagId: string): Promise<string | undefined> {
+    const [row] = await this.database.db
+      .select({ id: collectionTags.id })
+      .from(collectionTags)
+      .where(and(eq(collectionTags.collectionId, collectionId), eq(collectionTags.tagId, tagId)));
+    return row?.id;
   }
 
   async purgeTrashedBefore(cutoff: Date): Promise<number> {

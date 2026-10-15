@@ -123,6 +123,47 @@ describe('organization rules on upload (Postgres)', () => {
     expect(results).toEqual(['applied', 'TAG_NAME_TAKEN']);
   });
 
+  it('rejects a second row for the same pair without retry, and keeps the first one editable', async () => {
+    const [from, to, tag] = [uuidv7(), uuidv7(), uuidv7()];
+    const note = (id: string) => ({
+      op: 'PUT',
+      table: 'notes',
+      id,
+      data: { content: id, last_touched_at: now, ...stamps },
+    });
+    const pair = (table: string, id: string, data: Record<string, string>) => ({
+      op: 'PUT',
+      table,
+      id,
+      data: { ...data, ...stamps },
+    });
+    const firstMembership = uuidv7();
+    const results = await upload([
+      note(from),
+      note(to),
+      { op: 'PUT', table: 'tags', id: tag, data: { name: 'Pair', ...stamps } },
+      pair('note_collections', firstMembership, { note_id: from, collection_id: home }),
+      pair('note_collections', uuidv7(), { note_id: from, collection_id: home }),
+      pair('note_links', uuidv7(), { from_note_id: from, to_note_id: to }),
+      pair('note_links', uuidv7(), { from_note_id: from, to_note_id: to }),
+      pair('collection_tags', uuidv7(), { collection_id: home, tag_id: tag }),
+      pair('collection_tags', uuidv7(), { collection_id: home, tag_id: tag }),
+      pair('note_collections', firstMembership, { note_id: from, collection_id: home }),
+    ]);
+    expect(results).toEqual([
+      'applied',
+      'applied',
+      'applied',
+      'applied',
+      'SYNC_INVALID_OPERATION',
+      'applied',
+      'SYNC_INVALID_OPERATION',
+      'applied',
+      'SYNC_INVALID_OPERATION',
+      'applied',
+    ]);
+  });
+
   it('keeps the app default field suggestions read-only', async () => {
     const results = await upload([
       {
