@@ -7,11 +7,11 @@ import { SyncStatus } from '../../../shared/sync/sync-status';
 import { useCaptureNote } from '../hooks/use-capture-note';
 
 /** Capture in under 3 seconds: the keyboard is up and nothing is mandatory (principle 1). */
-export function CaptureScreen() {
+export function CaptureScreen({ collectionId }: { collectionId?: string | undefined }) {
   const { t } = useTranslation();
   const { colors, fonts } = useTheme();
   const router = useRouter();
-  const capture = useCaptureNote();
+  const capture = useCaptureNote(collectionId);
 
   async function finish() {
     await capture.finish();

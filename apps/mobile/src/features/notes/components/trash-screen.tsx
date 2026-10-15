@@ -1,10 +1,12 @@
 import { Text } from '@echodump/ui';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';
 import { useTrash } from '../hooks/use-trash';
 import { NoteList } from './note-list';
 
-export function TrashScreen() {
+/** `more`: other things in Trash (collections), composed by the route. */
+export function TrashScreen({ more }: { more?: ReactNode }) {
   const { t } = useTranslation();
   const trash = useTrash();
   return (
@@ -14,9 +16,12 @@ export function TrashScreen() {
       actionLabel={t('notes.restore')}
       onAction={(id) => void trash.restore(id)}
       footer={
-        <Text tone="muted" variant="caption" style={styles.retention}>
-          {t('trash.retention')}
-        </Text>
+        <>
+          {more}
+          <Text tone="muted" variant="caption" style={styles.retention}>
+            {t('trash.retention')}
+          </Text>
+        </>
       }
     />
   );

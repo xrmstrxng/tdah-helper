@@ -1,14 +1,18 @@
 import type { CommonPowerSyncDatabase } from '@powersync/common';
-import { addNoteToCollection, linkNotes, updateNote } from './repository';
+import { addNoteToCollection, createNote, linkNotes, updateNote } from './repository';
 
 jest.mock('expo-crypto', () => ({ getRandomBytes: () => new Uint8Array(16) }));
 
 const NOW = new Date('2026-10-15T12:00:00.000Z');
+const CHECKLIST = { model: 'checklist', system_key: 'grocery' };
 
 function fakeDatabase() {
   const tx = {
     execute: jest.fn((_sql: string, _params?: unknown[]) => Promise.resolve({})),
-    getOptional: jest.fn(() => Promise.resolve(null)),
+    // Only collection lookups find a row: a Grocery-like checklist.
+    getOptional: jest.fn((sql: string) =>
+      Promise.resolve(sql.includes('FROM collections') ? CHECKLIST : null),
+    ),
   };
   const db = {
     writeTransaction: jest.fn((fn: (context: typeof tx) => Promise<void>) => fn(tx)),
@@ -35,6 +39,15 @@ describe('notes repository', () => {
     await addNoteToCollection(db, 'n1', 'c1', NOW);
     expect(tx.execute.mock.calls[0]?.[0]).toContain('INSERT INTO note_collections');
     expect(touches(tx)).toHaveLength(1);
+  });
+
+  it('creates a note inside a checklist as a shopping item that joins it (rule 4)', async () => {
+    const { tx, db } = fakeDatabase();
+    await createNote(db, { title: '', content: 'milk' }, NOW, 'c1');
+    const [insertNote, insertMembership] = tx.execute.mock.calls;
+    expect(insertNote?.[1]).toEqual(expect.arrayContaining(['shopping_item', 'milk']));
+    expect(insertMembership?.[0]).toContain('INSERT INTO note_collections');
+    expect(insertMembership?.[1]).toEqual(expect.arrayContaining(['c1']));
   });
 
   it('refuses to link a note to itself with NOTE_LINK_TO_SELF (rule 17)', async () => {

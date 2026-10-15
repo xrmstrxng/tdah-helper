@@ -1,0 +1,87 @@
+import { Button, TextField } from '@echodump/ui';
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+import { getErrorTranslationKey, type ErrorTranslationKey } from '../../../shared/api/api-error';
+import type { useCollection } from '../hooks/use-collection';
+import { MoveCollectionPicker } from './move-collection-picker';
+
+interface CollectionOptionsProps {
+  collection: ReturnType<typeof useCollection>;
+}
+
+/** Rename, pin, move and delete. System collections can do all but delete (rule 15). */
+export function CollectionOptions({ collection }: CollectionOptionsProps) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const [name, setName] = useState(collection.name);
+  const [isMoving, setIsMoving] = useState(false);
+  const [error, setError] = useState<ErrorTranslationKey | undefined>(undefined);
+
+  async function run(action: () => Promise<void>) {
+    try {
+      await action();
+      setError(undefined);
+    } catch (caught) {
+      setError(getErrorTranslationKey(caught));
+    }
+  }
+
+  return (
+    <View style={styles.options}>
+      <TextField
+        label={t('collections.name')}
+        value={name}
+        onChangeText={setName}
+        error={error ? t(error) : undefined}
+        returnKeyType="done"
+        onSubmitEditing={() => void run(() => collection.rename(name))}
+      />
+      <Button
+        label={t('collections.rename')}
+        variant="secondary"
+        disabled={name.trim() === '' || name === collection.name}
+        onPress={() => void run(() => collection.rename(name))}
+      />
+      <Button
+        label={collection.isPinned ? t('collections.unpin') : t('collections.pin')}
+        variant="secondary"
+        onPress={() => void run(collection.togglePinned)}
+      />
+      <Button
+        label={t('collections.move')}
+        variant="secondary"
+        onPress={() => {
+          setIsMoving(!isMoving);
+        }}
+      />
+      {isMoving ? (
+        <MoveCollectionPicker
+          targets={collection.moveTargets}
+          onPick={(parentId) => {
+            setIsMoving(false);
+            void run(() => collection.moveTo(parentId));
+          }}
+        />
+      ) : null}
+      {collection.isSystem ? null : (
+        <Button
+          testID="collection-delete"
+          label={t('notes.moveToTrash')}
+          variant="quiet"
+          onPress={() =>
+            void run(async () => {
+              await collection.moveToTrash();
+              router.back();
+            })
+          }
+        />
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  options: { gap: 12 },
+});

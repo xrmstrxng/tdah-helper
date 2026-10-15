@@ -13,6 +13,7 @@ export type Priority = z.infer<typeof prioritySchema>;
 
 export const noteKinds = ['note', 'shopping_item', 'idea', 'artwork'] as const;
 export const noteKindSchema = z.enum(noteKinds);
+export type NoteKind = z.infer<typeof noteKindSchema>;
 
 export const NOTE_TITLE_MAX = 500;
 export const NOTE_CONTENT_MAX = 100_000;

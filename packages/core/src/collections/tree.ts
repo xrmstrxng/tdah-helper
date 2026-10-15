@@ -57,3 +57,23 @@ export function assertCanPlaceCollection(
   const deepest = depthOfCollection + calculateSubtreeHeight(collectionId, collections) - 1;
   if (deepest > MAX_COLLECTION_DEPTH) throw new AppError('COLLECTION_DEPTH_EXCEEDED');
 }
+
+/** The query form of `assertCanPlaceCollection`, for offering only valid choices. */
+export function canPlaceCollection(
+  collectionId: string,
+  parentId: string | null,
+  collections: readonly CollectionNode[],
+): boolean {
+  try {
+    assertCanPlaceCollection(collectionId, parentId, collections);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** The collection and everything under it, the collection first. */
+export function getSubtreeIds(id: string, collections: readonly CollectionNode[]): string[] {
+  const children = collections.filter((collection) => collection.parentId === id);
+  return [id, ...children.flatMap((child) => getSubtreeIds(child.id, collections))];
+}

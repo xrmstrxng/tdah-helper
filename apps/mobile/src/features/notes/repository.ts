@@ -1,7 +1,16 @@
-import { AppError, noteRowSchema } from '@echodump/contracts';
+import {
+  AppError,
+  collectionModelSchema,
+  noteRowSchema,
+  systemCollectionKeySchema,
+  type NoteKind,
+  type NoteRow,
+} from '@echodump/contracts';
+import { getNoteKindForCollection } from '@echodump/core';
 import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
 import { generateId } from '../../shared/ids/generate-id';
 import { attachPair, detachPair } from '../../shared/sync/pair-rows';
+import { parseFields } from './note-fields';
 
 /** The capture draft lives in one local-only row. */
 const CAPTURE_DRAFT_ID = 'capture';
@@ -16,26 +25,50 @@ export interface Draft {
   content: string;
 }
 
+async function loadKindFor(tx: LockContext, collectionId: string): Promise<NoteKind> {
+  const collection = await tx.getOptional<{ model: string; system_key: string | null }>(
+    'SELECT model, system_key FROM collections WHERE id = ?',
+    [collectionId],
+  );
+  if (collection === null) return 'note';
+  return getNoteKindForCollection({
+    model: collectionModelSchema.catch('notes').parse(collection.model),
+    systemKey: systemCollectionKeySchema.nullable().catch(null).parse(collection.system_key),
+  });
+}
+
 /**
  * Saves a note to the local database (it syncs later). Validated with the same schema the
- * API uses, so the server never rejects what the device accepted. Returns the new ID.
+ * API uses, so the server never rejects what the device accepted. Created inside a
+ * collection, the note joins it and takes the kind its model implies (rule 4). Returns the
+ * new ID.
  */
 export async function createNote(
   db: CommonPowerSyncDatabase,
   input: NoteInput,
   now: Date,
+  collectionId?: string,
 ): Promise<string> {
   const at = now.toISOString();
   const title = input.title.trim();
-  const row = noteRowSchema.parse({
-    title: title === '' ? null : title,
-    content: input.content,
-    created_at: at,
-    updated_at: at,
-    last_touched_at: at,
-  });
   const id = generateId();
-  await db.execute(
+  await db.writeTransaction(async (tx) => {
+    const row = noteRowSchema.parse({
+      kind: collectionId ? await loadKindFor(tx, collectionId) : 'note',
+      title: title === '' ? null : title,
+      content: input.content,
+      created_at: at,
+      updated_at: at,
+      last_touched_at: at,
+    });
+    await insertNote(tx, id, row);
+    if (collectionId) await attachPair(tx, 'note_collections', [id, collectionId], now);
+  });
+  return id;
+}
+
+async function insertNote(tx: LockContext, id: string, row: NoteRow) {
+  await tx.execute(
     `INSERT INTO notes (id, kind, title, content, fields, priority, sort_order, locked,
        last_touched_at, created_at, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?)`,
@@ -47,12 +80,11 @@ export async function createNote(
       JSON.stringify(row.fields),
       row.priority,
       row.sort_order,
-      at,
-      at,
-      at,
+      row.last_touched_at,
+      row.created_at,
+      row.updated_at,
     ],
   );
-  return id;
 }
 
 /** Soft delete: the note goes to Trash for 30 days (notes and collections rule 24). */
@@ -162,5 +194,26 @@ export async function unlinkNotes(
   await db.writeTransaction(async (tx) => {
     await detachPair(tx, 'note_links', [fromNoteId, toNoteId], now);
     await touchNote(tx, fromNoteId, now.toISOString());
+  });
+}
+
+/**
+ * Merges kind specific fields (a checkbox, a status) into the note. Keys this version of the
+ * app does not know are kept. Changing fields touches the note (rule 6).
+ */
+export async function updateNoteFields(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  change: Record<string, unknown>,
+  now: Date,
+): Promise<void> {
+  await db.writeTransaction(async (tx) => {
+    const current = await tx.getOptional<{ fields: string | null }>(
+      'SELECT fields FROM notes WHERE id = ?',
+      [id],
+    );
+    const fields = { ...parseFields(current?.fields ?? null), ...change };
+    await tx.execute('UPDATE notes SET fields = ? WHERE id = ?', [JSON.stringify(fields), id]);
+    await touchNote(tx, id, now.toISOString());
   });
 }

@@ -90,3 +90,19 @@ export const LINK_OPTIONS_SQL = `
   FROM notes
   WHERE deleted_at IS NULL AND id <> ?
   ORDER BY last_touched_at DESC`;
+
+export interface CollectionNoteRow extends NoteListRow {
+  kind: string;
+  fields: string | null;
+}
+
+/**
+ * Notes in a collection. Archived notes stay here: archiving only takes notes out of the
+ * Inbox (auto-archive rule 4).
+ */
+export const COLLECTION_NOTES_SQL = `
+  SELECT n.id, n.title, n.content, n.kind, n.fields
+  FROM note_collections nc
+  JOIN notes n ON n.id = nc.note_id
+  WHERE nc.collection_id = ? AND nc.deleted_at IS NULL AND n.deleted_at IS NULL
+  ORDER BY n.last_touched_at DESC`;

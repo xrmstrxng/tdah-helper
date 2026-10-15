@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { assertCanPlaceCollection, calculateSubtreeHeight, type CollectionNode } from './tree.js';
+import {
+  assertCanPlaceCollection,
+  calculateSubtreeHeight,
+  canPlaceCollection,
+  getSubtreeIds,
+  type CollectionNode,
+} from './tree.js';
 
 // home > shopping > grocery ; work (root, no children)
 const collections: CollectionNode[] = [
@@ -76,5 +82,20 @@ describe('calculateSubtreeHeight', () => {
   it('is 1 for a leaf and grows with each level', () => {
     expect(calculateSubtreeHeight('grocery', collections)).toBe(1);
     expect(calculateSubtreeHeight('home', collections)).toBe(3);
+  });
+});
+
+describe('canPlaceCollection', () => {
+  it('answers without throwing, for offering only valid parents', () => {
+    expect(canPlaceCollection('work', 'shopping', collections)).toBe(true);
+    expect(canPlaceCollection('home', 'grocery', collections)).toBe(false);
+    expect(canPlaceCollection('home', 'work', collections)).toBe(false);
+  });
+});
+
+describe('getSubtreeIds', () => {
+  it('lists the collection and every descendant (deleting moves them to Trash together)', () => {
+    expect(getSubtreeIds('home', collections)).toEqual(['home', 'shopping', 'grocery']);
+    expect(getSubtreeIds('work', collections)).toEqual(['work']);
   });
 });

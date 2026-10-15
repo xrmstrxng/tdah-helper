@@ -54,7 +54,26 @@
     "shopping": "Compras",
     "grocery": "Mercado",
     "online": "Online",
-    "art": "Arte"
+    "art": "Arte",
+    "title": "Coleções",
+    "pinned": "Fixadas",
+    "new": "Nova coleção",
+    "newSub": "Nova subcoleção",
+    "name": "Nome",
+    "nameRequired": "Dê um nome para a coleção",
+    "model": "Tipo",
+    "modelNotes": "Notas",
+    "modelChecklist": "Lista de itens",
+    "create": "Criar",
+    "rename": "Renomear",
+    "pin": "Fixar no topo",
+    "unpin": "Desafixar",
+    "move": "Mover",
+    "moveTo": "Mover para",
+    "topLevel": "Nível principal",
+    "newNote": "Nova nota aqui",
+    "options": "Opções",
+    "empty": "Ainda não há notas aqui."
   },
   "inbox": {
     "empty": "Nada aqui ainda. As notas que você captura sem coleção aparecem aqui."
@@ -104,5 +123,25 @@
     "searchNotes": "Buscar notas",
     "noLinkMatches": "Nenhuma nota encontrada.",
     "backlinks": "Notas que ligam aqui"
+  },
+  "noteFields": {
+    "ideaStatus": {
+      "idea": "Ideia",
+      "want": "Quero",
+      "doing": "Fazendo",
+      "done": "Feito"
+    },
+    "artworkType": {
+      "series": "Série",
+      "film": "Filme",
+      "music": "Música",
+      "book": "Livro"
+    },
+    "artworkStatus": {
+      "want": "Quero ver",
+      "doing": "Em andamento",
+      "done": "Terminei"
+    },
+    "chooseType": "Escolher tipo"
   }
 }

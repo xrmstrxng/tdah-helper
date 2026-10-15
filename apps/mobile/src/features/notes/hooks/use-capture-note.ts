@@ -11,9 +11,10 @@ const currentTime = () => new Date();
 /**
  * The capture screen's state. The draft survives the app being killed: it is written 300 ms
  * after typing stops and immediately when the app goes to the background, and restored on
- * the next open. `now` must be a stable function (the default is).
+ * the next open. With `collectionId` the note is created in that collection. `now` must be
+ * a stable function (the default is).
  */
-export function useCaptureNote(now: () => Date = currentTime) {
+export function useCaptureNote(collectionId?: string, now: () => Date = currentTime) {
   const db = usePowerSync();
   const [draft, setDraft] = useState<Draft>({ title: '', content: '' });
   const [isRestored, setIsRestored] = useState(false);
@@ -69,7 +70,7 @@ export function useCaptureNote(now: () => Date = currentTime) {
     timer.current = undefined;
     const { title, content } = latest.current;
     const isEmpty = title.trim() === '' && content.trim() === '';
-    if (!isEmpty) await createNote(db, { title, content }, now());
+    if (!isEmpty) await createNote(db, { title, content }, now(), collectionId);
     await clearDraft(db);
     return !isEmpty;
   }

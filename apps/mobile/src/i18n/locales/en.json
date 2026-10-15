@@ -54,7 +54,26 @@
     "shopping": "Shopping",
     "grocery": "Grocery",
     "online": "Online",
-    "art": "Art"
+    "art": "Art",
+    "title": "Collections",
+    "pinned": "Pinned",
+    "new": "New collection",
+    "newSub": "New sub-collection",
+    "name": "Name",
+    "nameRequired": "Give the collection a name",
+    "model": "Kind",
+    "modelNotes": "Notes",
+    "modelChecklist": "Checklist",
+    "create": "Create",
+    "rename": "Rename",
+    "pin": "Pin to the top",
+    "unpin": "Unpin",
+    "move": "Move",
+    "moveTo": "Move to",
+    "topLevel": "Top level",
+    "newNote": "New note here",
+    "options": "Options",
+    "empty": "No notes here yet."
   },
   "inbox": {
     "empty": "Nothing here yet. Notes you capture without a collection land here."
@@ -104,5 +123,25 @@
     "searchNotes": "Search notes",
     "noLinkMatches": "No notes found.",
     "backlinks": "Notes linking here"
+  },
+  "noteFields": {
+    "ideaStatus": {
+      "idea": "Idea",
+      "want": "Want to",
+      "doing": "Doing",
+      "done": "Done"
+    },
+    "artworkType": {
+      "series": "Series",
+      "film": "Film",
+      "music": "Music",
+      "book": "Book"
+    },
+    "artworkStatus": {
+      "want": "Want to",
+      "doing": "In progress",
+      "done": "Finished"
+    },
+    "chooseType": "Choose type"
   }
 }

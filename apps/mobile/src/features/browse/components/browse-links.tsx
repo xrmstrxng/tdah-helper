@@ -18,6 +18,14 @@ export function BrowseLinks() {
         }}
       />
       <Button
+        label={t('collections.title')}
+        testID="browse-collections"
+        variant="secondary"
+        onPress={() => {
+          router.push('/collections');
+        }}
+      />
+      <Button
         label={t('trash.title')}
         variant="secondary"
         onPress={() => {

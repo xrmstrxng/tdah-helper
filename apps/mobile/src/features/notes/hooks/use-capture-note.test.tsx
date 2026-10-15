@@ -12,9 +12,14 @@ const NOW = new Date('2026-10-14T12:00:00.000Z');
 const clock = () => NOW;
 
 function fakeDatabase(storedDraft?: { title: string; content: string }) {
-  return {
+  const statements = {
     execute: jest.fn((_sql: string, _params?: unknown[]) => Promise.resolve({})),
     getOptional: jest.fn(() => Promise.resolve(storedDraft ?? null)),
+  };
+  // Transactions run on the same fake, so their statements are recorded with the rest.
+  return {
+    ...statements,
+    writeTransaction: jest.fn((fn: (tx: typeof statements) => Promise<void>) => fn(statements)),
   };
 }
 
@@ -30,7 +35,7 @@ async function renderCapture(db: FakeDatabase) {
       {children}
     </PowerSyncContext.Provider>
   );
-  const rendered = await renderHook(() => useCaptureNote(clock), { wrapper });
+  const rendered = await renderHook(() => useCaptureNote(undefined, clock), { wrapper });
   await act(async () => {
     await Promise.resolve();
   });
