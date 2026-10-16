@@ -283,5 +283,22 @@
     "snooze": "Adiar 1 dia",
     "skip": "Pular esta",
     "allDone": "Nada pendente aqui."
+  },
+  "reminders": {
+    "location": "Onde (opcional)",
+    "travel": "Tempo para chegar",
+    "noTravel": "Nenhum",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "remind": "Me lembrar",
+    "remindBeforeLeaving": "Me lembrar antes da hora de sair",
+    "offset": {
+      "0": "Na hora",
+      "10": "10 min antes",
+      "30": "30 min antes",
+      "60": "1 hora antes",
+      "1440": "1 dia antes"
+    },
+    "nag": "Continuar lembrando até eu marcar feito"
   }
 }

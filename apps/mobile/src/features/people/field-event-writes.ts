@@ -1,6 +1,7 @@
-import { FIELD_EVENT_RRULE, planFieldEvents } from '@echodump/core';
+import { DEFAULT_REMINDER_OFFSETS, FIELD_EVENT_RRULE, planFieldEvents } from '@echodump/core';
 import type { LockContext } from '@powersync/common';
 import { generateId } from '../../shared/ids/generate-id';
+import { insertReminders } from '../../shared/scheduling/insert-reminders';
 
 export interface FieldEventContext {
   /** Keys whose suggestion creates an event (people and tags rule 13), such as birthday. */
@@ -41,12 +42,13 @@ export async function syncFieldEvents(
   );
   for (const change of changes) {
     if (change.kind === 'create') {
+      const id = generateId();
       await tx.execute(
         `INSERT INTO events (id, collection_id, source, source_field, starts_at, all_day, rrule,
            nag_until_done, created_at, updated_at)
          VALUES (?, ?, 'person_field', ?, ?, 1, ?, 0, ?, ?)`,
         [
-          generateId(),
+          id,
           personId,
           change.sourceField,
           change.startsAt.toISOString(),
@@ -55,6 +57,7 @@ export async function syncFieldEvents(
           at,
         ],
       );
+      await insertReminders(tx, id, DEFAULT_REMINDER_OFFSETS.birthday, now);
     } else if (change.kind === 'update') {
       await tx.execute(
         'UPDATE events SET starts_at = ?, deleted_at = NULL, updated_at = ? WHERE id = ?',

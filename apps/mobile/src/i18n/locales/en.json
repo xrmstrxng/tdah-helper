@@ -283,5 +283,22 @@
     "snooze": "Snooze 1 day",
     "skip": "Skip this one",
     "allDone": "Nothing left to do here."
+  },
+  "reminders": {
+    "location": "Where (optional)",
+    "travel": "Time to get there",
+    "noTravel": "None",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "remind": "Remind me",
+    "remindBeforeLeaving": "Remind me before it is time to leave",
+    "offset": {
+      "0": "At the time",
+      "10": "10 min before",
+      "30": "30 min before",
+      "60": "1 hour before",
+      "1440": "1 day before"
+    },
+    "nag": "Keep reminding until I mark it done"
   }
 }

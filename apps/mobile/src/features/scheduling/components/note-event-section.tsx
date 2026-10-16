@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { useNoteEvent } from '../hooks/use-note-event';
 import { DateChips } from './date-chips';
 import { OccurrenceActions } from './occurrence-actions';
+import { RemindersSection } from './reminders-section';
 import { RepetitionSection } from './repetition-section';
 
 /** "When" on a note's page: adding a date makes the note a commitment (scheduling rule 1). */
@@ -22,6 +23,7 @@ export function NoteEventSection({ noteId }: { noteId: string }) {
         <>
           <OccurrenceActions event={event.event} />
           <RepetitionSection key={event.event.id} event={event.event} />
+          <RemindersSection key={`r-${event.event.id}`} event={event.event} />
         </>
       ) : null}
     </View>

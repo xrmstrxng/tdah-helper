@@ -1,6 +1,8 @@
 import { eventRowSchema } from '@echodump/contracts';
 import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
+import { DEFAULT_REMINDER_OFFSETS } from '@echodump/core';
 import { generateId } from '../../shared/ids/generate-id';
+import { insertReminders } from '../../shared/scheduling/insert-reminders';
 import { touchNote } from '../../shared/notes/touch-note';
 
 export interface When {
@@ -40,6 +42,7 @@ export async function createNoteEvent(
        VALUES (?, ?, 'note', ?, ?, 0, ?, ?)`,
       [id, row.note_id, row.starts_at, row.all_day ? 1 : 0, at, at],
     );
+    await insertReminders(tx, id, DEFAULT_REMINDER_OFFSETS.commitment, now);
     await touchNote(tx, noteId, now);
   });
   return id;
@@ -90,4 +93,74 @@ export async function setEventRepetition(
     ]);
     await touchEventNote(tx, eventId, now);
   });
+}
+
+export interface Travel {
+  location: string | null;
+  /** Minutes to get there; the time to leave is the start minus this (reminders rule 4). */
+  travelMinutes: number | null;
+}
+
+export async function setEventTravel(
+  db: CommonPowerSyncDatabase,
+  eventId: string,
+  travel: Travel,
+  now: Date,
+): Promise<void> {
+  const row = eventRowSchema
+    .pick({ location: true, travel_minutes: true })
+    .parse({ location: travel.location?.trim() || null, travel_minutes: travel.travelMinutes });
+  await db.writeTransaction(async (tx) => {
+    await tx.execute(
+      'UPDATE events SET location = ?, travel_minutes = ?, updated_at = ? WHERE id = ?',
+      [row.location, row.travel_minutes, now.toISOString(), eventId],
+    );
+    await touchEventNote(tx, eventId, now);
+  });
+}
+
+/** Reminders rule 5: keep notifying until the occurrence is done, snoozed or skipped. */
+export async function setNagUntilDone(
+  db: CommonPowerSyncDatabase,
+  eventId: string,
+  nag: boolean,
+  now: Date,
+): Promise<void> {
+  await db.execute('UPDATE events SET nag_until_done = ?, updated_at = ? WHERE id = ?', [
+    nag ? 1 : 0,
+    now.toISOString(),
+    eventId,
+  ]);
+}
+
+/** Adds a reminder at this offset, bringing back one removed earlier instead of a copy. */
+export async function addReminder(
+  db: CommonPowerSyncDatabase,
+  eventId: string,
+  offsetMinutes: number,
+  now: Date,
+): Promise<void> {
+  await db.writeTransaction(async (tx) => {
+    const removed = await tx.getOptional<{ id: string }>(
+      'SELECT id FROM reminders WHERE event_id = ? AND offset_minutes = ? LIMIT 1',
+      [eventId, offsetMinutes],
+    );
+    if (removed) {
+      await tx.execute('UPDATE reminders SET deleted_at = NULL, updated_at = ? WHERE id = ?', [
+        now.toISOString(),
+        removed.id,
+      ]);
+    } else {
+      await insertReminders(tx, eventId, [offsetMinutes], now);
+    }
+  });
+}
+
+export async function removeReminder(db: CommonPowerSyncDatabase, reminderId: string, now: Date) {
+  const at = now.toISOString();
+  await db.execute('UPDATE reminders SET deleted_at = ?, updated_at = ? WHERE id = ?', [
+    at,
+    at,
+    reminderId,
+  ]);
 }
