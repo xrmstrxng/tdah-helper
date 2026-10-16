@@ -25,7 +25,7 @@ Validated at boot ([`env.ts`](../../apps/api/src/shared/config/env.ts)); the pro
 | `API_PUBLIC_URL`             | no       | `http://localhost:3000`                  | Public base URL of the API; issuer and audience of access tokens                                             |
 | `BETTER_AUTH_SECRET`         | yes      |                                          | At least 32 random characters (`openssl rand -base64 32`). Changing it invalidates sessions and signing keys |
 | `POWERSYNC_URL`              | no       | `http://localhost:8080`                  | Where devices reach the PowerSync service                                                                    |
-| `AUTH_RATE_LIMIT_PER_MINUTE` | no       | `10`                                     | Requests per minute per client IP on each auth route                                                         |
+| `AUTH_RATE_LIMIT_PER_MINUTE` | no       | `10`                                     | Requests per minute per client IP on sign-in and on sign-up                                                  |
 | `TRUST_PROXY`                | no       | `false`                                  | Set `true` behind a reverse proxy so rate limits see the client IP                                           |
 | `DATABASE_URL`               | yes      |                                          | `postgres://user:password@host:5432/db`                                                                      |
 | `S3_ENDPOINT`                | yes      |                                          | For example `https://<account>.r2.cloudflarestorage.com`                                                     |

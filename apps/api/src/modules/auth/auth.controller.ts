@@ -12,8 +12,10 @@ import { Public } from '../../shared/auth/public.decorator.js';
 import { ZodValidationPipe } from '../../shared/validation/zod-validation.pipe.js';
 import { AuthService } from './auth.service.js';
 
-// Each route has its own counter per client IP (AUTH_RATE_LIMIT_PER_MINUTE), so a burst
-// of wrong passwords gets 429 RATE_LIMITED with Retry-After.
+// Sign-in and sign-up each have their own counter per client IP (AUTH_RATE_LIMIT_PER_MINUTE),
+// so a burst of wrong passwords gets 429 RATE_LIMITED with Retry-After. Refresh and sign-out
+// need the session token, a long random secret nobody can guess, and run on every app start:
+// limiting them would lock out people sharing one IP (a household, an office).
 @Public()
 @UseGuards(ThrottlerGuard)
 @Controller('auth')
@@ -40,6 +42,7 @@ export class AuthController {
 
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
+  @SkipThrottle()
   refresh(
     @Body(new ZodValidationPipe(sessionTokenRequestSchema)) body: SessionTokenRequest,
   ): Promise<AuthSession> {
@@ -48,6 +51,7 @@ export class AuthController {
 
   @Post('sign-out')
   @HttpCode(HttpStatus.NO_CONTENT)
+  @SkipThrottle()
   signOut(
     @Body(new ZodValidationPipe(sessionTokenRequestSchema)) body: SessionTokenRequest,
   ): Promise<void> {

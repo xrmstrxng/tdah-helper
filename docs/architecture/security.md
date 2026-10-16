@@ -26,7 +26,7 @@ Decision: [ADR 0026](../adr/0026-better-auth-sessions-and-short-lived-jwt.md). B
 
 - **Refresh and sign-out** take the session token in the request body, never in a header, so it cannot be confused with an access token. After sign-out the session cannot refresh; an access token already issued stays valid until it expires (at most 15 minutes).
 
-- **Rate limiting:** each auth route allows `AUTH_RATE_LIMIT_PER_MINUTE` requests (default 10) per client IP per minute, counted separately per route. Over the limit: `429 RATE_LIMITED` with `Retry-After` in seconds. Behind a reverse proxy set `TRUST_PROXY=true`, or every client shares the proxy's IP and limit. Counters live in memory, per API process.
+- **Rate limiting:** sign-in and sign-up each allow `AUTH_RATE_LIMIT_PER_MINUTE` requests (default 10) per client IP per minute, counted separately per route. Refresh and sign-out are not limited: they need the session token (a long random secret, nothing to guess) and refresh runs on every app start, so a limit would lock out people sharing one IP. Over the limit: `429 RATE_LIMITED` with `Retry-After` in seconds. Behind a reverse proxy set `TRUST_PROXY=true`, or every client shares the proxy's IP and limit. Counters live in memory, per API process.
 
 - **Sync tokens** (`POST /v1/sync/token`) are signed with the same keys but carry `aud: powersync`, so the API rejects them and PowerSync rejects access tokens.
 

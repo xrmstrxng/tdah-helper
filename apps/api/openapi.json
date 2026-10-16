@@ -630,16 +630,6 @@
                 }
               }
             }
-          },
-          "429": {
-            "description": "RATE_LIMITED",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
           }
         }
       }

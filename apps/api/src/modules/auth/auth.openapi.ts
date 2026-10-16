@@ -53,7 +53,6 @@ export function registerAuthPaths(registry: OpenAPIRegistry, problem: ZodType): 
     responses: {
       200: { description: 'Refreshed', content: session },
       401: problemResponse(problem, 'SESSION_EXPIRED: sign in again'),
-      429: problemResponse(problem, 'RATE_LIMITED'),
     },
   });
 

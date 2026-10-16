@@ -30,11 +30,18 @@ describe('auth rate limiting (Postgres)', () => {
     expect(Number(blocked.headers['retry-after'])).toBeGreaterThan(0);
   });
 
-  it('counts each auth route separately', async () => {
-    const response = await request(harness.server)
-      .post('/v1/auth/refresh')
-      .send({ sessionToken: 'unknown' });
-    expect(response.status).toBe(401);
+  it('counts sign-up separately from sign-in', async () => {
+    const response = await request(harness.server).post('/v1/auth/sign-up').send({});
+    expect(response.status).toBe(422);
+  });
+
+  it('does not limit refresh: every app start calls it, and it needs the session token', async () => {
+    for (let i = 0; i <= LIMIT; i++) {
+      const response = await request(harness.server)
+        .post('/v1/auth/refresh')
+        .send({ sessionToken: 'unknown' });
+      expect(response.status).toBe(401);
+    }
   });
 
   it('does not limit other routes', async () => {
