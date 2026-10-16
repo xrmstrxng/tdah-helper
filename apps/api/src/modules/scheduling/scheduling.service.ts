@@ -8,6 +8,8 @@ import {
 } from '@echodump/contracts';
 import { applyRowOperation } from '../../shared/sync/apply-row-operation.js';
 import { assertSamePairRow } from '../../shared/sync/assert-same-pair-row.js';
+import { assertOccursOn, parseRecurrenceRule } from '@echodump/core';
+import { AuthService } from '../auth/auth.service.js';
 import { CollectionsService } from '../collections/collections.service.js';
 import { NotesService } from '../notes/notes.service.js';
 import { SchedulingRepository } from './scheduling.repository.js';
@@ -18,6 +20,7 @@ export class SchedulingService {
     private readonly repository: SchedulingRepository,
     private readonly notes: NotesService,
     private readonly collections: CollectionsService,
+    private readonly auth: AuthService,
   ) {}
 
   /** An event hangs off the caller's own note or person. */
@@ -28,7 +31,9 @@ export class SchedulingService {
       schema: eventRowSchema,
       repository: this.repository.events,
       notFoundCode: 'SYNC_INVALID_OPERATION',
-      check: async ({ note_id: noteId, collection_id: collectionId }) => {
+      check: async ({ note_id: noteId, collection_id: collectionId, rrule }) => {
+        // Rule 5: only the repetitions the app offers are stored.
+        if (rrule) parseRecurrenceRule(rrule);
         if (noteId) await this.notes.assertOwnsNote(userId, noteId);
         if (collectionId) await this.collections.assertOwnsCollection(userId, collectionId);
       },
@@ -47,6 +52,7 @@ export class SchedulingService {
         if (eventId) await this.assertOwnsEvent(userId, eventId);
         if (eventId && occursOn) {
           assertSamePairRow(id, await this.repository.findOccurrenceId(eventId, occursOn));
+          await this.assertOccursOn(userId, eventId, occursOn);
         }
       },
     });
@@ -67,6 +73,14 @@ export class SchedulingService {
 
   purgeTrashedBefore(cutoff: Date): Promise<number> {
     return this.repository.purgeTrashedBefore(cutoff);
+  }
+
+  /** Rule 11, in the user's timezone: the day must be one the series produces. */
+  private async assertOccursOn(userId: string, eventId: string, occursOn: string): Promise<void> {
+    const schedule = await this.repository.findSchedule(eventId);
+    if (!schedule) throw new AppError('SYNC_INVALID_OPERATION');
+    const { timezone } = await this.auth.loadMe(userId);
+    assertOccursOn(schedule, occursOn, timezone);
   }
 
   private async assertOwnsEvent(userId: string, eventId: string): Promise<void> {

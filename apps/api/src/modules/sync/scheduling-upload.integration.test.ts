@@ -91,6 +91,38 @@ describe('scheduling uploads (Postgres)', () => {
     ).toEqual(['SYNC_INVALID_OPERATION', 'SYNC_INVALID_OPERATION']);
   });
 
+  it('rejects a repetition the app does not offer with INVALID_RECURRENCE_RULE', async () => {
+    expect(
+      await upload([
+        put('events', uuidv7(), { note_id: note, starts_at: now, rrule: 'FREQ=HOURLY' }),
+      ]),
+    ).toEqual(['INVALID_RECURRENCE_RULE']);
+  });
+
+  it('rejects marking a day the series does not produce with OCCURRENCE_NOT_IN_SERIES', async () => {
+    expect(
+      await upload([
+        put('event_occurrences', uuidv7(), {
+          event_id: event,
+          occurs_on: '2026-11-15',
+          done_at: now,
+        }),
+      ]),
+    ).toEqual(['OCCURRENCE_NOT_IN_SERIES']);
+  });
+
+  it('accepts November 30 for a series on the 31st (rule 7)', async () => {
+    expect(
+      await upload([
+        put('event_occurrences', uuidv7(), {
+          event_id: event,
+          occurs_on: '2026-11-30',
+          skipped: 1,
+        }),
+      ]),
+    ).toEqual(['applied']);
+  });
+
   it('rejects an event on a missing note with NOTE_NOT_FOUND', async () => {
     expect(await upload([put('events', uuidv7(), { note_id: uuidv7(), starts_at: now })])).toEqual([
       'NOTE_NOT_FOUND',

@@ -11,3 +11,7 @@ export * from './search/fuzzy.js';
 export * from './shared/text.js';
 export * from './trash/purge.js';
 export * from './views/automatic-views.js';
+export * from './scheduling/local-time.js';
+export * from './scheduling/occurrence-status.js';
+export * from './scheduling/occurrences.js';
+export * from './scheduling/recurrence-rule.js';
