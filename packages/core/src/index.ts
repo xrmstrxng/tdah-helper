@@ -1,6 +1,7 @@
 // Public API of the functional core.
 export * from './archive/auto-archive.js';
 export * from './capture/mentions.js';
+export * from './capture/parse-date.js';
 export * from './capture/shortcuts.js';
 export * from './collections/note-kind.js';
 export * from './collections/system-collections.js';

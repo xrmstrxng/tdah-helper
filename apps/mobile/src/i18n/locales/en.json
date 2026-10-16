@@ -218,5 +218,16 @@
     "keep": "Keep in Inbox",
     "finished": "All done. Nice.",
     "nothing": "Nothing to review right now."
+  },
+  "when": {
+    "title": "When",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "other": "Other date",
+    "label": "When?",
+    "hint": "For example: friday 3pm, 10/20, tomorrow 9am",
+    "notUnderstood": "Not sure what date that is. Try \"friday 3pm\".",
+    "undo": "Not a date",
+    "remove": "Remove date"
   }
 }

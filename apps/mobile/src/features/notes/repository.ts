@@ -10,6 +10,7 @@ import { getNoteKindForCollection } from '@echodump/core';
 import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
 import { insertCollection } from '../../shared/collections/insert-collection';
 import { generateId } from '../../shared/ids/generate-id';
+import { touchNote } from '../../shared/notes/touch-note';
 import { attachPair, detachPair } from '../../shared/sync/pair-rows';
 import type { CaptureSuggestion, CapturePlan } from './capture-shortcuts';
 import { parseFields } from './note-fields';
@@ -120,14 +121,6 @@ export async function clearDraft(db: CommonPowerSyncDatabase) {
   await db.execute('DELETE FROM drafts WHERE id = ?', [CAPTURE_DRAFT_ID]);
 }
 
-/** Auto-archive rules 1, 2 and 5: a change touches the note and brings it out of the archive. */
-async function touchNote(tx: LockContext, id: string, at: string) {
-  await tx.execute(
-    'UPDATE notes SET last_touched_at = ?, updated_at = ?, archived_at = NULL WHERE id = ?',
-    [at, at, id],
-  );
-}
-
 /** Saves an edit to the title and content (the note shows the change everywhere, rule 3). */
 export async function updateNote(
   db: CommonPowerSyncDatabase,
@@ -145,7 +138,7 @@ export async function updateNote(
       row.content,
       id,
     ]);
-    await touchNote(tx, id, now.toISOString());
+    await touchNote(tx, id, now);
   });
 }
 
@@ -157,7 +150,7 @@ export async function addNoteToCollection(
 ): Promise<void> {
   await db.writeTransaction(async (tx) => {
     await attachPair(tx, 'note_collections', [noteId, collectionId], now);
-    await touchNote(tx, noteId, now.toISOString());
+    await touchNote(tx, noteId, now);
   });
 }
 
@@ -169,7 +162,7 @@ export async function removeNoteFromCollection(
 ): Promise<void> {
   await db.writeTransaction(async (tx) => {
     await detachPair(tx, 'note_collections', [noteId, collectionId], now);
-    await touchNote(tx, noteId, now.toISOString());
+    await touchNote(tx, noteId, now);
   });
 }
 
@@ -183,7 +176,7 @@ export async function linkNotes(
   if (fromNoteId === toNoteId) throw new AppError('NOTE_LINK_TO_SELF');
   await db.writeTransaction(async (tx) => {
     await attachPair(tx, 'note_links', [fromNoteId, toNoteId], now);
-    await touchNote(tx, fromNoteId, now.toISOString());
+    await touchNote(tx, fromNoteId, now);
   });
 }
 
@@ -195,7 +188,7 @@ export async function unlinkNotes(
 ): Promise<void> {
   await db.writeTransaction(async (tx) => {
     await detachPair(tx, 'note_links', [fromNoteId, toNoteId], now);
-    await touchNote(tx, fromNoteId, now.toISOString());
+    await touchNote(tx, fromNoteId, now);
   });
 }
 
@@ -216,7 +209,7 @@ export async function updateNoteFields(
     );
     const fields = { ...parseFields(current?.fields ?? null), ...change };
     await tx.execute('UPDATE notes SET fields = ? WHERE id = ?', [JSON.stringify(fields), id]);
-    await touchNote(tx, id, now.toISOString());
+    await touchNote(tx, id, now);
   });
 }
 
@@ -263,7 +256,7 @@ export async function acceptCaptureSuggestion(
             now,
           );
     await attachPair(tx, 'note_collections', [noteId, collectionId], now);
-    await touchNote(tx, noteId, now.toISOString());
+    await touchNote(tx, noteId, now);
   });
 }
 

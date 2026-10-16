@@ -1,5 +1,6 @@
 import { NOTE_CONTENT_MAX, NOTE_TITLE_MAX } from '@echodump/contracts';
 import { Text, typeScale, useTheme } from '@echodump/ui';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput } from 'react-native';
 import { SyncStatus } from '../../../shared/sync/sync-status';
@@ -7,8 +8,14 @@ import { useNoteEditor } from '../hooks/use-note-editor';
 import { NoteCollectionsSection } from './note-collections-section';
 import { NoteLinksSection } from './note-links-section';
 
+interface NoteScreenProps {
+  noteId: string;
+  /** Shown after the text, such as the date section. Composed by the route. */
+  extra?: ReactNode;
+}
+
 /** One note, edited in place: text, the collections it is in, its links and backlinks. */
-export function NoteScreen({ noteId }: { noteId: string }) {
+export function NoteScreen({ noteId, extra }: NoteScreenProps) {
   const { t } = useTranslation();
   const { colors, fonts } = useTheme();
   const editor = useNoteEditor(noteId);
@@ -55,6 +62,7 @@ export function NoteScreen({ noteId }: { noteId: string }) {
             { color: colors.text, fontFamily: fonts.body },
           ]}
         />
+        {extra}
         <NoteCollectionsSection noteId={noteId} />
         <NoteLinksSection noteId={noteId} />
       </ScrollView>

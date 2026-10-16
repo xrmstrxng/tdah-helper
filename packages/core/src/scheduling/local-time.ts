@@ -108,3 +108,9 @@ export function compareLocalDates(a: LocalDate, b: LocalDate): number {
 export function getWeekday(date: LocalDate): number {
   return new Date(toDayNumber(date) * DAY_MS).getUTCDay();
 }
+
+/** Midnight in `timeZone` on the day `daysAhead` days after `instant`'s local day. */
+export function calculateLocalDayStart(instant: Date, timeZone: string, daysAhead: number): Date {
+  const day = addDays(toLocalDateTime(instant, timeZone), daysAhead);
+  return fromLocalDateTime({ ...day, hour: 0, minute: 0 }, timeZone);
+}

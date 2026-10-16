@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'vitest';
+import { parseDateMention, type DateLocale } from './parse-date.js';
+
+const TZ = 'America/Sao_Paulo';
+// Wednesday 2026-10-14, 10:00 in São Paulo.
+const NOW = new Date('2026-10-14T13:00:00.000Z');
+const parse = (text: string, locale: DateLocale = 'pt-BR', now = NOW) =>
+  parseDateMention(text, { locale, now, timeZone: TZ });
+const at = (text: string, locale?: DateLocale) => parse(text, locale)?.startsAt.toISOString();
+
+describe('parseDateMention (scheduling rule 3, Phase 4 acceptance)', () => {
+  it('reads "sexta 15h" and "friday 3pm" as this Friday 15:00 local time', () => {
+    expect(at('Dentista sexta 15h')).toBe('2026-10-16T18:00:00.000Z');
+    expect(at('Dentist friday 3pm', 'en')).toBe('2026-10-16T18:00:00.000Z');
+  });
+
+  it('reports the words it read, as typed', () => {
+    expect(parse('Dentista sexta-feira às 15h30')?.text).toBe('sexta-feira às 15h30');
+  });
+
+  it('reads today, tomorrow and amanhã, with or without accents', () => {
+    expect(at('amanhã 9h')).toBe('2026-10-15T12:00:00.000Z');
+    expect(at('amanha 9h')).toBe('2026-10-15T12:00:00.000Z');
+    expect(at('tomorrow at 9:30', 'en')).toBe('2026-10-15T12:30:00.000Z');
+  });
+
+  it('makes a day without a time an all-day date', () => {
+    const mention = parse('pagar conta 20/10');
+    expect(mention?.allDay).toBe(true);
+    expect(mention?.startsAt.toISOString()).toBe('2026-10-20T03:00:00.000Z');
+  });
+
+  it('reads numeric dates in the order the language writes them', () => {
+    expect(at('10/20 2pm', 'en')).toBe('2026-10-20T17:00:00.000Z');
+    expect(at('05/01')).toBe('2027-01-05T03:00:00.000Z');
+  });
+
+  it('moves a time already past today to tomorrow, and this weekday to next week', () => {
+    expect(at('8h')).toBe('2026-10-15T11:00:00.000Z');
+    expect(at('quarta 8h')).toBe('2026-10-21T11:00:00.000Z');
+    expect(at('quarta 18h')).toBe('2026-10-14T21:00:00.000Z');
+  });
+
+  it('understands next week', () => {
+    expect(at('quarta que vem')).toBe('2026-10-21T03:00:00.000Z');
+    expect(at('next wednesday', 'en')).toBe('2026-10-21T03:00:00.000Z');
+  });
+
+  it('finds nothing in text without a date', () => {
+    expect(parse('comprar pão')).toBeUndefined();
+    expect(parse('25 graus lá fora')).toBeUndefined();
+  });
+});

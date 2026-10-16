@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { calculateLocalDayStart } from './local-time.js';
 import { assertOccursOn, listOccurrences, type EventSchedule } from './occurrences.js';
 import { formatRecurrenceRule, parseRecurrenceRule } from './recurrence-rule.js';
 
@@ -128,5 +129,14 @@ describe('assertOccursOn (rule 11)', () => {
         assertOccursOn(weekly, '2027-01-12', TZ);
       }),
     ).toBe('OCCURRENCE_NOT_IN_SERIES');
+  });
+});
+
+describe('calculateLocalDayStart', () => {
+  it('is midnight in the user timezone, not in UTC', () => {
+    const lateEvening = new Date('2027-01-11T02:30:00.000Z'); // 23:30 on Jan 10 in São Paulo
+    expect(calculateLocalDayStart(lateEvening, TZ, 1).toISOString()).toBe(
+      '2027-01-11T03:00:00.000Z',
+    );
   });
 });

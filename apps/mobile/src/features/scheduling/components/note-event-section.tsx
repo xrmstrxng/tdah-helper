@@ -1,0 +1,25 @@
+import { Text } from '@echodump/ui';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+import { useNoteEvent } from '../hooks/use-note-event';
+import { DateChips } from './date-chips';
+
+/** "When" on a note's page: adding a date makes the note a commitment (scheduling rule 1). */
+export function NoteEventSection({ noteId }: { noteId: string }) {
+  const { t } = useTranslation();
+  const event = useNoteEvent(noteId);
+  return (
+    <View style={styles.section}>
+      <Text font="bodyStrong">{t('when.title')}</Text>
+      <DateChips
+        when={event.when}
+        onPick={(when) => void event.pick(when)}
+        onClear={() => void event.remove()}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  section: { gap: 8 },
+});

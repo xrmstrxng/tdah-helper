@@ -218,5 +218,16 @@
     "keep": "Manter aqui",
     "finished": "Pronto. Muito bem.",
     "nothing": "Nada para revisar agora."
+  },
+  "when": {
+    "title": "Quando",
+    "today": "Hoje",
+    "tomorrow": "Amanhã",
+    "other": "Outra data",
+    "label": "Quando?",
+    "hint": "Por exemplo: sexta 15h, 20/10, amanhã 9h",
+    "notUnderstood": "Não entendi a data. Tente \"sexta 15h\".",
+    "undo": "Não é data",
+    "remove": "Tirar data"
   }
 }
