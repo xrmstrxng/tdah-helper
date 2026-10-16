@@ -309,5 +309,17 @@
     "leave": "Time to leave to be there at {{time}}",
     "stillOpen": "Still open. Mark it done or snooze it.",
     "backFromSnooze": "Back from snooze"
+  },
+  "today": {
+    "title": "Today",
+    "overdue": "Still open",
+    "empty": "Nothing scheduled for today.",
+    "doneAt": "Done · {{when}}",
+    "snoozeShort": "Tomorrow",
+    "leaveIn": "Leave in",
+    "nextIn": "Next in",
+    "inHours": "{{hours}} h {{minutes}} min",
+    "inMinutes_one": "{{count}} min",
+    "inMinutes_other": "{{count}} min"
   }
 }

@@ -309,5 +309,17 @@
     "leave": "Hora de sair para chegar às {{time}}",
     "stillOpen": "Ainda pendente. Marque como feito ou adie.",
     "backFromSnooze": "Voltou do adiamento"
+  },
+  "today": {
+    "title": "Hoje",
+    "overdue": "Ainda pendente",
+    "empty": "Nada marcado para hoje.",
+    "doneAt": "Feito · {{when}}",
+    "snoozeShort": "Amanhã",
+    "leaveIn": "Sair em",
+    "nextIn": "Próximo em",
+    "inHours": "{{hours}} h {{minutes}} min",
+    "inMinutes_one": "{{count}} min",
+    "inMinutes_other": "{{count}} min"
   }
 }

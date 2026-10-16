@@ -5,11 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { viewTitleKeys } from '../../../shared/views/view-title-keys';
 
-// Today joins here in Phase 4.
 export function BrowseLinks() {
   const { t } = useTranslation();
   const router = useRouter();
   const places: { label: string; href: Href; testID: string }[] = [
+    { label: t('today.title'), href: '/today', testID: 'browse-today' },
     { label: t('search.title'), href: '/search', testID: 'browse-search' },
     { label: t('collections.inbox'), href: '/inbox', testID: 'browse-inbox' },
     { label: t('collections.title'), href: '/collections', testID: 'browse-collections' },

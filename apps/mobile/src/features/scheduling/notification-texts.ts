@@ -8,7 +8,8 @@ export interface TextContext {
   timeZone: string;
 }
 
-function getTitle(row: SchedulableEventRow | undefined, t: TFunction): string {
+/** What a commitment is called: the person on a birthday, else the note title or first line. */
+export function getEventTitle(row: SchedulableEventRow | undefined, t: TFunction): string {
   if (row?.person_name) return row.person_name;
   const title = row?.note_title?.trim();
   if (title) return title;
@@ -22,7 +23,7 @@ export function buildNotificationText(
   row: SchedulableEventRow | undefined,
   { t, locale, timeZone }: TextContext,
 ): { title: string; body: string } {
-  const title = getTitle(row, t);
+  const title = getEventTitle(row, t);
   if (item.type === 'birthday') return { title, body: t('notifications.birthday') };
   const time = new Intl.DateTimeFormat(locale, {
     hour: 'numeric',
