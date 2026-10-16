@@ -5,11 +5,13 @@ import { setPersonField, turnOffSuggestion } from './repository';
 jest.mock('expo-crypto', () => ({ getRandomBytes: () => new Uint8Array(16) }));
 
 const NOW = new Date('2026-10-15T12:00:00.000Z');
+const context = { eventFieldKeys: ['birthday'], timeZone: 'America/Sao_Paulo' };
 
 function fakeDatabase(storedFields = '{}') {
   const tx = {
     execute: jest.fn((_sql: string, _params?: unknown[]) => Promise.resolve({})),
     getOptional: jest.fn(() => Promise.resolve({ fields: storedFields })),
+    getAll: jest.fn(() => Promise.resolve([])),
   };
   const db = {
     ...tx,
@@ -33,8 +35,15 @@ const pets: FieldSuggestionRow = {
 describe('people repository', () => {
   it('keeps the other fields when one changes, and removes a cleared one (rule 5)', async () => {
     const { tx, db } = fakeDatabase('{"pets":["cat"],"address":"Rua A"}');
-    await setPersonField(db, { personId: 'p1', key: 'pets', value: undefined }, NOW);
+    await setPersonField(db, { personId: 'p1', key: 'pets', value: undefined }, context, NOW);
     expect(tx.execute.mock.calls[0]?.[1]?.[0]).toBe('{"address":"Rua A"}');
+  });
+
+  it('creates the yearly birthday event with the field (scheduling rule 13)', async () => {
+    const { tx, db } = fakeDatabase('{}');
+    await setPersonField(db, { personId: 'p1', key: 'birthday', value: '--12-25' }, context, NOW);
+    const insert = tx.execute.mock.calls.find(([sql]) => sql.includes('INSERT INTO events'));
+    expect(insert?.[1]).toEqual(expect.arrayContaining(['p1', 'birthday', 'FREQ=YEARLY']));
   });
 
   it("switches a default off with the user's own row, never by editing the default (rule 12)", async () => {

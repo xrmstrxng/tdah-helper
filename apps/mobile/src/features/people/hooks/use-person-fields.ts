@@ -9,6 +9,7 @@ import { usePowerSync, useQuery } from '@powersync/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuthState } from '../../../shared/auth/use-auth-state';
+import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';
 import { isFieldLabelKey } from '../field-labels';
 import {
   PERSON_FIELD_SUGGESTIONS_SQL,
@@ -40,6 +41,7 @@ export function usePersonFields(personId: string) {
   const { t } = useTranslation();
   const db = usePowerSync();
   const auth = useAuthState();
+  const timeZone = useUserTimeZone();
   const person = useQuery<{ fields: string | null }>(PERSON_FIELDS_SQL, [personId]);
   const rows = useQuery<FieldSuggestionRow>(PERSON_FIELD_SUGGESTIONS_SQL);
   // Skips last for this card session only: leaving the page asks again next time.
@@ -62,6 +64,10 @@ export function usePersonFields(personId: string) {
   });
   const typeOf = (key: string) => suggestions.find((s) => s.key === key)?.type ?? 'text';
   const next = findNextSuggestion(suggestions, values, skipped);
+  const eventContext = {
+    eventFieldKeys: suggestions.filter((s) => s.createsEvent).map((s) => s.key),
+    timeZone,
+  };
 
   return {
     isLoading: person.isLoading || rows.isLoading,
@@ -69,7 +75,8 @@ export function usePersonFields(personId: string) {
       .filter((key) => isFieldFilled(values[key]))
       .map((key) => toField(key, typeOf(key))),
     question: next ? toField(next.key, next.type) : undefined,
-    save: (key: string, value: unknown) => setPersonField(db, { personId, key, value }, new Date()),
+    save: (key: string, value: unknown) =>
+      setPersonField(db, { personId, key, value }, eventContext, new Date()),
     skip: (key: string) => {
       setSkipped(new Set([...skipped, key]));
     },
@@ -82,7 +89,7 @@ export function usePersonFields(personId: string) {
     addCustom: async (label: string, type: FieldType, value: unknown) => {
       const takenKeys = new Set([...suggestions.map((s) => s.key), ...Object.keys(values)]);
       const key = await addCustomField(db, { label, type, userId, takenKeys }, new Date());
-      await setPersonField(db, { personId, key, value }, new Date());
+      await setPersonField(db, { personId, key, value }, eventContext, new Date());
     },
   };
 }

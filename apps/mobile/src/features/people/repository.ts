@@ -6,6 +6,7 @@ import {
 import { toFieldKey } from '@echodump/core';
 import type { CommonPowerSyncDatabase } from '@powersync/common';
 import { insertCollection } from '../../shared/collections/insert-collection';
+import { syncFieldEvents, type FieldEventContext } from './field-event-writes';
 import { generateId } from '../../shared/ids/generate-id';
 import type { FieldSuggestionRow } from './queries';
 
@@ -20,16 +21,20 @@ export async function createPerson(
   );
 }
 
-/** Sets one field of a person; `undefined` removes it, so it is no longer shown (rule 5). */
 export interface PersonFieldChange {
   personId: string;
   key: string;
   value: unknown;
 }
 
+/**
+ * Sets one field of a person; `undefined` removes it, so it is no longer shown (rule 5). A
+ * date field that creates an event (a birthday) updates that event in the same write.
+ */
 export async function setPersonField(
   db: CommonPowerSyncDatabase,
   { personId, key, value }: PersonFieldChange,
+  context: FieldEventContext,
   now: Date,
 ): Promise<void> {
   await db.writeTransaction(async (tx) => {
@@ -45,6 +50,7 @@ export async function setPersonField(
       now.toISOString(),
       personId,
     ]);
+    await syncFieldEvents(tx, personId, fields, { context, now });
   });
 }
 
