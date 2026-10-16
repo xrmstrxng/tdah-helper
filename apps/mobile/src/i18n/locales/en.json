@@ -40,7 +40,12 @@
   "capture": {
     "titlePlaceholder": "Title (optional)",
     "contentPlaceholder": "What is on your mind?",
-    "done": "Done"
+    "done": "Done",
+    "saved": "Saved. Anything else?",
+    "linkPerson": "Put it on {{name}}’s page",
+    "createPerson": "Add {{name}} to People",
+    "createCollection": "Create the collection {{name}}",
+    "createNote": "Create the note “{{title}}” and link it"
   },
   "sync": {
     "offline": "Offline, saved on this device",

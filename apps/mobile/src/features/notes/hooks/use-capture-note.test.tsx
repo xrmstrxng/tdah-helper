@@ -3,7 +3,10 @@ import type { CommonPowerSyncDatabase } from '@powersync/common';
 import { act, renderHook } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
+import { initI18n } from '../../../i18n/i18n';
 import { DRAFT_DEBOUNCE_MS, useCaptureNote } from './use-capture-note';
+
+initI18n();
 
 jest.mock('expo-crypto', () => ({ getRandomBytes: () => new Uint8Array(16) }));
 
@@ -15,6 +18,7 @@ function fakeDatabase(storedDraft?: { title: string; content: string }) {
   const statements = {
     execute: jest.fn((_sql: string, _params?: unknown[]) => Promise.resolve({})),
     getOptional: jest.fn(() => Promise.resolve(storedDraft ?? null)),
+    getAll: jest.fn(() => Promise.resolve([])),
   };
   // Transactions run on the same fake, so their statements are recorded with the rest.
   return {
@@ -107,11 +111,11 @@ describe('useCaptureNote', () => {
       result.current.setTitle(' Groceries ');
       result.current.setContent('milk, eggs');
     });
-    let saved = false;
+    let saved: unknown;
     await act(async () => {
       saved = await result.current.finish();
     });
-    expect(saved).toBe(true);
+    expect(saved).toEqual({ noteId: expect.any(String) as string, suggestions: [] });
     const [insert] = sqlCalls(db, 'INSERT INTO notes');
     expect(insert?.[1]).toEqual(expect.arrayContaining(['Groceries', 'milk, eggs', 'normal']));
     expect(sqlCalls(db, 'DELETE FROM drafts')).toHaveLength(1);
@@ -123,11 +127,11 @@ describe('useCaptureNote', () => {
   it('saves nothing when Done is tapped on an empty note', async () => {
     const db = fakeDatabase();
     const { result } = await renderCapture(db);
-    let saved = true;
+    let saved: unknown = 'not called';
     await act(async () => {
       saved = await result.current.finish();
     });
-    expect(saved).toBe(false);
+    expect(saved).toBeUndefined();
     expect(sqlCalls(db, 'INSERT INTO notes')).toHaveLength(0);
   });
 });

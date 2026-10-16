@@ -1,7 +1,23 @@
 import { usePowerSync } from '@powersync/react';
 import { useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
-import { clearDraft, createNote, loadDraft, saveDraft, type Draft } from '../repository';
+import { useTranslation } from 'react-i18next';
+import { planCaptureShortcuts, type CaptureSuggestion } from '../capture-shortcuts';
+import { loadShortcutTargets } from '../load-shortcut-targets';
+import {
+  applyCapturePlan,
+  clearDraft,
+  createNote,
+  loadDraft,
+  saveDraft,
+  type Draft,
+} from '../repository';
+
+export interface CaptureResult {
+  noteId: string;
+  /** One-tap offers for what the note named but does not exist, or people it mentions. */
+  suggestions: CaptureSuggestion[];
+}
 
 /** Domain: the draft is saved this long after typing stops (mvp-scope, autosave). */
 export const DRAFT_DEBOUNCE_MS = 300;
@@ -15,6 +31,7 @@ const currentTime = () => new Date();
  * a stable function (the default is).
  */
 export function useCaptureNote(collectionId?: string, now: () => Date = currentTime) {
+  const { t } = useTranslation();
   const db = usePowerSync();
   const [draft, setDraft] = useState<Draft>({ title: '', content: '' });
   const [isRestored, setIsRestored] = useState(false);
@@ -64,15 +81,29 @@ export function useCaptureNote(collectionId?: string, now: () => Date = currentT
     }, DRAFT_DEBOUNCE_MS);
   }
 
-  /** Saves the note and clears the draft. Returns false when there was nothing to save. */
-  async function finish(): Promise<boolean> {
+  /**
+   * Saves the note, applies its shortcuts and clears the draft. Returns what to offer next,
+   * or undefined when there was nothing to save.
+   */
+  async function finish(): Promise<CaptureResult | undefined> {
     clearTimeout(timer.current);
     timer.current = undefined;
     const { title, content } = latest.current;
     const isEmpty = title.trim() === '' && content.trim() === '';
-    if (!isEmpty) await createNote(db, { title, content }, now(), collectionId);
+    if (isEmpty) {
+      await clearDraft(db);
+      return undefined;
+    }
+    const noteId = await createNote(db, { title, content }, now(), collectionId);
     await clearDraft(db);
-    return !isEmpty;
+    const targets = await loadShortcutTargets(db, noteId, t);
+    const plan = planCaptureShortcuts(
+      `${title}
+${content}`,
+      targets,
+    );
+    await applyCapturePlan(db, noteId, plan, now());
+    return { noteId, suggestions: plan.suggestions };
   }
 
   return {

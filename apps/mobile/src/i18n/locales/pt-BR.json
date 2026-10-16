@@ -40,7 +40,12 @@
   "capture": {
     "titlePlaceholder": "Título (opcional)",
     "contentPlaceholder": "O que está na sua cabeça?",
-    "done": "Concluir"
+    "done": "Concluir",
+    "saved": "Salvo. Mais alguma coisa?",
+    "linkPerson": "Colocar na página de {{name}}",
+    "createPerson": "Adicionar {{name}} em Pessoas",
+    "createCollection": "Criar a coleção {{name}}",
+    "createNote": "Criar a nota “{{title}}” e ligar a ela"
   },
   "sync": {
     "offline": "Offline, salvo neste aparelho",

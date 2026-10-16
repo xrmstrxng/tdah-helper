@@ -1,11 +1,11 @@
 import {
-  collectionRowSchema,
   fieldSuggestionRowSchema,
   jsonObjectTextSchema,
   type FieldType,
 } from '@echodump/contracts';
 import { toFieldKey } from '@echodump/core';
 import type { CommonPowerSyncDatabase } from '@powersync/common';
+import { insertCollection } from '../../shared/collections/insert-collection';
 import { generateId } from '../../shared/ids/generate-id';
 import type { FieldSuggestionRow } from './queries';
 
@@ -15,21 +15,9 @@ export async function createPerson(
   name: string,
   now: Date,
 ): Promise<string> {
-  const at = now.toISOString();
-  const row = collectionRowSchema.parse({
-    name,
-    model: 'person',
-    created_at: at,
-    updated_at: at,
-  });
-  const id = generateId();
-  await db.execute(
-    `INSERT INTO collections (id, parent_id, model, name, fields, sort_order, pinned, comfort,
-       resurfacing, offline_attachments, locked, created_at, updated_at)
-     VALUES (?, NULL, 'person', ?, '{}', 0, 0, 0, 0, 0, 0, ?, ?)`,
-    [id, row.name, at, at],
+  return db.writeTransaction((tx) =>
+    insertCollection(tx, { name, parentId: null, model: 'person' }, now),
   );
-  return id;
 }
 
 /** Sets one field of a person; `undefined` removes it, so it is no longer shown (rule 5). */

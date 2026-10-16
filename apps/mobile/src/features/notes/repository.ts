@@ -8,8 +8,10 @@ import {
 } from '@echodump/contracts';
 import { getNoteKindForCollection } from '@echodump/core';
 import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
+import { insertCollection } from '../../shared/collections/insert-collection';
 import { generateId } from '../../shared/ids/generate-id';
 import { attachPair, detachPair } from '../../shared/sync/pair-rows';
+import type { CaptureSuggestion, CapturePlan } from './capture-shortcuts';
 import { parseFields } from './note-fields';
 
 /** The capture draft lives in one local-only row. */
@@ -215,5 +217,52 @@ export async function updateNoteFields(
     const fields = { ...parseFields(current?.fields ?? null), ...change };
     await tx.execute('UPDATE notes SET fields = ? WHERE id = ?', [JSON.stringify(fields), id]);
     await touchNote(tx, id, now.toISOString());
+  });
+}
+
+/** Applies the shortcuts that named something known (rule 20), right after the note is created. */
+export async function applyCapturePlan(
+  db: CommonPowerSyncDatabase,
+  noteId: string,
+  plan: Pick<CapturePlan, 'collectionIds' | 'linkedNoteIds'>,
+  now: Date,
+): Promise<void> {
+  await db.writeTransaction(async (tx) => {
+    for (const collectionId of plan.collectionIds) {
+      await attachPair(tx, 'note_collections', [noteId, collectionId], now);
+    }
+    for (const toNoteId of plan.linkedNoteIds.filter((id) => id !== noteId)) {
+      await attachPair(tx, 'note_links', [noteId, toNoteId], now);
+    }
+  });
+}
+
+/** Does what one tapped suggestion offers (rule 21): link, or create and then link. */
+export async function acceptCaptureSuggestion(
+  db: CommonPowerSyncDatabase,
+  noteId: string,
+  suggestion: CaptureSuggestion,
+  now: Date,
+): Promise<void> {
+  if (suggestion.kind === 'create-note') {
+    const linkedId = await createNote(db, { title: suggestion.title, content: '' }, now);
+    await linkNotes(db, noteId, linkedId, now);
+    return;
+  }
+  await db.writeTransaction(async (tx) => {
+    const collectionId =
+      suggestion.kind === 'link-person'
+        ? suggestion.personId
+        : await insertCollection(
+            tx,
+            {
+              name: suggestion.name,
+              parentId: null,
+              model: suggestion.kind === 'create-person' ? 'person' : 'notes',
+            },
+            now,
+          );
+    await attachPair(tx, 'note_collections', [noteId, collectionId], now);
+    await touchNote(tx, noteId, now.toISOString());
   });
 }

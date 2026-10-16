@@ -1,13 +1,9 @@
-import { AppError, collectionRowSchema, type CollectionModel } from '@echodump/contracts';
+import { AppError, collectionRowSchema } from '@echodump/contracts';
 import { assertCanPlaceCollection, getSubtreeIds, type CollectionNode } from '@echodump/core';
 import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
-import { generateId } from '../../shared/ids/generate-id';
+import { insertCollection, type CollectionDraft } from '../../shared/collections/insert-collection';
 
-export interface NewCollection {
-  name: string;
-  parentId: string | null;
-  model: CollectionModel;
-}
+const NEW_COLLECTION = 'new';
 
 interface TreeRow {
   id: string;
@@ -26,38 +22,17 @@ function toLiveNodes(rows: readonly TreeRow[]): CollectionNode[] {
     .map((row) => ({ id: row.id, parentId: row.parent_id }));
 }
 
-/**
- * Creates a collection, checking depth on the device first (rule 9) so the server never has
- * to reject it. New collections go after their siblings. Returns the new ID.
- */
+/** Creates a collection, checking depth on the device first (rule 9). Returns the new ID. */
 export async function createCollection(
   db: CommonPowerSyncDatabase,
-  input: NewCollection,
+  draft: CollectionDraft,
   now: Date,
 ): Promise<string> {
-  const at = now.toISOString();
-  const row = collectionRowSchema.parse({
-    name: input.name,
-    parent_id: input.parentId,
-    model: input.model,
-    created_at: at,
-    updated_at: at,
+  return db.writeTransaction(async (tx) => {
+    // The new collection has no ID yet; any unused one asks the same question.
+    assertCanPlaceCollection(NEW_COLLECTION, draft.parentId, toLiveNodes(await loadTree(tx)));
+    return insertCollection(tx, draft, now);
   });
-  const id = generateId();
-  await db.writeTransaction(async (tx) => {
-    assertCanPlaceCollection(id, row.parent_id, toLiveNodes(await loadTree(tx)));
-    const last = await tx.getOptional<{ sort_order: number | null }>(
-      'SELECT MAX(sort_order) AS sort_order FROM collections WHERE parent_id IS ?',
-      [row.parent_id],
-    );
-    await tx.execute(
-      `INSERT INTO collections (id, parent_id, model, name, fields, sort_order, pinned, comfort,
-         resurfacing, offline_attachments, locked, created_at, updated_at)
-       VALUES (?, ?, ?, ?, '{}', ?, 0, 0, 0, 0, 0, ?, ?)`,
-      [id, row.parent_id, row.model, row.name, (last?.sort_order ?? 0) + 1, at, at],
-    );
-  });
-  return id;
 }
 
 /** System collections can be renamed too; the stored name then replaces the translation. */

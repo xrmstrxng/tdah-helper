@@ -106,3 +106,18 @@ export const COLLECTION_NOTES_SQL = `
   JOIN notes n ON n.id = nc.note_id
   WHERE nc.collection_id = ? AND nc.deleted_at IS NULL AND n.deleted_at IS NULL
   ORDER BY n.last_touched_at DESC`;
+
+export interface ShortcutCollectionRow {
+  id: string;
+  name: string | null;
+  system_key: string | null;
+  model: string;
+}
+
+/** What `#name` and `@name` can point to: every live collection and person. */
+export const SHORTCUT_COLLECTIONS_SQL = `
+  SELECT id, name, system_key, model FROM collections WHERE deleted_at IS NULL`;
+
+/** What `[[title]]` can point to. */
+export const SHORTCUT_NOTES_SQL = `
+  SELECT id, title, content FROM notes WHERE deleted_at IS NULL AND id <> ?`;
