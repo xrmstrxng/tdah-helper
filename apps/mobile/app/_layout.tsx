@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAutoArchive } from '../src/features/notes/hooks/use-auto-archive';
+import { useNotificationScheduler } from '../src/features/scheduling/hooks/use-notification-scheduler';
 import { initI18n } from '../src/i18n/i18n';
 import { authSession } from '../src/shared/auth/auth-session-instance';
 import { useAuthState } from '../src/shared/auth/use-auth-state';
@@ -21,6 +22,7 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
   const { t } = useTranslation();
   const { colors, fonts, appearance } = useTheme();
   useAutoArchive(isSignedIn);
+  useNotificationScheduler(isSignedIn);
   return (
     <>
       <StatusBar style={appearance === 'dark' ? 'light' : 'dark'} />

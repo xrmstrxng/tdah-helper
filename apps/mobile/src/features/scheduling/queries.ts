@@ -40,3 +40,47 @@ export const EVENT_REMINDERS_SQL = `
   SELECT id, offset_minutes FROM reminders
   WHERE event_id = ? AND deleted_at IS NULL
   ORDER BY offset_minutes`;
+
+export interface SchedulableEventRow {
+  id: string;
+  note_id: string | null;
+  collection_id: string | null;
+  source: string;
+  starts_at: string;
+  all_day: number;
+  rrule: string | null;
+  travel_minutes: number | null;
+  nag_until_done: number;
+  done_at: string | null;
+  note_title: string | null;
+  note_content: string | null;
+  person_name: string | null;
+}
+
+/** Every live event whose note or person is live: what notifications are planned from. */
+export const SCHEDULABLE_EVENTS_SQL = `
+  SELECT e.id, e.note_id, e.collection_id, e.source, e.starts_at, e.all_day, e.rrule,
+    e.travel_minutes, e.nag_until_done, e.done_at,
+    n.title AS note_title, n.content AS note_content, c.name AS person_name
+  FROM events e
+  LEFT JOIN notes n ON n.id = e.note_id
+  LEFT JOIN collections c ON c.id = e.collection_id
+  WHERE e.deleted_at IS NULL
+    AND (e.note_id IS NULL OR n.deleted_at IS NULL)
+    AND (e.collection_id IS NULL OR c.deleted_at IS NULL)`;
+
+export interface ReminderOffsetRow {
+  event_id: string;
+  offset_minutes: number;
+}
+
+export const LIVE_REMINDERS_SQL = `
+  SELECT event_id, offset_minutes FROM reminders WHERE deleted_at IS NULL`;
+
+export interface EventOccurrenceRow extends OccurrenceRecordRow {
+  event_id: string;
+}
+
+export const LIVE_OCCURRENCE_RECORDS_SQL = `
+  SELECT event_id, occurs_on, done_at, snoozed_until, skipped
+  FROM event_occurrences WHERE deleted_at IS NULL`;

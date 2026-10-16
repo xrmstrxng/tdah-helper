@@ -300,5 +300,14 @@
       "1440": "1 dia antes"
     },
     "nag": "Continuar lembrando até eu marcar feito"
+  },
+  "notifications": {
+    "untitled": "Lembrete",
+    "birthday": "Aniversário hoje",
+    "today": "Hoje",
+    "at": "Às {{time}}",
+    "leave": "Hora de sair para chegar às {{time}}",
+    "stillOpen": "Ainda pendente. Marque como feito ou adie.",
+    "backFromSnooze": "Voltou do adiamento"
   }
 }

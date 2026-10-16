@@ -300,5 +300,14 @@
       "1440": "1 day before"
     },
     "nag": "Keep reminding until I mark it done"
+  },
+  "notifications": {
+    "untitled": "Reminder",
+    "birthday": "Birthday today",
+    "today": "Today",
+    "at": "At {{time}}",
+    "leave": "Time to leave to be there at {{time}}",
+    "stillOpen": "Still open. Mark it done or snooze it.",
+    "backFromSnooze": "Back from snooze"
   }
 }
