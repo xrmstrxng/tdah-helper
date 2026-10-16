@@ -24,7 +24,7 @@
     "format:check": "prettier --check .",
     "openapi": "turbo run openapi",
     "prepare": "husky",
-    "e2e:web": "node e2e/web/notes.e2e.mjs"
+    "e2e:web": "node e2e/web/notes.e2e.mjs && node e2e/web/organization.e2e.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.3",
