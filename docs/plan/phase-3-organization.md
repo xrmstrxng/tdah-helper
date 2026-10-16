@@ -108,3 +108,7 @@ On a phone, `infra/.env` must point `POWERSYNC_PUBLIC_URL` at this computer's cu
 1. Art status: is "want, in progress, finished" right, or do you want different steps (for example "to watch" and "watched" only)?
 2. Should deleting a collection really take its sub-collections to Trash, or should they move up a level instead?
 3. Phase 2's questions are still open: a development build for iPhone (EAS plus an Apple Developer account) or Android first; sign-out with unsynced changes; an undo after moving a note to Trash.
+
+### Approval
+
+Approved by the maintainer on 2026-10-16 by asking to move on to the next phase. The open questions above stay open and the current behavior is kept until they are answered. The same day the maintainer asked to keep "capture from anywhere" (widget, back tap, voice) as an idea for after the MVP; it is recorded in the [roadmap](../product/roadmap.md).
