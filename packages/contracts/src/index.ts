@@ -4,6 +4,7 @@ export * from './collections/field-suggestions.js';
 export * from './errors/index.js';
 export * from './notes/note-fields.js';
 export * from './notes/notes.js';
+export * from './scheduling/scheduling.js';
 export * from './sync/columns.js';
 export * from './sync/sync.js';
 export * from './tags/tags.js';

@@ -68,7 +68,8 @@ export class NotesService {
     return this.repository.purgeTrashedBefore(cutoff);
   }
 
-  private async assertOwnsNote(userId: string, noteId: string): Promise<void> {
+  /** For modules that attach rows to notes (scheduling). */
+  async assertOwnsNote(userId: string, noteId: string): Promise<void> {
     const ownerId = await this.repository.notes.findOwnerId(noteId);
     // Someone else's note looks exactly like a missing one.
     if (ownerId !== userId) throw new AppError('NOTE_NOT_FOUND');

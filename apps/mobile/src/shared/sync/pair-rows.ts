@@ -6,6 +6,7 @@ const pairColumns = {
   note_collections: ['note_id', 'collection_id'],
   note_links: ['from_note_id', 'to_note_id'],
   collection_tags: ['collection_id', 'tag_id'],
+  event_occurrences: ['event_id', 'occurs_on'],
 } as const;
 
 export type PairTable = keyof typeof pairColumns;

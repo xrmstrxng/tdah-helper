@@ -1,13 +1,30 @@
 import { Module } from '@nestjs/common';
 import { CollectionsModule } from '../collections/collections.module.js';
+import { CollectionsService } from '../collections/collections.service.js';
 import { NotesModule } from '../notes/notes.module.js';
+import { NotesService } from '../notes/notes.service.js';
+import { SchedulingModule } from '../scheduling/scheduling.module.js';
+import { SchedulingService } from '../scheduling/scheduling.service.js';
 import { TagsModule } from '../tags/tags.module.js';
+import { TagsService } from '../tags/tags.service.js';
 import { TrashPurgeJob } from './trash-purge.job.js';
+import { TRASH_PURGERS, type TrashPurger } from './trash-purgers.js';
 import { TrashService } from './trash.service.js';
 
-/** Trash spans notes and collections; this module only schedules and runs the purge. */
+/**
+ * Trash spans several modules; this module only schedules and runs the purge. Rows that hang
+ * off other rows go first (events before notes), though foreign keys cascade anyway.
+ */
 @Module({
-  imports: [NotesModule, CollectionsModule, TagsModule],
-  providers: [TrashService, TrashPurgeJob],
+  imports: [NotesModule, CollectionsModule, TagsModule, SchedulingModule],
+  providers: [
+    {
+      provide: TRASH_PURGERS,
+      useFactory: (...purgers: TrashPurger[]) => purgers,
+      inject: [SchedulingService, NotesService, CollectionsService, TagsService],
+    },
+    TrashService,
+    TrashPurgeJob,
+  ],
 })
 export class TrashModule {}

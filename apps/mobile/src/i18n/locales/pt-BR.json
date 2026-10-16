@@ -113,7 +113,9 @@
     "collectionDepthExceeded": "As coleções podem ter no máximo três níveis.",
     "collectionCycle": "Uma coleção não pode ficar dentro dela mesma.",
     "systemCollectionProtected": "Esta coleção vem com o app. Você pode renomear, mas não apagar.",
-    "tagNameTaken": "Você já tem uma tag com esse nome."
+    "tagNameTaken": "Você já tem uma tag com esse nome.",
+    "invalidRecurrenceRule": "Essa repetição não é aceita. Escolha uma das opções.",
+    "occurrenceNotInSeries": "Esse compromisso não acontece nesse dia."
   },
   "note": {
     "title": "Nota",

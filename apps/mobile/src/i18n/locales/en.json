@@ -113,7 +113,9 @@
     "collectionDepthExceeded": "Collections can only go three levels deep.",
     "collectionCycle": "A collection cannot go inside itself.",
     "systemCollectionProtected": "This collection comes with the app. You can rename it, but not delete it.",
-    "tagNameTaken": "You already have a tag with this name."
+    "tagNameTaken": "You already have a tag with this name.",
+    "invalidRecurrenceRule": "This repetition is not supported. Pick one of the options.",
+    "occurrenceNotInSeries": "This event does not happen on that day."
   },
   "note": {
     "title": "Note",

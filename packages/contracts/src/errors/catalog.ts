@@ -1,12 +1,14 @@
 import { authErrors } from './auth.js';
 import { generalErrors } from './general.js';
 import { notesErrors } from './notes.js';
+import { schedulingErrors } from './scheduling.js';
 import { syncErrors } from './sync.js';
 
 export const errorCatalog = {
   ...generalErrors,
   ...authErrors,
   ...notesErrors,
+  ...schedulingErrors,
   ...syncErrors,
 } as const;
 

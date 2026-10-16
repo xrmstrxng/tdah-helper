@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import {
   AppError,
   syncedTableSchema,
@@ -8,9 +8,7 @@ import {
 } from '@echodump/contracts';
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 import { ZodError } from 'zod';
-import { CollectionsService } from '../collections/collections.service.js';
-import { NotesService } from '../notes/notes.service.js';
-import { TagsService } from '../tags/tags.service.js';
+import { SYNC_TABLE_HANDLERS, type SyncTableHandlers } from './sync-table-handlers.js';
 
 /** Rejected changes are dropped by the device; anything else propagates so it retries. */
 function getRejectionCode(error: unknown): string | undefined {
@@ -22,9 +20,7 @@ function getRejectionCode(error: unknown): string | undefined {
 @Injectable()
 export class SyncService {
   constructor(
-    private readonly notes: NotesService,
-    private readonly collections: CollectionsService,
-    private readonly tags: TagsService,
+    @Inject(SYNC_TABLE_HANDLERS) private readonly handlers: SyncTableHandlers,
     @InjectPinoLogger(SyncService.name) private readonly logger: PinoLogger,
   ) {}
 
@@ -65,21 +61,6 @@ export class SyncService {
   private dispatch(userId: string, operation: SyncOperation, now: Date): Promise<void> {
     const table = syncedTableSchema.safeParse(operation.table);
     if (!table.success) throw new AppError('SYNC_INVALID_OPERATION');
-    switch (table.data) {
-      case 'notes':
-        return this.notes.applyNoteChange(userId, operation, now);
-      case 'note_collections':
-        return this.notes.applyMembershipChange(userId, operation, now);
-      case 'note_links':
-        return this.notes.applyLinkChange(userId, operation, now);
-      case 'collections':
-        return this.collections.applyCollectionChange(userId, operation, now);
-      case 'field_suggestions':
-        return this.collections.applyFieldSuggestionChange(userId, operation, now);
-      case 'tags':
-        return this.tags.applyTagChange(userId, operation, now);
-      case 'collection_tags':
-        return this.tags.applyCollectionTagChange(userId, operation, now);
-    }
+    return this.handlers[table.data](userId, operation, now);
   }
 }

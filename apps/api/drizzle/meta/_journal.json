@@ -36,6 +36,13 @@
       "when": 1792100113005,
       "tag": "0004_sync_search_and_default_suggestions",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1792161580851,
+      "tag": "0005_create_scheduling_tables",
+      "breakpoints": true
     }
   ]
 }

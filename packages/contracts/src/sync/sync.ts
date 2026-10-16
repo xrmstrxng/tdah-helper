@@ -9,6 +9,9 @@ export const syncedTables = [
   'tags',
   'collection_tags',
   'field_suggestions',
+  'events',
+  'event_occurrences',
+  'reminders',
 ] as const;
 export const syncedTableSchema = z.enum(syncedTables);
 export type SyncedTable = z.infer<typeof syncedTableSchema>;

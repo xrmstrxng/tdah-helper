@@ -83,6 +83,42 @@ const field_suggestions = new Table({
   ...syncedColumns,
 });
 
+const events = new Table(
+  {
+    note_id: column.text,
+    collection_id: column.text,
+    source: column.text,
+    source_field: column.text,
+    title: column.text,
+    starts_at: column.text,
+    all_day: column.integer,
+    rrule: column.text,
+    location: column.text,
+    travel_minutes: column.integer,
+    nag_until_done: column.integer,
+    done_at: column.text,
+    ...syncedColumns,
+  },
+  { indexes: { note: ['note_id'], collection: ['collection_id'] } },
+);
+
+const event_occurrences = new Table(
+  {
+    event_id: column.text,
+    occurs_on: column.text,
+    done_at: column.text,
+    snoozed_until: column.text,
+    skipped: column.integer,
+    ...syncedColumns,
+  },
+  { indexes: { event: ['event_id'] } },
+);
+
+const reminders = new Table(
+  { event_id: column.text, offset_minutes: column.integer, ...syncedColumns },
+  { indexes: { event: ['event_id'] } },
+);
+
 /** The note being typed. Device only: never uploaded (autosave, docs/architecture/sync.md). */
 const drafts = new Table(
   { title: column.text, content: column.text, updated_at: column.text },
@@ -97,6 +133,9 @@ export const AppSchema = new Schema({
   tags,
   collection_tags,
   field_suggestions,
+  events,
+  event_occurrences,
+  reminders,
   drafts,
 });
 

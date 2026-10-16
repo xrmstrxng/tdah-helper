@@ -3,10 +3,13 @@ import type { Db } from '../db/database.js';
 import type {
   collections,
   collectionTags,
+  eventOccurrences,
+  events,
   fieldSuggestions,
   noteCollections,
   noteLinks,
   notes,
+  reminders,
   tags,
 } from '../db/schema/index.js';
 import type { SyncedRowRepository } from './apply-row-operation.js';
@@ -18,7 +21,10 @@ type SyncedTable =
   | typeof collections
   | typeof tags
   | typeof collectionTags
-  | typeof fieldSuggestions;
+  | typeof fieldSuggestions
+  | typeof events
+  | typeof eventOccurrences
+  | typeof reminders;
 
 /** Owner of rows with no user_id (the app's default field suggestions): never a user. */
 const APP_OWNER = 'app';
