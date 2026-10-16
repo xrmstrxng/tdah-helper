@@ -81,7 +81,8 @@
     "empty": "No notes here yet."
   },
   "inbox": {
-    "empty": "Nothing here yet. Notes you capture without a collection land here."
+    "empty": "Nothing here yet. Notes you capture without a collection land here.",
+    "archivedHint": "Notes untouched for 30 days leave this list on their own. Search still finds them."
   },
   "trash": {
     "title": "Trash",
@@ -206,5 +207,14 @@
     "lists": "Lists",
     "links": "Links",
     "empty": "Nothing here yet."
+  },
+  "review": {
+    "title": "Review",
+    "start": "Review 5 old notes",
+    "progress": "{{current}} of {{total}}",
+    "archive": "Archive",
+    "keep": "Keep in Inbox",
+    "finished": "All done. Nice.",
+    "nothing": "Nothing to review right now."
   }
 }

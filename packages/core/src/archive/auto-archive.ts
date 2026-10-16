@@ -31,3 +31,6 @@ export function selectNotesToArchive(
     )
     .map((note) => note.id);
 }
+
+/** Auto-archive rule 9: the optional review goes through this many notes at a time. */
+export const REVIEW_BATCH_SIZE = 5;

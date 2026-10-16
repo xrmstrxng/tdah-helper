@@ -266,3 +266,24 @@ export async function acceptCaptureSuggestion(
     await touchNote(tx, noteId, now.toISOString());
   });
 }
+
+/**
+ * Archives notes (auto-archive rule 3). Archiving is not a change to the note, so it does not
+ * touch it; the note leaves the Inbox and stays everywhere else (rule 4).
+ */
+export async function archiveNotes(
+  db: CommonPowerSyncDatabase,
+  ids: readonly string[],
+  now: Date,
+): Promise<void> {
+  if (ids.length === 0) return;
+  const at = now.toISOString();
+  await db.writeTransaction(async (tx) => {
+    for (const id of ids) {
+      await tx.execute(
+        'UPDATE notes SET archived_at = ?, updated_at = ? WHERE id = ? AND archived_at IS NULL',
+        [at, at, id],
+      );
+    }
+  });
+}

@@ -6,6 +6,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAutoArchive } from '../src/features/notes/hooks/use-auto-archive';
 import { initI18n } from '../src/i18n/i18n';
 import { authSession } from '../src/shared/auth/auth-session-instance';
 import { useAuthState } from '../src/shared/auth/use-auth-state';
@@ -19,6 +20,7 @@ void SplashScreen.preventAutoHideAsync();
 function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
   const { t } = useTranslation();
   const { colors, fonts, appearance } = useTheme();
+  useAutoArchive(isSignedIn);
   return (
     <>
       <StatusBar style={appearance === 'dark' ? 'light' : 'dark'} />
@@ -45,6 +47,7 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
           <Stack.Screen name="people/index" options={{ title: t('people.title') }} />
           <Stack.Screen name="people/[id]" options={{ title: '' }} />
           <Stack.Screen name="search" options={{ title: t('search.title') }} />
+          <Stack.Screen name="review" options={{ title: t('review.title') }} />
           <Stack.Screen name="views/[view]" options={{ title: '' }} />
         </Stack.Protected>
         <Stack.Protected guard={!isSignedIn}>

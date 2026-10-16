@@ -7,6 +7,17 @@ export interface NoteListRow {
   content: string | null;
 }
 
+/** Notes and collections rule 2: no live membership in a collection other than the Inbox. */
+const IS_IN_INBOX = `NOT EXISTS (
+      SELECT 1
+      FROM note_collections nc
+      JOIN collections c ON c.id = nc.collection_id
+      WHERE nc.note_id = n.id
+        AND nc.deleted_at IS NULL
+        AND c.deleted_at IS NULL
+        AND (c.system_key IS NULL OR c.system_key <> 'inbox')
+    )`;
+
 /**
  * Notes and collections rule 2: the Inbox is every live, unarchived note without a live
  * membership in a collection other than the Inbox itself. Newest first.
@@ -16,15 +27,7 @@ export const INBOX_NOTES_SQL = `
   FROM notes n
   WHERE n.deleted_at IS NULL
     AND n.archived_at IS NULL
-    AND NOT EXISTS (
-      SELECT 1
-      FROM note_collections nc
-      JOIN collections c ON c.id = nc.collection_id
-      WHERE nc.note_id = n.id
-        AND nc.deleted_at IS NULL
-        AND c.deleted_at IS NULL
-        AND (c.system_key IS NULL OR c.system_key <> 'inbox')
-    )
+    AND ${IS_IN_INBOX}
   ORDER BY n.last_touched_at DESC`;
 
 /** Trash, most recently deleted first. */
@@ -161,3 +164,20 @@ export const CHECKLIST_ITEMS_SQL = `
   SELECT DISTINCT ${SEARCHABLE_COLUMNS}, n.last_touched_at ${NOTES_IN_COLLECTIONS}
     AND c.model = 'checklist'
   ORDER BY n.last_touched_at DESC`;
+
+export interface InboxCandidateRow {
+  id: string;
+  last_touched_at: string;
+}
+
+/**
+ * Inbox notes not archived yet, oldest first: what auto-archive checks on open and what the
+ * review goes through.
+ */
+export const INBOX_CANDIDATES_SQL = `
+  SELECT n.id, n.last_touched_at
+  FROM notes n
+  WHERE n.deleted_at IS NULL
+    AND n.archived_at IS NULL
+    AND ${IS_IN_INBOX}
+  ORDER BY n.last_touched_at ASC`;

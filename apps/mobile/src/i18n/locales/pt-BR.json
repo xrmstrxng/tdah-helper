@@ -81,7 +81,8 @@
     "empty": "Ainda não há notas aqui."
   },
   "inbox": {
-    "empty": "Nada aqui ainda. As notas que você captura sem coleção aparecem aqui."
+    "empty": "Nada aqui ainda. As notas que você captura sem coleção aparecem aqui.",
+    "archivedHint": "Notas sem mudança há 30 dias saem desta lista sozinhas. A busca continua achando."
   },
   "trash": {
     "title": "Lixeira",
@@ -206,5 +207,14 @@
     "lists": "Listas",
     "links": "Links",
     "empty": "Nada aqui ainda."
+  },
+  "review": {
+    "title": "Revisão",
+    "start": "Revisar 5 notas antigas",
+    "progress": "{{current}} de {{total}}",
+    "archive": "Arquivar",
+    "keep": "Manter aqui",
+    "finished": "Pronto. Muito bem.",
+    "nothing": "Nada para revisar agora."
   }
 }
