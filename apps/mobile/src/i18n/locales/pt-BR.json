@@ -229,5 +229,51 @@
     "notUnderstood": "Não entendi a data. Tente \"sexta 15h\".",
     "undo": "Não é data",
     "remove": "Tirar data"
+  },
+  "repeat": {
+    "none": "Não repete",
+    "noneShort": "Uma vez",
+    "custom": "Personalizar",
+    "preset": {
+      "daily": "Todo dia",
+      "weekly": "Toda semana",
+      "monthly": "Todo mês",
+      "yearly": "Todo ano"
+    },
+    "unit": {
+      "daily": "Dias",
+      "weekly": "Semanas",
+      "monthly": "Meses",
+      "yearly": "Anos"
+    },
+    "every": "Repetir a cada",
+    "onDay": "No dia {{day}}",
+    "onNthWeekday": "{{weekday}} da {{position}}ª semana",
+    "onLastWeekday": "{{weekday}} da última semana",
+    "end": {
+      "never": "Sem fim",
+      "until": "Até uma data",
+      "count": "Um número de vezes"
+    },
+    "untilLabel": "Até quando?",
+    "countLabel": "Quantas vezes?",
+    "invalid": "Escolha pelo menos um dia e um número de 1 a 99.",
+    "daily_one": "Todo dia",
+    "daily_other": "A cada {{count}} dias",
+    "weekly_one": "Toda semana",
+    "weekly_other": "A cada {{count}} semanas",
+    "weeklyOn_one": "Toda semana: {{days}}",
+    "weeklyOn_other": "A cada {{count}} semanas: {{days}}",
+    "monthlyDay_one": "Todo mês no dia {{day}}",
+    "monthlyDay_other": "A cada {{count}} meses no dia {{day}}",
+    "monthlyNthWeekday_one": "Todo mês, {{weekday}} da {{position}}ª semana",
+    "monthlyNthWeekday_other": "A cada {{count}} meses, {{weekday}} da {{position}}ª semana",
+    "monthlyLastWeekday_one": "Todo mês, {{weekday}} da última semana",
+    "monthlyLastWeekday_other": "A cada {{count}} meses, {{weekday}} da última semana",
+    "yearly_one": "Todo ano",
+    "yearly_other": "A cada {{count}} anos",
+    "endCount_one": "1 vez",
+    "endCount_other": "{{count}} vezes",
+    "endUntil": "até {{date}}"
   }
 }

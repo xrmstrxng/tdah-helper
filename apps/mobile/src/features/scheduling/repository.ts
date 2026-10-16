@@ -74,3 +74,20 @@ export async function removeEvent(db: CommonPowerSyncDatabase, eventId: string, 
     await touchEventNote(tx, eventId, now);
   });
 }
+
+/** Sets or removes the repetition (scheduling rules 5 and 6). `rrule` comes from `core`. */
+export async function setEventRepetition(
+  db: CommonPowerSyncDatabase,
+  eventId: string,
+  rrule: string | null,
+  now: Date,
+): Promise<void> {
+  await db.writeTransaction(async (tx) => {
+    await tx.execute('UPDATE events SET rrule = ?, updated_at = ? WHERE id = ?', [
+      rrule,
+      now.toISOString(),
+      eventId,
+    ]);
+    await touchEventNote(tx, eventId, now);
+  });
+}

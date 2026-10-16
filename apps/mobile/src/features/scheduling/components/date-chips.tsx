@@ -1,10 +1,11 @@
 import { calculateLocalDayStart } from '@echodump/core';
-import { Chip, Text, TextField } from '@echodump/ui';
+import { Chip } from '@echodump/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { formatWhen } from '../format-when';
 import { useDateParser } from '../hooks/use-date-parser';
+import { TypedDateField } from './typed-date-field';
 import type { When } from '../repository';
 
 interface DateChipsProps {
@@ -21,10 +22,8 @@ interface DateChipsProps {
  */
 export function DateChips({ when, isPrefilled = false, onPick, onClear }: DateChipsProps) {
   const { t, i18n } = useTranslation();
-  const { parse, timeZone } = useDateParser();
+  const { timeZone } = useDateParser();
   const [isTyping, setIsTyping] = useState(false);
-  const [typed, setTyped] = useState('');
-  const typedWhen = typed.trim() === '' ? undefined : parse(typed);
   const pickDay = (daysAhead: number) => {
     onPick({ startsAt: calculateLocalDayStart(new Date(), timeZone, daysAhead), allDay: true });
   };
@@ -70,35 +69,7 @@ export function DateChips({ when, isPrefilled = false, onPick, onClear }: DateCh
           }}
         />
       </View>
-      {isTyping ? (
-        <>
-          <TextField
-            testID="date-input"
-            label={t('when.label')}
-            hint={t('when.hint')}
-            value={typed}
-            onChangeText={setTyped}
-            autoFocus
-            returnKeyType="done"
-            onSubmitEditing={() => {
-              if (typedWhen) onPick(typedWhen);
-            }}
-          />
-          {typedWhen ? (
-            <Chip
-              testID="date-confirm"
-              label={formatWhen(typedWhen, i18n.language, timeZone)}
-              onPress={() => {
-                onPick(typedWhen);
-              }}
-            />
-          ) : typed.trim() !== '' ? (
-            <Text tone="muted" variant="caption">
-              {t('when.notUnderstood')}
-            </Text>
-          ) : null}
-        </>
-      ) : null}
+      {isTyping ? <TypedDateField onPick={onPick} /> : null}
     </View>
   );
 }

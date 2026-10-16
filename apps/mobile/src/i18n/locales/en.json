@@ -229,5 +229,51 @@
     "notUnderstood": "Not sure what date that is. Try \"friday 3pm\".",
     "undo": "Not a date",
     "remove": "Remove date"
+  },
+  "repeat": {
+    "none": "Does not repeat",
+    "noneShort": "Once",
+    "custom": "Custom",
+    "preset": {
+      "daily": "Every day",
+      "weekly": "Every week",
+      "monthly": "Every month",
+      "yearly": "Every year"
+    },
+    "unit": {
+      "daily": "Days",
+      "weekly": "Weeks",
+      "monthly": "Months",
+      "yearly": "Years"
+    },
+    "every": "Repeat every",
+    "onDay": "On day {{day}}",
+    "onNthWeekday": "{{weekday}} of week {{position}}",
+    "onLastWeekday": "Last {{weekday}}",
+    "end": {
+      "never": "No end",
+      "until": "Until a date",
+      "count": "A number of times"
+    },
+    "untilLabel": "Until when?",
+    "countLabel": "How many times?",
+    "invalid": "Pick at least one day and a number from 1 to 99.",
+    "daily_one": "Every day",
+    "daily_other": "Every {{count}} days",
+    "weekly_one": "Every week",
+    "weekly_other": "Every {{count}} weeks",
+    "weeklyOn_one": "Every week on {{days}}",
+    "weeklyOn_other": "Every {{count}} weeks on {{days}}",
+    "monthlyDay_one": "Every month on day {{day}}",
+    "monthlyDay_other": "Every {{count}} months on day {{day}}",
+    "monthlyNthWeekday_one": "Every month, {{weekday}} of week {{position}}",
+    "monthlyNthWeekday_other": "Every {{count}} months, {{weekday}} of week {{position}}",
+    "monthlyLastWeekday_one": "Every month on the last {{weekday}}",
+    "monthlyLastWeekday_other": "Every {{count}} months on the last {{weekday}}",
+    "yearly_one": "Every year",
+    "yearly_other": "Every {{count}} years",
+    "endCount_one": "once",
+    "endCount_other": "{{count}} times",
+    "endUntil": "until {{date}}"
   }
 }
