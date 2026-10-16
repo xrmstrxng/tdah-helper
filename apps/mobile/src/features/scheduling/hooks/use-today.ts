@@ -6,7 +6,6 @@ import { useNow } from '../../../shared/time/use-now';
 import { getEventTitle } from '../notification-texts';
 import {
   markOccurrenceDone,
-  skipOccurrence,
   snoozeOccurrence,
   type OccurrenceTarget,
 } from '../occurrence-repository';
@@ -59,6 +58,5 @@ export function useToday() {
     markDone: (item: AgendaItem) => markOccurrenceDone(db, toTarget(item), new Date()),
     snooze: (item: AgendaItem) =>
       snoozeOccurrence(db, toTarget(item), calculateSnoozedUntil(new Date()), new Date()),
-    skip: (item: AgendaItem) => skipOccurrence(db, toTarget(item), new Date()),
   };
 }
