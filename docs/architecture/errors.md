@@ -69,10 +69,22 @@ Decision: [ADR 0011](../adr/0011-error-catalog-rfc9457.md). Each error `type` UR
 
 ### Notes and collections
 
-| Code                                                    | Status | Retryable | Meaning                                                                           |
-| ------------------------------------------------------- | ------ | --------- | --------------------------------------------------------------------------------- |
-| <a id="note-not-found"></a>`NOTE_NOT_FOUND`             | 404    | no        | The note does not exist, was purged from Trash, or belongs to someone else.       |
-| <a id="collection-not-found"></a>`COLLECTION_NOT_FOUND` | 404    | no        | The collection does not exist, was purged from Trash, or belongs to someone else. |
+| Code                                                                  | Status | Retryable | Meaning                                                                           |
+| --------------------------------------------------------------------- | ------ | --------- | --------------------------------------------------------------------------------- |
+| <a id="note-not-found"></a>`NOTE_NOT_FOUND`                           | 404    | no        | The note does not exist, was purged from Trash, or belongs to someone else.       |
+| <a id="collection-not-found"></a>`COLLECTION_NOT_FOUND`               | 404    | no        | The collection does not exist, was purged from Trash, or belongs to someone else. |
+| <a id="note-link-to-self"></a>`NOTE_LINK_TO_SELF`                     | 422    | no        | A note cannot link to itself (notes and collections rule 17).                     |
+| <a id="collection-depth-exceeded"></a>`COLLECTION_DEPTH_EXCEEDED`     | 422    | no        | Collections nest at most 3 levels deep (rule 9).                                  |
+| <a id="collection-cycle"></a>`COLLECTION_CYCLE`                       | 422    | no        | A collection cannot move inside itself or one of its descendants (rule 10).       |
+| <a id="system-collection-protected"></a>`SYSTEM_COLLECTION_PROTECTED` | 409    | no        | System collections can be renamed but never deleted (rule 15).                    |
+| <a id="tag-name-taken"></a>`TAG_NAME_TAKEN`                           | 409    | no        | A tag with this name exists, ignoring case and accents (people and tags rule 15). |
+
+### Scheduling
+
+| Code                                                            | Status | Retryable | Meaning                                                              |
+| --------------------------------------------------------------- | ------ | --------- | -------------------------------------------------------------------- |
+| <a id="invalid-recurrence-rule"></a>`INVALID_RECURRENCE_RULE`   | 422    | no        | The repetition is not one the app offers (scheduling rules 5 and 6). |
+| <a id="occurrence-not-in-series"></a>`OCCURRENCE_NOT_IN_SERIES` | 422    | no        | The event does not happen on that day (scheduling rule 11).          |
 
 ### Sync
 
@@ -82,4 +94,4 @@ Decision: [ADR 0011](../adr/0011-error-catalog-rfc9457.md). Each error `type` UR
 
 ### Planned (added in the phase that needs them)
 
-`NOTE_LINK_TO_SELF` 422 · `COLLECTION_DEPTH_EXCEEDED` 422 · `COLLECTION_CYCLE` 422 · `SYSTEM_COLLECTION_PROTECTED` 409 · `TAG_NAME_TAKEN` 409 · `EVENT_NOT_FOUND` 404 · `INVALID_RECURRENCE_RULE` 422 · `OCCURRENCE_NOT_IN_SERIES` 422 · `ATTACHMENT_NOT_FOUND` 404 · `ATTACHMENT_TOO_LARGE` 413 · `UNSUPPORTED_MEDIA_TYPE` 415 · `SYNC_SCHEMA_OUTDATED` 426
+`ATTACHMENT_NOT_FOUND` 404 · `ATTACHMENT_TOO_LARGE` 413 · `UNSUPPORTED_MEDIA_TYPE` 415 · `SYNC_SCHEMA_OUTDATED` 426

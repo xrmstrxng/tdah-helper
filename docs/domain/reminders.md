@@ -32,3 +32,14 @@
 16. Only notes from collections marked `resurfacing` are resurfaced. Archived notes are included.
 17. Resurfacing rotates content: a note shown recently is not shown again before the others in the pool.
 18. Spaced repetition is out of the MVP.
+
+## Added in Phase 4
+
+Numbered after the rules above so existing references stay valid.
+
+19. Until notification settings exist (Phase 5), a new commitment is reminded 1 hour before and a birthday on the morning of the day; bills are told apart from other commitments in Phase 5.
+20. An all-day event has no time: its reminders count back from 9:00 on its day.
+21. "Nag until done" repeats every 30 minutes from the time to leave (or the start), scheduling the next 8 repeats at a time.
+22. The rolling window looks 30 days ahead and keeps 4 places free under the iOS limit.
+23. The browser cannot schedule local notifications: on web, reminders show only in Today.
+24. Done and Snooze from a notification work while the app runs or sleeps in the background; if the system had closed the app, the press may not reach it and the occurrence stays open (see [ADR 0030](../adr/0030-local-notifications-with-expo-notifications.md)).

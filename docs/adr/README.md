@@ -32,3 +32,5 @@ Format: Context, Options considered, Decision, Consequences ([template](0000-tem
 | [0026](0026-better-auth-sessions-and-short-lived-jwt.md)    | Better Auth sessions with short-lived JWTs instead of rotating refresh tokens               |
 | [0027](0027-powersync-self-hosted-with-postgres-storage.md) | PowerSync self-hosted with Postgres bucket storage, Sync Streams and a dedicated sync token |
 | [0028](0028-offline-search-in-core-instead-of-fts5.md)      | Offline search as a pure function in core instead of SQLite FTS5                            |
+| [0029](0029-own-recurrence-and-date-parsing-in-core.md)     | Recurrence, date parsing and timezones written in core, without libraries                   |
+| [0030](0030-local-notifications-with-expo-notifications.md) | Local notifications with expo-notifications, planned in core                                |

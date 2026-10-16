@@ -14,3 +14,7 @@ Principle 5: **queue instead of block**. Without internet the action still happe
 | Works offline (`none`)                                                                                          | Queued until online (`queue`)                                         | Online only (`online`)                |
 | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------- |
 | Read, create, edit and delete everything; validation; reminder calculation; local notifications; search; export | Upload of changes; attachment uploads; changes reaching other devices | Sign in and sign up; account settings |
+
+## Added in Phase 4
+
+- "Offline" shows only after the connection has been down for 5 seconds, so reopening the app never flashes it while the connection comes back.

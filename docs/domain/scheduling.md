@@ -30,3 +30,16 @@
 ## Countdown
 
 16. The next upcoming commitment shows a countdown ("in 2 h 15 min"). With travel time, the countdown is to the time to leave (see [reminders](reminders.md) rule 4).
+
+## Added in Phase 4
+
+Numbered after the rules above so existing references stay valid.
+
+17. A weekday or a time typed without a date means the next one: "8h" already past today is tomorrow, "quarta 8h" already past this Wednesday is next Wednesday. "Que vem", "próxima" and "next" always mean next week. A numeric date without a year already gone this year is next year.
+18. Only the first date in the text pre-fills the chips. Undoing it keeps those words from pre-filling again in the same note.
+19. Repetition is set on the note's page once it has a date.
+20. "Snooze 1 day" moves the occurrence 24 hours from the moment it is snoozed.
+21. The occurrence a note shows, and the one its actions apply to, is the oldest still open (overdue, or back from a snooze); without one, the next ahead.
+22. A date without a year (a birthday) starts its yearly series in 2000, a leap year, so February 29 stays the 29th in leap years.
+23. **Today** lists everything on today's local date (done ones marked, skipped ones hidden), what is still open from the last 30 days, and a countdown to the next timed commitment of the next 30 days.
+24. Adding, changing or removing a note's date, repetition, place or occurrence state touches the note ([auto-archive](auto-archive.md) rule 1).

@@ -2,16 +2,16 @@
 
 `pnpm test` runs everything below except end to end flows. CI runs it on every pull request.
 
-| Where                | Tool                                               | What                                                                                                                                                                                                                        |
-| -------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/core`      | Vitest                                             | Pure rules, heavily tested. Tests cite domain rules ("scheduling rule 7"). Inject `now` and the timezone; never rely on the real clock.                                                                                     |
-| `packages/contracts` | Vitest                                             | Error catalog shape, `AppError`                                                                                                                                                                                             |
-| `packages/ui`        | Vitest                                             | **WCAG AA contrast** for every theme and appearance                                                                                                                                                                         |
-| `apps/api`           | Vitest + supertest                                 | Unit tests (Problem Details mapping, env parsing) and the HTTP pipeline with fake dependencies. Integration tests (`*.integration.test.ts`) run against a real Postgres 18 with **Testcontainers** and need Docker running. |
-| `apps/mobile`        | Jest (`jest-expo`) + React Native Testing Library  | Hooks and screens, locale file parity                                                                                                                                                                                       |
-| `scripts/`           | `node --test`                                      | Repository rules: dash check, commitlint config, dependency rules, release-please bump rules                                                                                                                                |
-| End to end (web)     | playwright-core with an installed Chromium browser | `pnpm e2e:web`: capture online and offline, sync to Postgres, Trash, a second device, draft recovery (Phase 2); collections, a note in two collections, shortcuts, people, suggestions, search and auto-archive (Phase 3)   |
-| End to end (native)  | Maestro                                            | `apps/mobile/.maestro/`: create a note and find it in the Inbox                                                                                                                                                             |
+| Where                | Tool                                               | What                                                                                                                                                                                                                                                                                                         |
+| -------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `packages/core`      | Vitest                                             | Pure rules, heavily tested. Tests cite domain rules ("scheduling rule 7"). Inject `now` and the timezone; never rely on the real clock.                                                                                                                                                                      |
+| `packages/contracts` | Vitest                                             | Error catalog shape, `AppError`                                                                                                                                                                                                                                                                              |
+| `packages/ui`        | Vitest                                             | **WCAG AA contrast** for every theme and appearance                                                                                                                                                                                                                                                          |
+| `apps/api`           | Vitest + supertest                                 | Unit tests (Problem Details mapping, env parsing) and the HTTP pipeline with fake dependencies. Integration tests (`*.integration.test.ts`) run against a real Postgres 18 with **Testcontainers** and need Docker running.                                                                                  |
+| `apps/mobile`        | Jest (`jest-expo`) + React Native Testing Library  | Hooks and screens, locale file parity                                                                                                                                                                                                                                                                        |
+| `scripts/`           | `node --test`                                      | Repository rules: dash check, commitlint config, dependency rules, release-please bump rules                                                                                                                                                                                                                 |
+| End to end (web)     | playwright-core with an installed Chromium browser | `pnpm e2e:web`: capture online and offline, sync to Postgres, Trash, a second device, draft recovery (Phase 2); collections, a note in two collections, shortcuts, people, suggestions, search and auto-archive (Phase 3); typed dates, undo, repetition, per-occurrence done, birthdays and Today (Phase 4) |
+| End to end (native)  | Maestro                                            | `apps/mobile/.maestro/`: create a note and find it in the Inbox                                                                                                                                                                                                                                              |
 
 ## Conventions
 
@@ -22,7 +22,7 @@
 
 ## End to end
 
-**Web** (`e2e/web/notes.e2e.mjs` for Phase 2, `e2e/web/organization.e2e.mjs` for Phase 3, shared setup in `e2e/web/harness.mjs`), against the real stack:
+**Web** (`e2e/web/notes.e2e.mjs` for Phase 2, `e2e/web/organization.e2e.mjs` for Phase 3, `e2e/web/scheduling.e2e.mjs` for Phase 4, shared setup in `e2e/web/harness.mjs`), against the real stack:
 
 ```sh
 docker compose -f infra/docker-compose.yml up -d --build
@@ -52,3 +52,12 @@ node --test scripts/*.test.mjs
 ## Manual checks
 
 Some acceptance criteria need a device. Each phase file lists them with the steps. For example, Phase 4 documents how to confirm that reminders scheduled offline fire without connectivity.
+
+## Reminders offline (manual)
+
+Phase 4 acceptance, on a development build (browsers have no local notifications):
+
+1. Create a note "Teste lembrete" with a date 10 minutes from now and the "At the time" reminder.
+2. Send the app to the background (this recomputes the schedule), then turn on airplane mode.
+3. The notification arrives at that time without a connection. Tap **Done** on it.
+4. Turn the connection back on and open the app: the occurrence is done, and the change reaches the server.

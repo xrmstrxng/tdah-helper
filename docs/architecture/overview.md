@@ -48,14 +48,14 @@ Planned layout (folders are created only when a phase needs them):
 
 ```
 packages/core/src/
-  recurrence/  expand.ts, occurrences.ts
-  reminders/   schedule.ts, window.ts
+  scheduling/  local-time.ts (Intl timezones), recurrence-rule.ts, occurrences.ts, occurrence-status.ts
+  reminders/   reminder-times.ts, notification-plan.ts (rolling window)
   priority/    escalate.ts, highlight.ts
-  capture/     shortcuts.ts (#, @, [[ ]]), mentions.ts, parse-date.ts
-  people/      field-suggestions.ts, date-field.ts, birthdays.ts
+  capture/     shortcuts.ts (#, @, [[ ]]), mentions.ts, parse-date.ts (sexta 15h, friday 3pm)
+  people/      field-suggestions.ts, date-field.ts, field-events.ts (birthdays)
   collections/ tree.ts (placement: cycle and depth), note-kind.ts, system-collections.ts
   search/      fuzzy.ts (offline search, ADR 0028)
-  views/       automatic-views.ts
+  views/       automatic-views.ts, today.ts (Today and the countdown)
   archive/     auto-archive.ts
   trash/       purge.ts
   export/      markdown.ts
@@ -77,7 +77,7 @@ apps/api/src/
   openapi/ OpenAPI document built from the contracts schemas
 ```
 
-Modules are lightweight bounded contexts: each owns its tables; other modules go through its exported service. Planned modules: auth, notes, collections, tags, scheduling, attachments, preferences, mood, sync, health. Today `health`, `auth` (sign-up, sign-in, refresh, sign-out, `/v1/me`, the global access token guard), `collections` (with field suggestions), `notes` (with links), `tags`, `sync` (token and upload) and `trash` (the daily purge job) exist.
+Modules are lightweight bounded contexts: each owns its tables; other modules go through its exported service. Planned modules: auth, notes, collections, tags, scheduling, attachments, preferences, mood, sync, health. Today `health`, `auth` (sign-up, sign-in, refresh, sign-out, `/v1/me`, the global access token guard), `collections` (with field suggestions), `notes` (with links), `tags`, `scheduling` (events, occurrences, reminders), `sync` (token and upload; each table's handler is wired in `sync.module.ts`) and `trash` (the daily purge job, which runs every module's purger) exist.
 
 ## App shell
 
@@ -89,7 +89,7 @@ apps/mobile/
   src/i18n/            i18next setup and locale files
 ```
 
-- Features today: `auth`, `home`, `browse`, `notes` (capture, note screen, lists, search, views, review), `collections`, `people`, `tags`. A page that needs two features is composed in its route (a person page is a collection header, person fields, tags and notes).
+- Features today: `auth`, `home`, `browse`, `notes` (capture, note screen, lists, search, views, review), `collections`, `people`, `tags`, `scheduling` (date chips, repetition, occurrences, reminders, Today, the notification scheduler). A page that needs two features is composed in its route (a person page is a collection header, person fields, tags and notes).
 - **Hooks are the view model.** Components render; hooks load data (live queries), call `core`, expose actions.
 - Screens never touch the database directly.
 - Rule for `packages/ui`: does it know any EchoDump rule? No: `packages/ui`. Yes: the feature.
