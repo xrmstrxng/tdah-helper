@@ -34,22 +34,21 @@ export function CaptureScreen({ collectionId, extra, onTextChange, onSaved }: Ca
     reportText(`${capture.title}\n${capture.content}`);
   }, [capture.title, capture.content]);
 
+  // Opened straight from a link or shortcut there is nothing to go back to: go Home instead.
+  const leave = () => {
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  };
+
   async function finish() {
     const result = await capture.finish();
     if (result) await onSaved?.(result.noteId);
     if (result && result.suggestions.length > 0) setSaved(result);
-    else router.back();
+    else leave();
   }
 
   if (saved) {
-    return (
-      <CaptureSuggestions
-        result={saved}
-        onDone={() => {
-          router.back();
-        }}
-      />
-    );
+    return <CaptureSuggestions result={saved} onDone={leave} />;
   }
 
   return (
