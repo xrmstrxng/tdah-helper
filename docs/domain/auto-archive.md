@@ -11,4 +11,9 @@
 
 ## Optional review
 
-9. The user can review 5 notes at a time and swipe to archive, move to a collection or link each one. The review is optional and never prompted by a badge or nag.
+9. The user can review 5 notes at a time (the oldest in the Inbox, one by one) and archive, keep, move to a collection or link each one, with buttons. The review is optional and never prompted by a badge or nag: it is a quiet link under the Inbox list.
+
+## When it runs
+
+10. The device archives when the app opens and each time it returns to the foreground, after a sync from that session has completed, so a note just touched on another device is not archived from stale data. Offline, it waits for the next connection.
+11. Until preferences exist (Phase 5), `auto_archive_days` is the default 30.

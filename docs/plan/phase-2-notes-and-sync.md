@@ -98,3 +98,7 @@ pnpm e2e:web                           # with the dev server running
 1. To test on your iPhone with real persistence we need a development build. Options: an EAS cloud build (installing on an iPhone requires an Apple Developer account, 99 USD per year), or testing native on an Android phone or emulator first. Which do you prefer?
 2. Signing out erases the device's data, including changes not synced yet (the account section warns with the count). Keep this, or block sign-out until everything is synced?
 3. Moving a note to Trash is one tap with no undo toast. Add an "Undo" for a few seconds?
+
+### Approval
+
+Approved by the maintainer on 2026-10-15 by asking to start Phase 3 before testing on the phone; Phases 2 and 3 will be tested together. The open questions above stay open and the current behavior is kept until they are answered.

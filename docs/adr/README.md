@@ -31,3 +31,4 @@ Format: Context, Options considered, Decision, Consequences ([template](0000-tem
 | [0025](0025-openapi-without-nestjs-zod.md)                  | OpenAPI with zod-to-openapi, served by Scalar                                               |
 | [0026](0026-better-auth-sessions-and-short-lived-jwt.md)    | Better Auth sessions with short-lived JWTs instead of rotating refresh tokens               |
 | [0027](0027-powersync-self-hosted-with-postgres-storage.md) | PowerSync self-hosted with Postgres bucket storage, Sync Streams and a dedicated sync token |
+| [0028](0028-offline-search-in-core-instead-of-fts5.md)      | Offline search as a pure function in core instead of SQLite FTS5                            |

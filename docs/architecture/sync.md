@@ -26,12 +26,14 @@ sequenceDiagram
 
 1. **Reads always come from local SQLite**; screens update through live queries.
 2. **Writes go to SQLite immediately** and into PowerSync's upload queue. Uploads go to `/v1/sync/upload` when online. The API re-validates with the same `core` rules the device used.
-3. **Per-user scoping:** one auto-subscribed Sync Stream (`infra/powersync/sync-config.yaml`) selects every synced table `WHERE user_id = auth.user_id()`. Soft-deleted rows are included as Trash and tombstones.
+3. **Per-user scoping:** the auto-subscribed Sync Stream `user_data` (`infra/powersync/sync-config.yaml`) selects every synced table `WHERE user_id = auth.user_id()`. Soft-deleted rows are included as Trash and tombstones. A second stream, `app_defaults`, sends everyone the app's default field suggestions (`field_suggestions WHERE user_id IS NULL`), which are read-only (`FORBIDDEN` on upload).
 4. Collections with `offline_attachments` also download full attachments; other attachments download on open and are cached with `expo-image`.
 5. **Conflicts:** last write wins, per row.
 6. **Upload errors:** `/v1/sync/upload` answers per change. `rejected` (validation, `FORBIDDEN`, not found, unknown table) means drop the change, show a notice and continue; the next sync replaces the local row with the server's. A 5xx or network failure means retry the whole batch later, which is safe because every change is idempotent (PUT is an upsert, PATCH sets values, DELETE soft-deletes). The queue never blocks forever.
    - PUT validates the full row; PATCH validates only the columns sent, so defaults never overwrite stored values. `user_id` and `system_key` are never taken from the device.
-   - A membership (`note_collections`) may only link the caller's own note to the caller's own collection.
+   - A membership (`note_collections`) may only link the caller's own note to the caller's own collection. Links (`note_links`) and tags on collections (`collection_tags`) follow the same rule.
+   - Collections, links and tags are checked with the `core` rules on upload: `COLLECTION_CYCLE`, `COLLECTION_DEPTH_EXCEEDED`, `SYSTEM_COLLECTION_PROTECTED` (on DELETE and on a PATCH that sets `deleted_at`), `NOTE_LINK_TO_SELF`, `TAG_NAME_TAKEN`.
+   - **One row per pair** in join tables (`note_collections`, `note_links`, `collection_tags`). The device brings back the existing row (even one removed earlier) instead of inserting a second one ([`pair-rows.ts`](../../apps/mobile/src/shared/sync/pair-rows.ts)). If two devices still create different rows for the same pair, the API rejects the second with `SYNC_INVALID_OPERATION` instead of hitting the unique index, so the queue never blocks; both devices then converge on the first row.
 7. **Local-only data:** drafts, `pending_jobs` (attachment uploads), secure-store values.
 8. **Durability:** SQLite writes are atomic. Only text being typed is at risk, and autosave covers it (300 ms debounce, save on background, restore on reopen).
 
@@ -41,7 +43,8 @@ sequenceDiagram
 - [`open-database.ts`](../../apps/mobile/src/shared/sync/open-database.ts) picks the SQLite engine: **OP-SQLite** in development and production builds; **Expo Go** gets PowerSync's JavaScript adapter, which keeps data **in memory only** (notes vanish when Expo Go closes). The web build uses [`open-database.web.ts`](../../apps/mobile/src/shared/sync/open-database.web.ts).
 - [`backend-connector.ts`](../../apps/mobile/src/shared/sync/backend-connector.ts) fetches credentials from `/v1/sync/token` and uploads each queued transaction to `/v1/sync/upload` in batches of at most 100. Rejected changes raise a notice ([`sync-notices.ts`](../../apps/mobile/src/shared/sync/sync-notices.ts)); any thrown error leaves the transaction queued for a later retry.
 - Sync starts when someone is signed in and stops on sign-out, which also erases the local database ([`use-sync-connection.ts`](../../apps/mobile/src/shared/sync/use-sync-connection.ts)).
-- Screens read with `useQuery` from `@powersync/react` (live queries) and write through feature repositories.
+- Screens read with `useQuery` from `@powersync/react` (live queries) and write through feature repositories. Writes that change several rows (a note and its membership, a collection and its sub-collections) use one `writeTransaction`, uploaded as one batch.
+- Auto-archive runs on the device after a sync completed in the current session ([`wait-for-next-sync.ts`](../../apps/mobile/src/shared/sync/wait-for-next-sync.ts)), so a note touched on another device is not archived from stale data.
 
 ## Web
 

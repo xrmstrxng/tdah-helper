@@ -8,7 +8,7 @@ EchoDump is an open source, local-first note app designed for people with ADHD. 
 
 > **EchoDump is a support tool, not a treatment.** It does not diagnose or treat ADHD and does not replace professional care. Its design draws on evidence-informed strategies for adult ADHD ([sources](docs/product/adhd-principles.md)).
 
-**Status:** early development. Phases 0 (foundation) and 1 (accounts) are done and Phase 2 (capture and sync) is in review: you can capture notes offline, see them in Random stuff and Trash, and sync them across devices. See the [roadmap](docs/product/roadmap.md).
+**Status:** early development. Phases 0 (foundation), 1 (accounts) and 2 (capture and sync) are done and Phase 3 (organization) is in review: besides capturing offline and syncing across devices, you can organize notes in nested collections, keep pages about people, link notes, use `#`, `@` and `[[ ]]` shortcuts, and search offline even with typos. See the [roadmap](docs/product/roadmap.md).
 
 ## Principles
 

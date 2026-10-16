@@ -51,12 +51,15 @@ packages/core/src/
   recurrence/  expand.ts, occurrences.ts
   reminders/   schedule.ts, window.ts
   priority/    escalate.ts, highlight.ts
-  capture/     parse-date.ts, suggestions.ts, links.ts
-  people/      birthdays.ts
-  collections/ tree.ts (assertNoCycle, assertMaxDepth)
+  capture/     shortcuts.ts (#, @, [[ ]]), mentions.ts, parse-date.ts
+  people/      field-suggestions.ts, date-field.ts, birthdays.ts
+  collections/ tree.ts (placement: cycle and depth), note-kind.ts, system-collections.ts
+  search/      fuzzy.ts (offline search, ADR 0028)
+  views/       automatic-views.ts
   archive/     auto-archive.ts
+  trash/       purge.ts
   export/      markdown.ts
-  shared/      dates.ts, types.ts
+  shared/      text.ts (accent and case folding), dates.ts
   index.ts     public API only
 ```
 
@@ -74,7 +77,7 @@ apps/api/src/
   openapi/ OpenAPI document built from the contracts schemas
 ```
 
-Modules are lightweight bounded contexts: each owns its tables; other modules go through its exported service. Planned modules: auth, notes, collections, tags, scheduling, attachments, preferences, mood, sync, health. Today `health`, `auth` (sign-up, sign-in, refresh, sign-out, `/v1/me`, the global access token guard) `collections`, `notes`, `sync` (token and upload) and `trash` (the daily purge job) exist.
+Modules are lightweight bounded contexts: each owns its tables; other modules go through its exported service. Planned modules: auth, notes, collections, tags, scheduling, attachments, preferences, mood, sync, health. Today `health`, `auth` (sign-up, sign-in, refresh, sign-out, `/v1/me`, the global access token guard), `collections` (with field suggestions), `notes` (with links), `tags`, `sync` (token and upload) and `trash` (the daily purge job) exist.
 
 ## App shell
 
@@ -82,10 +85,11 @@ Modules are lightweight bounded contexts: each owns its tables; other modules go
 apps/mobile/
   app/                 Expo Router routes (pages): compose components, call hooks
   src/features/<name>/ components/, hooks/, repository.ts
-  src/shared/          layouts, theme glue, sync client, platform adapters
+  src/shared/          layouts, theme glue, sync client, platform adapters, collection names
   src/i18n/            i18next setup and locale files
 ```
 
+- Features today: `auth`, `home`, `browse`, `notes` (capture, note screen, lists, search, views, review), `collections`, `people`, `tags`. A page that needs two features is composed in its route (a person page is a collection header, person fields, tags and notes).
 - **Hooks are the view model.** Components render; hooks load data (live queries), call `core`, expose actions.
 - Screens never touch the database directly.
 - Rule for `packages/ui`: does it know any EchoDump rule? No: `packages/ui`. Yes: the feature.

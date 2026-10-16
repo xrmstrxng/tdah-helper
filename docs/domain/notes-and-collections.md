@@ -6,7 +6,7 @@
 2. A note saved without a collection belongs to the **Inbox**. The Inbox list shows every note with no live collection membership, so no membership row is needed and capture works before the first sync. The `inbox` collection row exists so the user can rename it.
 3. A note can belong to **many collections** at once (`note_collections`). Editing the note changes it everywhere it appears; there are no copies.
 4. A note's `kind` (`note`, `shopping_item`, `idea`, `artwork`) is set by the collection model it was created in and only changes which optional `fields` apply. Kinds are validated by Zod in `contracts`, not by a database enum.
-5. Kind specific fields live in `fields`: `shopping_item` has `checked`, `link`, `price`, `status`; `idea` has `status` (`idea`, `want`, `doing`, `done`); `artwork` has `type` (series, film, music, book) and `status`. There is no rating in the MVP.
+5. Kind specific fields live in `fields`: `shopping_item` has `checked`, `link`, `price`, `status`; `idea` has `status` (`idea`, `want`, `doing`, `done`); `artwork` has `type` (series, film, music, book) and `status` (`want`, `doing`, `done`). There is no rating in the MVP. In a list, one tap moves a status to the next value (wrapping around) and ticks a checklist item; checked items sink to the bottom.
 6. Every write that changes a note's title, content, fields, priority or collections updates `last_touched_at` (see [auto-archive](auto-archive.md)).
 7. IDs are UUID v7 generated on the device, so a note exists before any server sees it.
 
@@ -47,3 +47,33 @@
 25. Items in Trash can be restored for **30 days**. After that a server job purges them permanently (daily at 03:00 UTC; `calculateTrashPurgeCutoff` in `core`). The removal syncs to every device.
 26. Deleting a collection does not delete its notes. Notes that belong to no other collection return to the Inbox.
 27. Soft deletes are synced as tombstones so every device removes the item.
+
+## Added in Phase 3
+
+Numbered after the rules above so existing references stay valid.
+
+### Collections and Trash
+
+28. Deleting a collection moves its sub-collections to Trash with it, at the same moment. Restoring it brings back exactly what that deletion removed.
+29. A collection restored after its parent was deleted comes back at the top level. A restored subtree has at most 3 levels, so it always fits (rule 9).
+30. A collection whose subtree holds a system collection cannot be deleted (`SYSTEM_COLLECTION_PROTECTED`, rule 15).
+31. Nothing nests inside the Inbox, and a move offers only the places rules 9 and 10 allow.
+
+### Shortcuts
+
+32. Shortcuts (rule 20) apply when a note is captured. Editing the note later does not apply them again, so a membership removed through the chips stays removed (rule 22).
+33. `#name` and `@name` match ignoring case, accents, spaces, hyphens and underscores. A first name alone matches a person only when no other person has it. `[[title]]` matches a note by its title, or by its first line when it has none.
+34. A known person named in a note without `@` is offered as a one-tap "put it on their page" after saving (rule 19); the same first-name rule applies.
+
+### Automatic views
+
+35. Views are lists computed from the notes, never folders to maintain. All of them include archived notes (see [auto-archive](auto-archive.md) rule 4).
+36. **This week:** notes touched in the last 7 days (a rolling window, so the start of a week is never empty).
+37. **About people:** notes on a person's page or in one of their sections.
+38. **Lists:** the unchecked items of every checklist.
+39. **Links:** notes that keep a web address (`http://`, `https://` or `www.`).
+40. **With date** arrives with events in Phase 4.
+
+### Search
+
+41. Search works offline over the title, content and field values of every live note, archived ones included. It ignores case and accents and tolerates typos: none in words up to 3 letters, 1 up to 7 letters, 2 in longer words. Every word typed must match. See [ADR 0028](../adr/0028-offline-search-in-core-instead-of-fts5.md).

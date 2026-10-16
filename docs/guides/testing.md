@@ -10,7 +10,7 @@
 | `apps/api`           | Vitest + supertest                                 | Unit tests (Problem Details mapping, env parsing) and the HTTP pipeline with fake dependencies. Integration tests (`*.integration.test.ts`) run against a real Postgres 18 with **Testcontainers** and need Docker running. |
 | `apps/mobile`        | Jest (`jest-expo`) + React Native Testing Library  | Hooks and screens, locale file parity                                                                                                                                                                                       |
 | `scripts/`           | `node --test`                                      | Repository rules: dash check, commitlint config, dependency rules, release-please bump rules                                                                                                                                |
-| End to end (web)     | playwright-core with an installed Chromium browser | `pnpm e2e:web`: capture online and offline, sync to Postgres, Trash, a second device, draft recovery                                                                                                                        |
+| End to end (web)     | playwright-core with an installed Chromium browser | `pnpm e2e:web`: capture online and offline, sync to Postgres, Trash, a second device, draft recovery (Phase 2); collections, a note in two collections, shortcuts, people, suggestions, search and auto-archive (Phase 3)   |
 | End to end (native)  | Maestro                                            | `apps/mobile/.maestro/`: create a note and find it in the Inbox                                                                                                                                                             |
 
 ## Conventions
@@ -22,7 +22,7 @@
 
 ## End to end
 
-**Web** (`e2e/web/notes.e2e.mjs`), against the real stack:
+**Web** (`e2e/web/notes.e2e.mjs` for Phase 2, `e2e/web/organization.e2e.mjs` for Phase 3, shared setup in `e2e/web/harness.mjs`), against the real stack:
 
 ```sh
 docker compose -f infra/docker-compose.yml up -d --build
@@ -30,7 +30,7 @@ pnpm --filter @echodump/mobile web     # dev server on http://localhost:8081, ke
 pnpm e2e:web                           # E2E_BROWSER=chrome to use Chrome instead of Edge
 ```
 
-The test stops and starts the PowerSync container to simulate losing the connection, because a browser's offline mode does not cut the sync worker's stream. Screenshots go to `E2E_SCREENSHOTS` (default: current folder).
+The test stops and starts the PowerSync container to simulate losing the connection, because a browser's offline mode does not cut the sync worker's stream. The browser must reach the PowerSync URL the API hands out: if `infra/.env` sets `POWERSYNC_PUBLIC_URL` to a LAN address for phone testing and the machine changed networks, start the API with `POWERSYNC_PUBLIC_URL=http://localhost:8080` for the run. Screenshots go to `E2E_SCREENSHOTS` (default: current folder).
 
 **Native** with [Maestro](https://maestro.dev) on a development build (Expo Go cannot persist data):
 

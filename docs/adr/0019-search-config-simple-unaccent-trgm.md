@@ -1,6 +1,6 @@
 # 0019. Search: simple config with unaccent and trigrams
 
-- Status: Accepted
+- Status: Accepted; the device side is superseded by [0028](0028-offline-search-in-core-instead-of-fts5.md)
 - Date: 2026-10-14
 
 ## Context

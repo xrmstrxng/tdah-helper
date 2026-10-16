@@ -32,6 +32,16 @@ Default person suggestions: birthday, favorite color, pets, address, clothing si
 17. Tags can be created inline while tagging.
 18. Tags are filters in Browse, People. They do not apply to notes in the MVP.
 
+## Added in Phase 3
+
+Numbered after the rules above so existing references stay valid.
+
+19. A person's page shows their filled details, the invite card, their tags, their sections and the notes on their page. People and their sections are not listed among collections, and a person cannot be moved inside a collection.
+20. "Skip" hides a question until the person's page is opened again. "Don't ask again" saves the user's own copy of the suggestion switched off (rule 12), for every person.
+21. A field the user adds is saved as their own suggestion (key made from its label, unique), so it can be suggested for other people too.
+22. Date fields are typed in the order the language writes dates (day first in pt-BR, month first in English); the year is optional. Only real dates are saved. Lists are typed separated by commas.
+23. Tags filter one at a time, in People and in Collections. A tag's name is checked on the device first, then by the API (rule 15).
+
 ## Worked example: a `pet` model (documentation only, not implemented)
 
 To add a pet model after the MVP:
