@@ -121,3 +121,43 @@ export const SHORTCUT_COLLECTIONS_SQL = `
 /** What `[[title]]` can point to. */
 export const SHORTCUT_NOTES_SQL = `
   SELECT id, title, content FROM notes WHERE deleted_at IS NULL AND id <> ?`;
+
+export interface SearchableNoteRow extends NoteListRow {
+  kind: string;
+  fields: string | null;
+}
+
+const SEARCHABLE_COLUMNS = 'n.id, n.title, n.content, n.kind, n.fields';
+
+/** Every live note, archived ones included: search and views still find them (auto-archive rule 4). */
+export const LIVE_NOTES_SQL = `
+  SELECT ${SEARCHABLE_COLUMNS} FROM notes n
+  WHERE n.deleted_at IS NULL
+  ORDER BY n.last_touched_at DESC`;
+
+/** This week: notes touched since the given time. */
+export const TOUCHED_SINCE_SQL = `
+  SELECT ${SEARCHABLE_COLUMNS} FROM notes n
+  WHERE n.deleted_at IS NULL AND n.last_touched_at >= ?
+  ORDER BY n.last_touched_at DESC`;
+
+/** Live memberships in live collections, with up to two parents (depth is at most 3). */
+const NOTES_IN_COLLECTIONS = `
+  FROM notes n
+  JOIN note_collections nc ON nc.note_id = n.id AND nc.deleted_at IS NULL
+  JOIN collections c ON c.id = nc.collection_id AND c.deleted_at IS NULL
+  LEFT JOIN collections p ON p.id = c.parent_id
+  LEFT JOIN collections gp ON gp.id = p.parent_id
+  WHERE n.deleted_at IS NULL`;
+
+/** About people: notes on a person's page or in one of their sections. */
+export const ABOUT_PEOPLE_SQL = `
+  SELECT DISTINCT ${SEARCHABLE_COLUMNS}, n.last_touched_at ${NOTES_IN_COLLECTIONS}
+    AND (c.model = 'person' OR p.model = 'person' OR gp.model = 'person')
+  ORDER BY n.last_touched_at DESC`;
+
+/** Lists: items of every checklist. */
+export const CHECKLIST_ITEMS_SQL = `
+  SELECT DISTINCT ${SEARCHABLE_COLUMNS}, n.last_touched_at ${NOTES_IN_COLLECTIONS}
+    AND c.model = 'checklist'
+  ORDER BY n.last_touched_at DESC`;

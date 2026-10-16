@@ -10,3 +10,4 @@ export * from './people/field-suggestions.js';
 export * from './search/fuzzy.js';
 export * from './shared/text.js';
 export * from './trash/purge.js';
+export * from './views/automatic-views.js';

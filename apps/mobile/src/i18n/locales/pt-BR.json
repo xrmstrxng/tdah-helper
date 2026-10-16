@@ -193,5 +193,18 @@
     "newTag": "Nova tag",
     "create": "Criar tag",
     "none": "Nenhuma tag ainda."
+  },
+  "search": {
+    "title": "Buscar",
+    "label": "Buscar nas suas notas",
+    "noResults": "Nada encontrado. Tente menos palavras."
+  },
+  "views": {
+    "title": "Visões",
+    "thisWeek": "Esta semana",
+    "aboutPeople": "Sobre pessoas",
+    "lists": "Listas",
+    "links": "Links",
+    "empty": "Nada aqui ainda."
   }
 }

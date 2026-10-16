@@ -1,41 +1,48 @@
-import { Button } from '@echodump/ui';
-import { useRouter } from 'expo-router';
+import { automaticViews } from '@echodump/core';
+import { Button, Chip, Text } from '@echodump/ui';
+import { useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import { viewTitleKeys } from '../../../shared/views/view-title-keys';
 
-// Today, collections, people and search join here in Phases 3 and 4.
+// Today joins here in Phase 4.
 export function BrowseLinks() {
   const { t } = useTranslation();
   const router = useRouter();
+  const places: { label: string; href: Href; testID: string }[] = [
+    { label: t('search.title'), href: '/search', testID: 'browse-search' },
+    { label: t('collections.inbox'), href: '/inbox', testID: 'browse-inbox' },
+    { label: t('collections.title'), href: '/collections', testID: 'browse-collections' },
+    { label: t('people.title'), href: '/people', testID: 'browse-people' },
+  ];
   return (
     <View style={styles.links}>
-      <Button
-        label={t('collections.inbox')}
-        testID="browse-inbox"
-        variant="secondary"
-        onPress={() => {
-          router.push('/inbox');
-        }}
-      />
-      <Button
-        label={t('collections.title')}
-        testID="browse-collections"
-        variant="secondary"
-        onPress={() => {
-          router.push('/collections');
-        }}
-      />
-      <Button
-        label={t('people.title')}
-        testID="browse-people"
-        variant="secondary"
-        onPress={() => {
-          router.push('/people');
-        }}
-      />
+      {places.map((place) => (
+        <Button
+          key={place.testID}
+          label={place.label}
+          testID={place.testID}
+          variant="secondary"
+          onPress={() => {
+            router.push(place.href);
+          }}
+        />
+      ))}
+      <Text font="bodyStrong">{t('views.title')}</Text>
+      <View style={styles.chips}>
+        {automaticViews.map((view) => (
+          <Chip
+            key={view}
+            label={t(viewTitleKeys[view])}
+            onPress={() => {
+              router.push({ pathname: '/views/[view]', params: { view } });
+            }}
+          />
+        ))}
+      </View>
       <Button
         label={t('trash.title')}
-        variant="secondary"
+        variant="quiet"
         onPress={() => {
           router.push('/trash');
         }}
@@ -46,4 +53,5 @@ export function BrowseLinks() {
 
 const styles = StyleSheet.create({
   links: { gap: 12, padding: 24, maxWidth: 480, width: '100%', alignSelf: 'center' },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

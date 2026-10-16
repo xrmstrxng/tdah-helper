@@ -16,8 +16,9 @@ export function CaptureSuggestions({ result, onDone }: CaptureSuggestionsProps) 
   const { colors } = useTheme();
   const offers = useCaptureSuggestions(result);
   const labelOf = (suggestion: CaptureSuggestion) => {
-    if (suggestion.kind === 'link-person')
+    if (suggestion.kind === 'link-person') {
       return t('capture.linkPerson', { name: suggestion.name });
+    }
     if (suggestion.kind === 'create-person') {
       return t('capture.createPerson', { name: suggestion.name });
     }

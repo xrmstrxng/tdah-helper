@@ -193,5 +193,18 @@
     "newTag": "New tag",
     "create": "Create tag",
     "none": "No tags yet."
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search your notes",
+    "noResults": "Nothing found. Try fewer words."
+  },
+  "views": {
+    "title": "Views",
+    "thisWeek": "This week",
+    "aboutPeople": "About people",
+    "lists": "Lists",
+    "links": "Links",
+    "empty": "Nothing here yet."
   }
 }
