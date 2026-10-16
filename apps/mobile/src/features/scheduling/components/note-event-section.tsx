@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useNoteEvent } from '../hooks/use-note-event';
 import { DateChips } from './date-chips';
+import { OccurrenceActions } from './occurrence-actions';
 import { RepetitionSection } from './repetition-section';
 
 /** "When" on a note's page: adding a date makes the note a commitment (scheduling rule 1). */
@@ -17,7 +18,12 @@ export function NoteEventSection({ noteId }: { noteId: string }) {
         onPick={(when) => void event.pick(when)}
         onClear={() => void event.remove()}
       />
-      {event.event ? <RepetitionSection key={event.event.id} event={event.event} /> : null}
+      {event.event ? (
+        <>
+          <OccurrenceActions event={event.event} />
+          <RepetitionSection key={event.event.id} event={event.event} />
+        </>
+      ) : null}
     </View>
   );
 }

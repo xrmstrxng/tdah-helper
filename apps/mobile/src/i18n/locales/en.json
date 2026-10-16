@@ -275,5 +275,13 @@
     "endCount_one": "once",
     "endCount_other": "{{count}} times",
     "endUntil": "until {{date}}"
+  },
+  "occurrence": {
+    "next": "Next: {{when}}",
+    "overdue": "Overdue: {{when}}",
+    "done": "Done",
+    "snooze": "Snooze 1 day",
+    "skip": "Skip this one",
+    "allDone": "Nothing left to do here."
   }
 }

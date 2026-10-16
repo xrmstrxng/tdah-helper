@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { describeOccurrences } from './occurrence-status.js';
+import {
+  calculateSnoozedUntil,
+  describeOccurrences,
+  findCurrentOccurrence,
+} from './occurrence-status.js';
 import { listOccurrences } from './occurrences.js';
 
 const TZ = 'America/Sao_Paulo';
@@ -55,5 +59,27 @@ describe('describeOccurrences (scheduling rules 9 to 12, Phase 4 acceptance)', (
       isRepeating: false,
     });
     expect(state?.status).toBe('done');
+  });
+});
+
+describe('findCurrentOccurrence', () => {
+  const now = new Date('2027-11-15T12:00:00Z');
+  const describe3 = (records: Parameters<typeof describeOccurrences>[1]) =>
+    describeOccurrences(occurrences, records, { now, eventDoneAt: null, isRepeating: true });
+
+  it('shows an unpaid October before November', () => {
+    expect(findCurrentOccurrence(describe3([]), now)?.occursOn).toBe('2027-10-10');
+  });
+
+  it('moves on to the next one once the overdue ones are done or skipped', () => {
+    const states = describe3([
+      record('2027-10-10', { doneAt: '2027-10-10T15:00:00Z' }),
+      record('2027-11-10', { skipped: true }),
+    ]);
+    expect(findCurrentOccurrence(states, now)?.occursOn).toBe('2027-12-10');
+  });
+
+  it('snoozes for one day', () => {
+    expect(calculateSnoozedUntil(now).toISOString()).toBe('2027-11-16T12:00:00.000Z');
   });
 });

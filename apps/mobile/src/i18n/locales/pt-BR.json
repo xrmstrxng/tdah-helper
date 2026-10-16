@@ -275,5 +275,13 @@
     "endCount_one": "1 vez",
     "endCount_other": "{{count}} vezes",
     "endUntil": "até {{date}}"
+  },
+  "occurrence": {
+    "next": "Próxima: {{when}}",
+    "overdue": "Atrasado: {{when}}",
+    "done": "Feito",
+    "snooze": "Adiar 1 dia",
+    "skip": "Pular esta",
+    "allDone": "Nada pendente aqui."
   }
 }

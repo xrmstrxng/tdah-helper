@@ -39,3 +39,27 @@ export function describeOccurrences(
     return { ...occurrence, status, snoozedUntil: status === 'snoozed' ? snoozedUntil : null };
   });
 }
+
+/** "Snooze 1 day" (reminders rule 6). */
+export const SNOOZE_HOURS = 24;
+
+export function calculateSnoozedUntil(now: Date): Date {
+  return new Date(now.getTime() + SNOOZE_HOURS * 60 * 60 * 1000);
+}
+
+/**
+ * The occurrence that needs attention: the oldest one still open (overdue, or back from a
+ * snooze), otherwise the next one ahead. Undefined when nothing is left.
+ */
+export function findCurrentOccurrence(
+  states: readonly OccurrenceState[],
+  now: Date,
+): OccurrenceState | undefined {
+  const open = states.filter((state) => state.status === 'pending');
+  return (
+    open.find((state) => state.startsAt <= now) ??
+    states.find(
+      (state) => state.startsAt > now && state.status !== 'done' && state.status !== 'skipped',
+    )
+  );
+}
