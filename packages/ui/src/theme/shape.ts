@@ -1,9 +1,13 @@
-/** Corner radii shared by every theme. Soft corners read as friendly, not clinical. */
+/** Corner radii. */
 export const radius = {
-  /** Inputs, regular buttons, inline messages. */
+  /** Inputs and inline messages. */
   control: 14,
-  /** Large buttons and cards. */
-  card: 22,
-  /** Chips: fully rounded ends. */
+  /** Cards, the dump bar, large buttons. */
+  card: 16,
+  /** Echo options and tiles. */
+  tile: 18,
+  /** Top corners of bottom sheets. */
+  sheet: 28,
+  /** Buttons and chips: fully rounded ends. */
   pill: 999,
 } as const;

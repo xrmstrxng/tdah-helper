@@ -36,7 +36,7 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 ## Tasks
 
 - [x] Rename package scope, app metadata, API names
-- [ ] Single theme tokens, fonts, typography, shape; atoms restyled; contrast test green
+- [x] Single theme tokens, fonts, typography, shape; atoms restyled; contrast test green
 - [ ] Logo atom, app icon, adaptive icon, splash, favicon
 - [ ] Tabs layout with center record button
 - [ ] Home (Stream)
@@ -60,6 +60,8 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 
 - 2026-11-20: the maintainer handed over the rec.to identity and asked to start this phase right away, while Phase 4 was still in review.
 - 2026-11-20: renamed the product and the package scope. An untracked root `tsconfig.json` (extending `expo/tsconfig.base`) made ESLint fail on the API config files; it is not part of the repo and was set aside during the phase.
+
+- 2026-11-20: one rec.to theme with Instrument Serif, Geist and Geist Mono. Every handoff color passed the contrast test unchanged; the dark wine `now` is too dim for text (3.65:1), so accent text uses `att`, now checked on `bg` and `surface`.
 
 ## Review summary
 

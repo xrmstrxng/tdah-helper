@@ -1,4 +1,4 @@
-export const themeNames = ['minimal', 'ocean', 'editorial', 'red-wine'] as const;
+export const themeNames = ['recto'] as const;
 export type ThemeName = (typeof themeNames)[number];
 
 /** The appearance actually rendered. The `auto` preference resolves to one of these. */
@@ -11,29 +11,39 @@ export interface ColorTokens {
   text: string;
   muted: string;
   border: string;
-  /** Strong highlight for the single "now" item. Text on it uses `onNow`. */
+  /**
+   * Wine accent, used as a fill only: record button, echo dot, logo dot, primary Save. Text on
+   * it uses `onNow`. Accent text on `bg` uses `att`, because dark `now` is too dim for text.
+   */
   now: string;
   onNow: string;
-  /** "Attention" level: text `att` on background `attBg`. */
+  /** Soft wine: selected echo options, the birthday card. Text on it and accent text use `att`. */
   attBg: string;
   att: string;
   /**
    * Overdue and errors: text `late` on background `lateBg`, always paired with an icon or
-   * text. Never use `late` as text on `bg` or `surface`: it is unreadable in some dark themes.
+   * text.
    */
   lateBg: string;
   late: string;
   done: string;
+  /** Chip and tag background. */
+  chip: string;
+  /** Behind bottom sheets. Translucent, never a text color. */
+  scrim: string;
 }
 
 export type ColorRole = keyof ColorTokens;
 
 export interface FontTokens {
+  /** Instrument Serif: screen titles and big counts only. */
+  display: string;
   title: string;
   body: string;
   bodyStrong: string;
-  /** Dates, counters and times. */
+  /** Dates, counters, times and section labels. */
   mono: string;
+  monoStrong: string;
 }
 
 export interface Theme {

@@ -1,4 +1,4 @@
-import { ThemeProvider, minimalFontAssets, useTheme } from '@recto/ui';
+import { ThemeProvider, fontAssets, useTheme } from '@recto/ui';
 import { PowerSyncContext } from '@powersync/react';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
@@ -66,7 +66,7 @@ export default function RootLayout() {
   const appearance = useAppearance();
   const auth = useAuthState();
   // A font that fails to load falls back to the system font instead of blocking the app.
-  const [fontsLoaded, fontError] = useFonts(minimalFontAssets);
+  const [fontsLoaded, fontError] = useFonts(fontAssets);
   useSyncConnection(auth.status);
   const isReady = (fontsLoaded || fontError !== null) && auth.status !== 'restoring';
 

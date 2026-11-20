@@ -15,6 +15,10 @@ export const textColorPairs: readonly (readonly [foreground: ColorRole, backgrou
     ['late', 'lateBg'],
     ['done', 'bg'],
     ['done', 'surface'],
+    ['text', 'chip'],
+    ['muted', 'chip'],
+    ['att', 'bg'],
+    ['att', 'surface'],
   ];
 
 function toLinearChannel(value: number): number {

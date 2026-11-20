@@ -20,7 +20,7 @@ export function Chip({ label, selected = false, ...props }: ChipProps) {
         styles.chip,
         selected
           ? { backgroundColor: colors.text, borderColor: colors.text }
-          : { backgroundColor: colors.surface, borderColor: colors.border },
+          : { backgroundColor: colors.chip, borderColor: colors.chip },
         pressed && styles.pressed,
       ]}
       {...props}

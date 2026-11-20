@@ -20,7 +20,7 @@ export function TextField({ label, error, hint, accessory, ...props }: TextField
   const message = error ?? hint;
   return (
     <View style={styles.container}>
-      <Text variant="caption" font="bodyStrong">
+      <Text variant="label" tone="muted">
         {label}
       </Text>
       <View
@@ -28,8 +28,8 @@ export function TextField({ label, error, hint, accessory, ...props }: TextField
           styles.box,
           {
             backgroundColor: colors.surface,
-            // Error state does not rely on color alone: thicker border plus a message.
-            borderColor: error ? colors.text : colors.border,
+            // Error state does not rely on color alone: a visible border plus a message.
+            borderColor: error ? colors.text : colors.surface,
             borderWidth: error ? 2 : 1,
           },
         ]}
