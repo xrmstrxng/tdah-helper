@@ -1,9 +1,9 @@
-import { Button, typeScale, useTheme } from '@echodump/ui';
+import { Button, typeScale, useTheme } from '@recto/ui';
 import { Stack, useRouter } from 'expo-router';
 import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
-import { NOTE_CONTENT_MAX, NOTE_TITLE_MAX } from '@echodump/contracts';
+import { NOTE_CONTENT_MAX, NOTE_TITLE_MAX } from '@recto/contracts';
 import { SyncStatus } from '../../../shared/sync/sync-status';
 import { useCaptureNote, type CaptureResult } from '../hooks/use-capture-note';
 import { CaptureSuggestions } from './capture-suggestions';

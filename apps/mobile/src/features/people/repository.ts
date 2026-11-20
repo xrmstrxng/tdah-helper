@@ -1,9 +1,5 @@
-import {
-  fieldSuggestionRowSchema,
-  jsonObjectTextSchema,
-  type FieldType,
-} from '@echodump/contracts';
-import { toFieldKey } from '@echodump/core';
+import { fieldSuggestionRowSchema, jsonObjectTextSchema, type FieldType } from '@recto/contracts';
+import { toFieldKey } from '@recto/core';
 import type { CommonPowerSyncDatabase } from '@powersync/common';
 import { insertCollection } from '../../shared/collections/insert-collection';
 import { syncFieldEvents, type FieldEventContext } from './field-event-writes';

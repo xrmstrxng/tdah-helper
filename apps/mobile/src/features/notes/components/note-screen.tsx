@@ -1,5 +1,5 @@
-import { NOTE_CONTENT_MAX, NOTE_TITLE_MAX } from '@echodump/contracts';
-import { Text, typeScale, useTheme } from '@echodump/ui';
+import { NOTE_CONTENT_MAX, NOTE_TITLE_MAX } from '@recto/contracts';
+import { Text, typeScale, useTheme } from '@recto/ui';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput } from 'react-native';

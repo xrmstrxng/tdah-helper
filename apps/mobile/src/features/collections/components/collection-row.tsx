@@ -1,4 +1,4 @@
-import { Text, radius, useTheme } from '@echodump/ui';
+import { Text, radius, useTheme } from '@recto/ui';
 import { Pressable, StyleSheet } from 'react-native';
 
 interface CollectionRowProps {

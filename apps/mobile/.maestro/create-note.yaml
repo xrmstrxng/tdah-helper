@@ -1,7 +1,7 @@
 # Phase 2: capture a note and find it in the Inbox (docs/guides/testing.md).
 # Needs a development build of the app, the docker compose stack, and EXPO_PUBLIC_API_URL
 # pointing at an address the device can reach. Run: maestro test apps/mobile/.maestro
-appId: com.echodump.app
+appId: com.recto.app
 name: Create a note
 ---
 - launchApp:

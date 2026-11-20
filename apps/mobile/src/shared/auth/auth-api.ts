@@ -1,4 +1,4 @@
-import type { AuthSession, SignInRequest, SignUpRequest } from '@echodump/contracts';
+import type { AuthSession, SignInRequest, SignUpRequest } from '@recto/contracts';
 import { requestJson } from '../api/request-json';
 
 export interface AuthApi {

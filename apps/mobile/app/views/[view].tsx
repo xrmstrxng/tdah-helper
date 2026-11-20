@@ -1,4 +1,4 @@
-import { isAutomaticView } from '@echodump/core';
+import { isAutomaticView } from '@recto/core';
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { AutomaticViewScreen } from '../../src/features/notes/components/automatic-view-screen';
 

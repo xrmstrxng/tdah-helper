@@ -5,7 +5,7 @@ import {
   findCurrentOccurrence,
   listOccurrences,
   toLocalDateTime,
-} from '@echodump/core';
+} from '@recto/core';
 import { usePowerSync, useQuery } from '@powersync/react';
 import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';
 import {

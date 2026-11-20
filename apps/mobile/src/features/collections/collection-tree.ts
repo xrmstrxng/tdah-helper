@@ -1,4 +1,4 @@
-import { getAncestorIds } from '@echodump/core';
+import { getAncestorIds } from '@recto/core';
 import type { CollectionRow } from './queries';
 
 export interface TreeItem {

@@ -1,5 +1,5 @@
-import { automaticViews } from '@echodump/core';
-import { Button, Chip, Text } from '@echodump/ui';
+import { automaticViews } from '@recto/core';
+import { Button, Chip, Text } from '@recto/ui';
 import { useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';

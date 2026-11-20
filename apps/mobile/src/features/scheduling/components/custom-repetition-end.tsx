@@ -1,5 +1,5 @@
-import { toLocalDateTime, type LocalDate } from '@echodump/core';
-import { Chip, TextField } from '@echodump/ui';
+import { toLocalDateTime, type LocalDate } from '@recto/core';
+import { Chip, TextField } from '@recto/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';

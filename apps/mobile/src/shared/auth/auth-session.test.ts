@@ -1,4 +1,4 @@
-import type { AuthSession as ApiSession, SignInRequest, SignUpRequest } from '@echodump/contracts';
+import type { AuthSession as ApiSession, SignInRequest, SignUpRequest } from '@recto/contracts';
 import { ApiError, NETWORK_ERROR } from '../api/api-error';
 import type { AuthApi } from './auth-api';
 import { AuthSession } from './auth-session';

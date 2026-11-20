@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { CollectionNode, PlannedSystemCollection } from '@echodump/core';
+import type { CollectionNode, PlannedSystemCollection } from '@recto/core';
 import { and, eq, isNull } from 'drizzle-orm';
 import { Database } from '../../shared/db/database.js';
 import { ownedBy } from '../../shared/db/ownership.js';

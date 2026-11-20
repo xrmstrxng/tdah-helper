@@ -1,4 +1,4 @@
-import type { FieldType } from '@echodump/contracts';
+import type { FieldType } from '@recto/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getDateOrder, parseFieldInput, toFieldInput } from '../field-values';

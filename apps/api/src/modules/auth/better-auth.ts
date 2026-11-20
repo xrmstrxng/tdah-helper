@@ -27,7 +27,7 @@ export interface AuthLifecycle {
  */
 export function createBetterAuth(env: Env, db: Db, lifecycle: AuthLifecycle) {
   return betterAuth({
-    appName: 'EchoDump',
+    appName: 'rec.to',
     baseURL: env.API_PUBLIC_URL,
     basePath: '/v1/auth',
     secret: env.BETTER_AUTH_SECRET,

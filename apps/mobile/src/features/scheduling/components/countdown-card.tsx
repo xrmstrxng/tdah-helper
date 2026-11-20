@@ -1,5 +1,5 @@
-import { calculateCountdown } from '@echodump/core';
-import { Text, radius, useTheme } from '@echodump/ui';
+import { calculateCountdown } from '@recto/core';
+import { Text, radius, useTheme } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import type { TodayItem } from '../hooks/use-today';

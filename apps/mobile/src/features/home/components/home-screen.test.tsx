@@ -1,4 +1,4 @@
-import { ThemeProvider } from '@echodump/ui';
+import { ThemeProvider } from '@recto/ui';
 import { render, screen } from '@testing-library/react-native';
 import i18next from 'i18next';
 import { initI18n } from '../../../i18n/i18n';

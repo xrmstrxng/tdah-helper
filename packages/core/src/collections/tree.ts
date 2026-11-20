@@ -1,4 +1,4 @@
-import { AppError } from '@echodump/contracts';
+import { AppError } from '@recto/contracts';
 
 /** Notes and collections rule 9: a root collection is depth 1; the deepest allowed is 3. */
 export const MAX_COLLECTION_DEPTH = 3;

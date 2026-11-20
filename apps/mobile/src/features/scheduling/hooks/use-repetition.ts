@@ -6,7 +6,7 @@ import {
   parseRecurrenceRule,
   toLocalDateTime,
   type RecurrenceRule,
-} from '@echodump/core';
+} from '@recto/core';
 import { usePowerSync } from '@powersync/react';
 import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';
 import { setEventRepetition } from '../repository';

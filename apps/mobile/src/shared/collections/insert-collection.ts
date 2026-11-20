@@ -1,4 +1,4 @@
-import { collectionRowSchema, type CollectionModel } from '@echodump/contracts';
+import { collectionRowSchema, type CollectionModel } from '@recto/contracts';
 import type { LockContext } from '@powersync/common';
 import { generateId } from '../ids/generate-id';
 

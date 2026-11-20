@@ -1,4 +1,4 @@
-import { Button, Text, radius, useTheme } from '@echodump/ui';
+import { Button, Text, radius, useTheme } from '@recto/ui';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { getNotePreview } from '../note-preview';
 import type { NoteListRow } from '../queries';

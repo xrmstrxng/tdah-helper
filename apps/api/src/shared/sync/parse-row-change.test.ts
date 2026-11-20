@@ -1,4 +1,4 @@
-import { noteRowSchema } from '@echodump/contracts';
+import { noteRowSchema } from '@recto/contracts';
 import { describe, expect, it } from 'vitest';
 import { parsePatch, toColumnValues } from './parse-row-change.js';
 

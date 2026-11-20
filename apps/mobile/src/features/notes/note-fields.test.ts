@@ -1,4 +1,4 @@
-import { ideaStatuses } from '@echodump/contracts';
+import { ideaStatuses } from '@recto/contracts';
 import { getNextValue, getNoteFieldsView } from './note-fields';
 
 describe('getNoteFieldsView (notes and collections rule 5)', () => {

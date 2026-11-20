@@ -1,4 +1,4 @@
-import { AppError, type ErrorCode } from '@echodump/contracts';
+import { AppError, type ErrorCode } from '@recto/contracts';
 import { APIError } from 'better-auth';
 
 // Better Auth error codes we expect, translated to the catalog. Anything else is a bug and

@@ -1,4 +1,4 @@
-import { DEFAULT_REMINDER_OFFSETS, FIELD_EVENT_RRULE, planFieldEvents } from '@echodump/core';
+import { DEFAULT_REMINDER_OFFSETS, FIELD_EVENT_RRULE, planFieldEvents } from '@recto/core';
 import type { LockContext } from '@powersync/common';
 import { generateId } from '../../shared/ids/generate-id';
 import { insertReminders } from '../../shared/scheduling/insert-reminders';

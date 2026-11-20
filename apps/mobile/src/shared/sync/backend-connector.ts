@@ -3,7 +3,7 @@ import {
   type SyncCredentials,
   type SyncOperation,
   type SyncUploadResponse,
-} from '@echodump/contracts';
+} from '@recto/contracts';
 import type {
   CommonPowerSyncDatabase,
   CrudEntry,

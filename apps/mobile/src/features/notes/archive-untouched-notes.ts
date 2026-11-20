@@ -1,4 +1,4 @@
-import { DEFAULT_AUTO_ARCHIVE_DAYS, selectNotesToArchive } from '@echodump/core';
+import { DEFAULT_AUTO_ARCHIVE_DAYS, selectNotesToArchive } from '@recto/core';
 import type { CommonPowerSyncDatabase } from '@powersync/common';
 import { INBOX_CANDIDATES_SQL, type InboxCandidateRow } from './queries';
 import { archiveNotes } from './repository';

@@ -34,20 +34,20 @@ To run the API from source with hot reload instead of the container, start only 
 ```sh
 docker compose -f infra/docker-compose.yml up postgres storage
 cp apps/api/.env.example apps/api/.env
-pnpm --filter @echodump/api dev
+pnpm --filter @recto/api dev
 ```
 
 ## App
 
 ```sh
-pnpm --filter @echodump/mobile web       # web, at http://localhost:8081
-pnpm --filter @echodump/mobile android   # builds and installs the development client
-pnpm --filter @echodump/mobile ios       # macOS only
+pnpm --filter @recto/mobile web       # web, at http://localhost:8081
+pnpm --filter @recto/mobile android   # builds and installs the development client
+pnpm --filter @recto/mobile ios       # macOS only
 ```
 
-The app uses a **development build** (`expo-dev-client`), not Expo Go, because it needs native modules. The first `android` or `ios` run compiles the native project (it creates `apps/mobile/android` or `ios`, which are git ignored). After that, `pnpm --filter @echodump/mobile dev` starts Metro and the installed development client connects to it.
+The app uses a **development build** (`expo-dev-client`), not Expo Go, because it needs native modules. The first `android` or `ios` run compiles the native project (it creates `apps/mobile/android` or `ios`, which are git ignored). After that, `pnpm --filter @recto/mobile dev` starts Metro and the installed development client connects to it.
 
-The app talks to the API at `EXPO_PUBLIC_API_URL` (default `http://localhost:3000`). On an Android emulator use `http://10.0.2.2:3000`; on a physical device use your computer's LAN address, for example `EXPO_PUBLIC_API_URL=http://192.168.0.10:3000 pnpm --filter @echodump/mobile dev`. The web app at `http://localhost:8081` is already allowed by the API's `CORS_ORIGINS`.
+The app talks to the API at `EXPO_PUBLIC_API_URL` (default `http://localhost:3000`). On an Android emulator use `http://10.0.2.2:3000`; on a physical device use your computer's LAN address, for example `EXPO_PUBLIC_API_URL=http://192.168.0.10:3000 pnpm --filter @recto/mobile dev`. The web app at `http://localhost:8081` is already allowed by the API's `CORS_ORIGINS`.
 
 **Quick check on a phone with Expo Go** (no native build): install Expo Go for the same SDK, put the phone on the same Wi-Fi, then run `EXPO_PUBLIC_API_URL=http://<your LAN IP>:3000 npx expo start --go` inside `apps/mobile` and scan the QR code. Expo Go covers every native module the app uses today; once a module outside Expo Go is added, use a development build. If the phone cannot reach your computer (VPN, guest network), add `--tunnel` for Metro, but the API still has to be reachable at that URL.
 
@@ -55,16 +55,16 @@ To check the Portuguese UI, set the device or browser language to Portuguese. Th
 
 ## Everyday commands
 
-| Command                                   | What it does                                             |
-| ----------------------------------------- | -------------------------------------------------------- |
-| `pnpm dev`                                | API and app in watch mode                                |
-| `pnpm lint`                               | ESLint, dependency rules and the dash check              |
-| `pnpm typecheck`                          | TypeScript in every package                              |
-| `pnpm test`                               | All tests (see [testing](testing.md))                    |
-| `pnpm build`                              | Builds packages and the API                              |
-| `pnpm openapi`                            | Regenerates `apps/api/openapi.json` (commit the result)  |
-| `pnpm --filter @echodump/api db:generate` | Writes a SQL migration after a schema change (commit it) |
-| `pnpm format`                             | Prettier                                                 |
+| Command                                | What it does                                             |
+| -------------------------------------- | -------------------------------------------------------- |
+| `pnpm dev`                             | API and app in watch mode                                |
+| `pnpm lint`                            | ESLint, dependency rules and the dash check              |
+| `pnpm typecheck`                       | TypeScript in every package                              |
+| `pnpm test`                            | All tests (see [testing](testing.md))                    |
+| `pnpm build`                           | Builds packages and the API                              |
+| `pnpm openapi`                         | Regenerates `apps/api/openapi.json` (commit the result)  |
+| `pnpm --filter @recto/api db:generate` | Writes a SQL migration after a schema change (commit it) |
+| `pnpm format`                          | Prettier                                                 |
 
 ## Git hooks
 

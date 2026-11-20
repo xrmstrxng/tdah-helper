@@ -1,4 +1,4 @@
-import { Button, Chip, Text, TextField, useTheme } from '@echodump/ui';
+import { Button, Chip, Text, TextField, useTheme } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';

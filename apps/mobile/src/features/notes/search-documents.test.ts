@@ -1,4 +1,4 @@
-import { searchDocuments } from '@echodump/core';
+import { searchDocuments } from '@recto/core';
 import type { SearchableNoteRow } from './queries';
 import { toSearchDocument } from './search-documents';
 

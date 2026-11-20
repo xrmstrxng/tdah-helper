@@ -1,4 +1,4 @@
-import { Button, TextField } from '@echodump/ui';
+import { Button, TextField } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

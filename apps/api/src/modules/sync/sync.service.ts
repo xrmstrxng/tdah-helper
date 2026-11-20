@@ -5,7 +5,7 @@ import {
   type SyncOperation,
   type SyncOperationResult,
   type SyncUploadResponse,
-} from '@echodump/contracts';
+} from '@recto/contracts';
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 import { ZodError } from 'zod';
 import { SYNC_TABLE_HANDLERS, type SyncTableHandlers } from './sync-table-handlers.js';

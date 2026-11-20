@@ -28,7 +28,7 @@ pnpm typecheck
 pnpm test
 pnpm build
 pnpm openapi                                   # regenerate apps/api/openapi.json, commit it
-pnpm --filter @echodump/api db:generate        # SQL migration after a schema change, commit it
+pnpm --filter @recto/api db:generate        # SQL migration after a schema change, commit it
 pnpm e2e:web                                   # web end-to-end test (stack + web dev server running)
 docker compose -f infra/docker-compose.yml up  # Postgres, storage, API
 ```

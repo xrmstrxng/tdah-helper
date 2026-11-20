@@ -1,5 +1,5 @@
-import { calculateLocalDayStart } from '@echodump/core';
-import { Chip } from '@echodump/ui';
+import { calculateLocalDayStart } from '@recto/core';
+import { Chip } from '@recto/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';

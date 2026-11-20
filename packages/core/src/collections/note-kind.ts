@@ -1,4 +1,4 @@
-import type { CollectionModel, NoteKind, SystemCollectionKey } from '@echodump/contracts';
+import type { CollectionModel, NoteKind, SystemCollectionKey } from '@recto/contracts';
 
 export interface KindSource {
   model: CollectionModel;

@@ -1,4 +1,4 @@
-import { calculateThisWeekStart, containsWebLink, type AutomaticView } from '@echodump/core';
+import { calculateThisWeekStart, containsWebLink, type AutomaticView } from '@recto/core';
 import { useQuery } from '@powersync/react';
 import { useState } from 'react';
 import { getNoteFieldsView } from '../note-fields';

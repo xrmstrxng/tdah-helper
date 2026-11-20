@@ -1,4 +1,4 @@
-import { calculateSnoozedUntil, planNotifications } from '@echodump/core';
+import { calculateSnoozedUntil, planNotifications } from '@recto/core';
 import type { CommonPowerSyncDatabase } from '@powersync/common';
 import { notificationAdapter } from '../../shared/notifications/notification-adapter';
 import type { NotificationResponse } from '../../shared/notifications/notification-adapter-types';

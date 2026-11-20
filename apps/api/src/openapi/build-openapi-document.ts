@@ -1,5 +1,5 @@
 import { OpenAPIRegistry, OpenApiGeneratorV31 } from '@asteasolutions/zod-to-openapi';
-import { problemDetailsSchema } from '@echodump/contracts';
+import { problemDetailsSchema } from '@recto/contracts';
 import { ACCESS_TOKEN_SCHEME } from './security.js';
 import { registerAuthPaths } from '../modules/auth/auth.openapi.js';
 import { registerMePaths } from '../modules/auth/me.openapi.js';
@@ -29,7 +29,7 @@ export function buildOpenApiDocument() {
     openapi: '3.1.0',
     security: [{ [ACCESS_TOKEN_SCHEME]: [] }],
     info: {
-      title: 'EchoDump API',
+      title: 'rec.to API',
       version: 'v1',
       description:
         'Every error is returned as application/problem+json (RFC 9457) with a stable `code`.',

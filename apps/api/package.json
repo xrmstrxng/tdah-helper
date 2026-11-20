@@ -1,9 +1,9 @@
 {
-  "name": "@echodump/api",
+  "name": "@recto/api",
   "version": "0.1.0",
   "private": true,
   "license": "AGPL-3.0-only",
-  "description": "EchoDump API: NestJS modular monolith.",
+  "description": "rec.to API: NestJS modular monolith.",
   "type": "module",
   "scripts": {
     "build": "nest build",
@@ -19,8 +19,8 @@
     "@asteasolutions/zod-to-openapi": "^9.1.0",
     "@aws-sdk/client-s3": "^3.1150.0",
     "@better-auth/drizzle-adapter": "^1.7.7",
-    "@echodump/contracts": "workspace:*",
-    "@echodump/core": "workspace:*",
+    "@recto/contracts": "workspace:*",
+    "@recto/core": "workspace:*",
     "@nestjs/common": "^12.1.3",
     "@nestjs/core": "^12.1.3",
     "@nestjs/platform-express": "^12.1.3",

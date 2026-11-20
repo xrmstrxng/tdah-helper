@@ -8,17 +8,17 @@ COPY packages/contracts/package.json packages/contracts/
 COPY packages/core/package.json packages/core/
 
 FROM base AS build
-RUN pnpm install --frozen-lockfile --ignore-scripts --filter "@echodump/api..."
+RUN pnpm install --frozen-lockfile --ignore-scripts --filter "@recto/api..."
 COPY tsconfig.base.json ./
 COPY packages/contracts packages/contracts
 COPY packages/core packages/core
 COPY apps/api apps/api
-RUN pnpm --filter @echodump/contracts build \
-  && pnpm --filter @echodump/core build \
-  && pnpm --filter @echodump/api build
+RUN pnpm --filter @recto/contracts build \
+  && pnpm --filter @recto/core build \
+  && pnpm --filter @recto/api build
 
 FROM base AS production-dependencies
-RUN pnpm install --frozen-lockfile --ignore-scripts --prod --filter "@echodump/api..."
+RUN pnpm install --frozen-lockfile --ignore-scripts --prod --filter "@recto/api..."
 
 FROM node:24-alpine
 ENV NODE_ENV=production

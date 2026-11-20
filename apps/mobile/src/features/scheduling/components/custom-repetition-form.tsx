@@ -1,5 +1,5 @@
-import type { Frequency } from '@echodump/core';
-import { Button, Chip, Text, TextField } from '@echodump/ui';
+import type { Frequency } from '@recto/core';
+import { Button, Chip, Text, TextField } from '@recto/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';

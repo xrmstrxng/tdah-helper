@@ -5,7 +5,7 @@ import {
   type ArtworkFields,
   type IdeaFields,
   type ShoppingItemFields,
-} from '@echodump/contracts';
+} from '@recto/contracts';
 import { usePowerSync, useQuery } from '@powersync/react';
 import { getNextValue, getNoteFieldsView, type NoteFieldsView } from '../note-fields';
 import { COLLECTION_NOTES_SQL, type CollectionNoteRow } from '../queries';

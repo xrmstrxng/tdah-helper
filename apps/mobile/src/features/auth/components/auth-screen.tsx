@@ -1,4 +1,4 @@
-import { Text, useTheme } from '@echodump/ui';
+import { Text, useTheme } from '@recto/ui';
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';

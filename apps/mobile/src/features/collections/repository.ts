@@ -1,5 +1,5 @@
-import { AppError, collectionRowSchema } from '@echodump/contracts';
-import { assertCanPlaceCollection, getSubtreeIds, type CollectionNode } from '@echodump/core';
+import { AppError, collectionRowSchema } from '@recto/contracts';
+import { assertCanPlaceCollection, getSubtreeIds, type CollectionNode } from '@recto/core';
 import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
 import { insertCollection, type CollectionDraft } from '../../shared/collections/insert-collection';
 

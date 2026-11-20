@@ -1,4 +1,4 @@
-import { Chip, Text, radius, useTheme } from '@echodump/ui';
+import { Chip, Text, radius, useTheme } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import type { CollectionNote, useCollectionNotes } from '../hooks/use-collection-notes';

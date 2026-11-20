@@ -6,7 +6,7 @@ import {
   type ErrorCode,
   type FieldError,
   type ProblemDetails,
-} from '@echodump/contracts';
+} from '@recto/contracts';
 import { ZodError } from 'zod';
 
 interface ResolvedError {

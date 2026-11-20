@@ -1,10 +1,10 @@
-import { fieldTypeSchema, jsonObjectTextSchema, type FieldType } from '@echodump/contracts';
+import { fieldTypeSchema, jsonObjectTextSchema, type FieldType } from '@recto/contracts';
 import {
   findNextSuggestion,
   isFieldFilled,
   resolveFieldSuggestions,
   type FieldSuggestion,
-} from '@echodump/core';
+} from '@recto/core';
 import { usePowerSync, useQuery } from '@powersync/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

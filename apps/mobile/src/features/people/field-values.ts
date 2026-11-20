@@ -1,5 +1,5 @@
-import type { FieldType } from '@echodump/contracts';
-import { parseDateInput, type DateOrder } from '@echodump/core';
+import type { FieldType } from '@recto/contracts';
+import { parseDateInput, type DateOrder } from '@recto/core';
 
 /** pt-BR writes the day first; English (US) the month. */
 export function getDateOrder(language: string): DateOrder {

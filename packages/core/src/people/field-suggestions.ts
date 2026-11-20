@@ -1,4 +1,4 @@
-import type { FieldType } from '@echodump/contracts';
+import type { FieldType } from '@recto/contracts';
 import { normalizeForMatching } from '../shared/text.js';
 
 export interface FieldSuggestion {

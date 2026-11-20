@@ -28,7 +28,7 @@ module.exports = {
     },
     {
       name: 'ui-knows-no-rules',
-      comment: 'packages/ui is the design system: it must not know EchoDump rules or apps.',
+      comment: 'packages/ui is the design system: it must not know rec.to rules or apps.',
       severity: 'error',
       from: { path: '^packages/ui/' },
       to: { path: ['^packages/(core|contracts)/', '^apps/'] },

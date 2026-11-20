@@ -1,4 +1,4 @@
-import { Button, Text } from '@echodump/ui';
+import { Button, Text } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';

@@ -4,7 +4,7 @@ import {
   sessionTokenRequestSchema,
   signInRequestSchema,
   signUpRequestSchema,
-} from '@echodump/contracts';
+} from '@recto/contracts';
 import type { ZodType } from 'zod';
 import { jsonContent, problemResponse } from '../../openapi/content.js';
 import { PUBLIC_ROUTE } from '../../openapi/security.js';

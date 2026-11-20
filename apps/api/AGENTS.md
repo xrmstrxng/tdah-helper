@@ -7,7 +7,7 @@ NestJS 12 (ESM) modular monolith. Read the root [AGENTS.md](../../AGENTS.md) fir
 - **Only `AppError` with catalog codes.** Never `throw new Error()` in business code. The global `ProblemDetailsFilter` turns everything into `application/problem+json`.
 - **Every route is protected by default.** Mark public ones with `@Public()` and register their OpenAPI path with `...PUBLIC_ROUTE`. Read the caller with `@CurrentUserId()`.
 - **Every query filters by `user_id`** with `ownedBy()`; client-sent rows pass `assertOwnedBy()` before any write (`src/shared/db/ownership.ts`). Ownership is the authorization model.
-- **Controllers only validate (Zod schemas from `contracts`) and call services.** Services orchestrate: load, call `@echodump/core`, persist. Repositories hold Drizzle queries.
+- **Controllers only validate (Zod schemas from `contracts`) and call services.** Services orchestrate: load, call `@recto/core`, persist. Repositories hold Drizzle queries.
 - A module talks to another module only through its exported service, never its repository or controller (dependency-cruiser enforces it).
 - Every new route registers its OpenAPI path in `<module>.openapi.ts`; run `pnpm openapi` and commit `openapi.json`.
 - New environment variables go in `src/shared/config/env.ts`, `.env.example`, `infra/docker-compose.yml` and [self-hosting](../../docs/guides/self-hosting.md).

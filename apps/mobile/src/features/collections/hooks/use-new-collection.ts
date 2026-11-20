@@ -1,4 +1,4 @@
-import type { CollectionModel } from '@echodump/contracts';
+import type { CollectionModel } from '@recto/contracts';
 import { usePowerSync } from '@powersync/react';
 import { useState } from 'react';
 import { getErrorTranslationKey, type ErrorTranslationKey } from '../../../shared/api/api-error';

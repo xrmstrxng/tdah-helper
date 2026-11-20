@@ -1,4 +1,4 @@
-import { Text, TextField } from '@echodump/ui';
+import { Text, TextField } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import type { NoteListRow } from '../queries';

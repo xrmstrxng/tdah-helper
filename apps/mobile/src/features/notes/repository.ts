@@ -5,8 +5,8 @@ import {
   systemCollectionKeySchema,
   type NoteKind,
   type NoteRow,
-} from '@echodump/contracts';
-import { getNoteKindForCollection } from '@echodump/core';
+} from '@recto/contracts';
+import { getNoteKindForCollection } from '@recto/core';
 import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
 import { insertCollection } from '../../shared/collections/insert-collection';
 import { generateId } from '../../shared/ids/generate-id';

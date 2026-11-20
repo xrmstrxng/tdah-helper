@@ -1,4 +1,4 @@
-import { useTheme } from '@echodump/ui';
+import { useTheme } from '@recto/ui';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 interface CheckboxProps {

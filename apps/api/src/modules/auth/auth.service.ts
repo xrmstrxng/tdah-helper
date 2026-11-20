@@ -7,7 +7,7 @@ import {
   type SyncCredentials,
   type signInRequestSchema,
   type signUpRequestSchema,
-} from '@echodump/contracts';
+} from '@recto/contracts';
 import { APIError } from 'better-auth';
 import { decodeJwt } from 'jose';
 import type { z } from 'zod';

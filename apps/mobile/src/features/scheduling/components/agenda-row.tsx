@@ -1,4 +1,4 @@
-import { Button, Text, radius, useTheme } from '@echodump/ui';
+import { Button, Text, radius, useTheme } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';

@@ -1,4 +1,4 @@
-import { ThemeProvider, minimalFontAssets, useTheme } from '@echodump/ui';
+import { ThemeProvider, minimalFontAssets, useTheme } from '@recto/ui';
 import { PowerSyncContext } from '@powersync/react';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';

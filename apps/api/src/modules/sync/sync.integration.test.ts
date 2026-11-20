@@ -1,4 +1,4 @@
-import type { SyncCredentials } from '@echodump/contracts';
+import type { SyncCredentials } from '@recto/contracts';
 import { createLocalJWKSet, decodeProtectedHeader, jwtVerify, type JSONWebKeySet } from 'jose';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';

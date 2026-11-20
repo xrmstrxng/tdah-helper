@@ -32,7 +32,7 @@ Requirements: Node.js 24, pnpm 12, Docker.
 pnpm install
 pnpm build
 docker compose -f infra/docker-compose.yml up --build   # API on http://localhost:3000
-pnpm --filter @echodump/mobile web                       # app on http://localhost:8081
+pnpm --filter @recto/mobile web                       # app on http://localhost:8081
 ```
 
 Full instructions, including Android and iOS development builds: [local setup](docs/guides/local-setup.md). Running your own instance: [self-hosting](docs/guides/self-hosting.md).

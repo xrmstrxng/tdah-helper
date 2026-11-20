@@ -1,4 +1,4 @@
-import { useTheme } from '@echodump/ui';
+import { useTheme } from '@recto/ui';
 import { useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { PeopleList } from '../../src/features/people/components/people-list';

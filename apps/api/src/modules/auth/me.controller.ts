@@ -1,5 +1,5 @@
 import { Controller, Get } from '@nestjs/common';
-import type { Me } from '@echodump/contracts';
+import type { Me } from '@recto/contracts';
 import { CurrentUserId } from '../../shared/auth/current-user-id.decorator.js';
 import { AuthService } from './auth.service.js';
 

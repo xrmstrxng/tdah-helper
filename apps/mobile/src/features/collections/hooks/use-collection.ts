@@ -1,4 +1,4 @@
-import { canPlaceCollection } from '@echodump/core';
+import { canPlaceCollection } from '@recto/core';
 import { usePowerSync, useQuery } from '@powersync/react';
 import { useTranslation } from 'react-i18next';
 import { getCollectionName } from '../../../shared/collections/collection-name';

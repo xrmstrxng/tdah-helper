@@ -1,4 +1,4 @@
-import { signInRequestSchema } from '@echodump/contracts';
+import { signInRequestSchema } from '@recto/contracts';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getErrorTranslationKey } from '../../../shared/api/api-error';

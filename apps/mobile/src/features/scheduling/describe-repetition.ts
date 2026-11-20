@@ -1,4 +1,4 @@
-import type { RecurrenceRule } from '@echodump/core';
+import type { RecurrenceRule } from '@recto/core';
 import type { TFunction } from 'i18next';
 
 /** A weekday's name in the app's language: 0 is Sunday. 2023-01-01 was a Sunday. */

@@ -1,4 +1,4 @@
-import type { SchedulableEvent } from '@echodump/core';
+import type { SchedulableEvent } from '@recto/core';
 import type { EventOccurrenceRow, ReminderOffsetRow, SchedulableEventRow } from './queries';
 
 /** Local rows to the shape `core` plans notifications from. */

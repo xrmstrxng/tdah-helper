@@ -1,4 +1,4 @@
-import { useTheme } from '@echodump/ui';
+import { useTheme } from '@recto/ui';
 import { useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet } from 'react-native';
 import { CollectionHeader } from '../../src/features/collections/components/collection-header';

@@ -1,6 +1,6 @@
-import { eventRowSchema } from '@echodump/contracts';
+import { eventRowSchema } from '@recto/contracts';
 import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
-import { DEFAULT_REMINDER_OFFSETS } from '@echodump/core';
+import { DEFAULT_REMINDER_OFFSETS } from '@recto/core';
 import { generateId } from '../../shared/ids/generate-id';
 import { insertReminders } from '../../shared/scheduling/insert-reminders';
 import { touchNote } from '../../shared/notes/touch-note';

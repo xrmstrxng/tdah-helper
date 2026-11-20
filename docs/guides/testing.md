@@ -26,7 +26,7 @@
 
 ```sh
 docker compose -f infra/docker-compose.yml up -d --build
-pnpm --filter @echodump/mobile web     # dev server on http://localhost:8081, keep it running
+pnpm --filter @recto/mobile web     # dev server on http://localhost:8081, keep it running
 pnpm e2e:web                           # E2E_BROWSER=chrome to use Chrome instead of Edge
 ```
 
@@ -43,9 +43,9 @@ Flows find elements by `testID`, so they work in any device language. Add a `tes
 ## Running one package
 
 ```sh
-pnpm --filter @echodump/api test
-pnpm --filter @echodump/mobile test -- --watch
-pnpm --filter @echodump/ui test
+pnpm --filter @recto/api test
+pnpm --filter @recto/mobile test -- --watch
+pnpm --filter @recto/ui test
 node --test scripts/*.test.mjs
 ```
 

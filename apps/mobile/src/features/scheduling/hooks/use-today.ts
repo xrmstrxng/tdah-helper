@@ -1,4 +1,4 @@
-import { buildTodayAgenda, calculateSnoozedUntil, type AgendaItem } from '@echodump/core';
+import { buildTodayAgenda, calculateSnoozedUntil, type AgendaItem } from '@recto/core';
 import { usePowerSync, useQuery } from '@powersync/react';
 import { useTranslation } from 'react-i18next';
 import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';

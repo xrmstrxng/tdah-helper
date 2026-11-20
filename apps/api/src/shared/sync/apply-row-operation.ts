@@ -1,4 +1,4 @@
-import { AppError, type ErrorCode, type SyncOperation } from '@echodump/contracts';
+import { AppError, type ErrorCode, type SyncOperation } from '@recto/contracts';
 import type { z } from 'zod';
 import { assertOwnedBy } from '../db/ownership.js';
 import { parseFullRow, parsePatch, toColumnValues } from './parse-row-change.js';

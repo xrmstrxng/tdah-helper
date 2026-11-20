@@ -1,4 +1,4 @@
-import { useTheme } from '@echodump/ui';
+import { useTheme } from '@recto/ui';
 import { ScrollView } from 'react-native';
 import { AccountSummary } from '../src/features/auth/components/account-summary';
 import { BrowseLinks } from '../src/features/browse/components/browse-links';

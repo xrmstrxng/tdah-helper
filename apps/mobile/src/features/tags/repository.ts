@@ -1,5 +1,5 @@
-import { AppError, tagRowSchema } from '@echodump/contracts';
-import { normalizeForMatching } from '@echodump/core';
+import { AppError, tagRowSchema } from '@recto/contracts';
+import { normalizeForMatching } from '@recto/core';
 import type { CommonPowerSyncDatabase } from '@powersync/common';
 import { generateId } from '../../shared/ids/generate-id';
 import { attachPair, detachPair } from '../../shared/sync/pair-rows';

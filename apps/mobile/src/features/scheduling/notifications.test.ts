@@ -1,4 +1,4 @@
-import { planNotifications } from '@echodump/core';
+import { planNotifications } from '@recto/core';
 import i18next from 'i18next';
 import { initI18n } from '../../i18n/i18n';
 import { buildNotificationText } from './notification-texts';

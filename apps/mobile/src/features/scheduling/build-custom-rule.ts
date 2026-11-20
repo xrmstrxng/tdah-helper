@@ -1,4 +1,4 @@
-import type { Frequency, RecurrenceRule, WeekdayPosition } from '@echodump/core';
+import type { Frequency, RecurrenceRule, WeekdayPosition } from '@recto/core';
 import type { RepetitionEnd } from './components/custom-repetition-end';
 
 export interface CustomRuleInput {

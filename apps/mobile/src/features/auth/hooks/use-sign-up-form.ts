@@ -1,4 +1,4 @@
-import { signUpRequestSchema } from '@echodump/contracts';
+import { signUpRequestSchema } from '@recto/contracts';
 import { getCalendars } from 'expo-localization';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

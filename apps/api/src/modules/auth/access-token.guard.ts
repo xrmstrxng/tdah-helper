@@ -1,6 +1,6 @@
 import { Injectable, type CanActivate, type ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { AppError } from '@echodump/contracts';
+import { AppError } from '@recto/contracts';
 import type { IncomingMessage } from 'node:http';
 import type { AuthenticatedRequest } from '../../shared/auth/current-user-id.decorator.js';
 import { IS_PUBLIC_KEY } from '../../shared/auth/public.decorator.js';

@@ -1,4 +1,4 @@
-import { Text } from '@echodump/ui';
+import { Text } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { usePersonFields } from '../hooks/use-person-fields';

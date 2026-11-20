@@ -1,4 +1,4 @@
-import { searchDocuments } from '@echodump/core';
+import { searchDocuments } from '@recto/core';
 import { useQuery } from '@powersync/react';
 import { useState } from 'react';
 import { LIVE_NOTES_SQL, type SearchableNoteRow } from '../queries';

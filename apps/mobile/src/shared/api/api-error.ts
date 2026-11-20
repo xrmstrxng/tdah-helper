@@ -1,4 +1,4 @@
-import { AppError, errorCatalog, isErrorCode, type ErrorCode } from '@echodump/contracts';
+import { AppError, errorCatalog, isErrorCode, type ErrorCode } from '@recto/contracts';
 
 /** The request never reached the API (offline, DNS, server down). Not a catalog code. */
 export const NETWORK_ERROR = 'NETWORK_ERROR';

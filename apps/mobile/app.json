@@ -1,18 +1,18 @@
 {
   "expo": {
-    "name": "EchoDump",
-    "slug": "echodump",
+    "name": "rec.to",
+    "slug": "recto",
     "version": "0.1.0",
     "orientation": "portrait",
-    "scheme": "echodump",
+    "scheme": "recto",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#F5F5F2",
     "ios": {
-      "bundleIdentifier": "com.echodump.app",
+      "bundleIdentifier": "com.recto.app",
       "supportsTablet": true
     },
     "android": {
-      "package": "com.echodump.app",
+      "package": "com.recto.app",
       "predictiveBackGestureEnabled": false
     },
     "web": {

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { Catch, type ArgumentsHost, type ExceptionFilter } from '@nestjs/common';
-import { PROBLEM_JSON_CONTENT_TYPE } from '@echodump/contracts';
+import { PROBLEM_JSON_CONTENT_TYPE } from '@recto/contracts';
 import type { Request, Response } from 'express';
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 import { toProblemDetails } from './to-problem-details.js';

@@ -3,7 +3,7 @@ import {
   resolveShortcuts,
   type NamedItem,
   type ResolvedShortcuts,
-} from '@echodump/core';
+} from '@recto/core';
 
 // Notes and collections rules 19 to 21: shortcuts that name something known are applied when
 // the note is saved; everything else becomes a one-tap suggestion, never a silent change.

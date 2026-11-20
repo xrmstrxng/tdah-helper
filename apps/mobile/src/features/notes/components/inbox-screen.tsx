@@ -1,4 +1,4 @@
-import { Button, Text } from '@echodump/ui';
+import { Button, Text } from '@recto/ui';
 import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';

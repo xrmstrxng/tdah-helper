@@ -1,9 +1,9 @@
 {
-  "name": "@echodump/mobile",
+  "name": "@recto/mobile",
   "version": "0.1.0",
   "private": true,
   "license": "AGPL-3.0-only",
-  "description": "EchoDump app for iOS, Android and web (Expo).",
+  "description": "rec.to app for iOS, Android and web (Expo).",
   "main": "expo-router/entry",
   "scripts": {
     "dev": "expo start",
@@ -16,9 +16,9 @@
     "postinstall": "powersync-web copy-assets --output public"
   },
   "dependencies": {
-    "@echodump/contracts": "workspace:*",
-    "@echodump/core": "workspace:*",
-    "@echodump/ui": "workspace:*",
+    "@recto/contracts": "workspace:*",
+    "@recto/core": "workspace:*",
+    "@recto/ui": "workspace:*",
     "@expo/vector-icons": "^15.1.1",
     "@op-engineering/op-sqlite": "^18.2.5",
     "@powersync/adapter-sql-js": "0.0.25",

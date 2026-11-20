@@ -1,4 +1,4 @@
-import type { SyncedTable, SyncOperation } from '@echodump/contracts';
+import type { SyncedTable, SyncOperation } from '@recto/contracts';
 
 /** Applies one uploaded change to a table, through the service of the module that owns it. */
 export type SyncTableHandler = (

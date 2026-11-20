@@ -4,7 +4,7 @@ PostgreSQL on the server (Drizzle ORM), SQLite on the device (PowerSync). Each t
 
 ## Migrations
 
-- Schema files live in [`apps/api/src/shared/db/schema/`](../../apps/api/src/shared/db/schema/). After a change, run `pnpm --filter @echodump/api db:generate` and commit the SQL file it writes to `apps/api/drizzle/`.
+- Schema files live in [`apps/api/src/shared/db/schema/`](../../apps/api/src/shared/db/schema/). After a change, run `pnpm --filter @recto/api db:generate` and commit the SQL file it writes to `apps/api/drizzle/`.
 - The API applies pending migrations on boot, so a self-hosted instance upgrades by restarting. Only one API instance should start at a time during an upgrade.
 - Generated migrations are reviewed like code; hand edits are allowed for data migrations.
 - Every table devices sync is added to the `powersync` publication (logical replication) in the migration that creates it; see `0002_create_powersync_publication.sql`.

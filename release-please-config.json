@@ -60,7 +60,7 @@
   ],
   "packages": {
     ".": {
-      "component": "echodump"
+      "component": "recto"
     },
     "apps/mobile": {
       "component": "mobile",

@@ -1,4 +1,4 @@
-import { Text, useTheme } from '@echodump/ui';
+import { Text, useTheme } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SyncStatus } from '../../../shared/sync/sync-status';

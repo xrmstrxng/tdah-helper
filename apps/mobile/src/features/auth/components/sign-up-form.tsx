@@ -1,4 +1,4 @@
-import { Button, PasswordField, TextField } from '@echodump/ui';
+import { Button, PasswordField, TextField } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSignUpForm } from '../hooks/use-sign-up-form';

@@ -42,7 +42,7 @@ Other enforced rules: a mobile feature never imports another feature; an API mod
 - Pure functions only. **"Now" and the timezone are parameters** (`schedule(event, { now, timezone })`), never `new Date()` inside.
 - Called **both on the device before writing and on the API when receiving uploads**, because writes happen first in the device's SQLite. This is why there are no rich entities: invariants live in `core` functions.
 - Tests sit next to the code and cite domain rules ("scheduling rule 7").
-- Subpath exports (`@echodump/core/recurrence`) and minimal dependencies.
+- Subpath exports (`@recto/core/recurrence`) and minimal dependencies.
 
 Planned layout (folders are created only when a phase needs them):
 

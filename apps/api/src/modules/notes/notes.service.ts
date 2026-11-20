@@ -5,7 +5,7 @@ import {
   noteLinkRowSchema,
   noteRowSchema,
   type SyncOperation,
-} from '@echodump/contracts';
+} from '@recto/contracts';
 import { applyRowOperation } from '../../shared/sync/apply-row-operation.js';
 import { assertSamePairRow } from '../../shared/sync/assert-same-pair-row.js';
 import { CollectionsService } from '../collections/collections.service.js';

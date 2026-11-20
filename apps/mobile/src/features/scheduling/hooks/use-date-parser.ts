@@ -1,4 +1,4 @@
-import { parseDateMention, type DateLocale } from '@echodump/core';
+import { parseDateMention, type DateLocale } from '@recto/core';
 import { useTranslation } from 'react-i18next';
 import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';
 import type { When } from '../repository';

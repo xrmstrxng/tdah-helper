@@ -7,7 +7,7 @@ export const fieldErrorSchema = z.object({
 
 export type FieldError = z.infer<typeof fieldErrorSchema>;
 
-/** RFC 9457 Problem Details plus EchoDump extension members. */
+/** RFC 9457 Problem Details plus rec.to extension members. */
 export const problemDetailsSchema = z.object({
   type: z.string(),
   title: z.string(),

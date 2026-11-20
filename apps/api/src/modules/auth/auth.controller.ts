@@ -6,7 +6,7 @@ import {
   signUpRequestSchema,
   type AuthSession,
   type SessionTokenRequest,
-} from '@echodump/contracts';
+} from '@recto/contracts';
 import type { z } from 'zod';
 import { Public } from '../../shared/auth/public.decorator.js';
 import { ZodValidationPipe } from '../../shared/validation/zod-validation.pipe.js';

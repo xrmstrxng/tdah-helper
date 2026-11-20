@@ -1,4 +1,4 @@
-import { Button, Chip, Text } from '@echodump/ui';
+import { Button, Chip, Text } from '@recto/ui';
 import { Stack, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

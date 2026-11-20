@@ -1,4 +1,4 @@
-import { REVIEW_BATCH_SIZE } from '@echodump/core';
+import { REVIEW_BATCH_SIZE } from '@recto/core';
 import { usePowerSync, useQuery } from '@powersync/react';
 import { useEffect, useState } from 'react';
 import { INBOX_CANDIDATES_SQL, NOTE_SQL, type InboxCandidateRow, type NoteRow } from '../queries';
