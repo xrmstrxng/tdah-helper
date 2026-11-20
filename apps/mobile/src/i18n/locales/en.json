@@ -50,7 +50,16 @@
     "linkPerson": "Put it on {{name}}’s page",
     "createPerson": "Add {{name}} to People",
     "createCollection": "Create the collection {{name}}",
-    "createNote": "Create the note “{{title}}” and link it"
+    "createNote": "Create the note “{{title}}” and link it",
+    "cancel": "Cancel",
+    "save": "Save",
+    "linkPlaceholder": "Paste a link",
+    "mode": {
+      "text": "Text",
+      "link": "Link"
+    },
+    "about": "About",
+    "spaces": "Spaces"
   },
   "sync": {
     "offline": "Offline, saved on this device",
@@ -335,5 +344,15 @@
     "record": "Record a thought",
     "spaces": "Spaces",
     "search": "Search"
+  },
+  "echo": {
+    "title": "Bring it back",
+    "time": "At a time",
+    "timeHint": "You pick when",
+    "later": "Later",
+    "laterHint": "We pick a good day",
+    "place": "At a place",
+    "person": "With someone",
+    "soon": "Soon"
   }
 }

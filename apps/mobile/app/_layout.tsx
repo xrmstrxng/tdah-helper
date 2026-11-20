@@ -38,7 +38,17 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
         {/* Signing in or out swaps these groups; the router redirects to the first allowed screen. */}
         <Stack.Protected guard={isSignedIn}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="notes/new" options={{ title: t('createNote.title') }} />
+          <Stack.Screen
+            name="notes/new"
+            options={{
+              title: t('createNote.title'),
+              headerShown: false,
+              presentation: 'formSheet',
+              sheetAllowedDetents: [1],
+              sheetCornerRadius: 28,
+              sheetGrabberVisible: true,
+            }}
+          />
           <Stack.Screen name="notes/[id]" options={{ title: t('note.title') }} />
           <Stack.Screen name="inbox" options={{ title: t('collections.inbox') }} />
           <Stack.Screen name="trash" options={{ title: t('trash.title') }} />

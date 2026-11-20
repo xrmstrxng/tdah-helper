@@ -1,3 +1,5 @@
+import { profileModels } from '@recto/contracts';
+
 // Live queries on the local database. Soft-deleted rows stay on the device (Trash, sync
 // tombstones), so every list filters on deleted_at explicitly.
 
@@ -193,3 +195,22 @@ export const RECENT_NOTES_SQL = `
   WHERE deleted_at IS NULL AND archived_at IS NULL
   ORDER BY last_touched_at DESC
   LIMIT 20`;
+
+export interface CaptureCollectionRow extends CollectionOptionRow {
+  model: string;
+}
+
+const PROFILE_MODELS_SQL = profileModels.map((model) => `'${model}'`).join(', ');
+
+/**
+ * Collections a new note can go in: people and other profiles for "About", the rest as
+ * Spaces. Sections inside a profile stay on the profile's page (people rule 19).
+ */
+export const CAPTURE_COLLECTIONS_SQL = `
+  SELECT c.id, c.name, c.system_key, c.model
+  FROM collections c
+  LEFT JOIN collections p ON p.id = c.parent_id
+  WHERE c.deleted_at IS NULL
+    AND (c.system_key IS NULL OR c.system_key <> 'inbox')
+    AND (p.id IS NULL OR p.model NOT IN (${PROFILE_MODELS_SQL}))
+  ORDER BY c.sort_order, c.name`;

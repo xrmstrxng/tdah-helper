@@ -50,7 +50,16 @@
     "linkPerson": "Colocar na página de {{name}}",
     "createPerson": "Adicionar {{name}} em Pessoas",
     "createCollection": "Criar a coleção {{name}}",
-    "createNote": "Criar a nota “{{title}}” e ligar a ela"
+    "createNote": "Criar a nota “{{title}}” e ligar a ela",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "linkPlaceholder": "Cole um link",
+    "mode": {
+      "text": "Texto",
+      "link": "Link"
+    },
+    "about": "Sobre",
+    "spaces": "Espaços"
   },
   "sync": {
     "offline": "Offline, salvo neste aparelho",
@@ -335,5 +344,15 @@
     "record": "Registrar um pensamento",
     "spaces": "Espaços",
     "search": "Buscar"
+  },
+  "echo": {
+    "title": "Trazer de volta",
+    "time": "Num horário",
+    "timeHint": "Você escolhe quando",
+    "later": "Mais tarde",
+    "laterHint": "A gente escolhe um bom dia",
+    "place": "Num lugar",
+    "person": "Com alguém",
+    "soon": "Em breve"
   }
 }

@@ -40,7 +40,7 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 - [x] Logo atom, app icon, adaptive icon, splash, favicon
 - [x] Tabs layout with center record button
 - [x] Home (Stream)
-- [ ] Capture sheet with About, Tags, Bring it back
+- [x] Capture sheet with About, Spaces, Bring it back
 - [ ] List continuation in `core` and wired in capture and note screens
 - [ ] `mood_entries` table, sync and mood picker
 - [ ] Echoes screen with Done and Later
@@ -64,6 +64,7 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 - 2026-11-20: `Logo` atom drawn with views (no `react-native-svg` needed for two rectangles and a dot); app icon and favicon from the handoff PNGs; the Android adaptive foreground and the splash symbol are generated from the logo grid so the symbol stays inside the adaptive icon's safe zone.
 - 2026-11-20: tabs use Expo Router headless tabs (`expo-router/ui`), so the same triggers can later render as a sidebar on wide web. Routes stay `index`, `today`, `browse`, `search` (code names); the tabs read Home, Echoes, Spaces, Search.
 - 2026-11-20: Home is composed by its route from three features (mood, echoes today, recent notes), since features do not import each other. Note rows lost their card and sit on hairlines with a mono meta line. The Maestro flow uses the new `home-dump` and `tab-spaces` IDs; the web e2e selectors are updated with the end of phase e2e run.
+- 2026-11-20: capture is a form sheet. The handoff's "Tags" became "Spaces" chips (`#name`), because tags do not apply to notes (people rule 18) while the `#` shortcut already puts a note in collections; "About" lists people (profiles). "Later" creates an all-day event three days ahead with the new `later` source (scheduling rule 25). The "Recorded" toast is not built. Checked in the browser against the real stack: the event syncs with `source = later`.
 
 ## Review summary
 

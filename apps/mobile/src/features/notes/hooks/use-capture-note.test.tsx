@@ -124,6 +124,28 @@ describe('useCaptureNote', () => {
     expect(sqlCalls(db, 'INSERT OR REPLACE INTO drafts')).toHaveLength(0);
   });
 
+  it('puts the note in every collection picked on capture', async () => {
+    const db = fakeDatabase();
+    const { result } = await renderCapture(db);
+    await act(() => {
+      result.current.setContent('ask about the vet');
+      result.current.setCollectionIds([
+        '00000000-0000-4000-8000-000000000001',
+        '00000000-0000-4000-8000-000000000002',
+      ]);
+    });
+    await act(async () => {
+      await result.current.finish();
+    });
+    const memberships = sqlCalls(db, 'INSERT INTO note_collections').map(
+      ([, params]) => (params as unknown[])[2],
+    );
+    expect(memberships).toEqual([
+      '00000000-0000-4000-8000-000000000001',
+      '00000000-0000-4000-8000-000000000002',
+    ]);
+  });
+
   it('saves nothing when Done is tapped on an empty note', async () => {
     const db = fakeDatabase();
     const { result } = await renderCapture(db);

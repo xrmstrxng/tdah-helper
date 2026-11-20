@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { planCaptureShortcuts, type CaptureSuggestion } from '../capture-shortcuts';
 import { loadShortcutTargets } from '../load-shortcut-targets';
 import {
+  addNoteToCollection,
   applyCapturePlan,
   clearDraft,
   createNote,
@@ -27,14 +28,17 @@ const currentTime = () => new Date();
 /**
  * The capture screen's state. The draft survives the app being killed: it is written 300 ms
  * after typing stops and immediately when the app goes to the background, and restored on
- * the next open. With `collectionId` the note is created in that collection. `now` must be
- * a stable function (the default is).
+ * the next open. The note goes in the picked collections, starting with `collectionId` when
+ * capture was opened from one. `now` must be a stable function (the default is).
  */
 export function useCaptureNote(collectionId?: string, now: () => Date = currentTime) {
   const { t } = useTranslation();
   const db = usePowerSync();
   const [draft, setDraft] = useState<Draft>({ title: '', content: '' });
   const [isRestored, setIsRestored] = useState(false);
+  const [collectionIds, setCollectionIds] = useState<readonly string[]>(
+    collectionId ? [collectionId] : [],
+  );
   const latest = useRef(draft);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -94,7 +98,9 @@ export function useCaptureNote(collectionId?: string, now: () => Date = currentT
       await clearDraft(db);
       return undefined;
     }
-    const noteId = await createNote(db, { title, content }, now(), collectionId);
+    const [first, ...others] = collectionIds;
+    const noteId = await createNote(db, { title, content }, now(), first);
+    for (const other of others) await addNoteToCollection(db, noteId, other, now());
     await clearDraft(db);
     const targets = await loadShortcutTargets(db, noteId, t);
     const plan = planCaptureShortcuts(
@@ -110,6 +116,8 @@ ${content}`,
     title: draft.title,
     content: draft.content,
     isRestored,
+    collectionIds,
+    setCollectionIds,
     setTitle: (title: string) => {
       updateDraft({ title });
     },

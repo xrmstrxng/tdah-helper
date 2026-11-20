@@ -6,6 +6,9 @@ export const collectionModels = ['notes', 'checklist', 'person'] as const;
 export const collectionModelSchema = z.enum(collectionModels);
 export type CollectionModel = z.infer<typeof collectionModelSchema>;
 
+/** Models whose collections are one thing with a profile page: shown under "About" on capture. */
+export const profileModels = ['person'] as const satisfies readonly CollectionModel[];
+
 export const systemCollectionKeys = [
   'inbox',
   'ideas',

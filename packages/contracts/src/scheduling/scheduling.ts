@@ -9,7 +9,8 @@ import {
 // Scheduling tables (docs/domain/scheduling.md). Times are ISO 8601 in UTC; an occurrence is
 // named by its local calendar day in the user's timezone (scheduling rule 4).
 
-export const eventSources = ['note', 'person_field'] as const;
+/** `later`: the app picked the day, from "Bring it back: Later" on capture (rule 25). */
+export const eventSources = ['note', 'person_field', 'later'] as const;
 export const eventSourceSchema = z.enum(eventSources);
 export type EventSource = z.infer<typeof eventSourceSchema>;
 

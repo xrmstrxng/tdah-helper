@@ -43,3 +43,7 @@ Numbered after the rules above so existing references stay valid.
 22. A date without a year (a birthday) starts its yearly series in 2000, a leap year, so February 29 stays the 29th in leap years.
 23. **Today** lists everything on today's local date (done ones marked, skipped ones hidden), what is still open from the last 30 days, and a countdown to the next timed commitment of the next 30 days.
 24. Adding, changing or removing a note's date, repetition, place or occurrence state touches the note ([auto-archive](auto-archive.md) rule 1).
+
+## Added in Phase 4b
+
+25. **Bring it back** on capture offers four echo modes. "At a time" is a date as in rule 1. "Later" lets the app pick the day: an all-day event with `source = 'later'` on the local day three days ahead, reminded like any all-day item. "At a place" and "With someone" are shown as coming soon and cannot be picked. A note may have no echo.

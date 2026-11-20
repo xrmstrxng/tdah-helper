@@ -1,23 +1,25 @@
 import { useLocalSearchParams } from 'expo-router';
 import { CaptureScreen } from '../../src/features/notes/components/capture-screen';
-import { DateChips } from '../../src/features/scheduling/components/date-chips';
+import { EchoPicker } from '../../src/features/scheduling/components/echo-picker';
 import { useCaptureDate } from '../../src/features/scheduling/hooks/use-capture-date';
 
-/** Capture with optional date chips; a date typed in the text pre-fills them. */
+/** Capture with "Bring it back"; a date typed in the text pre-fills "At a time". */
 export default function NewNoteRoute() {
   const { collectionId } = useLocalSearchParams<{ collectionId?: string }>();
-  const date = useCaptureDate();
+  const echo = useCaptureDate();
   return (
     <CaptureScreen
       collectionId={collectionId}
-      onTextChange={date.readText}
-      onSaved={date.save}
+      onTextChange={echo.readText}
+      onSaved={echo.save}
       extra={
-        <DateChips
-          when={date.when}
-          isPrefilled={date.isPrefilled}
-          onPick={date.pick}
-          onClear={date.clear}
+        <EchoPicker
+          mode={echo.mode}
+          when={echo.when}
+          isPrefilled={echo.isPrefilled}
+          onPick={echo.pick}
+          onPickLater={echo.pickLater}
+          onClear={echo.clear}
         />
       }
     />

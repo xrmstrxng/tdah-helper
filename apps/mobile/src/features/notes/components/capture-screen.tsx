@@ -1,29 +1,42 @@
-import { Button, typeScale, useTheme } from '@recto/ui';
-import { Stack, useRouter } from 'expo-router';
+import { Button, Text, radius, typeScale, useTheme } from '@recto/ui';
+import { useRouter } from 'expo-router';
 import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from 'react-native';
-import { NOTE_CONTENT_MAX, NOTE_TITLE_MAX } from '@recto/contracts';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  TextInput,
+  View,
+} from 'react-native';
+import { NOTE_CONTENT_MAX } from '@recto/contracts';
 import { SyncStatus } from '../../../shared/sync/sync-status';
 import { useCaptureNote, type CaptureResult } from '../hooks/use-capture-note';
+import { CaptureCollectionChips } from './capture-collection-chips';
+import { CaptureModeSwitch, type CaptureMode } from './capture-mode-switch';
 import { CaptureSuggestions } from './capture-suggestions';
 
 interface CaptureScreenProps {
   collectionId?: string | undefined;
-  /** Shown under the text, such as the date chips. Composed by the route. */
+  /** Shown after About and Spaces, such as "Bring it back". Composed by the route. */
   extra?: ReactNode;
-  /** Title and content as they change, for whoever reads dates from them. */
+  /** The text as it changes, for whoever reads dates from it. */
   onTextChange?: (text: string) => void;
-  /** Runs once the note exists, before leaving: for example to save its date. */
+  /** Runs once the note exists, before leaving: for example to save its echo. */
   onSaved?: (noteId: string) => Promise<void>;
 }
 
-/** Capture in under 3 seconds: the keyboard is up and nothing is mandatory (principle 1). */
+/**
+ * Capture in under 3 seconds: a sheet with the keyboard up, and nothing below the text is
+ * mandatory (principle 1).
+ */
 export function CaptureScreen({ collectionId, extra, onTextChange, onSaved }: CaptureScreenProps) {
   const { t } = useTranslation();
   const { colors, fonts } = useTheme();
   const router = useRouter();
   const capture = useCaptureNote(collectionId);
+  const [mode, setMode] = useState<CaptureMode>('text');
   const [saved, setSaved] = useState<CaptureResult | undefined>(undefined);
 
   // An effect event: a new callback from the parent does not re-run the effect.
@@ -51,51 +64,58 @@ export function CaptureScreen({ collectionId, extra, onTextChange, onSaved }: Ca
     return <CaptureSuggestions result={saved} onDone={leave} />;
   }
 
+  const isLink = mode === 'link';
   return (
     <KeyboardAvoidingView
       style={[styles.screen, { backgroundColor: colors.bg }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <Stack.Screen
-        options={{
-          headerRight: () => (
-            <Button
-              testID="capture-done"
-              label={t('capture.done')}
-              variant="quiet"
-              onPress={() => void finish()}
-            />
-          ),
-        }}
-      />
+      <View style={[styles.header, { borderBottomColor: colors.border }]}>
+        <Button label={t('capture.cancel')} variant="quiet" onPress={leave} />
+        <Text font="bodyStrong" accessibilityRole="header">
+          {t('createNote.title')}
+        </Text>
+        <Button
+          testID="capture-done"
+          label={t('capture.save')}
+          variant="accent"
+          onPress={() => void finish()}
+        />
+      </View>
       <SyncStatus />
       {capture.isRestored ? (
-        <View style={styles.fields}>
+        <ScrollView contentContainerStyle={styles.fields} keyboardShouldPersistTaps="handled">
+          <CaptureModeSwitch mode={mode} onChange={setMode} />
           <TextInput
-            value={capture.title}
-            onChangeText={capture.setTitle}
-            placeholder={t('capture.titlePlaceholder')}
-            placeholderTextColor={colors.muted}
-            accessibilityLabel={t('capture.titlePlaceholder')}
-            maxLength={NOTE_TITLE_MAX}
-            returnKeyType="next"
-            style={[typeScale.title, styles.title, { color: colors.text, fontFamily: fonts.title }]}
-          />
-          <TextInput
+            key={mode}
             value={capture.content}
             testID="capture-content"
             onChangeText={capture.setContent}
-            placeholder={t('capture.contentPlaceholder')}
+            placeholder={isLink ? t('capture.linkPlaceholder') : t('capture.contentPlaceholder')}
             placeholderTextColor={colors.muted}
-            accessibilityLabel={t('capture.contentPlaceholder')}
+            accessibilityLabel={
+              isLink ? t('capture.linkPlaceholder') : t('capture.contentPlaceholder')
+            }
             maxLength={NOTE_CONTENT_MAX}
-            multiline
+            multiline={!isLink}
             autoFocus
+            autoCapitalize={isLink ? 'none' : 'sentences'}
+            autoCorrect={!isLink}
+            keyboardType={isLink ? 'url' : 'default'}
             textAlignVertical="top"
-            style={[typeScale.body, styles.content, { color: colors.text, fontFamily: fonts.body }]}
+            style={[
+              isLink ? typeScale.body : typeScale.composer,
+              isLink ? styles.link : styles.content,
+              { color: colors.text, fontFamily: isLink ? fonts.mono : fonts.body },
+              isLink && { backgroundColor: colors.surface },
+            ]}
+          />
+          <CaptureCollectionChips
+            selectedIds={capture.collectionIds}
+            onChange={capture.setCollectionIds}
           />
           {extra}
-        </View>
+        </ScrollView>
       ) : null}
     </KeyboardAvoidingView>
   );
@@ -103,7 +123,15 @@ export function CaptureScreen({ collectionId, extra, onTextChange, onSaved }: Ca
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  fields: { flex: 1, paddingHorizontal: 24, paddingTop: 8, paddingBottom: 16, gap: 8 },
-  title: { paddingVertical: 8 },
-  content: { flex: 1, paddingVertical: 8 },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  fields: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 40, gap: 22 },
+  content: { minHeight: 160, paddingVertical: 4 },
+  link: { minHeight: 52, paddingHorizontal: 16, borderRadius: radius.control },
 });

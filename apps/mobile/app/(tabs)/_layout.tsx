@@ -12,8 +12,8 @@ export default function TabsLayout() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   return (
-    <Tabs style={{ backgroundColor: colors.bg }}>
-      <TabSlot />
+    <Tabs style={[styles.tabs, { backgroundColor: colors.bg }]}>
+      <TabSlot style={styles.tabs} />
       <TabList
         style={[
           styles.bar,
@@ -43,6 +43,7 @@ export default function TabsLayout() {
 }
 
 const styles = StyleSheet.create({
+  tabs: { flex: 1 },
   bar: {
     alignItems: 'center',
     paddingTop: 10,
