@@ -7,6 +7,7 @@
 | 2     | [Notes and sync](phase-2-notes-and-sync.md)                     |
 | 3     | [Organization](phase-3-organization.md)                         |
 | 4     | [Scheduling](phase-4-scheduling.md)                             |
+| 4b    | [Rebrand and redesign](phase-4b-rebrand-and-redesign.md)        |
 | 5     | [Priority and preferences](phase-5-priority-and-preferences.md) |
 | 6     | [Themes and motion](phase-6-themes-and-motion.md)               |
 | 7     | [MVP extras](phase-7-mvp-extras.md)                             |

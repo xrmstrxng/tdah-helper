@@ -1,6 +1,6 @@
 # 0015. Four themes with typography, textures and motion
 
-- Status: Accepted
+- Status: Superseded by [0031](0031-single-recto-theme.md)
 - Date: 2026-10-14
 
 ## Context

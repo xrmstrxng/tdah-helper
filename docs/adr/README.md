@@ -34,3 +34,5 @@ Format: Context, Options considered, Decision, Consequences ([template](0000-tem
 | [0028](0028-offline-search-in-core-instead-of-fts5.md)      | Offline search as a pure function in core instead of SQLite FTS5                            |
 | [0029](0029-own-recurrence-and-date-parsing-in-core.md)     | Recurrence, date parsing and timezones written in core, without libraries                   |
 | [0030](0030-local-notifications-with-expo-notifications.md) | Local notifications with expo-notifications, planned in core                                |
+| [0031](0031-single-recto-theme.md)                          | One theme for rec.to, light and dark                                                        |
+| [0032](0032-product-name-recto-and-home.md)                 | Product name rec.to and a fuller Home                                                       |
