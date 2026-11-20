@@ -45,7 +45,7 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 - [x] `mood_entries` table, sync and mood picker
 - [x] Echoes screen with Done and Later
 - [x] Spaces list, space detail, pet and place models, profile layout
-- [ ] Wide web layout
+- [x] Wide web layout
 - [ ] Docs audit (glossary, user-flows, themes, motion, phase 6 and 7 files, READMEs, AGENTS.md) and review summary
 
 ## Acceptance criteria
@@ -69,6 +69,7 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 - 2026-11-20: `mood_entries` (one row per user and local day, unique index; cleared by soft delete so the row is reused) with the new [mood rules](../domain/mood.md). The faces are drawn with `react-native-svg` (added with `expo install`; Expo Go includes it). Checked against the real stack: picking then changing a face leaves one row with the new value.
 - 2026-11-20: Echoes groups Today (overdue and today), Scheduled and "Later, picked for you" (scheduling rule 26). The "When you see someone" and "Near a place" groups are not shown, since those modes are not built. "Later" on a row is the existing 24 hour snooze; rows still ahead offer only Done, so a future occurrence is never snoozed to an earlier time.
 - 2026-11-20: `pet` and `place` are profile models like `person` (people and tags rule 24), with default suggestions in migration 0007. The Spaces tab lists People, Pets and Places, then top-level collections with note counts, then "More" (Random stuff, all collections, Trash, views) and the account, so nothing from Browse is gone. Profile pages got the serif name and a soft wine birthday card; "in N days" on the card, the chip sections and the Pending checklist of the handoff are not built. System sub-collections have no stored name, so their names do not show under Shopping on Spaces.
+- 2026-11-20: from 1024 px wide, the same headless tabs render as a 244 px sidebar (logo, New note, Home, Echoes, Spaces, Search) with a 300 px right rail of what comes back today. The handoff's sidebar list of spaces with counts, the inline composer on wide Home and the three column grid on a space are not built: the phone screens are reused in the middle column.
 
 ## Review summary
 

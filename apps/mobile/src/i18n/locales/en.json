@@ -350,7 +350,8 @@
     "subtitle": "What is coming back, and when.",
     "today": "Today",
     "scheduled": "Scheduled",
-    "later": "Later, picked for you"
+    "later": "Later, picked for you",
+    "comingBackTitle": "Coming back today"
   },
   "tabs": {
     "home": "Home",

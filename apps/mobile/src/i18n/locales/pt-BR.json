@@ -350,7 +350,8 @@
     "subtitle": "O que vai voltar, e quando.",
     "today": "Hoje",
     "scheduled": "Agendados",
-    "later": "Mais tarde, escolhido pra você"
+    "later": "Mais tarde, escolhido pra você",
+    "comingBackTitle": "Voltando hoje"
   },
   "tabs": {
     "home": "Início",
