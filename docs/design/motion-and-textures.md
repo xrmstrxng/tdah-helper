@@ -1,6 +1,6 @@
 # Motion and textures
 
-Status: designed, implemented in Phase 6.
+Status: textures are retired by [ADR 0031](../adr/0031-single-recto-theme.md): rec.to has no textures and one save echo (the accent dot pulses once). Motion, haptics and reduce motion below still apply and are built in Phase 6. The texture notes are kept for history.
 
 ## Textures
 

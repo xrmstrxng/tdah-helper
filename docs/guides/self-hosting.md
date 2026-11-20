@@ -1,6 +1,6 @@
 # Self-hosting
 
-EchoDump is meant to be self-hostable with one command. The stack is the API, Postgres, PowerSync and S3 compatible storage; the app syncs against your instance once `API_PUBLIC_URL` and `POWERSYNC_URL` point at addresses your devices can reach.
+rec.to is meant to be self-hostable with one command. The stack is the API, Postgres, PowerSync and S3 compatible storage; the app syncs against your instance once `API_PUBLIC_URL` and `POWERSYNC_URL` point at addresses your devices can reach.
 
 ## Quick start
 

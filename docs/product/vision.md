@@ -2,13 +2,13 @@
 
 ## Identity
 
-- **Name:** EchoDump (working name; the repository is `tdah-helper` until the final name and domain exist, see [ADR 0023](../adr/0023-project-urls-before-a-domain.md)).
-- **Tagline (EN):** "Free up space in your mind now. The echo comes later."
-- **Tagline (PT-BR):** "Libere espaço na sua mente agora. O eco vem depois."
-- **Meaning:** _dump_ is getting it out of your head; _echo_ is the app bringing it back at the right moment.
+- **Name:** rec.to, always lowercase ([ADR 0032](../adr/0032-product-name-recto-and-home.md); formerly EchoDump). The repository is still `tdah-helper` until a domain exists ([ADR 0023](../adr/0023-project-urls-before-a-domain.md)).
+- **Tagline (EN):** "Record now. Recover later."
+- **Tagline (PT-BR):** "Registre agora. Recupere depois."
+- **Meaning:** "record to" and "reconnect to": get it out of your head now, and the app brings it back at the right moment. "Recto" also means straight.
 - **License:** AGPL-3.0 ([ADR 0021](../adr/0021-license-agpl-3.0.md)).
 
-EchoDump is an open source, local-first note app designed for people with ADHD. It is a support tool, **not a treatment**.
+rec.to is an open source, local-first note app designed for people with ADHD. It is a support tool, **not a treatment**.
 
 ## Problem
 

@@ -22,17 +22,18 @@ Sign-out lives at the bottom of Browse until a settings screen exists.
 
 ## Home
 
-Home shows only **Create note** and **Browse**: two medium buttons of the same size, centered on the screen with calm space around them (not filling it). Optionally (off by default) a summary of at most 3 items sits above them, smaller than the buttons, and disappears when nothing is due today.
+Home is a calm stream ([ADR 0032](../adr/0032-product-name-recto-and-home.md)), in this order: the date, the mood of the day, a greeting, the dump bar (one tap to capture), how many echoes come back today (hidden when none) and the recent notes. The tabs below are Home, Echoes, the record button, Spaces and Search, so capture is one tap from every tab. On wide web the tabs become a sidebar and a right rail lists what comes back today.
 
 ```mermaid
 flowchart TD
   Open([Open app]) --> Home{Home}
-  Home -->|Create note| Capture[Capture screen<br/>keyboard up]
-  Home -->|Browse| Browse[Browse]
-  Home -.->|summary item, optional| Note[Note]
+  Home -->|dump bar or record button| Capture[Capture sheet<br/>keyboard up]
+  Home -->|coming back today| Echoes[Echoes]
+  Home -->|recent note| Note[Note]
+  Home -->|Spaces tab| Spaces[Spaces]
 ```
 
-Create note opens the capture screen. Browse lists Random stuff (the Inbox) and Trash for now, with the account and sign-out at the bottom.
+The capture sheet has Text and Link modes, list buttons, "About" (a person, pet or place), Spaces chips and "Bring it back" (scheduling rule 25). Spaces lists People, Pets, Places and the top-level collections, then "More" (Random stuff, all collections, Trash, automatic views) and the account with sign-out.
 
 ## Create note
 

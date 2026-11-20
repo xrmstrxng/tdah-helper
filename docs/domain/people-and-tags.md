@@ -42,7 +42,7 @@ Numbered after the rules above so existing references stay valid.
 22. Date fields are typed in the order the language writes dates (day first in pt-BR, month first in English); the year is optional. Only real dates are saved. Lists are typed separated by commas.
 23. Tags filter one at a time, in People and in Collections. A tag's name is checked on the device first, then by the API (rule 15).
 
-## Worked example: a `pet` model (documentation only, not implemented)
+## Worked example: how the `pet` model was added (Phase 4b, see rule 24)
 
 To add a pet model after the MVP:
 

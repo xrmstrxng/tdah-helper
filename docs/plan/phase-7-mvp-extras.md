@@ -9,7 +9,7 @@ Complete the MVP.
 - Image attachments: picker, client compression, presigned upload, 📎 count, offline download per collection setting, expo-image cache, "available when online" placeholder.
 - Markdown export and import (Obsidian compatible, `attachments/` folder).
 - Biometric lock for locked collections and people.
-- Mood check-in and monthly calendar.
+- Monthly mood calendar (the mood of the day itself was built in Phase 4b).
 - Comfort collections and the optional hard day mode.
 - "Remember this?" resurfacing with a daily limit.
 
@@ -25,7 +25,7 @@ Everything in the post-MVP list of the [roadmap](../product/roadmap.md).
 - [ ] Markdown export
 - [ ] Markdown import
 - [ ] Biometric lock
-- [ ] `mood_entries` table, check-in and calendar
+- [ ] Monthly mood calendar (the `mood_entries` table and the daily picker exist since Phase 4b)
 - [ ] Comfort collections and hard day mode
 - [ ] Resurfacing with daily limit
 - [ ] Docs audit and review summary

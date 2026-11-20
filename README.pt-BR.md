@@ -1,14 +1,14 @@
-# EchoDump
+# rec.to
 
-> Libere espaço na sua mente agora. O eco vem depois.
+> Registre agora. Recupere depois.
 
 [Read in English](README.md)
 
-EchoDump é um app de notas de código aberto e local-first, pensado para pessoas com TDAH. _Dump_ é tirar um pensamento da cabeça em menos de três segundos; _echo_ é o app trazer isso de volta na hora certa: um lembrete, um aniversário, a visão Hoje, "lembra disso?".
+rec.to é um app de notas de código aberto e local-first, pensado para pessoas com TDAH. Você registra um pensamento na hora em que ele aparece, em menos de três segundos, e o app traz de volta quando importa: num horário que você escolhe, num dia que ele escolhe pra você, num aniversário. O nome se lê como "record to" e "reconnect to" (e "recto" quer dizer reto, direto).
 
-> **O EchoDump é uma ferramenta de apoio, não um tratamento.** Ele não diagnostica nem trata TDAH e não substitui acompanhamento profissional. O design se baseia em estratégias com base em evidências para TDAH em adultos ([fontes](docs/product/adhd-principles.md), em inglês).
+> **O rec.to é uma ferramenta de apoio, não um tratamento.** Ele não diagnostica nem trata TDAH e não substitui acompanhamento profissional. O design se baseia em estratégias com base em evidências para TDAH em adultos ([fontes](docs/product/adhd-principles.md), em inglês).
 
-**Status:** início do desenvolvimento. As Fases 0 a 3 (fundação, contas, captura e sincronização, organização) estão prontas e a Fase 4 (agenda) está em revisão: além de capturar offline, organizar notas em coleções e páginas de pessoas e buscar offline, já dá para dar uma data à nota digitando ("sexta 15h"), repetir, marcar cada ocorrência como feita, receber lembretes locais e ver o Hoje. Veja o [roadmap](docs/product/roadmap.md).
+**Status:** início do desenvolvimento. As Fases 0 a 4 (fundação, contas, captura e sincronização, organização, agenda) estão feitas e a Fase 4b (o rebrand e redesign do rec.to) está em revisão: capturar numa folha com listas automáticas, trazer uma nota de volta num horário ou "mais tarde", ver o que volta em Ecos, guardar pessoas, pets e lugares em Espaços e registrar o humor do dia, tudo offline primeiro. Veja o [roadmap](docs/product/roadmap.md).
 
 ## Princípios
 
@@ -47,4 +47,4 @@ Contribuições são bem-vindas. Leia o [CONTRIBUTING.md](CONTRIBUTING.md) e o [
 
 ## Licença
 
-[AGPL-3.0](LICENSE). Se você distribuir uma versão modificada ou oferecê-la como serviço pela rede, precisa publicar o código-fonte sob a mesma licença. Isso mantém o EchoDump e seus forks abertos, coerente com a ideia de que "seus dados são seus".
+[AGPL-3.0](LICENSE). Se você distribuir uma versão modificada ou oferecê-la como serviço pela rede, precisa publicar o código-fonte sob a mesma licença. Isso mantém o rec.to e seus forks abertos, coerente com a ideia de que "seus dados são seus".

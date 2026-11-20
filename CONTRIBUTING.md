@@ -1,6 +1,6 @@
-# Contributing to EchoDump
+# Contributing to rec.to
 
-Thank you for helping. EchoDump is built for people with ADHD, so contributions that reduce friction, noise or cognitive load are especially welcome.
+Thank you for helping. rec.to is built for people with ADHD, so contributions that reduce friction, noise or cognitive load are especially welcome.
 
 ## Before you start
 
@@ -37,4 +37,4 @@ Every visible string goes through `t()` and needs both English (`apps/mobile/src
 
 ## License
 
-EchoDump is licensed under [AGPL-3.0](LICENSE). By contributing, you agree that your contributions are licensed under the same terms.
+rec.to is licensed under [AGPL-3.0](LICENSE). By contributing, you agree that your contributions are licensed under the same terms.

@@ -2,48 +2,38 @@
 
 ## Goal
 
-The app looks and feels like EchoDump.
+The app moves calmly and stays readable for everyone. The single rec.to theme replaced the four themes of ADR 0015 in Phase 4b ([ADR 0031](../adr/0031-single-recto-theme.md)), so this phase is about motion and accessibility, not new looks.
 
 ## In scope
 
-- Ocean, Editorial and Red Wine themes (fonts, palettes, light and dark) wired into the app.
-- High contrast and readable font toggles on top of every theme.
-- Collection color blocks (`collection.*` tokens).
-- Skia textures, generated once and cached.
+- High contrast and readable font toggles on top of the rec.to theme, light and dark.
 - Reanimated and Moti reveals and transitions.
 - expo-blur headers, haptics.
-- Per-theme echo animation on save.
+- One save echo: the accent dot pulses once when a note is saved.
 - Reduce motion support.
-- Lazy Skia on web.
 
 ## Out of scope
 
-User-built themes, constantly animated backgrounds.
+Other themes, textures, collection color blocks (retired with the four themes), user-built themes, constantly animated backgrounds.
 
 ## Tasks
 
-- [ ] Fonts for all themes (verify `@expo-google-fonts` availability, bundle OFL files otherwise)
-- [ ] Theme switching with high contrast and readable font
-- [ ] Collection color blocks
-- [ ] Skia textures with caching
+- [ ] High contrast and readable font toggles
 - [ ] Reveals and transitions
 - [ ] Blur headers and haptics
-- [ ] Echo animation per theme
+- [ ] Save echo (the dot pulses once)
 - [ ] Reduce motion
-- [ ] Lazy Skia on web
 - [ ] Docs audit and review summary
 
 ## Acceptance criteria
 
-- Switching theme updates every screen without restarting.
-- The contrast test passes for all combinations with high contrast on and off.
+- The contrast test passes for light and dark, with high contrast on and off.
 - With reduce motion on, no animation runs and everything still works.
-- Textures are not re-rendered per frame (documented profiling check).
-- On web, the first screen renders before Skia loads.
+- The save echo runs once per save and never loops.
 
 ## Progress log
 
-_No entries yet._
+- 2026-11-20: scope reduced by Phase 4b and ADR 0031: the four themes, fonts per theme, Skia textures, lazy Skia on web and collection color blocks are gone.
 
 ## Review summary
 

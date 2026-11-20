@@ -1,14 +1,14 @@
-# EchoDump
+# rec.to
 
-> Free up space in your mind now. The echo comes later.
+> Record now. Recover later.
 
 [Leia em português](README.pt-BR.md)
 
-EchoDump is an open source, local-first note app designed for people with ADHD. _Dump_ is getting a thought out of your head in under three seconds; _echo_ is the app bringing it back at the right moment: a reminder, a birthday, the Today view, "remember this?".
+rec.to is an open source, local-first note app designed for people with ADHD. You record a thought the second it shows up, in under three seconds, and the app brings it back when it matters: at a time you pick, on a day it picks for you, on a birthday. The name reads as "record to" and "reconnect to" (and "recto" means straight).
 
-> **EchoDump is a support tool, not a treatment.** It does not diagnose or treat ADHD and does not replace professional care. Its design draws on evidence-informed strategies for adult ADHD ([sources](docs/product/adhd-principles.md)).
+> **rec.to is a support tool, not a treatment.** It does not diagnose or treat ADHD and does not replace professional care. Its design draws on evidence-informed strategies for adult ADHD ([sources](docs/product/adhd-principles.md)).
 
-**Status:** early development. Phases 0 to 3 (foundation, accounts, capture and sync, organization) are done and Phase 4 (scheduling) is in review: besides capturing offline, organizing notes in collections and people pages and searching offline, you can give a note a date by typing it ("friday 3pm"), repeat it, mark each occurrence done, get local reminders and see Today. See the [roadmap](docs/product/roadmap.md).
+**Status:** early development. Phases 0 to 4 (foundation, accounts, capture and sync, organization, scheduling) are built and Phase 4b (the rec.to rebrand and redesign) is in review: capture from a sheet with auto lists, bring a note back at a time or "later", see what comes back in Echoes, keep people, pets and places in Spaces, log the mood of the day, all offline first. See the [roadmap](docs/product/roadmap.md).
 
 ## Principles
 
@@ -47,4 +47,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code
 
 ## License
 
-[AGPL-3.0](LICENSE). If you distribute a modified version or offer it as a network service, you must publish its source under the same license. This keeps EchoDump and its forks open, matching its "your data is yours" stance.
+[AGPL-3.0](LICENSE). If you distribute a modified version or offer it as a network service, you must publish its source under the same license. This keeps rec.to and its forks open, matching its "your data is yours" stance.

@@ -1,4 +1,4 @@
-# EchoDump documentation
+# rec.to documentation
 
 These docs are the source of truth for the project. Code and docs change together (see the [workflow rules](plan/README.md#workflow-rules)).
 

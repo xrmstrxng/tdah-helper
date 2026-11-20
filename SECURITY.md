@@ -1,6 +1,6 @@
 # Security policy
 
-EchoDump stores personal notes, so security reports are taken seriously.
+rec.to stores personal notes, so security reports are taken seriously.
 
 ## Supported versions
 

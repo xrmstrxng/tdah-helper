@@ -1,6 +1,6 @@
 # Architecture overview
 
-EchoDump is a **modular monolith with a functional core and an imperative shell** ([ADR 0012](../adr/0012-architecture-style.md)). Not full Clean Architecture, not microservices, no serverless.
+rec.to is a **modular monolith with a functional core and an imperative shell** ([ADR 0012](../adr/0012-architecture-style.md)). Not full Clean Architecture, not microservices, no serverless.
 
 ```mermaid
 flowchart LR
@@ -31,7 +31,7 @@ Dependencies point inward. dependency-cruiser enforces it in `pnpm lint` ([`.dep
 | -------------------- | ---------------------------------------------------------------------------- | ------------------------- |
 | `packages/contracts` | Zod schemas, types, error catalog, `AppError`, Problem Details               | nothing internal          |
 | `packages/core`      | Pure business rules. No DB, network, React, Expo, NestJS, Drizzle, PowerSync | `contracts`               |
-| `packages/ui`        | Design system: theme tokens, fonts, atoms, molecules. Knows no EchoDump rule | React Native only         |
+| `packages/ui`        | Design system: theme tokens, fonts, atoms, molecules. Knows no rec.to rule   | React Native only         |
 | `apps/api`           | NestJS modules (shell)                                                       | `contracts`, `core`       |
 | `apps/mobile`        | Expo app (shell)                                                             | `contracts`, `core`, `ui` |
 
@@ -92,7 +92,7 @@ apps/mobile/
 - Features today: `auth`, `home`, `browse`, `notes` (capture, note screen, lists, search, views, review), `collections`, `people`, `tags`, `scheduling` (date chips, repetition, occurrences, reminders, Today, the notification scheduler). A page that needs two features is composed in its route (a person page is a collection header, person fields, tags and notes).
 - **Hooks are the view model.** Components render; hooks load data (live queries), call `core`, expose actions.
 - Screens never touch the database directly.
-- Rule for `packages/ui`: does it know any EchoDump rule? No: `packages/ui`. Yes: the feature.
+- Rule for `packages/ui`: does it know any rec.to rule? No: `packages/ui`. Yes: the feature.
 
 Details in [ADR 0013](../adr/0013-frontend-structure.md).
 
