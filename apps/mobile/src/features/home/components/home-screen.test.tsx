@@ -1,15 +1,17 @@
 import { ThemeProvider } from '@recto/ui';
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import i18next from 'i18next';
+import { Text } from 'react-native';
 import { initI18n } from '../../../i18n/i18n';
 import { HomeScreen } from './home-screen';
 
-jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn() }) }));
+const mockPush = jest.fn();
+jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }));
 
 async function renderHome() {
   return render(
     <ThemeProvider appearance="light">
-      <HomeScreen />
+      <HomeScreen recent={<Text>recent notes</Text>} />
     </ThemeProvider>,
   );
 }
@@ -19,18 +21,26 @@ describe('HomeScreen', () => {
     initI18n();
   });
 
-  it('shows only the two main actions', async () => {
+  it('greets, offers one button to dump a thought, and shows the sections it is given', async () => {
     await i18next.changeLanguage('en');
     await renderHome();
-    expect(screen.getAllByRole('button')).toHaveLength(2);
-    expect(screen.getByRole('button', { name: 'Create note' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Browse' })).toBeOnTheScreen();
+    expect(
+      screen.getByRole('header', { name: /^Good (morning|afternoon|evening)\.$/ }),
+    ).toBeOnTheScreen();
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.getByText('recent notes')).toBeOnTheScreen();
+  });
+
+  it('opens capture from the dump bar', async () => {
+    await i18next.changeLanguage('en');
+    await renderHome();
+    await fireEvent.press(screen.getByRole('button', { name: 'Dump a thought…' }));
+    expect(mockPush).toHaveBeenCalledWith('/notes/new');
   });
 
   it('is translated in Brazilian Portuguese', async () => {
     await i18next.changeLanguage('pt-BR');
     await renderHome();
-    expect(screen.getByRole('button', { name: 'Criar nota' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Explorar' })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: 'Despeje um pensamento…' })).toBeOnTheScreen();
   });
 });

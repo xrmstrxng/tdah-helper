@@ -181,3 +181,15 @@ export const INBOX_CANDIDATES_SQL = `
     AND n.archived_at IS NULL
     AND ${IS_IN_INBOX}
   ORDER BY n.last_touched_at ASC`;
+
+export interface RecentNoteRow extends NoteListRow {
+  last_touched_at: string;
+}
+
+/** Home's recent list: live, unarchived notes in any collection, newest touched first. */
+export const RECENT_NOTES_SQL = `
+  SELECT id, title, content, last_touched_at
+  FROM notes
+  WHERE deleted_at IS NULL AND archived_at IS NULL
+  ORDER BY last_touched_at DESC
+  LIMIT 20`;

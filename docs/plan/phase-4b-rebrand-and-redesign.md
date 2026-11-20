@@ -39,7 +39,7 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 - [x] Single theme tokens, fonts, typography, shape; atoms restyled; contrast test green
 - [x] Logo atom, app icon, adaptive icon, splash, favicon
 - [x] Tabs layout with center record button
-- [ ] Home (Stream)
+- [x] Home (Stream)
 - [ ] Capture sheet with About, Tags, Bring it back
 - [ ] List continuation in `core` and wired in capture and note screens
 - [ ] `mood_entries` table, sync and mood picker
@@ -63,6 +63,7 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 - 2026-11-20: one rec.to theme with Instrument Serif, Geist and Geist Mono. Every handoff color passed the contrast test unchanged; the dark wine `now` is too dim for text (3.65:1), so accent text uses `att`, now checked on `bg` and `surface`.
 - 2026-11-20: `Logo` atom drawn with views (no `react-native-svg` needed for two rectangles and a dot); app icon and favicon from the handoff PNGs; the Android adaptive foreground and the splash symbol are generated from the logo grid so the symbol stays inside the adaptive icon's safe zone.
 - 2026-11-20: tabs use Expo Router headless tabs (`expo-router/ui`), so the same triggers can later render as a sidebar on wide web. Routes stay `index`, `today`, `browse`, `search` (code names); the tabs read Home, Echoes, Spaces, Search.
+- 2026-11-20: Home is composed by its route from three features (mood, echoes today, recent notes), since features do not import each other. Note rows lost their card and sit on hairlines with a mono meta line. The Maestro flow uses the new `home-dump` and `tab-spaces` IDs; the web e2e selectors are updated with the end of phase e2e run.
 
 ## Review summary
 

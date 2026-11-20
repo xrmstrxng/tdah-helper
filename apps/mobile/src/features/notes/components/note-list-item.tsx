@@ -1,32 +1,39 @@
-import { Button, Text, radius, useTheme } from '@recto/ui';
+import { Button, Text, useTheme } from '@recto/ui';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { getNotePreview } from '../note-preview';
 import type { NoteListRow } from '../queries';
 
 interface NoteListItemProps {
   note: NoteListRow;
+  /** Mono meta line above the text, for example the time. */
+  meta?: string | undefined;
   /** Opens the note; rows without it (Trash) are read only. */
   onOpen?: (() => void) | undefined;
   action?: { label: string; onPress: () => void } | undefined;
 }
 
-/** A calm row: heading, a two-line preview and at most one quiet action. */
-export function NoteListItem({ note, onOpen, action }: NoteListItemProps) {
+/** A calm row on a hairline: meta, heading, a two-line preview and at most one quiet action. */
+export function NoteListItem({ note, meta, onOpen, action }: NoteListItemProps) {
   const { colors } = useTheme();
   const { heading, body } = getNotePreview(note);
   return (
-    <View style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+    <View style={[styles.row, { borderBottomColor: colors.border }]}>
       <Pressable
         style={styles.text}
         disabled={!onOpen}
         accessibilityRole={onOpen ? 'link' : undefined}
         onPress={onOpen}
       >
+        {meta ? (
+          <Text variant="label" tone="muted" font="mono">
+            {meta}
+          </Text>
+        ) : null}
         <Text font="bodyStrong" numberOfLines={1}>
           {heading}
         </Text>
         {body ? (
-          <Text tone="muted" variant="caption" numberOfLines={2}>
+          <Text tone="muted" numberOfLines={2}>
             {body}
           </Text>
         ) : null}
@@ -41,10 +48,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderRadius: radius.control,
-    borderWidth: 1,
+    paddingVertical: 14,
+    borderBottomWidth: StyleSheet.hairlineWidth,
   },
-  text: { flex: 1, gap: 2, paddingVertical: 4 },
+  text: { flex: 1, gap: 4 },
 });

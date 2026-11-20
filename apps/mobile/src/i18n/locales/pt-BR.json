@@ -1,9 +1,14 @@
 {
   "home": {
-    "createNote": "Criar nota",
-    "createNoteHint": "Abre uma nota em branco com o teclado pronto",
-    "browse": "Explorar",
-    "browseHint": "Hoje, coleções, pessoas e busca"
+    "greeting": {
+      "morning": "Bom dia.",
+      "afternoon": "Boa tarde.",
+      "evening": "Boa noite."
+    },
+    "dump": "Despeje um pensamento…",
+    "dumpHint": "texto · link",
+    "recent": "Recentes",
+    "recentEmpty": "Nada aqui ainda. O que está na sua cabeça?"
   },
   "createNote": {
     "title": "Nova nota"
@@ -320,7 +325,9 @@
     "nextIn": "Próximo em",
     "inHours": "{{hours}} h {{minutes}} min",
     "inMinutes_one": "{{count}} min",
-    "inMinutes_other": "{{count}} min"
+    "inMinutes_other": "{{count}} min",
+    "comingBack_one": "{{count}} voltando hoje",
+    "comingBack_other": "{{count}} voltando hoje"
   },
   "tabs": {
     "home": "Início",

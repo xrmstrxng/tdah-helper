@@ -1,9 +1,14 @@
 {
   "home": {
-    "createNote": "Create note",
-    "createNoteHint": "Opens a blank note with the keyboard ready",
-    "browse": "Browse",
-    "browseHint": "Today, collections, people and search"
+    "greeting": {
+      "morning": "Good morning.",
+      "afternoon": "Good afternoon.",
+      "evening": "Good evening."
+    },
+    "dump": "Dump a thought…",
+    "dumpHint": "text · link",
+    "recent": "Recent",
+    "recentEmpty": "Nothing here yet. What is on your mind?"
   },
   "createNote": {
     "title": "New note"
@@ -320,7 +325,9 @@
     "nextIn": "Next in",
     "inHours": "{{hours}} h {{minutes}} min",
     "inMinutes_one": "{{count}} min",
-    "inMinutes_other": "{{count}} min"
+    "inMinutes_other": "{{count}} min",
+    "comingBack_one": "{{count}} coming back today",
+    "comingBack_other": "{{count}} coming back today"
   },
   "tabs": {
     "home": "Home",

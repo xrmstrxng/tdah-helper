@@ -25,15 +25,15 @@ name: Create a note
     id: sign-up-submit
 - extendedWaitUntil:
     visible:
-      id: home-create-note
+      id: home-dump
     timeout: 20000
 - tapOn:
-    id: home-create-note
+    id: home-dump
 - inputText: Buy bread before 6pm
 - tapOn:
     id: capture-done
 - tapOn:
-    id: home-browse
+    id: tab-spaces
 - tapOn:
     id: browse-inbox
 - assertVisible: Buy bread before 6pm
