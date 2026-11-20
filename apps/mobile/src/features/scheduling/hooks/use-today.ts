@@ -22,6 +22,8 @@ const REFRESH_MS = 60_000;
 
 export interface TodayItem extends AgendaItem {
   title: string;
+  /** The app picked the day (scheduling rule 25). */
+  isLater: boolean;
 }
 
 const toTarget = (item: AgendaItem): OccurrenceTarget => ({
@@ -31,7 +33,7 @@ const toTarget = (item: AgendaItem): OccurrenceTarget => ({
   isRepeating: item.isRepeating,
 });
 
-/** Overdue, today and the next commitment, live from the local database. */
+/** Overdue, today, the next commitment and what comes back after today (rule 26). */
 export function useToday() {
   const { t } = useTranslation();
   const db = usePowerSync();
@@ -47,7 +49,9 @@ export function useToday() {
   const withTitle = (item: AgendaItem): TodayItem => ({
     ...item,
     title: getEventTitle(byId.get(item.eventId), t),
+    isLater: byId.get(item.eventId)?.source === 'later',
   });
+  const upcoming = agenda.upcoming.map(withTitle);
   return {
     isLoading: events.isLoading,
     now,
@@ -55,6 +59,8 @@ export function useToday() {
     overdue: agenda.overdue.map(withTitle),
     today: agenda.today.map(withTitle),
     next: agenda.next && withTitle(agenda.next),
+    scheduled: upcoming.filter((item) => !item.isLater),
+    later: upcoming.filter((item) => item.isLater),
     markDone: (item: AgendaItem) => markOccurrenceDone(db, toTarget(item), new Date()),
     snooze: (item: AgendaItem) =>
       snoozeOccurrence(db, toTarget(item), calculateSnoozedUntil(new Date()), new Date()),

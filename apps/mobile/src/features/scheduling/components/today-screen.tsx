@@ -5,45 +5,62 @@ import { SyncStatus } from '../../../shared/sync/sync-status';
 import { useToday, type TodayItem } from '../hooks/use-today';
 import { AgendaRow } from './agenda-row';
 import { CountdownCard } from './countdown-card';
+import { EchoGroup } from './echo-group';
 
-/** What needs doing today, what slipped from earlier days, and how long until the next one. */
+/** Echoes: what comes back today, what slipped, and what comes back later (rule 26). */
 export function TodayScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const today = useToday();
-  const rows = (items: readonly TodayItem[]) =>
-    items.map((item) => (
-      <AgendaRow
-        key={`${item.eventId}:${item.occursOn}`}
-        item={item}
-        timeZone={today.timeZone}
-        onDone={() => void today.markDone(item)}
-        onSnooze={() => void today.snooze(item)}
-      />
-    ));
+  const key = (item: TodayItem) => `${item.eventId}:${item.occursOn}`;
+  const todayRow = (item: TodayItem) => (
+    <AgendaRow
+      key={key(item)}
+      item={item}
+      timeZone={today.timeZone}
+      onDone={() => void today.markDone(item)}
+      onLater={() => void today.snooze(item)}
+    />
+  );
+  const aheadRow = (item: TodayItem) => (
+    <AgendaRow
+      key={key(item)}
+      item={item}
+      timeZone={today.timeZone}
+      onDone={() => void today.markDone(item)}
+    />
+  );
+  const todayItems = [...today.overdue, ...today.today];
+  const isEmpty = todayItems.length + today.scheduled.length + today.later.length === 0;
 
   return (
     <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={styles.content}>
       <SyncStatus />
-      {today.next ? <CountdownCard item={today.next} now={today.now} /> : null}
-      {today.overdue.length > 0 ? (
-        <View style={styles.section}>
-          <Text font="bodyStrong">{t('today.overdue')}</Text>
-          {rows(today.overdue)}
-        </View>
-      ) : null}
-      <View style={styles.section}>
-        <Text font="bodyStrong">{t('today.title')}</Text>
-        {today.today.length === 0 && !today.isLoading ? (
-          <Text tone="muted">{t('today.empty')}</Text>
-        ) : null}
-        {rows(today.today)}
+      <View style={styles.heading}>
+        <Text variant="display" accessibilityRole="header">
+          {t('today.title')}
+        </Text>
+        <Text tone="muted">{t('today.subtitle')}</Text>
       </View>
+      {today.next ? <CountdownCard item={today.next} now={today.now} /> : null}
+      {isEmpty && !today.isLoading ? <Text tone="muted">{t('today.empty')}</Text> : null}
+      <EchoGroup label={t('today.overdue')} items={today.overdue} renderRow={todayRow} />
+      <EchoGroup label={t('today.today')} items={today.today} renderRow={todayRow} />
+      <EchoGroup label={t('today.scheduled')} items={today.scheduled} renderRow={aheadRow} />
+      <EchoGroup label={t('today.later')} items={today.later} renderRow={aheadRow} />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, gap: 20, maxWidth: 640, width: '100%', alignSelf: 'center' },
-  section: { gap: 10 },
+  content: {
+    paddingHorizontal: 20,
+    paddingTop: 16,
+    paddingBottom: 32,
+    gap: 24,
+    maxWidth: 700,
+    width: '100%',
+    alignSelf: 'center',
+  },
+  heading: { gap: 6 },
 });

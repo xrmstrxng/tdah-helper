@@ -328,9 +328,9 @@
     "backFromSnooze": "Back from snooze"
   },
   "today": {
-    "title": "Today",
+    "title": "Echoes",
     "overdue": "Still open",
-    "empty": "Nothing scheduled for today.",
+    "empty": "Nothing coming back yet.",
     "doneAt": "Done · {{when}}",
     "snoozeShort": "Tomorrow",
     "leaveIn": "Leave in",
@@ -339,7 +339,11 @@
     "inMinutes_one": "{{count}} min",
     "inMinutes_other": "{{count}} min",
     "comingBack_one": "{{count}} coming back today",
-    "comingBack_other": "{{count}} coming back today"
+    "comingBack_other": "{{count}} coming back today",
+    "subtitle": "What is coming back, and when.",
+    "today": "Today",
+    "scheduled": "Scheduled",
+    "later": "Later, picked for you"
   },
   "tabs": {
     "home": "Home",

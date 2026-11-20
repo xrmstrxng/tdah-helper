@@ -40,6 +40,12 @@ describe('buildTodayAgenda', () => {
     expect(ids(agenda.today)).toEqual(['gym', 'dentist']);
   });
 
+  it('lists the next open occurrence of each event after today (scheduling rule 26)', () => {
+    const agenda = buildTodayAgenda([rent, dentist, gym, tomorrow], { now: NOW, timeZone: TZ });
+    // The gym repeats daily but shows once; the rent is overdue and back next month.
+    expect(ids(agenda.upcoming)).toEqual(['gym', 'tomorrow', 'rent']);
+  });
+
   it('counts down to the time to leave of the next commitment (scheduling rule 16)', () => {
     const agenda = buildTodayAgenda([dentist, tomorrow], { now: NOW, timeZone: TZ });
     expect(agenda.next?.eventId).toBe('dentist');

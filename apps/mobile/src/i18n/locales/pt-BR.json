@@ -328,9 +328,9 @@
     "backFromSnooze": "Voltou do adiamento"
   },
   "today": {
-    "title": "Hoje",
+    "title": "Ecos",
     "overdue": "Ainda pendente",
-    "empty": "Nada marcado para hoje.",
+    "empty": "Nada voltando por enquanto.",
     "doneAt": "Feito · {{when}}",
     "snoozeShort": "Amanhã",
     "leaveIn": "Sair em",
@@ -339,7 +339,11 @@
     "inMinutes_one": "{{count}} min",
     "inMinutes_other": "{{count}} min",
     "comingBack_one": "{{count}} voltando hoje",
-    "comingBack_other": "{{count}} voltando hoje"
+    "comingBack_other": "{{count}} voltando hoje",
+    "subtitle": "O que vai voltar, e quando.",
+    "today": "Hoje",
+    "scheduled": "Agendados",
+    "later": "Mais tarde, escolhido pra você"
   },
   "tabs": {
     "home": "Início",

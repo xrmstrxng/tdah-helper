@@ -47,3 +47,4 @@ Numbered after the rules above so existing references stay valid.
 ## Added in Phase 4b
 
 25. **Bring it back** on capture offers four echo modes. "At a time" is a date as in rule 1. "Later" lets the app pick the day: an all-day event with `source = 'later'` on the local day three days ahead, reminded like any all-day item. "At a place" and "With someone" are shown as coming soon and cannot be picked. A note may have no echo.
+26. **Echoes** (the Today view, shown as "Echoes") lists Today as in rule 23, then what comes back in the next 30 days: the next open occurrence of each event, split into **Scheduled** (days the user picked) and **Later, picked for you** (rule 25). Today's items offer Done and Later ("Snooze 1 day", rule 20); items still ahead offer Done.

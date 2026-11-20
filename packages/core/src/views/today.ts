@@ -31,6 +31,8 @@ export interface TodayAgenda {
   today: AgendaItem[];
   /** The next timed commitment still to come, for the countdown. */
   next: AgendaItem | undefined;
+  /** After today, the next open occurrence of each event, soonest first (scheduling rule 26). */
+  upcoming: AgendaItem[];
 }
 
 /** Every occurrence from the overdue window to the countdown window. */
@@ -70,6 +72,9 @@ export function buildTodayAgenda(
   const todayKey = formatLocalDate(toLocalDateTime(now, timeZone));
   const items = events.flatMap((event) => toItems(event, now, timeZone));
   const isOpen = (item: AgendaItem) => item.status === 'pending';
+  const later = items
+    .filter((item) => item.occursOn > todayKey && isOpen(item))
+    .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
   return {
     overdue: items
       .filter((item) => item.occursOn < todayKey && isOpen(item))
@@ -80,6 +85,9 @@ export function buildTodayAgenda(
     next: items
       .filter((item) => !item.allDay && isOpen(item) && item.leaveAt > now)
       .sort((a, b) => a.leaveAt.getTime() - b.leaveAt.getTime())[0],
+    upcoming: later.filter(
+      (item, index) => later.findIndex((other) => other.eventId === item.eventId) === index,
+    ),
   };
 }
 

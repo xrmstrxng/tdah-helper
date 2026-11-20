@@ -43,7 +43,7 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 - [x] Capture sheet with About, Spaces, Bring it back
 - [x] List continuation in `core` and wired in capture and note screens
 - [x] `mood_entries` table, sync and mood picker
-- [ ] Echoes screen with Done and Later
+- [x] Echoes screen with Done and Later
 - [ ] Spaces list, space detail, pet and place models, profile layout
 - [ ] Wide web layout
 - [ ] Docs audit (glossary, user-flows, themes, motion, phase 6 and 7 files, READMEs, AGENTS.md) and review summary
@@ -67,6 +67,7 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 - 2026-11-20: capture is a form sheet. The handoff's "Tags" became "Spaces" chips (`#name`), because tags do not apply to notes (people rule 18) while the `#` shortcut already puts a note in collections; "About" lists people (profiles). "Later" creates an all-day event three days ahead with the new `later` source (scheduling rule 25). The "Recorded" toast is not built. Checked in the browser against the real stack: the event syncs with `source = later`.
 - 2026-11-20: auto lists work from the text before and after each change (notes and collections rule 42), since `onChangeText` gives no caret; the same code runs on native and web. Shift+Enter for a plain newline is not built: phones have no Shift, and ending a list takes one more Enter. Checked by typing in the browser.
 - 2026-11-20: `mood_entries` (one row per user and local day, unique index; cleared by soft delete so the row is reused) with the new [mood rules](../domain/mood.md). The faces are drawn with `react-native-svg` (added with `expo install`; Expo Go includes it). Checked against the real stack: picking then changing a face leaves one row with the new value.
+- 2026-11-20: Echoes groups Today (overdue and today), Scheduled and "Later, picked for you" (scheduling rule 26). The "When you see someone" and "Near a place" groups are not shown, since those modes are not built. "Later" on a row is the existing 24 hour snooze; rows still ahead offer only Done, so a future occurrence is never snoozed to an earlier time.
 
 ## Review summary
 
