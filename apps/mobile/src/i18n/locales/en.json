@@ -321,5 +321,12 @@
     "inHours": "{{hours}} h {{minutes}} min",
     "inMinutes_one": "{{count}} min",
     "inMinutes_other": "{{count}} min"
+  },
+  "tabs": {
+    "home": "Home",
+    "echoes": "Echoes",
+    "record": "Record a thought",
+    "spaces": "Spaces",
+    "search": "Search"
   }
 }

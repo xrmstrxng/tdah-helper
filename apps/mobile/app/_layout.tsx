@@ -37,10 +37,9 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
       >
         {/* Signing in or out swaps these groups; the router redirects to the first allowed screen. */}
         <Stack.Protected guard={isSignedIn}>
-          <Stack.Screen name="index" options={{ headerShown: false }} />
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="notes/new" options={{ title: t('createNote.title') }} />
           <Stack.Screen name="notes/[id]" options={{ title: t('note.title') }} />
-          <Stack.Screen name="browse" options={{ title: t('browse.title') }} />
           <Stack.Screen name="inbox" options={{ title: t('collections.inbox') }} />
           <Stack.Screen name="trash" options={{ title: t('trash.title') }} />
           <Stack.Screen name="collections/index" options={{ title: t('collections.title') }} />
@@ -48,8 +47,6 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
           <Stack.Screen name="collections/[id]" options={{ title: '' }} />
           <Stack.Screen name="people/index" options={{ title: t('people.title') }} />
           <Stack.Screen name="people/[id]" options={{ title: '' }} />
-          <Stack.Screen name="today" options={{ title: t('today.title') }} />
-          <Stack.Screen name="search" options={{ title: t('search.title') }} />
           <Stack.Screen name="review" options={{ title: t('review.title') }} />
           <Stack.Screen name="views/[view]" options={{ title: '' }} />
         </Stack.Protected>

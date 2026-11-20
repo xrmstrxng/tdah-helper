@@ -38,7 +38,7 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 - [x] Rename package scope, app metadata, API names
 - [x] Single theme tokens, fonts, typography, shape; atoms restyled; contrast test green
 - [x] Logo atom, app icon, adaptive icon, splash, favicon
-- [ ] Tabs layout with center record button
+- [x] Tabs layout with center record button
 - [ ] Home (Stream)
 - [ ] Capture sheet with About, Tags, Bring it back
 - [ ] List continuation in `core` and wired in capture and note screens
@@ -62,6 +62,7 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 - 2026-11-20: renamed the product and the package scope. An untracked root `tsconfig.json` (extending `expo/tsconfig.base`) made ESLint fail on the API config files; it is not part of the repo and was set aside during the phase.
 - 2026-11-20: one rec.to theme with Instrument Serif, Geist and Geist Mono. Every handoff color passed the contrast test unchanged; the dark wine `now` is too dim for text (3.65:1), so accent text uses `att`, now checked on `bg` and `surface`.
 - 2026-11-20: `Logo` atom drawn with views (no `react-native-svg` needed for two rectangles and a dot); app icon and favicon from the handoff PNGs; the Android adaptive foreground and the splash symbol are generated from the logo grid so the symbol stays inside the adaptive icon's safe zone.
+- 2026-11-20: tabs use Expo Router headless tabs (`expo-router/ui`), so the same triggers can later render as a sidebar on wide web. Routes stay `index`, `today`, `browse`, `search` (code names); the tabs read Home, Echoes, Spaces, Search.
 
 ## Review summary
 
