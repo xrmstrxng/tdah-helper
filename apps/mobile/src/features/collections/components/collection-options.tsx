@@ -50,7 +50,7 @@ export function CollectionOptions({ collection }: CollectionOptionsProps) {
         onPress={() => void run(collection.togglePinned)}
       />
       {/* People stay at the top level; their sections live inside them. */}
-      {collection.isPerson ? null : (
+      {collection.isProfile ? null : (
         <Button
           label={t('collections.move')}
           variant="secondary"

@@ -36,14 +36,18 @@ const toSuggestion = (row: FieldSuggestionRow): FieldSuggestion => ({
   userId: row.user_id,
 });
 
-/** A person's filled fields (rule 5) and the invite card's one question at a time (rule 9). */
+/**
+ * A profile's filled fields (rule 5) and the invite card's one question at a time (rule 9),
+ * from the suggestions of its model (rule 24).
+ */
 export function usePersonFields(personId: string) {
   const { t } = useTranslation();
   const db = usePowerSync();
   const auth = useAuthState();
   const timeZone = useUserTimeZone();
-  const person = useQuery<{ fields: string | null }>(PERSON_FIELDS_SQL, [personId]);
-  const rows = useQuery<FieldSuggestionRow>(PERSON_FIELD_SUGGESTIONS_SQL);
+  const person = useQuery<{ fields: string | null; model: string }>(PERSON_FIELDS_SQL, [personId]);
+  const model = person.data[0]?.model ?? 'person';
+  const rows = useQuery<FieldSuggestionRow>(PERSON_FIELD_SUGGESTIONS_SQL, [model]);
   // Skips last for this card session only: leaving the page asks again next time.
   const [skipped, setSkipped] = useState<ReadonlySet<string>>(new Set());
   const userId = auth.status === 'signed-in' ? auth.user.id : '';
@@ -88,7 +92,7 @@ export function usePersonFields(personId: string) {
     },
     addCustom: async (label: string, type: FieldType, value: unknown) => {
       const takenKeys = new Set([...suggestions.map((s) => s.key), ...Object.keys(values)]);
-      const key = await addCustomField(db, { label, type, userId, takenKeys }, new Date());
+      const key = await addCustomField(db, { model, label, type, userId, takenKeys }, new Date());
       await setPersonField(db, { personId, key, value }, eventContext, new Date());
     },
   };

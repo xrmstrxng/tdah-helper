@@ -1,4 +1,9 @@
-import { fieldSuggestionRowSchema, jsonObjectTextSchema, type FieldType } from '@recto/contracts';
+import {
+  fieldSuggestionRowSchema,
+  jsonObjectTextSchema,
+  type FieldType,
+  type ProfileModel,
+} from '@recto/contracts';
 import { toFieldKey } from '@recto/core';
 import type { CommonPowerSyncDatabase } from '@powersync/common';
 import { insertCollection } from '../../shared/collections/insert-collection';
@@ -6,15 +11,14 @@ import { syncFieldEvents, type FieldEventContext } from './field-event-writes';
 import { generateId } from '../../shared/ids/generate-id';
 import type { FieldSuggestionRow } from './queries';
 
-/** Creating a person only needs a name (people and tags rule 3). Returns the new ID. */
+/** Creating a profile only needs a name (people and tags rule 3). Returns the new ID. */
 export async function createPerson(
   db: CommonPowerSyncDatabase,
   name: string,
   now: Date,
+  model: ProfileModel = 'person',
 ): Promise<string> {
-  return db.writeTransaction((tx) =>
-    insertCollection(tx, { name, parentId: null, model: 'person' }, now),
-  );
+  return db.writeTransaction((tx) => insertCollection(tx, { name, parentId: null, model }, now));
 }
 
 export interface PersonFieldChange {
@@ -69,6 +73,7 @@ export async function turnOffSuggestion(
     return;
   }
   await insertSuggestion(db, userId, {
+    model: suggestion.model,
     key: suggestion.key,
     label_key: suggestion.label_key,
     label: suggestion.label,
@@ -86,12 +91,19 @@ export async function turnOffSuggestion(
  */
 export async function addCustomField(
   db: CommonPowerSyncDatabase,
-  input: { label: string; type: FieldType; userId: string; takenKeys: ReadonlySet<string> },
+  input: {
+    model: string;
+    label: string;
+    type: FieldType;
+    userId: string;
+    takenKeys: ReadonlySet<string>;
+  },
   now: Date,
 ): Promise<string> {
   const at = now.toISOString();
   const key = toFieldKey(input.label, input.takenKeys);
   await insertSuggestion(db, input.userId, {
+    model: input.model,
     key,
     label: input.label,
     type: input.type,
@@ -108,7 +120,7 @@ async function insertSuggestion(
   userId: string,
   values: Record<string, unknown>,
 ): Promise<void> {
-  const row = fieldSuggestionRowSchema.parse({ model: 'person', ...values });
+  const row = fieldSuggestionRowSchema.parse(values);
   // user_id is set by the server on upload; it is stored here too so the device can tell
   // the user's rows from the app defaults before the next sync.
   await db.execute(

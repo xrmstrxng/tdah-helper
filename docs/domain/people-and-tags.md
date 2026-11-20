@@ -52,3 +52,7 @@ To add a pet model after the MVP:
 4. If pets need special behavior (for example a vaccine reminder every year from the last vaccine date), add a pure rule in `packages/core` and test it.
 
 No table, column or migration is needed. This is why models are data.
+
+## Added in Phase 4b
+
+24. **Pets and places** are profiles like people: collections with `model = 'pet'` or `'place'`, created with only a name, with their own default field suggestions (pets: species, birthday, food, vet, vaccines; places: address, what to order, what to look for, opening hours), sections, tags and notes, and a page like a person's. A pet's birthday creates a yearly event like a person's (rule 13). Pets and places are not mentioned with `@`, which stays for people. In the UI, people, pets, places and the top-level collections are listed together as **Spaces**.

@@ -2,12 +2,21 @@ import { z } from 'zod';
 import { prioritySchema } from '../notes/notes.js';
 import { jsonObjectTextSchema, sqliteBooleanSchema, syncedColumnsShape } from '../sync/columns.js';
 
-export const collectionModels = ['notes', 'checklist', 'person'] as const;
+export const collectionModels = ['notes', 'checklist', 'person', 'pet', 'place'] as const;
 export const collectionModelSchema = z.enum(collectionModels);
 export type CollectionModel = z.infer<typeof collectionModelSchema>;
 
 /** Models whose collections are one thing with a profile page: shown under "About" on capture. */
-export const profileModels = ['person'] as const satisfies readonly CollectionModel[];
+export const profileModels = [
+  'person',
+  'pet',
+  'place',
+] as const satisfies readonly CollectionModel[];
+export type ProfileModel = (typeof profileModels)[number];
+
+export function isProfileModel(model: string | null | undefined): model is ProfileModel {
+  return (profileModels as readonly (string | null | undefined)[]).includes(model);
+}
 
 export const systemCollectionKeys = [
   'inbox',

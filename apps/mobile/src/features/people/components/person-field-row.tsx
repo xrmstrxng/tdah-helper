@@ -22,7 +22,7 @@ export function PersonFieldRow({ field, onSave }: PersonFieldRowProps) {
     return (
       <View style={styles.row}>
         <View style={styles.text}>
-          <Text variant="caption" tone="muted">
+          <Text variant="label" tone="muted">
             {field.label}
           </Text>
           <Text>{formatFieldValue(field.value, i18n.language)}</Text>

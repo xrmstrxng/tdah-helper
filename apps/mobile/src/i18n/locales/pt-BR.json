@@ -179,7 +179,14 @@
     "address": "Endereço",
     "allergies": "Alergias",
     "clothingSize": "Tamanho de roupa",
-    "shoeSize": "Número do sapato"
+    "shoeSize": "Número do sapato",
+    "species": "Espécie",
+    "food": "Comida",
+    "vet": "Veterinário",
+    "vaccines": "Vacinas",
+    "order": "O que pedir",
+    "lookFor": "O que procurar",
+    "hours": "Horário"
   },
   "people": {
     "title": "Pessoas",
@@ -372,5 +379,29 @@
       "low": "pra baixo",
       "rough": "difícil"
     }
+  },
+  "spaces": {
+    "title": "Espaços",
+    "subtitle": "Pessoas, pets, lugares e tudo que você guarda.",
+    "newSpace": "+ Novo espaço",
+    "more": "Mais",
+    "model": {
+      "person": "Pessoas",
+      "pet": "Pets",
+      "place": "Lugares"
+    },
+    "newItem": {
+      "person": "Nova pessoa",
+      "pet": "Novo pet",
+      "place": "Novo lugar"
+    },
+    "empty": {
+      "person": "Nenhuma pessoa ainda. Adicione alguém de quem você quer lembrar coisas.",
+      "pet": "Nenhum pet ainda.",
+      "place": "Nenhum lugar ainda. Adicione um restaurante, um parque, uma loja."
+    },
+    "notes_one": "{{count}} nota",
+    "notes_other": "{{count}} notas",
+    "back": "Espaços"
   }
 }

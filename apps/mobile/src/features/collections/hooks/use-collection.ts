@@ -1,8 +1,9 @@
+import { isProfileModel } from '@recto/contracts';
 import { canPlaceCollection } from '@recto/core';
 import { usePowerSync, useQuery } from '@powersync/react';
 import { useTranslation } from 'react-i18next';
 import { getCollectionName } from '../../../shared/collections/collection-name';
-import { excludePeople, flattenTree } from '../collection-tree';
+import { excludeProfiles, flattenTree } from '../collection-tree';
 import { LIVE_COLLECTIONS_SQL, type CollectionRow } from '../queries';
 import {
   moveCollection,
@@ -34,7 +35,7 @@ export function useCollection(id: string) {
     { parentId: null, name: t('collections.topLevel'), depth: 0 },
     // The Inbox only holds notes that are nowhere else, so nothing nests in it.
     ...flattenTree(
-      excludePeople(collections.data).filter((other) => other.system_key !== 'inbox'),
+      excludeProfiles(collections.data).filter((other) => other.system_key !== 'inbox'),
     ).map(({ row: other, depth }) => ({
       parentId: other.id,
       name: getCollectionName(other, t),
@@ -51,7 +52,7 @@ export function useCollection(id: string) {
     isMissing: !collections.isLoading && row === undefined,
     name: row ? getCollectionName(row, t) : '',
     storedName: row?.name ?? '',
-    isPerson: row?.model === 'person',
+    isProfile: isProfileModel(row?.model),
     isPinned: row?.pinned === 1,
     isSystem,
     // Rule 9: a new sub-collection must still fit within 3 levels.

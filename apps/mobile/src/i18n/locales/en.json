@@ -179,7 +179,14 @@
     "address": "Address",
     "allergies": "Allergies",
     "clothingSize": "Clothing size",
-    "shoeSize": "Shoe size"
+    "shoeSize": "Shoe size",
+    "species": "Species",
+    "food": "Food",
+    "vet": "Vet",
+    "vaccines": "Vaccines",
+    "order": "What to order",
+    "lookFor": "Look for",
+    "hours": "Opening hours"
   },
   "people": {
     "title": "People",
@@ -372,5 +379,29 @@
       "low": "low",
       "rough": "rough"
     }
+  },
+  "spaces": {
+    "title": "Spaces",
+    "subtitle": "People, pets, places and everything you keep.",
+    "newSpace": "+ New space",
+    "more": "More",
+    "model": {
+      "person": "People",
+      "pet": "Pets",
+      "place": "Places"
+    },
+    "newItem": {
+      "person": "New person",
+      "pet": "New pet",
+      "place": "New place"
+    },
+    "empty": {
+      "person": "No people yet. Add someone you want to remember things about.",
+      "pet": "No pets yet.",
+      "place": "No places yet. Add a restaurant, a park, a shop."
+    },
+    "notes_one": "{{count}} note",
+    "notes_other": "{{count}} notes",
+    "back": "Spaces"
   }
 }
