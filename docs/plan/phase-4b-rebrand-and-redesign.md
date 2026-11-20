@@ -41,7 +41,7 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 - [x] Tabs layout with center record button
 - [x] Home (Stream)
 - [x] Capture sheet with About, Spaces, Bring it back
-- [ ] List continuation in `core` and wired in capture and note screens
+- [x] List continuation in `core` and wired in capture and note screens
 - [ ] `mood_entries` table, sync and mood picker
 - [ ] Echoes screen with Done and Later
 - [ ] Spaces list, space detail, pet and place models, profile layout
@@ -65,6 +65,7 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 - 2026-11-20: tabs use Expo Router headless tabs (`expo-router/ui`), so the same triggers can later render as a sidebar on wide web. Routes stay `index`, `today`, `browse`, `search` (code names); the tabs read Home, Echoes, Spaces, Search.
 - 2026-11-20: Home is composed by its route from three features (mood, echoes today, recent notes), since features do not import each other. Note rows lost their card and sit on hairlines with a mono meta line. The Maestro flow uses the new `home-dump` and `tab-spaces` IDs; the web e2e selectors are updated with the end of phase e2e run.
 - 2026-11-20: capture is a form sheet. The handoff's "Tags" became "Spaces" chips (`#name`), because tags do not apply to notes (people rule 18) while the `#` shortcut already puts a note in collections; "About" lists people (profiles). "Later" creates an all-day event three days ahead with the new `later` source (scheduling rule 25). The "Recorded" toast is not built. Checked in the browser against the real stack: the event syncs with `source = later`.
+- 2026-11-20: auto lists work from the text before and after each change (notes and collections rule 42), since `onChangeText` gives no caret; the same code runs on native and web. Shift+Enter for a plain newline is not built: phones have no Shift, and ending a list takes one more Enter. Checked by typing in the browser.
 
 ## Review summary
 

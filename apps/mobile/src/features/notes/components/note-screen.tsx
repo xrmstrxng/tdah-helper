@@ -1,3 +1,4 @@
+import { applyListTyping } from '@recto/core';
 import { NOTE_CONTENT_MAX, NOTE_TITLE_MAX } from '@recto/contracts';
 import { Text, typeScale, useTheme } from '@recto/ui';
 import type { ReactNode } from 'react';
@@ -48,7 +49,9 @@ export function NoteScreen({ noteId, extra }: NoteScreenProps) {
         <TextInput
           testID="note-content"
           value={editor.content}
-          onChangeText={editor.setContent}
+          onChangeText={(next) => {
+            editor.setContent(applyListTyping(editor.content, next));
+          }}
           placeholder={t('capture.contentPlaceholder')}
           placeholderTextColor={colors.muted}
           accessibilityLabel={t('capture.contentPlaceholder')}

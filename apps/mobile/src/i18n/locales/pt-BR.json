@@ -59,7 +59,10 @@
       "link": "Link"
     },
     "about": "Sobre",
-    "spaces": "Espaços"
+    "spaces": "Espaços",
+    "bulletList": "• Lista",
+    "numberedList": "1. Lista",
+    "listHint": "ou digite - ou 1."
   },
   "sync": {
     "offline": "Offline, salvo neste aparelho",

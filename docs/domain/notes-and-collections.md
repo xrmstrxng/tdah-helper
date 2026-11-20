@@ -77,3 +77,7 @@ Numbered after the rules above so existing references stay valid.
 ### Search
 
 41. Search works offline over the title, content and field values of every live note, archived ones included. It ignores case and accents and tolerates typos: none in words up to 3 letters, 1 up to 7 letters, 2 in longer words. Every word typed must match. See [ADR 0028](../adr/0028-offline-search-in-core-instead-of-fts5.md).
+
+## Added in Phase 4b
+
+42. **Auto lists.** Typing "- " or "* " at the start of a line turns it into "• ". Enter on a "• " or "N. " line starts the next item ("• " or "N+1. "); Enter on an item with no text ends the list and leaves an empty line. Pasted text is left as it is. The list buttons start a list on a new line at the end of the text.

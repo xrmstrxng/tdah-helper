@@ -1,6 +1,7 @@
 import { Button, Text, useTheme } from '@recto/ui';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { getNotePreview } from '../note-preview';
+import { NoteBody } from './note-body';
 import type { NoteListRow } from '../queries';
 
 interface NoteListItemProps {
@@ -32,11 +33,7 @@ export function NoteListItem({ note, meta, onOpen, action }: NoteListItemProps) 
         <Text font="bodyStrong" numberOfLines={1}>
           {heading}
         </Text>
-        {body ? (
-          <Text tone="muted" numberOfLines={2}>
-            {body}
-          </Text>
-        ) : null}
+        {body ? <NoteBody text={body} /> : null}
       </Pressable>
       {action ? <Button label={action.label} variant="quiet" onPress={action.onPress} /> : null}
     </View>

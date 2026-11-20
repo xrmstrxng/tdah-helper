@@ -1,4 +1,5 @@
 import { NOTE_CONTENT_MAX } from '@recto/contracts';
+import { applyListTyping } from '@recto/core';
 import { radius, typeScale, useTheme } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput } from 'react-native';
@@ -22,7 +23,9 @@ export function CaptureComposer({ mode, value, onChangeText }: CaptureComposerPr
       key={mode}
       value={value}
       testID="capture-content"
-      onChangeText={onChangeText}
+      onChangeText={(next) => {
+        onChangeText(isLink ? next : applyListTyping(value, next));
+      }}
       placeholder={label}
       placeholderTextColor={colors.muted}
       accessibilityLabel={label}
