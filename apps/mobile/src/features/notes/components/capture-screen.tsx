@@ -1,19 +1,12 @@
-import { Button, Text, radius, typeScale, useTheme } from '@recto/ui';
+import { Button, Text, useTheme } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  TextInput,
-  View,
-} from 'react-native';
-import { NOTE_CONTENT_MAX } from '@recto/contracts';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SyncStatus } from '../../../shared/sync/sync-status';
 import { useCaptureNote, type CaptureResult } from '../hooks/use-capture-note';
 import { CaptureCollectionChips } from './capture-collection-chips';
+import { CaptureComposer } from './capture-composer';
 import { CaptureModeSwitch, type CaptureMode } from './capture-mode-switch';
 import { CaptureSuggestions } from './capture-suggestions';
 
@@ -33,7 +26,7 @@ interface CaptureScreenProps {
  */
 export function CaptureScreen({ collectionId, extra, onTextChange, onSaved }: CaptureScreenProps) {
   const { t } = useTranslation();
-  const { colors, fonts } = useTheme();
+  const { colors } = useTheme();
   const router = useRouter();
   const capture = useCaptureNote(collectionId);
   const [mode, setMode] = useState<CaptureMode>('text');
@@ -64,7 +57,6 @@ export function CaptureScreen({ collectionId, extra, onTextChange, onSaved }: Ca
     return <CaptureSuggestions result={saved} onDone={leave} />;
   }
 
-  const isLink = mode === 'link';
   return (
     <KeyboardAvoidingView
       style={[styles.screen, { backgroundColor: colors.bg }]}
@@ -86,30 +78,7 @@ export function CaptureScreen({ collectionId, extra, onTextChange, onSaved }: Ca
       {capture.isRestored ? (
         <ScrollView contentContainerStyle={styles.fields} keyboardShouldPersistTaps="handled">
           <CaptureModeSwitch mode={mode} onChange={setMode} />
-          <TextInput
-            key={mode}
-            value={capture.content}
-            testID="capture-content"
-            onChangeText={capture.setContent}
-            placeholder={isLink ? t('capture.linkPlaceholder') : t('capture.contentPlaceholder')}
-            placeholderTextColor={colors.muted}
-            accessibilityLabel={
-              isLink ? t('capture.linkPlaceholder') : t('capture.contentPlaceholder')
-            }
-            maxLength={NOTE_CONTENT_MAX}
-            multiline={!isLink}
-            autoFocus
-            autoCapitalize={isLink ? 'none' : 'sentences'}
-            autoCorrect={!isLink}
-            keyboardType={isLink ? 'url' : 'default'}
-            textAlignVertical="top"
-            style={[
-              isLink ? typeScale.body : typeScale.composer,
-              isLink ? styles.link : styles.content,
-              { color: colors.text, fontFamily: isLink ? fonts.mono : fonts.body },
-              isLink && { backgroundColor: colors.surface },
-            ]}
-          />
+          <CaptureComposer mode={mode} value={capture.content} onChangeText={capture.setContent} />
           <CaptureCollectionChips
             selectedIds={capture.collectionIds}
             onChange={capture.setCollectionIds}
@@ -132,6 +101,4 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   fields: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 40, gap: 22 },
-  content: { minHeight: 160, paddingVertical: 4 },
-  link: { minHeight: 52, paddingHorizontal: 16, borderRadius: radius.control },
 });

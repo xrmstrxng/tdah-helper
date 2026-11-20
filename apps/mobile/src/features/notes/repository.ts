@@ -91,6 +91,19 @@ async function insertNote(tx: LockContext, id: string, row: NoteRow) {
 }
 
 /** Soft delete: the note goes to Trash for 30 days (notes and collections rule 24). */
+/** A new note in several collections at once: the first decides its kind (rule 3). */
+export async function createNoteInCollections(
+  db: CommonPowerSyncDatabase,
+  input: NoteInput,
+  now: Date,
+  collectionIds: readonly string[],
+): Promise<string> {
+  const [first, ...others] = collectionIds;
+  const id = await createNote(db, input, now, first);
+  for (const other of others) await addNoteToCollection(db, id, other, now);
+  return id;
+}
+
 export async function moveNoteToTrash(db: CommonPowerSyncDatabase, id: string, now: Date) {
   const at = now.toISOString();
   await db.execute('UPDATE notes SET deleted_at = ?, updated_at = ? WHERE id = ?', [at, at, id]);
