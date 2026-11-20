@@ -1,4 +1,4 @@
-import { Text, useTheme } from '@recto/ui';
+import { Logo, Text, useTheme } from '@recto/ui';
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -9,7 +9,7 @@ interface AuthScreenProps {
   children: ReactNode;
 }
 
-/** Shared frame of the sign-in and sign-up screens: a big title and the form. */
+/** Shared frame of the sign-in and sign-up screens: the logo, a big title and the form. */
 export function AuthScreen({ title, subtitle, children }: AuthScreenProps) {
   const { colors } = useTheme();
   return (
@@ -19,6 +19,7 @@ export function AuthScreen({ title, subtitle, children }: AuthScreenProps) {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+          <Logo size={40} />
           <Text variant="display" accessibilityRole="header">
             {title}
           </Text>

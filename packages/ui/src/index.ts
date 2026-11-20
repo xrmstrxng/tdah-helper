@@ -1,5 +1,6 @@
 export { Button, type ButtonProps } from './atoms/button';
 export { Chip, type ChipProps } from './atoms/chip';
+export { Logo, type LogoProps } from './atoms/logo';
 export { Text, type TextProps } from './atoms/text';
 export { TextField, type TextFieldProps } from './atoms/text-field';
 export { PasswordField, type PasswordFieldProps } from './molecules/password-field';
