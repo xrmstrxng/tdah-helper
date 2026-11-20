@@ -357,5 +357,16 @@
     "place": "Num lugar",
     "person": "Com alguém",
     "soon": "Em breve"
+  },
+  "mood": {
+    "ask": "Como está hoje?",
+    "feeling": "Hoje: {{mood}}",
+    "value": {
+      "great": "ótimo",
+      "good": "bem",
+      "okay": "mais ou menos",
+      "low": "pra baixo",
+      "rough": "difícil"
+    }
   }
 }

@@ -125,6 +125,11 @@ const drafts = new Table(
   { localOnly: true },
 );
 
+const mood_entries = new Table(
+  { local_date: column.text, value: column.text, ...syncedColumns },
+  { indexes: { day: ['local_date'] } },
+);
+
 export const AppSchema = new Schema({
   collections,
   notes,
@@ -136,6 +141,7 @@ export const AppSchema = new Schema({
   events,
   event_occurrences,
   reminders,
+  mood_entries,
   drafts,
 });
 

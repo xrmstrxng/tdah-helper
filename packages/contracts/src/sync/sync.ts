@@ -12,6 +12,7 @@ export const syncedTables = [
   'events',
   'event_occurrences',
   'reminders',
+  'mood_entries',
 ] as const;
 export const syncedTableSchema = z.enum(syncedTables);
 export type SyncedTable = z.infer<typeof syncedTableSchema>;

@@ -6,6 +6,7 @@ import type {
   eventOccurrences,
   events,
   fieldSuggestions,
+  moodEntries,
   noteCollections,
   noteLinks,
   notes,
@@ -24,7 +25,8 @@ type SyncedTable =
   | typeof fieldSuggestions
   | typeof events
   | typeof eventOccurrences
-  | typeof reminders;
+  | typeof reminders
+  | typeof moodEntries;
 
 /** Owner of rows with no user_id (the app's default field suggestions): never a user. */
 const APP_OWNER = 'app';

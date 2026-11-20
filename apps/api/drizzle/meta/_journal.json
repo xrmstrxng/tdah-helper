@@ -43,6 +43,13 @@
       "when": 1792161580851,
       "tag": "0005_create_scheduling_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795207249109,
+      "tag": "0006_create_mood_entries",
+      "breakpoints": true
     }
   ]
 }

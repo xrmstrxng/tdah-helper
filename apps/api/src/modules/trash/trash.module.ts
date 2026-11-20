@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { CollectionsModule } from '../collections/collections.module.js';
 import { CollectionsService } from '../collections/collections.service.js';
+import { MoodModule } from '../mood/mood.module.js';
+import { MoodService } from '../mood/mood.service.js';
 import { NotesModule } from '../notes/notes.module.js';
 import { NotesService } from '../notes/notes.service.js';
 import { SchedulingModule } from '../scheduling/scheduling.module.js';
@@ -16,12 +18,12 @@ import { TrashService } from './trash.service.js';
  * off other rows go first (events before notes), though foreign keys cascade anyway.
  */
 @Module({
-  imports: [NotesModule, CollectionsModule, TagsModule, SchedulingModule],
+  imports: [NotesModule, CollectionsModule, TagsModule, SchedulingModule, MoodModule],
   providers: [
     {
       provide: TRASH_PURGERS,
       useFactory: (...purgers: TrashPurger[]) => purgers,
-      inject: [SchedulingService, NotesService, CollectionsService, TagsService],
+      inject: [SchedulingService, NotesService, CollectionsService, TagsService, MoodService],
     },
     TrashService,
     TrashPurgeJob,

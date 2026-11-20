@@ -16,9 +16,6 @@
     "postinstall": "powersync-web copy-assets --output public"
   },
   "dependencies": {
-    "@recto/contracts": "workspace:*",
-    "@recto/core": "workspace:*",
-    "@recto/ui": "workspace:*",
     "@expo/vector-icons": "^15.1.1",
     "@op-engineering/op-sqlite": "^18.2.5",
     "@powersync/adapter-sql-js": "0.0.25",
@@ -26,6 +23,9 @@
     "@powersync/react": "^2.0.2",
     "@powersync/react-native": "^2.3.1",
     "@powersync/web": "^2.4.2",
+    "@recto/contracts": "workspace:*",
+    "@recto/core": "workspace:*",
+    "@recto/ui": "workspace:*",
     "expo": "~57.0.28",
     "expo-constants": "~57.0.21",
     "expo-crypto": "~57.0.4",
@@ -46,6 +46,7 @@
     "react-native": "0.86.3",
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.2",
+    "react-native-svg": "15.15.4",
     "react-native-web": "^0.21.4",
     "uuid": "^14.0.3",
     "zod": "^4.6.7"

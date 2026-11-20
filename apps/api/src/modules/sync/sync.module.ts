@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { AuthModule } from '../auth/auth.module.js';
 import { CollectionsModule } from '../collections/collections.module.js';
 import { CollectionsService } from '../collections/collections.service.js';
+import { MoodModule } from '../mood/mood.module.js';
+import { MoodService } from '../mood/mood.service.js';
 import { NotesModule } from '../notes/notes.module.js';
 import { NotesService } from '../notes/notes.service.js';
 import { SchedulingModule } from '../scheduling/scheduling.module.js';
@@ -12,13 +14,22 @@ import { SYNC_TABLE_HANDLERS, type SyncTableHandlers } from './sync-table-handle
 import { SyncController } from './sync.controller.js';
 import { SyncService } from './sync.service.js';
 
+interface TableServices {
+  notes: NotesService;
+  collections: CollectionsService;
+  tags: TagsService;
+  scheduling: SchedulingService;
+  mood: MoodService;
+}
+
 /** Which module's service applies uploads to each synced table. */
-function buildTableHandlers(
-  notes: NotesService,
-  collections: CollectionsService,
-  tags: TagsService,
-  scheduling: SchedulingService,
-): SyncTableHandlers {
+function buildTableHandlers({
+  notes,
+  collections,
+  tags,
+  scheduling,
+  mood,
+}: TableServices): SyncTableHandlers {
   return {
     notes: (...args) => notes.applyNoteChange(...args),
     note_collections: (...args) => notes.applyMembershipChange(...args),
@@ -30,17 +41,27 @@ function buildTableHandlers(
     events: (...args) => scheduling.applyEventChange(...args),
     event_occurrences: (...args) => scheduling.applyOccurrenceChange(...args),
     reminders: (...args) => scheduling.applyReminderChange(...args),
+    mood_entries: (...args) => mood.applyEntryChange(...args),
   };
 }
 
 @Module({
-  imports: [AuthModule, NotesModule, CollectionsModule, TagsModule, SchedulingModule],
+  imports: [AuthModule, NotesModule, CollectionsModule, TagsModule, SchedulingModule, MoodModule],
   controllers: [SyncController],
   providers: [
     {
       provide: SYNC_TABLE_HANDLERS,
-      useFactory: buildTableHandlers,
-      inject: [NotesService, CollectionsService, TagsService, SchedulingService],
+      // Nest injects positionally, in the order of `inject`.
+      useFactory: (
+        ...[notes, collections, tags, scheduling, mood]: [
+          NotesService,
+          CollectionsService,
+          TagsService,
+          SchedulingService,
+          MoodService,
+        ]
+      ) => buildTableHandlers({ notes, collections, tags, scheduling, mood }),
+      inject: [NotesService, CollectionsService, TagsService, SchedulingService, MoodService],
     },
     SyncService,
   ],
