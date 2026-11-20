@@ -34,8 +34,8 @@ async function captureWithDate(text) {
 // 1. "sexta 15h" typed in the note pre-fills the date; saving makes it a commitment.
 await captureWithDate('Dentista sexta 15h');
 await shot('1-prefilled');
-await page.getByRole('button', { name: 'Concluir' }).click();
-await page.getByRole('button', { name: 'Criar nota' }).waitFor();
+await page.getByTestId('capture-done').click();
+await page.getByTestId('home-dump').waitFor();
 await waitUntil(
   () =>
     sql(
@@ -55,8 +55,8 @@ step('"sexta 15h" became Friday 15:00 with the default reminder');
 // 2. One tap undoes the pre-fill: the note is saved without a date.
 await captureWithDate('Ligar para a Ana sexta');
 await page.getByTestId('date-clear').click();
-await page.getByRole('button', { name: 'Concluir' }).click();
-await page.getByRole('button', { name: 'Criar nota' }).waitFor();
+await page.getByTestId('capture-done').click();
+await page.getByTestId('home-dump').waitFor();
 await waitUntil(
   () => sql(`select count(*) from notes where id = ${noteWith('Ligar para a Ana sexta')}`) === '1',
   'note saved',
@@ -89,7 +89,10 @@ await waitUntil(
     ) === '1',
   'one occurrence done',
 );
-await page.getByText(/Próxima:/).waitFor();
+await page
+  .getByText(/Próxima:/)
+  .filter({ visible: true })
+  .waitFor();
 await shot('2-note-event');
 step('repeating monthly; marking this one done left the next one open');
 
@@ -121,11 +124,11 @@ step("changing Bia's birthday moved her yearly event");
 // 5. Today lists what is due, with Done, and counts down to the next commitment.
 for (const text of ['Pagar luz hoje', 'Reunião amanhã 9h']) {
   await captureWithDate(text);
-  await page.getByRole('button', { name: 'Concluir' }).click();
-  await page.getByRole('button', { name: 'Criar nota' }).waitFor();
+  await page.getByTestId('capture-done').click();
+  await page.getByTestId('home-dump').waitFor();
 }
 await page.goto(baseUrl + '/today');
-await page.getByText('Pagar luz hoje').waitFor({ timeout: 30000 });
+await page.getByText('Pagar luz hoje').filter({ visible: true }).waitFor({ timeout: 30000 });
 await page.getByTestId('countdown').waitFor();
 await shot('3-today');
 await page.getByTestId('agenda-done').first().click();

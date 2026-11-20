@@ -31,8 +31,26 @@ export const waitUntil = async (check, label, timeout = 20000) => {
 export const launchBrowser = () =>
   chromium.launch({ channel: process.env.E2E_BROWSER ?? 'msedge', headless: true });
 
-export const phoneContext = (browser) =>
-  browser.newContext({ locale: 'pt-BR', viewport: { width: 390, height: 844 } });
+/**
+ * A phone sized browser in Portuguese. The dev server's error toast is hidden: the tests stop
+ * PowerSync on purpose, and the toast would cover the tab bar at the bottom.
+ */
+export async function phoneContext(browser) {
+  const context = await browser.newContext({
+    locale: 'pt-BR',
+    viewport: { width: 390, height: 844 },
+  });
+  await context.addInitScript(() => {
+    const hide = () => {
+      const style = document.createElement('style');
+      style.textContent = '#error-toast { display: none !important; }';
+      document.head.append(style);
+    };
+    if (document.head) hide();
+    else document.addEventListener('DOMContentLoaded', hide);
+  });
+  return context;
+}
 
 /** Creates an account through the UI and returns its user ID. */
 export async function signUp(page, email) {
@@ -43,14 +61,14 @@ export async function signUp(page, email) {
   await page.getByLabel('Senha', { exact: true }).fill('correct horse');
   await page.getByLabel('Confirmar senha').fill('correct horse');
   await page.getByRole('button', { name: 'Criar conta' }).click();
-  await page.getByRole('button', { name: 'Criar nota' }).waitFor();
+  await page.getByTestId('home-dump').waitFor();
   return psql(`select id from users where email = '${email}'`);
 }
 
 /** Captures a note from Home and waits to be back on Home. */
 export async function capture(page, text) {
-  await page.getByRole('button', { name: 'Criar nota' }).click();
+  await page.getByTestId('home-dump').click();
   await page.getByLabel('O que está na sua cabeça?').fill(text);
-  await page.getByRole('button', { name: 'Concluir' }).click();
-  await page.getByRole('button', { name: 'Criar nota' }).waitFor();
+  await page.getByTestId('capture-done').click();
+  await page.getByTestId('home-dump').waitFor();
 }
