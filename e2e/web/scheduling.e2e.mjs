@@ -82,7 +82,7 @@ await waitUntil(
     ),
   'monthly rule in Postgres',
 );
-// The occurrence is still ahead, so Done is in Echoes, not on the note page (rule 27).
+// The occurrence is still ahead, so Done is in Recaps, not on the note page (rule 27).
 await page.goto(baseUrl + '/today');
 await page.getByTestId('agenda-done').filter({ visible: true }).first().click();
 await waitUntil(

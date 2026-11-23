@@ -6,7 +6,7 @@ Context for anyone (human or agent) changing this repository. Keep it short: it 
 
 **rec.to** (formerly EchoDump): an open source (AGPL-3.0), local-first note app for people with ADHD. Tagline: "Record now. Recover later." iOS, Android and web from one Expo codebase, a small NestJS API, PostgreSQL, PowerSync for sync. Product: [docs/product/vision.md](docs/product/vision.md). Identity and theme: [docs/design/themes.md](docs/design/themes.md).
 
-Brand rules: the name is always lowercase `rec.to`. One theme, light and dark. The wine accent (`now`) is rare: record button, echo dot, logo dot, primary Save; as text it is `att`. Screen titles use the display font; section labels are mono uppercase. Collections are shown as "Spaces" and the Today agenda as "Echoes" in the UI only; code keeps `collection` and `today`. The on-device keys `echodump.session` and `echodump.db` and the local infra names keep the old name on purpose.
+Brand rules: the name is always lowercase `rec.to`. One theme, light and dark. The wine accent (`now`) is rare: record button, echo dot, logo dot, primary Save; as text it is `att`. Screen titles use the display font; section labels are mono uppercase. Collections are shown as "Spaces" and the Today agenda as "Recaps" in the UI only; code keeps `collection` and `today`. The on-device keys `echodump.session` and `echodump.db` and the local infra names keep the old name on purpose.
 
 ## Structure
 

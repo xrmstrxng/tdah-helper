@@ -22,13 +22,13 @@ Sign-out lives at the bottom of Browse until a settings screen exists.
 
 ## Home
 
-Home is a calm stream ([ADR 0032](../adr/0032-product-name-recto-and-home.md)), in this order: the date, the mood of the day, a greeting, the dump bar (one tap to capture), how many echoes come back today (hidden when none) and the recent notes. The tabs below are Home, Echoes, the record button, Spaces and Search, so capture is one tap from every tab. On wide web the tabs become a sidebar and a right rail lists what comes back today.
+Home is a calm stream ([ADR 0032](../adr/0032-product-name-recto-and-home.md)), in this order: the date, the mood of the day, a greeting, the dump bar (one tap to capture), how many echoes come back today (hidden when none) and the recent notes. The tabs below are Home, Recaps, the record button, Spaces and Search, so capture is one tap from every tab. On wide web the tabs become a sidebar and a right rail lists what comes back today.
 
 ```mermaid
 flowchart TD
   Open([Open app]) --> Home{Home}
   Home -->|dump bar or record button| Capture[Capture sheet<br/>keyboard up]
-  Home -->|coming back today| Echoes[Echoes]
+  Home -->|coming back today| Recaps[Recaps]
   Home -->|recent note| Note[Note]
   Home -->|Spaces tab| Spaces[Spaces]
 ```

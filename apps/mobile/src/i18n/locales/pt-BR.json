@@ -338,7 +338,7 @@
     "backFromSnooze": "Voltou do adiamento"
   },
   "today": {
-    "title": "Ecos",
+    "title": "Recaps",
     "overdue": "Ainda pendente",
     "empty": "Nada voltando por enquanto.",
     "doneAt": "Feito · {{when}}",
@@ -358,7 +358,7 @@
   },
   "tabs": {
     "home": "Início",
-    "echoes": "Ecos",
+    "echoes": "Recaps",
     "record": "Registrar um pensamento",
     "spaces": "Espaços",
     "search": "Buscar"

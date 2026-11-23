@@ -338,7 +338,7 @@
     "backFromSnooze": "Back from snooze"
   },
   "today": {
-    "title": "Echoes",
+    "title": "Recaps",
     "overdue": "Still open",
     "empty": "Nothing coming back yet.",
     "doneAt": "Done · {{when}}",
@@ -358,7 +358,7 @@
   },
   "tabs": {
     "home": "Home",
-    "echoes": "Echoes",
+    "echoes": "Recaps",
     "record": "Record a thought",
     "spaces": "Spaces",
     "search": "Search"
