@@ -19,7 +19,7 @@ Every phase file has: Goal, In scope, Out of scope, Tasks (checkboxes, one commi
 ## Workflow rules
 
 1. Read [AGENTS.md](../../AGENTS.md), the current phase file and the relevant [domain](../domain/) files before coding.
-2. Work task by task. Before each task, restate its acceptance-relevant criteria; after it, run lint, typecheck and tests, commit (Conventional Commit), tick the checkbox and append to the progress log.
+2. Work task by task. Before each task, restate its acceptance-relevant criteria; after it, commit (Conventional Commit), tick the checkbox and append to the progress log. Tests are written with the code but run only when the maintainer asks (maintainer decision, 2026-11-23); the commit hook still lints staged files.
 3. If a rule in `docs/domain/` is unclear or contradictory, ask instead of guessing. If you change a rule or decision, update the doc or ADR in the same commit.
 4. **Keep documentation updated automatically, without being asked**, once per phase (maintainer decision, 2026-10-15). Before closing a phase, run a docs audit and update everything the phase changed in one docs commit: `docs/domain/` (rules), `docs/architecture/` (how it works now), a new ADR (new decision) or a superseding ADR (changed decision; never edit an accepted ADR's decision), `docs/guides/`, both READMEs, `AGENTS.md` and the phase file. Two things still go in the task's own commit: the regenerated `openapi.json` (CI fails when it is stale) and any domain rule the task changes. The browser end-to-end test (`pnpm e2e:web`) also runs once at the end of the phase; unit and integration tests run after every task.
 5. Commits and pull requests: Conventional Commits that read well in a changelog, no em or en dashes in prose, no AI attribution.

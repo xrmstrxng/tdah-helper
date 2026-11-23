@@ -48,7 +48,7 @@ Setup details: [docs/guides/local-setup.md](docs/guides/local-setup.md).
 ## Workflow rules
 
 1. Read this file, the current phase file and the relevant `docs/domain/` files before coding.
-2. Work task by task. After each task: lint, typecheck, test, one Conventional Commit, tick the checkbox, append to the progress log.
+2. Work task by task. After each task: one Conventional Commit, tick the checkbox, append to the progress log. Write tests with the code, but run lint, typecheck and tests (unit, integration, e2e, browser checks) only when the maintainer asks; the commit hook still lints staged files. Decided by the maintainer on 2026-11-23 to save time.
 3. If a domain rule is unclear or contradictory, ask instead of guessing. If you change a rule or decision, update the doc or ADR in the same commit.
 4. **Keep docs in sync without being asked**, once per phase: before closing the phase, update domain rules, architecture, ADRs (a new or superseding one; never edit an accepted decision), guides, both READMEs, this file and the phase file in one docs commit. Exceptions that stay in the task's own commit: `openapi.json` (CI checks it) and a domain rule the task changes. Decided by the maintainer on 2026-10-15 to shorten phases.
    - The browser end-to-end test (`pnpm e2e:web`) also runs once, at the end of the phase. Unit and integration tests still run after every task.
