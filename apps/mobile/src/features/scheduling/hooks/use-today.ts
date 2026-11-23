@@ -1,4 +1,12 @@
-import { buildTodayAgenda, calculateSnoozedUntil, type AgendaItem } from '@recto/core';
+import { prioritySchema } from '@recto/contracts';
+import {
+  buildHighlightBudget,
+  buildTodayAgenda,
+  calculateEffectivePriority,
+  calculateSnoozedUntil,
+  type AgendaItem,
+  type HighlightCandidate,
+} from '@recto/core';
 import { usePowerSync, useQuery } from '@powersync/react';
 import { useTranslation } from 'react-i18next';
 import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';
@@ -20,7 +28,7 @@ import { toSchedulableEvents } from '../schedulable-events';
 /** The countdown changes by the minute. */
 const REFRESH_MS = 60_000;
 
-export interface TodayItem extends AgendaItem {
+export interface TodayItem extends AgendaItem, HighlightCandidate {
   title: string;
   /** The app picked the day (scheduling rule 25). */
   isLater: boolean;
@@ -46,12 +54,30 @@ export function useToday() {
     timeZone,
   });
   const byId = new Map(events.data.map((row) => [row.id, row]));
-  const withTitle = (item: AgendaItem): TodayItem => ({
-    ...item,
-    title: getEventTitle(byId.get(item.eventId), t),
-    isLater: byId.get(item.eventId)?.source === 'later',
-  });
+  const withTitle = (item: AgendaItem): TodayItem => {
+    const row = byId.get(item.eventId);
+    // Priority rules 5 to 7, with escalation on until the preference exists.
+    const effective = calculateEffectivePriority({
+      stored: prioritySchema.catch('normal').parse(row?.note_priority ?? 'normal'),
+      dueAt: item.startsAt,
+      isOpen: item.status === 'pending',
+      autoEscalate: true,
+      now,
+      timeZone,
+    });
+    return {
+      ...item,
+      ...effective,
+      id: `${item.eventId}:${item.occursOn}`,
+      dueAt: item.startsAt,
+      sortOrder: 0,
+      title: getEventTitle(row, t),
+      isLater: row?.source === 'later',
+    };
+  };
   const upcoming = agenda.upcoming.map(withTitle);
+  const todayItems = [...agenda.overdue, ...agenda.today].map(withTitle);
+  const open = todayItems.filter((item) => item.status === 'pending');
   return {
     isLoading: events.isLoading,
     now,
@@ -59,6 +85,10 @@ export function useToday() {
     overdue: agenda.overdue.map(withTitle),
     today: agenda.today.map(withTitle),
     next: agenda.next && withTitle(agenda.next),
+    /** Today's open items through the highlight budget (priority rules 8, 9 and 12). */
+    budget: buildHighlightBudget(open),
+    /** Done today, shown last and plain. */
+    doneToday: todayItems.filter((item) => item.status === 'done'),
     scheduled: upcoming.filter((item) => !item.isLater),
     later: upcoming.filter((item) => item.isLater),
     markDone: (item: AgendaItem) => markOccurrenceDone(db, toTarget(item), new Date()),

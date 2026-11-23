@@ -54,6 +54,7 @@ export interface SchedulableEventRow {
   done_at: string | null;
   note_title: string | null;
   note_content: string | null;
+  note_priority: string | null;
   person_name: string | null;
 }
 
@@ -61,7 +62,8 @@ export interface SchedulableEventRow {
 export const SCHEDULABLE_EVENTS_SQL = `
   SELECT e.id, e.note_id, e.collection_id, e.source, e.starts_at, e.all_day, e.rrule,
     e.travel_minutes, e.nag_until_done, e.done_at,
-    n.title AS note_title, n.content AS note_content, c.name AS person_name
+    n.title AS note_title, n.content AS note_content, n.priority AS note_priority,
+    c.name AS person_name
   FROM events e
   LEFT JOIN notes n ON n.id = e.note_id
   LEFT JOIN collections c ON c.id = e.collection_id

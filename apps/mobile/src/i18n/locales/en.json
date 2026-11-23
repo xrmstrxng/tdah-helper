@@ -412,6 +412,9 @@
     "low": "Can wait",
     "hint": "Tap for Important. Press and hold for every level.",
     "collectionDefault": "New notes here start as",
-    "collectionDefaultHint": "Notes already here keep their priority."
+    "collectionDefaultHint": "Notes already here keep their priority.",
+    "overdue": "Overdue",
+    "more_one": "+{{count}} more important",
+    "more_other": "+{{count}} more important"
   }
 }

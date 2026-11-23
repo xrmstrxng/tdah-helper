@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SyncStatus } from '../../../shared/sync/sync-status';
 import { useToday, type TodayItem } from '../hooks/use-today';
-import { AgendaRow } from './agenda-row';
+import { AgendaRow, type HighlightLevel } from './agenda-row';
 import { CountdownCard } from './countdown-card';
 import { EchoGroup } from './echo-group';
+import { TodayGroup } from './today-group';
 
 /** Echoes: what comes back today, what slipped, and what comes back later (rule 26). */
 export function TodayScreen() {
@@ -13,10 +14,11 @@ export function TodayScreen() {
   const { colors } = useTheme();
   const today = useToday();
   const key = (item: TodayItem) => `${item.eventId}:${item.occursOn}`;
-  const todayRow = (item: TodayItem) => (
+  const todayRow = (item: TodayItem, level: HighlightLevel) => (
     <AgendaRow
       key={key(item)}
       item={item}
+      level={level}
       timeZone={today.timeZone}
       onDone={() => void today.markDone(item)}
       onLater={() => void today.snooze(item)}
@@ -44,8 +46,7 @@ export function TodayScreen() {
       </View>
       {today.next ? <CountdownCard item={today.next} now={today.now} /> : null}
       {isEmpty && !today.isLoading ? <Text tone="muted">{t('today.empty')}</Text> : null}
-      <EchoGroup label={t('today.overdue')} items={today.overdue} renderRow={todayRow} />
-      <EchoGroup label={t('today.today')} items={today.today} renderRow={todayRow} />
+      <TodayGroup budget={today.budget} doneToday={today.doneToday} renderRow={todayRow} />
       <EchoGroup label={t('today.scheduled')} items={today.scheduled} renderRow={aheadRow} />
       <EchoGroup label={t('today.later')} items={today.later} renderRow={aheadRow} />
     </ScrollView>

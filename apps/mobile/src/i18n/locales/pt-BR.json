@@ -412,6 +412,9 @@
     "low": "Pode esperar",
     "hint": "Toque para Importante. Segure para ver todos os níveis.",
     "collectionDefault": "Notas novas aqui começam como",
-    "collectionDefaultHint": "As notas que já estão aqui mantêm a prioridade delas."
+    "collectionDefaultHint": "As notas que já estão aqui mantêm a prioridade delas.",
+    "overdue": "Atrasado",
+    "more_one": "+{{count}} importante",
+    "more_other": "+{{count}} importantes"
   }
 }

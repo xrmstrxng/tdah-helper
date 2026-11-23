@@ -1,25 +1,33 @@
-import { Button, Text, useTheme } from '@recto/ui';
+import { Button, Text, radius, useTheme } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { formatWhen } from '../format-when';
 import type { TodayItem } from '../hooks/use-today';
 
+/** Priority rule 8: the strong card, a marked row, or plain text. */
+export type HighlightLevel = 'now' | 'attention' | 'calm';
+
 interface AgendaRowProps {
   item: TodayItem;
   timeZone: string;
+  level?: HighlightLevel;
   onDone: () => void;
   /** Today's items only: brings it back tomorrow (scheduling rules 20 and 26). */
   onLater?: (() => void) | undefined;
 }
 
-/** One echo: when, what, then Done and Later. Tapping opens the note or person. */
-export function AgendaRow({ item, timeZone, onDone, onLater }: AgendaRowProps) {
+/**
+ * One echo: when, what, then Done and Later. Highlighted levels also say why in words (rule
+ * 10: never color alone). Tapping opens the note or person.
+ */
+export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: AgendaRowProps) {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
   const isDone = item.status === 'done';
   const when = formatWhen(item, i18n.language, timeZone);
+  const reason = item.isOverdue ? t('priority.overdue') : t('priority.high');
   const open = () => {
     if (item.noteId) router.push({ pathname: '/notes/[id]', params: { id: item.noteId } });
     else if (item.collectionId) {
@@ -27,12 +35,25 @@ export function AgendaRow({ item, timeZone, onDone, onLater }: AgendaRowProps) {
     }
   };
   return (
-    <View style={[styles.row, { borderBottomColor: colors.border }]}>
+    <View
+      testID={`agenda-${level}`}
+      style={[
+        styles.row,
+        { borderBottomColor: colors.border },
+        level === 'now' && [styles.now, { backgroundColor: colors.attBg }],
+        level === 'attention' && [styles.attention, { borderLeftColor: colors.att }],
+      ]}
+    >
       <Pressable accessibilityRole="link" onPress={open} style={styles.text}>
-        <Text variant="label" tone="muted" font="mono">
-          {isDone ? t('today.doneAt', { when }) : when}
+        <Text variant="label" tone={level === 'calm' ? 'muted' : 'accent'} font="mono">
+          {level === 'calm' ? (isDone ? t('today.doneAt', { when }) : when) : `${reason} · ${when}`}
         </Text>
-        <Text font="bodyStrong" numberOfLines={2} tone={isDone ? 'muted' : 'text'}>
+        <Text
+          variant={level === 'now' ? 'title' : 'body'}
+          font="bodyStrong"
+          numberOfLines={2}
+          tone={isDone ? 'muted' : 'text'}
+        >
           {item.title}
         </Text>
       </Pressable>
@@ -55,6 +76,8 @@ export function AgendaRow({ item, timeZone, onDone, onLater }: AgendaRowProps) {
 
 const styles = StyleSheet.create({
   row: { gap: 10, paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth },
+  now: { padding: 18, borderRadius: radius.card, borderBottomWidth: 0, marginBottom: 8 },
+  attention: { borderLeftWidth: 3, paddingLeft: 12 },
   text: { gap: 4 },
   actions: { flexDirection: 'row', gap: 8 },
 });
