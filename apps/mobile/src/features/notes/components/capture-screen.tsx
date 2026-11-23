@@ -9,7 +9,6 @@ import { CaptureCollectionChips } from './capture-collection-chips';
 import { CaptureComposer } from './capture-composer';
 import { CaptureModeSwitch, type CaptureMode } from './capture-mode-switch';
 import { CaptureSuggestions } from './capture-suggestions';
-import { ListButtons } from './list-buttons';
 
 interface CaptureScreenProps {
   collectionId?: string | undefined;
@@ -79,9 +78,6 @@ export function CaptureScreen({ collectionId, extra, onTextChange, onSaved }: Ca
       {capture.isRestored ? (
         <ScrollView contentContainerStyle={styles.fields} keyboardShouldPersistTaps="handled">
           <CaptureModeSwitch mode={mode} onChange={setMode} />
-          {mode === 'text' ? (
-            <ListButtons text={capture.content} onChange={capture.setContent} />
-          ) : null}
           <CaptureComposer mode={mode} value={capture.content} onChangeText={capture.setContent} />
           <CaptureCollectionChips
             selectedIds={capture.collectionIds}

@@ -80,4 +80,4 @@ Numbered after the rules above so existing references stay valid.
 
 ## Added in Phase 4b
 
-42. **Auto lists.** Typing "- " or "* " at the start of a line turns it into "• ". Enter on a "• " or "N. " line starts the next item ("• " or "N+1. "); Enter on an item with no text ends the list and leaves an empty line. Pasted text is left as it is. The list buttons start a list on a new line at the end of the text.
+42. **Auto lists.** Typing "- " or "* " at the start of a line turns it into "• ". Enter on a "• " or "N. " line starts the next item ("• " or "N+1. "); Enter on an item with no text ends the list and leaves an empty line. Pasted text is left as it is. There are no list buttons: typing "- " or "1. " is the way to start a list (maintainer, 2026-11-23).

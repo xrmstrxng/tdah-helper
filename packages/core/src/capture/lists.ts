@@ -3,8 +3,6 @@
 
 export const BULLET = '• ';
 
-export type ListKind = 'bullet' | 'numbered';
-
 const BULLET_LINE = /^• (.*)$/;
 const NUMBERED_LINE = /^(\d+)\. (.*)$/;
 
@@ -54,13 +52,6 @@ export function continueList(previous: string, next: string): string {
 /** Both list behaviors for one text change; any other edit passes through unchanged. */
 export function applyListTyping(previous: string, next: string): string {
   return continueList(previous, convertListMarker(previous, next));
-}
-
-/** The list buttons: a new marker on its own line at the end of the text. */
-export function appendListMarker(text: string, kind: ListKind): string {
-  const marker = kind === 'bullet' ? BULLET : '1. ';
-  if (text === '' || text.endsWith('\n')) return text + marker;
-  return `${text}\n${marker}`;
 }
 
 /** A line of a note as a list item, for showing the marker in its own column. */

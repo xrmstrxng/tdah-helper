@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  appendListMarker,
-  applyListTyping,
-  continueList,
-  convertListMarker,
-  parseListLine,
-} from './lists.js';
+import { applyListTyping, continueList, convertListMarker, parseListLine } from './lists.js';
 
 // Notes and collections rule 42.
 describe('convertListMarker', () => {
@@ -53,14 +47,6 @@ describe('applyListTyping', () => {
     let text = '';
     for (const key of '- milk\neggs\n\n') text = applyListTyping(text, text + key);
     expect(text).toBe('• milk\n• eggs\n');
-  });
-});
-
-describe('appendListMarker', () => {
-  it('starts a list on a new line', () => {
-    expect(appendListMarker('', 'bullet')).toBe('• ');
-    expect(appendListMarker('groceries', 'numbered')).toBe('groceries\n1. ');
-    expect(appendListMarker('groceries\n', 'bullet')).toBe('groceries\n• ');
   });
 });
 
