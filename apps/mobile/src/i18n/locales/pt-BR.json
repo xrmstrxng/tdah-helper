@@ -6,7 +6,6 @@
       "evening": "Boa noite."
     },
     "dump": "Despeje um pensamento…",
-    "dumpHint": "texto · link",
     "recent": "Recentes",
     "recentEmpty": "Nada aqui ainda. O que está na sua cabeça?"
   },
@@ -53,11 +52,6 @@
     "createNote": "Criar a nota “{{title}}” e ligar a ela",
     "cancel": "Cancelar",
     "save": "Salvar",
-    "linkPlaceholder": "Cole um link",
-    "mode": {
-      "text": "Texto",
-      "link": "Link"
-    },
     "about": "Sobre",
     "spaces": "Espaços"
   },

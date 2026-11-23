@@ -21,9 +21,6 @@ export function DumpBar({ onPress }: { onPress: () => void }) {
       <Text tone="muted" style={styles.placeholder} numberOfLines={1}>
         {t('home.dump')}
       </Text>
-      <Text variant="label" tone="muted" font="mono">
-        {t('home.dumpHint')}
-      </Text>
     </Pressable>
   );
 }

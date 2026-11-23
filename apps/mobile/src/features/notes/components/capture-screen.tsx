@@ -7,16 +7,15 @@ import { SyncStatus } from '../../../shared/sync/sync-status';
 import { useCaptureNote, type CaptureResult } from '../hooks/use-capture-note';
 import { CaptureCollectionChips } from './capture-collection-chips';
 import { CaptureComposer } from './capture-composer';
-import { CaptureModeSwitch, type CaptureMode } from './capture-mode-switch';
 import { CaptureSuggestions } from './capture-suggestions';
 
 interface CaptureScreenProps {
   collectionId?: string | undefined;
-  /** Shown after About and Spaces, such as "Bring it back". Composed by the route. */
+  /** Shown after About and Spaces, such as "Recap". Composed by the route. */
   extra?: ReactNode;
   /** The text as it changes, for whoever reads dates from it. */
   onTextChange?: (text: string) => void;
-  /** Runs once the note exists, before leaving: for example to save its echo. */
+  /** Runs once the note exists, before leaving: for example to save its recap. */
   onSaved?: (noteId: string) => Promise<void>;
 }
 
@@ -29,7 +28,6 @@ export function CaptureScreen({ collectionId, extra, onTextChange, onSaved }: Ca
   const { colors } = useTheme();
   const router = useRouter();
   const capture = useCaptureNote(collectionId);
-  const [mode, setMode] = useState<CaptureMode>('text');
   const [saved, setSaved] = useState<CaptureResult | undefined>(undefined);
 
   // An effect event: a new callback from the parent does not re-run the effect.
@@ -77,8 +75,7 @@ export function CaptureScreen({ collectionId, extra, onTextChange, onSaved }: Ca
       <SyncStatus />
       {capture.isRestored ? (
         <ScrollView contentContainerStyle={styles.fields} keyboardShouldPersistTaps="handled">
-          <CaptureModeSwitch mode={mode} onChange={setMode} />
-          <CaptureComposer mode={mode} value={capture.content} onChangeText={capture.setContent} />
+          <CaptureComposer value={capture.content} onChangeText={capture.setContent} />
           <CaptureCollectionChips
             selectedIds={capture.collectionIds}
             onChange={capture.setCollectionIds}

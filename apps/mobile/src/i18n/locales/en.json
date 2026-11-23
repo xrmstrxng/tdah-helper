@@ -6,7 +6,6 @@
       "evening": "Good evening."
     },
     "dump": "Dump a thought…",
-    "dumpHint": "text · link",
     "recent": "Recent",
     "recentEmpty": "Nothing here yet. What is on your mind?"
   },
@@ -53,11 +52,6 @@
     "createNote": "Create the note “{{title}}” and link it",
     "cancel": "Cancel",
     "save": "Save",
-    "linkPlaceholder": "Paste a link",
-    "mode": {
-      "text": "Text",
-      "link": "Link"
-    },
     "about": "About",
     "spaces": "Spaces"
   },
