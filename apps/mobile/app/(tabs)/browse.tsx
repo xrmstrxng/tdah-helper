@@ -1,12 +1,11 @@
 import { useTheme } from '@recto/ui';
 import { ScrollView, StyleSheet } from 'react-native';
-import { AccountSummary } from '../../src/features/auth/components/account-summary';
 import { BrowseLinks } from '../../src/features/browse/components/browse-links';
 import { SpacesList } from '../../src/features/collections/components/spaces-list';
 import { TabScreen } from '../../src/shared/layout/tab-screen';
 import { SyncStatus } from '../../src/shared/sync/sync-status';
 
-/** The Spaces tab: spaces first, then "More" and the account. Code name: browse. */
+/** The Spaces tab: spaces first, then "More". Code name: browse. */
 export default function SpacesTab() {
   const { colors } = useTheme();
   return (
@@ -15,7 +14,6 @@ export default function SpacesTab() {
         <SyncStatus />
         <SpacesList />
         <BrowseLinks />
-        <AccountSummary />
       </ScrollView>
     </TabScreen>
   );

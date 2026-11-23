@@ -13,11 +13,11 @@ const tabs = [
   { name: 'index', href: '/', labelKey: 'tabs.home', testID: 'tab-home' },
   { name: 'today', href: '/today', labelKey: 'tabs.echoes', testID: 'tab-echoes' },
   { name: 'browse', href: '/browse', labelKey: 'tabs.spaces', testID: 'tab-spaces' },
-  { name: 'search', href: '/search', labelKey: 'tabs.search', testID: 'tab-search' },
+  { name: 'profile', href: '/profile', labelKey: 'tabs.profile', testID: 'tab-profile' },
 ] as const;
 
 /**
- * Home, Echoes, Spaces, Search. On a phone: a text-only bottom bar around the record button.
+ * Home, Recaps, Spaces, Profile. Search lives on Recaps. On a phone: a text-only bottom bar around the record button.
  * On wide web: the same tabs as a sidebar, and a right rail with what comes back today.
  */
 export default function TabsLayout() {
@@ -56,7 +56,7 @@ export default function TabsLayout() {
     );
   }
 
-  const [home, echoes, spaces, search] = triggers('bar');
+  const [home, echoes, spaces, profile] = triggers('bar');
   return (
     <Tabs style={[styles.fill, { backgroundColor: colors.bg }]}>
       <TabSlot style={styles.fill} />
@@ -74,7 +74,7 @@ export default function TabsLayout() {
         {echoes}
         <RecordButton />
         {spaces}
-        {search}
+        {profile}
       </TabList>
     </Tabs>
   );

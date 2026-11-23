@@ -60,6 +60,7 @@ Theme choice, high contrast and readable font (Phase 6), motion (Phase 6), daily
 - 2026-11-23: snooze now brings an occurrence back at its own time tomorrow (scheduling rule 20), from Echoes, the note page and the notification button. Not run: lint, typecheck, tests.
 
 - 2026-11-23: docs audit and review summary. Not run: lint, typecheck, tests, `pnpm e2e:web`.
+- 2026-11-23: the Search tab was empty besides its field, so search moved to the top of Recaps (typing shows the matching notes instead of the recaps) and the fourth tab became Profile: the account first, then every preference. The separate Preferences screen and its link in Spaces were removed.
 
 ## Review summary
 

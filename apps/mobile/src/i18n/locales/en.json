@@ -352,7 +352,10 @@
     "echoes": "Recaps",
     "record": "Record a thought",
     "spaces": "Spaces",
-    "search": "Search"
+    "profile": "Profile"
+  },
+  "profile": {
+    "title": "Profile"
   },
   "echo": {
     "title": "Recap",

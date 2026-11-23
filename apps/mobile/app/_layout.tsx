@@ -57,7 +57,6 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
           <Stack.Screen name="people/index" options={{ title: t('people.title') }} />
           <Stack.Screen name="people/[id]" options={{ title: '' }} />
           <Stack.Screen name="review" options={{ title: t('review.title') }} />
-          <Stack.Screen name="preferences" options={{ title: '' }} />
           <Stack.Screen name="views/[view]" options={{ title: '' }} />
         </Stack.Protected>
         <Stack.Protected guard={!isSignedIn}>

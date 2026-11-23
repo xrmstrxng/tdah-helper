@@ -1,4 +1,5 @@
 import { Text, useTheme } from '@recto/ui';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SyncStatus } from '../../../shared/sync/sync-status';
@@ -8,8 +9,15 @@ import { CountdownCard } from './countdown-card';
 import { EchoGroup } from './echo-group';
 import { TodayGroup } from './today-group';
 
-/** Echoes: what comes back today, what slipped, and what comes back later (rule 26). */
-export function TodayScreen() {
+interface TodayScreenProps {
+  /** The search box under the title, composed by the route. */
+  search?: ReactNode;
+  /** While searching: the matching notes, shown instead of the recaps. */
+  results?: ReactNode;
+}
+
+/** Recaps: what comes back today, what slipped, and what comes back later (rule 26). */
+export function TodayScreen({ search, results }: TodayScreenProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const today = useToday();
@@ -32,7 +40,11 @@ export function TodayScreen() {
   const isEmpty = todayItems.length + today.scheduled.length + today.later.length === 0;
 
   return (
-    <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={{ backgroundColor: colors.bg }}
+      contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled"
+    >
       <SyncStatus />
       <View style={styles.heading}>
         <Text variant="display" accessibilityRole="header">
@@ -40,11 +52,16 @@ export function TodayScreen() {
         </Text>
         <Text tone="muted">{t('today.subtitle')}</Text>
       </View>
-      {today.next ? <CountdownCard item={today.next} now={today.now} /> : null}
-      {isEmpty && !today.isLoading ? <Text tone="muted">{t('today.empty')}</Text> : null}
-      <TodayGroup budget={today.budget} doneToday={today.doneToday} renderRow={todayRow} />
-      <EchoGroup label={t('today.scheduled')} items={today.scheduled} renderRow={aheadRow} />
-      <EchoGroup label={t('today.later')} items={today.later} renderRow={aheadRow} />
+      {search}
+      {results ?? (
+        <>
+          {today.next ? <CountdownCard item={today.next} now={today.now} /> : null}
+          {isEmpty && !today.isLoading ? <Text tone="muted">{t('today.empty')}</Text> : null}
+          <TodayGroup budget={today.budget} doneToday={today.doneToday} renderRow={todayRow} />
+          <EchoGroup label={t('today.scheduled')} items={today.scheduled} renderRow={aheadRow} />
+          <EchoGroup label={t('today.later')} items={today.later} renderRow={aheadRow} />
+        </>
+      )}
     </ScrollView>
   );
 }

@@ -5,7 +5,7 @@ import { authSession } from '../../../shared/auth/auth-session-instance';
 import { useAuthState } from '../../../shared/auth/use-auth-state';
 import { useSyncState } from '../../../shared/sync/use-sync-state';
 
-/** Who is signed in, and the way out. Lives in Browse until a settings screen exists. */
+/** Who is signed in, and the way out. Shown at the top of Profile. */
 export function AccountSummary() {
   const { t } = useTranslation();
   const state = useAuthState();
@@ -32,5 +32,5 @@ export function AccountSummary() {
 }
 
 const styles = StyleSheet.create({
-  container: { gap: 4, padding: 24 },
+  container: { gap: 4, alignItems: 'flex-start' },
 });

@@ -13,7 +13,6 @@ export function BrowseLinks() {
   const places: { label: string; href: Href; testID: string }[] = [
     { label: t('collections.inbox'), href: '/inbox', testID: 'browse-inbox' },
     { label: t('collections.title'), href: '/collections', testID: 'browse-collections' },
-    { label: t('preferences.title'), href: '/preferences', testID: 'browse-preferences' },
     { label: t('trash.title'), href: '/trash', testID: 'browse-trash' },
   ];
   return (

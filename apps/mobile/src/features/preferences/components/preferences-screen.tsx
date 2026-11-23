@@ -9,12 +9,14 @@ import { ChoiceRow } from './choice-row';
 const ARCHIVE_DAY_CHOICES = [14, 30, 60, 90] as const;
 
 interface PreferencesScreenProps {
+  /** Who is signed in and the way out, shown first. Composed by the route. */
+  account?: ReactNode;
   /** Shown after the general settings, such as notifications. Composed by the route. */
   extra?: ReactNode;
 }
 
 /** What works now (preferences rule 4); every change saves at once and syncs. */
-export function PreferencesScreen({ extra }: PreferencesScreenProps) {
+export function PreferencesScreen({ account, extra }: PreferencesScreenProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { preferences, save } = usePreferences();
@@ -26,8 +28,9 @@ export function PreferencesScreen({ extra }: PreferencesScreenProps) {
   return (
     <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={styles.content}>
       <Text variant="display" accessibilityRole="header">
-        {t('preferences.title')}
+        {t('profile.title')}
       </Text>
+      {account}
       <View style={styles.section}>
         <Text variant="label" tone="muted" accessibilityRole="header">
           {t('preferences.looks')}
@@ -116,7 +119,7 @@ export function PreferencesScreen({ extra }: PreferencesScreenProps) {
 const styles = StyleSheet.create({
   content: {
     paddingHorizontal: 20,
-    paddingTop: 8,
+    paddingTop: 16,
     paddingBottom: 40,
     gap: 28,
     maxWidth: 700,
