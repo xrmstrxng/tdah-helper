@@ -130,6 +130,32 @@ const mood_entries = new Table(
   { indexes: { day: ['local_date'] } },
 );
 
+const user_preferences = new Table({
+  appearance: column.text,
+  text_size: column.text,
+  density: column.text,
+  reduce_motion: column.integer,
+  home_summary: column.integer,
+  auto_escalate: column.integer,
+  auto_archive_days: column.integer,
+  quiet_start: column.text,
+  quiet_end: column.text,
+  quiet_allows_important: column.integer,
+  locale: column.text,
+  ...syncedColumns,
+});
+
+const notification_settings = new Table({
+  type: column.text,
+  enabled: column.integer,
+  default_offsets: column.text,
+  insistence: column.text,
+  repeat_every_minutes: column.integer,
+  tone: column.text,
+  time_of_day: column.text,
+  ...syncedColumns,
+});
+
 export const AppSchema = new Schema({
   collections,
   notes,
@@ -142,6 +168,8 @@ export const AppSchema = new Schema({
   event_occurrences,
   reminders,
   mood_entries,
+  user_preferences,
+  notification_settings,
   drafts,
 });
 

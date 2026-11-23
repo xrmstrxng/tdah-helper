@@ -2,6 +2,7 @@ export * from './auth/auth.js';
 export * from './collections/collections.js';
 export * from './collections/field-suggestions.js';
 export * from './mood/mood.js';
+export * from './preferences/preferences.js';
 export * from './errors/index.js';
 export * from './notes/note-fields.js';
 export * from './notes/notes.js';

@@ -57,6 +57,13 @@
       "when": 1795208507172,
       "tag": "0007_pet_and_place_suggestions",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795439340861,
+      "tag": "0008_create_preferences",
+      "breakpoints": true
     }
   ]
 }

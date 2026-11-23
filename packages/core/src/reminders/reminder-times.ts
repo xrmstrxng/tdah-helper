@@ -1,9 +1,8 @@
+import type { NotificationType } from '@recto/contracts';
 import { fromLocalDateTime, parseLocalDate } from '../scheduling/local-time.js';
 
 // Reminders rules 1, 2 and 4. Offsets are minutes before the event, or before the time to
 // leave when the event has travel time.
-
-export type NotificationType = 'commitment' | 'bill' | 'birthday';
 
 /**
  * Offsets a new event gets until notification settings exist (Phase 5): an hour before a

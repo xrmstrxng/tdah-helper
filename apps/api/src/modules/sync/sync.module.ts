@@ -5,6 +5,8 @@ import { CollectionsService } from '../collections/collections.service.js';
 import { MoodModule } from '../mood/mood.module.js';
 import { MoodService } from '../mood/mood.service.js';
 import { NotesModule } from '../notes/notes.module.js';
+import { PreferencesModule } from '../preferences/preferences.module.js';
+import { PreferencesService } from '../preferences/preferences.service.js';
 import { NotesService } from '../notes/notes.service.js';
 import { SchedulingModule } from '../scheduling/scheduling.module.js';
 import { SchedulingService } from '../scheduling/scheduling.service.js';
@@ -20,6 +22,7 @@ interface TableServices {
   tags: TagsService;
   scheduling: SchedulingService;
   mood: MoodService;
+  preferences: PreferencesService;
 }
 
 /** Which module's service applies uploads to each synced table. */
@@ -29,6 +32,7 @@ function buildTableHandlers({
   tags,
   scheduling,
   mood,
+  preferences,
 }: TableServices): SyncTableHandlers {
   return {
     notes: (...args) => notes.applyNoteChange(...args),
@@ -42,26 +46,44 @@ function buildTableHandlers({
     event_occurrences: (...args) => scheduling.applyOccurrenceChange(...args),
     reminders: (...args) => scheduling.applyReminderChange(...args),
     mood_entries: (...args) => mood.applyEntryChange(...args),
+    user_preferences: (...args) => preferences.applyPreferencesChange(...args),
+    notification_settings: (...args) => preferences.applyNotificationSettingsChange(...args),
   };
 }
 
 @Module({
-  imports: [AuthModule, NotesModule, CollectionsModule, TagsModule, SchedulingModule, MoodModule],
+  imports: [
+    AuthModule,
+    NotesModule,
+    CollectionsModule,
+    TagsModule,
+    SchedulingModule,
+    MoodModule,
+    PreferencesModule,
+  ],
   controllers: [SyncController],
   providers: [
     {
       provide: SYNC_TABLE_HANDLERS,
       // Nest injects positionally, in the order of `inject`.
       useFactory: (
-        ...[notes, collections, tags, scheduling, mood]: [
+        ...[notes, collections, tags, scheduling, mood, preferences]: [
           NotesService,
           CollectionsService,
           TagsService,
           SchedulingService,
           MoodService,
+          PreferencesService,
         ]
-      ) => buildTableHandlers({ notes, collections, tags, scheduling, mood }),
-      inject: [NotesService, CollectionsService, TagsService, SchedulingService, MoodService],
+      ) => buildTableHandlers({ notes, collections, tags, scheduling, mood, preferences }),
+      inject: [
+        NotesService,
+        CollectionsService,
+        TagsService,
+        SchedulingService,
+        MoodService,
+        PreferencesService,
+      ],
     },
     SyncService,
   ],

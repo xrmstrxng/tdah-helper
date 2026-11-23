@@ -1,3 +1,4 @@
+import type { NotificationType } from '@recto/contracts';
 import { addDays, toLocalDateTime } from '../scheduling/local-time.js';
 import {
   describeOccurrences,
@@ -5,11 +6,7 @@ import {
   type OccurrenceState,
 } from '../scheduling/occurrence-status.js';
 import { listOccurrences, type EventSchedule } from '../scheduling/occurrences.js';
-import {
-  calculateLeaveTime,
-  calculateReminderTime,
-  type NotificationType,
-} from './reminder-times.js';
+import { calculateLeaveTime, calculateReminderTime } from './reminder-times.js';
 
 // Reminders rules 3, 5, 12 to 14: a pure plan of the local notifications to schedule. The
 // platform adapter only applies it, so reminders fire without a connection.
