@@ -3,7 +3,7 @@
 ## Levels
 
 1. A note has one of three priorities: `high` (UI "Important"), `normal` (default), `low` (UI "Can wait").
-2. Tapping the priority chip sets Important. Long-pressing it shows all three levels.
+2. The note page shows the three levels side by side and one tap picks one (changed by the maintainer on 2026-11-23: the single chip with a long press was not clear).
 3. A note created in a collection with a `default_priority` takes that priority. Changing the collection default later does not change existing notes.
 4. When a note belongs to several collections with different defaults at creation, the highest default wins.
 

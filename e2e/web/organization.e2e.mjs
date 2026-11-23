@@ -47,6 +47,7 @@ step('created a collection and a note inside it');
 
 // 2. Phase 3 acceptance: a note in two collections, edited once, shows the change in both.
 await page.getByText('Duna, reler').filter({ visible: true }).click();
+await page.getByTestId('note-settings').click();
 await page.getByRole('button', { name: 'Mudar coleções' }).click();
 await page.getByRole('button', { name: 'Ideias' }).click();
 await page.getByRole('button', { name: 'Concluir' }).click();

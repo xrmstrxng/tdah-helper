@@ -147,7 +147,9 @@
     "cancel": "Cancel",
     "searchNotes": "Search notes",
     "noLinkMatches": "No notes found.",
-    "backlinks": "Notes linking here"
+    "backlinks": "Notes linking here",
+    "settings": "Settings",
+    "hideSettings": "Hide settings"
   },
   "noteFields": {
     "ideaStatus": {
@@ -298,7 +300,8 @@
     "yearly_other": "Every {{count}} years",
     "endCount_one": "once",
     "endCount_other": "{{count}} times",
-    "endUntil": "until {{date}}"
+    "endUntil": "until {{date}}",
+    "title": "Repeat"
   },
   "occurrence": {
     "next": "Next: {{when}}",

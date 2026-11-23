@@ -6,7 +6,10 @@ import { formatWhen } from '../format-when';
 import { useCurrentOccurrence } from '../hooks/use-current-occurrence';
 import type { EventRow } from '../queries';
 
-/** The occurrence that needs attention, with Done, Snooze 1 day and, when repeating, Skip. */
+/**
+ * The occurrence that needs attention. Done, Snooze 1 day and, when repeating, Skip show only
+ * once it is due today or overdue (scheduling rule 27): a future one just shows its date.
+ */
 export function OccurrenceActions({ event }: { event: EventRow }) {
   const { t, i18n } = useTranslation();
   const timeZone = useUserTimeZone();
@@ -29,26 +32,28 @@ export function OccurrenceActions({ event }: { event: EventRow }) {
       <Text variant="caption" font="bodyStrong">
         {occurrence.isOverdue ? t('occurrence.overdue', { when }) : t('occurrence.next', { when })}
       </Text>
-      <View style={styles.row}>
-        <Button
-          testID="occurrence-done"
-          label={t('occurrence.done')}
-          onPress={() => void occurrence.markDone()}
-        />
-        <Button
-          label={t('occurrence.snooze')}
-          variant="secondary"
-          onPress={() => void occurrence.snooze()}
-        />
-        {occurrence.isRepeating ? (
+      {occurrence.isDue ? (
+        <View style={styles.row}>
           <Button
-            testID="occurrence-skip"
-            label={t('occurrence.skip')}
-            variant="quiet"
-            onPress={() => void occurrence.skip()}
+            testID="occurrence-done"
+            label={t('occurrence.done')}
+            onPress={() => void occurrence.markDone()}
           />
-        ) : null}
-      </View>
+          <Button
+            label={t('occurrence.snooze')}
+            variant="secondary"
+            onPress={() => void occurrence.snooze()}
+          />
+          {occurrence.isRepeating ? (
+            <Button
+              testID="occurrence-skip"
+              label={t('occurrence.skip')}
+              variant="quiet"
+              onPress={() => void occurrence.skip()}
+            />
+          ) : null}
+        </View>
+      ) : null}
     </View>
   );
 }

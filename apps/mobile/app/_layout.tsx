@@ -33,6 +33,7 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
           headerTintColor: colors.text,
           headerTitleStyle: { fontFamily: fonts.bodyStrong },
           headerShadowVisible: false,
+          headerBackButtonDisplayMode: 'minimal',
         }}
       >
         {/* Signing in or out swaps these groups; the router redirects to the first allowed screen. */}

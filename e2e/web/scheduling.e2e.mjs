@@ -73,6 +73,7 @@ const dentistId = sql(
   `select id from notes where content = 'Dentista sexta 15h' and user_id = :user`,
 );
 await page.goto(`${baseUrl}/notes/${dentistId}`);
+await page.getByTestId('note-settings').click();
 await page.getByTestId('repeat-monthly').click();
 await waitUntil(
   () =>
@@ -81,7 +82,9 @@ await waitUntil(
     ),
   'monthly rule in Postgres',
 );
-await page.getByTestId('occurrence-done').click();
+// The occurrence is still ahead, so Done is in Echoes, not on the note page (rule 27).
+await page.goto(baseUrl + '/today');
+await page.getByTestId('agenda-done').filter({ visible: true }).first().click();
 await waitUntil(
   () =>
     sql(
@@ -89,6 +92,8 @@ await waitUntil(
     ) === '1',
   'one occurrence done',
 );
+await page.goto(`${baseUrl}/notes/${dentistId}`);
+await page.getByTestId('note-settings').click();
 await page
   .getByText(/Próxima:/)
   .filter({ visible: true })

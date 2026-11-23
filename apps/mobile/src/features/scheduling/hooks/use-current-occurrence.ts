@@ -3,6 +3,7 @@ import {
   calculateSnoozedUntil,
   describeOccurrences,
   findCurrentOccurrence,
+  formatLocalDate,
   listOccurrences,
   toLocalDateTime,
 } from '@recto/core';
@@ -53,6 +54,8 @@ export function useCurrentOccurrence(event: EventRow) {
   return {
     current,
     isOverdue: current !== undefined && current.startsAt <= now,
+    /** Today's or overdue: the only ones Done and Snooze make sense for (scheduling rule 27). */
+    isDue: current !== undefined && current.occursOn <= formatLocalDate(today),
     isRepeating,
     markDone: async () => {
       if (target) await markOccurrenceDone(db, target, new Date());

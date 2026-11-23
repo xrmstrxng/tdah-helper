@@ -1,7 +1,7 @@
 import { applyListTyping } from '@recto/core';
 import { NOTE_CONTENT_MAX, NOTE_TITLE_MAX } from '@recto/contracts';
-import { Text, typeScale, useTheme } from '@recto/ui';
-import type { ReactNode } from 'react';
+import { Button, Text, typeScale, useTheme } from '@recto/ui';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput } from 'react-native';
 import { SyncStatus } from '../../../shared/sync/sync-status';
@@ -21,6 +21,8 @@ export function NoteScreen({ noteId, extra }: NoteScreenProps) {
   const { t } = useTranslation();
   const { colors, fonts } = useTheme();
   const editor = useNoteEditor(noteId);
+  // The text comes first; priority, date, repetition, collections and links wait behind one tap.
+  const [showSettings, setShowSettings] = useState(false);
 
   if (editor.isLoading) return null;
   if (editor.isMissing) {
@@ -66,10 +68,24 @@ export function NoteScreen({ noteId, extra }: NoteScreenProps) {
             { color: colors.text, fontFamily: fonts.body },
           ]}
         />
-        <PriorityChip noteId={noteId} />
-        {extra}
-        <NoteCollectionsSection noteId={noteId} />
-        <NoteLinksSection noteId={noteId} />
+        <Button
+          testID="note-settings"
+          label={showSettings ? t('note.hideSettings') : t('note.settings')}
+          variant="secondary"
+          accessibilityState={{ expanded: showSettings }}
+          style={styles.settingsButton}
+          onPress={() => {
+            setShowSettings(!showSettings);
+          }}
+        />
+        {showSettings ? (
+          <>
+            <PriorityChip noteId={noteId} />
+            {extra}
+            <NoteCollectionsSection noteId={noteId} />
+            <NoteLinksSection noteId={noteId} />
+          </>
+        ) : null}
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -77,6 +93,7 @@ export function NoteScreen({ noteId, extra }: NoteScreenProps) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  settingsButton: { alignSelf: 'flex-start' },
   content: {
     paddingHorizontal: 24,
     paddingBottom: 48,

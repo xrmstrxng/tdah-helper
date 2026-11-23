@@ -33,6 +33,26 @@ export function RemindersSection({ event }: { event: EventRow }) {
         }}
       />
       <Text variant="caption" font="bodyStrong">
+        {travelMinutes ? t('reminders.remindBeforeLeaving') : t('reminders.remind')}
+      </Text>
+      <View style={styles.row}>
+        {REMINDER_CHOICES.map((offset) => (
+          <Chip
+            key={offset}
+            testID={`reminder-${String(offset)}`}
+            label={t(OFFSET_LABELS[offset])}
+            selected={reminders.offsets.includes(offset)}
+            onPress={() => void reminders.toggleOffset(offset)}
+          />
+        ))}
+      </View>
+      <Chip
+        label={t('reminders.nag')}
+        selected={reminders.isNagging}
+        onPress={() => void reminders.toggleNag()}
+      />
+      {/* Under the reminders: travel time moves them earlier (reminders rule 4). */}
+      <Text variant="caption" font="bodyStrong">
         {t('reminders.travel')}
       </Text>
       <View style={styles.row}>
@@ -54,25 +74,6 @@ export function RemindersSection({ event }: { event: EventRow }) {
           />
         ))}
       </View>
-      <Text variant="caption" font="bodyStrong">
-        {travelMinutes ? t('reminders.remindBeforeLeaving') : t('reminders.remind')}
-      </Text>
-      <View style={styles.row}>
-        {REMINDER_CHOICES.map((offset) => (
-          <Chip
-            key={offset}
-            testID={`reminder-${String(offset)}`}
-            label={t(OFFSET_LABELS[offset])}
-            selected={reminders.offsets.includes(offset)}
-            onPress={() => void reminders.toggleOffset(offset)}
-          />
-        ))}
-      </View>
-      <Chip
-        label={t('reminders.nag')}
-        selected={reminders.isNagging}
-        onPress={() => void reminders.toggleNag()}
-      />
     </View>
   );
 }

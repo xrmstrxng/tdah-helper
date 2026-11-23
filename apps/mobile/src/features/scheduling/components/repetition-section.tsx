@@ -19,9 +19,14 @@ export function RepetitionSection({ event }: { event: EventRow }) {
 
   return (
     <View style={styles.section}>
-      <Text variant="caption" font="bodyStrong">
-        {repetition.rule ? describeRepetition(repetition.rule, t, i18n.language) : t('repeat.none')}
+      <Text variant="caption" font="bodyStrong" accessibilityRole="header">
+        {t('repeat.title')}
       </Text>
+      {repetition.rule ? (
+        <Text variant="caption" tone="muted">
+          {describeRepetition(repetition.rule, t, i18n.language)}
+        </Text>
+      ) : null}
       <View style={styles.row}>
         <Chip
           label={t('repeat.noneShort')}
