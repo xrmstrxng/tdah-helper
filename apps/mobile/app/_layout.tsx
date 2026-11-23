@@ -43,10 +43,8 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
             options={{
               title: t('createNote.title'),
               headerShown: false,
-              presentation: 'formSheet',
-              sheetAllowedDetents: [1],
-              sheetCornerRadius: 28,
-              sheetGrabberVisible: true,
+              // A modal is still a sheet on iOS; `formSheet` laid the scroll view over the header.
+              presentation: 'modal',
             }}
           />
           <Stack.Screen name="notes/[id]" options={{ title: t('note.title') }} />
