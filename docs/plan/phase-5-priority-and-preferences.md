@@ -61,6 +61,7 @@ Theme choice, high contrast and readable font (Phase 6), motion (Phase 6), daily
 
 - 2026-11-23: docs audit and review summary. Not run: lint, typecheck, tests, `pnpm e2e:web`.
 - 2026-11-23: the Search tab was empty besides its field, so search moved to the top of Recaps (typing shows the matching notes instead of the recaps) and the fourth tab became Profile: the account first, then every preference. The separate Preferences screen and its link in Spaces were removed.
+- 2026-11-23: the maintainer approved Phase 5 and asked to go on to Phase 6. Since the review: a deeper dark red, search on Recaps, a Profile tab with sections that open, "Para" and "Escrita" on Home's dates, and text sizes Small, Default and Large.
 
 ## Review summary
 
