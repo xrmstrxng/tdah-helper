@@ -1,4 +1,4 @@
-import { isProfileModel } from '@recto/contracts';
+import { isProfileModel, prioritySchema, type Priority } from '@recto/contracts';
 import { canPlaceCollection } from '@recto/core';
 import { usePowerSync, useQuery } from '@powersync/react';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +9,7 @@ import {
   moveCollection,
   moveCollectionToTrash,
   renameCollection,
+  setCollectionDefaultPriority,
   setCollectionPinned,
 } from '../repository';
 
@@ -63,6 +64,12 @@ export function useCollection(id: string) {
     moveTargets,
     rename: (name: string) => renameCollection(db, id, name, new Date()),
     togglePinned: () => setCollectionPinned(db, id, row?.pinned !== 1, new Date()),
+    defaultPriority: prioritySchema
+      .nullable()
+      .catch(null)
+      .parse(row?.default_priority ?? null),
+    setDefaultPriority: (priority: Priority | null) =>
+      setCollectionDefaultPriority(db, id, priority, new Date()),
     moveTo: (parentId: string | null) => moveCollection(db, id, parentId, new Date()),
     moveToTrash: () => moveCollectionToTrash(db, id, new Date()),
   };

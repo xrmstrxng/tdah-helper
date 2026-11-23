@@ -8,6 +8,7 @@ import { SyncStatus } from '../../../shared/sync/sync-status';
 import { useNoteEditor } from '../hooks/use-note-editor';
 import { NoteCollectionsSection } from './note-collections-section';
 import { NoteLinksSection } from './note-links-section';
+import { PriorityChip } from './priority-chip';
 
 interface NoteScreenProps {
   noteId: string;
@@ -65,6 +66,7 @@ export function NoteScreen({ noteId, extra }: NoteScreenProps) {
             { color: colors.text, fontFamily: fonts.body },
           ]}
         />
+        <PriorityChip noteId={noteId} />
         {extra}
         <NoteCollectionsSection noteId={noteId} />
         <NoteLinksSection noteId={noteId} />

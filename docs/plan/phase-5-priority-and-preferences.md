@@ -30,7 +30,7 @@ Theme choice, high contrast and readable font (Phase 6), motion (Phase 6), daily
 ## Tasks
 
 - [x] Escalation and highlight budget in `core`
-- [ ] Priority chip and collection default priority
+- [x] Priority chip and collection default priority
 - [ ] Highlight levels in lists
 - [ ] Optional home summary
 - [ ] Preferences tables and sync
@@ -51,6 +51,7 @@ Theme choice, high contrast and readable font (Phase 6), motion (Phase 6), daily
 
 - 2026-11-23: the maintainer approved Phase 4b and confirmed the four decisions above. Phase 4 itself is still formally in review.
 - 2026-11-23: escalation and the highlight budget are pure functions in `core`. Only Important or overdue items are highlighted, so a calm list stays calm (new priority rule 12).
+- 2026-11-23: the priority chip sits on the note page (tap for Important, tap again for Normal, press and hold for all three). A collection's options set the priority new notes start with; with several collections the highest wins (`calculateCreationPriority` in `core`).
 
 ## Review summary
 

@@ -1,4 +1,4 @@
-import { AppError, collectionRowSchema } from '@recto/contracts';
+import { AppError, collectionRowSchema, prioritySchema, type Priority } from '@recto/contracts';
 import { assertCanPlaceCollection, getSubtreeIds, type CollectionNode } from '@recto/core';
 import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
 import { insertCollection, type CollectionDraft } from '../../shared/collections/insert-collection';
@@ -139,4 +139,21 @@ export async function restoreCollection(
       await tx.execute('UPDATE collections SET parent_id = NULL WHERE id = ?', [id]);
     }
   });
+}
+
+/**
+ * The priority new notes in this collection start with (priority rule 3); null for none.
+ * Notes already in it keep theirs.
+ */
+export async function setCollectionDefaultPriority(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  priority: Priority | null,
+  now: Date,
+): Promise<void> {
+  await db.execute('UPDATE collections SET default_priority = ?, updated_at = ? WHERE id = ?', [
+    priority === null ? null : prioritySchema.parse(priority),
+    now.toISOString(),
+    id,
+  ]);
 }

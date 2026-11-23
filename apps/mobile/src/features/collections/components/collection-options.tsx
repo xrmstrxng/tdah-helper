@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { getErrorTranslationKey, type ErrorTranslationKey } from '../../../shared/api/api-error';
 import type { useCollection } from '../hooks/use-collection';
+import { DefaultPriorityPicker } from './default-priority-picker';
 import { MoveCollectionPicker } from './move-collection-picker';
 
 interface CollectionOptionsProps {
@@ -48,6 +49,10 @@ export function CollectionOptions({ collection }: CollectionOptionsProps) {
         label={collection.isPinned ? t('collections.unpin') : t('collections.pin')}
         variant="secondary"
         onPress={() => void run(collection.togglePinned)}
+      />
+      <DefaultPriorityPicker
+        value={collection.defaultPriority}
+        onChange={collection.setDefaultPriority}
       />
       {/* People stay at the top level; their sections live inside them. */}
       {collection.isProfile ? null : (

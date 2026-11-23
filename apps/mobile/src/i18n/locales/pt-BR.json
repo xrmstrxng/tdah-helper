@@ -404,5 +404,14 @@
     "notes_one": "{{count}} nota",
     "notes_other": "{{count}} notas",
     "back": "Espaços"
+  },
+  "priority": {
+    "title": "Prioridade",
+    "high": "Importante",
+    "normal": "Normal",
+    "low": "Pode esperar",
+    "hint": "Toque para Importante. Segure para ver todos os níveis.",
+    "collectionDefault": "Notas novas aqui começam como",
+    "collectionDefaultHint": "As notas que já estão aqui mantêm a prioridade delas."
   }
 }

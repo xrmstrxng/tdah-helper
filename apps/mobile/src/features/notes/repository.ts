@@ -3,10 +3,12 @@ import {
   collectionModelSchema,
   noteRowSchema,
   systemCollectionKeySchema,
+  prioritySchema,
   type NoteKind,
   type NoteRow,
+  type Priority,
 } from '@recto/contracts';
-import { getNoteKindForCollection } from '@recto/core';
+import { calculateCreationPriority, getNoteKindForCollection } from '@recto/core';
 import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
 import { insertCollection } from '../../shared/collections/insert-collection';
 import { generateId } from '../../shared/ids/generate-id';
@@ -46,9 +48,25 @@ async function loadKindFor(tx: LockContext, collectionId: string): Promise<NoteK
  * collection, the note joins it and takes the kind its model implies (rule 4). Returns the
  * new ID.
  */
+/** The default priorities of these collections, for a new note's priority (priority rule 4). */
+async function loadCreationPriority(
+  executor: Pick<LockContext, 'getAll'>,
+  collectionIds: readonly string[],
+): Promise<Priority> {
+  if (collectionIds.length === 0) return 'normal';
+  const rows = await executor.getAll<{ default_priority: string | null }>(
+    `SELECT default_priority FROM collections WHERE id IN (${collectionIds.map(() => '?').join(', ')})`,
+    [...collectionIds],
+  );
+  return calculateCreationPriority(
+    rows.map((row) => prioritySchema.nullable().catch(null).parse(row.default_priority)),
+  );
+}
+
+/** A new note, with its collection's default priority unless `input.priority` says otherwise. */
 export async function createNote(
   db: CommonPowerSyncDatabase,
-  input: NoteInput,
+  input: NoteInput & { priority?: Priority },
   now: Date,
   collectionId?: string,
 ): Promise<string> {
@@ -58,6 +76,8 @@ export async function createNote(
   await db.writeTransaction(async (tx) => {
     const row = noteRowSchema.parse({
       kind: collectionId ? await loadKindFor(tx, collectionId) : 'note',
+      priority:
+        input.priority ?? (await loadCreationPriority(tx, collectionId ? [collectionId] : [])),
       title: title === '' ? null : title,
       content: input.content,
       created_at: at,
@@ -99,7 +119,8 @@ export async function createNoteInCollections(
   collectionIds: readonly string[],
 ): Promise<string> {
   const [first, ...others] = collectionIds;
-  const id = await createNote(db, input, now, first);
+  const priority = await loadCreationPriority(db, collectionIds);
+  const id = await createNote(db, { ...input, priority }, now, first);
   for (const other of others) await addNoteToCollection(db, id, other, now);
   return id;
 }
@@ -291,5 +312,19 @@ export async function archiveNotes(
         [at, at, id],
       );
     }
+  });
+}
+
+/** Sets a note's stored priority (priority rules 1 and 2). */
+export async function setNotePriority(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  priority: Priority,
+  now: Date,
+): Promise<void> {
+  const value = prioritySchema.parse(priority);
+  await db.writeTransaction(async (tx) => {
+    await tx.execute('UPDATE notes SET priority = ? WHERE id = ?', [value, id]);
+    await touchNote(tx, id, now);
   });
 }

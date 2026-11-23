@@ -214,3 +214,5 @@ export const CAPTURE_COLLECTIONS_SQL = `
     AND (c.system_key IS NULL OR c.system_key <> 'inbox')
     AND (p.id IS NULL OR p.model NOT IN (${PROFILE_MODELS_SQL}))
   ORDER BY c.sort_order, c.name`;
+
+export const NOTE_PRIORITY_SQL = `SELECT priority FROM notes WHERE id = ?`;
