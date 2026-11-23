@@ -9,18 +9,26 @@ interface TabButtonProps extends TabTriggerSlotProps {
 }
 
 /** A text-only tab: the active one is ink, the others muted (the handoff's faint grey fails AA). */
-export function TabButton({ label, isFocused, placement = 'bar', ...props }: TabButtonProps) {
+export function TabButton({
+  label,
+  isFocused,
+  placement = 'bar',
+  style,
+  ...props
+}: TabButtonProps) {
   const { colors } = useTheme();
   const isSide = placement === 'side';
   return (
     <Pressable
       accessibilityRole="tab"
       accessibilityState={{ selected: Boolean(isFocused) }}
-      style={[
+      {...props}
+      // The trigger passes its own style; ours goes last so every tab gets an equal column.
+      style={(state) => [
+        typeof style === 'function' ? style(state) : style,
         isSide ? styles.side : styles.bar,
         isSide && isFocused && { backgroundColor: colors.surface },
       ]}
-      {...props}
     >
       <Text
         variant={isSide ? 'body' : 'caption'}
