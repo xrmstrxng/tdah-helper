@@ -7,7 +7,9 @@
     },
     "dump": "Dump a thought…",
     "recent": "Recent",
-    "recentEmpty": "Nothing here yet. What is on your mind?"
+    "recentEmpty": "Nothing here yet. What is on your mind?",
+    "writtenAt": "Written {{when}}",
+    "dueOn": "For"
   },
   "createNote": {
     "title": "New note"

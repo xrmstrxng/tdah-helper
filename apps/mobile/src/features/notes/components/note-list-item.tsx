@@ -11,13 +11,22 @@ interface NoteListItemProps {
   meta?: string | undefined;
   /** The note's date, shown as "terça • 24 de nov • 09:00" instead of `meta`. */
   dateParts?: readonly string[] | undefined;
+  /** A word before the date, such as "Para". */
+  dateLead?: string | undefined;
   /** Opens the note; rows without it (Trash) are read only. */
   onOpen?: (() => void) | undefined;
   action?: { label: string; onPress: () => void } | undefined;
 }
 
 /** A calm row on a hairline: meta, heading, a two-line preview and at most one quiet action. */
-export function NoteListItem({ note, meta, dateParts, onOpen, action }: NoteListItemProps) {
+export function NoteListItem({
+  note,
+  meta,
+  dateParts,
+  dateLead,
+  onOpen,
+  action,
+}: NoteListItemProps) {
   const { colors, density } = useTheme();
   const { heading, body } = getNotePreview(note);
   return (
@@ -34,7 +43,7 @@ export function NoteListItem({ note, meta, dateParts, onOpen, action }: NoteList
         onPress={onOpen}
       >
         {dateParts ? (
-          <DateLine parts={dateParts} />
+          <DateLine parts={dateParts} lead={dateLead} tone="text" />
         ) : meta ? (
           <Text variant="label" tone="muted" font="mono">
             {meta}

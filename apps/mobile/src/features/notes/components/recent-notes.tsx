@@ -11,7 +11,7 @@ export function RecentNotes() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const recent = useRecentNotes();
-  // A dated note shows its date; others show when they were written.
+  // A dated note shows "Para" and its date; others show "Escrita" and when (rule 28).
   const datePartsOf = (note: (typeof recent.notes)[number]) =>
     note.starts_at
       ? formatDateParts(new Date(note.starts_at), {
@@ -37,8 +37,9 @@ export function RecentNotes() {
         <NoteListItem
           key={note.id}
           note={note}
-          meta={time.format(new Date(note.last_touched_at))}
+          meta={t('home.writtenAt', { when: time.format(new Date(note.last_touched_at)) })}
           dateParts={datePartsOf(note)}
+          dateLead={t('home.dueOn')}
           onOpen={() => {
             router.push({ pathname: '/notes/[id]', params: { id: note.id } });
           }}
