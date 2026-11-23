@@ -26,6 +26,9 @@ export function TabButton({ label, isFocused, placement = 'bar', ...props }: Tab
         variant={isSide ? 'body' : 'caption'}
         font="bodyStrong"
         numberOfLines={1}
+        // Large system text shrinks the label instead of pushing the other tabs around.
+        adjustsFontSizeToFit
+        maxFontSizeMultiplier={1.3}
         style={{ color: isFocused ? colors.text : colors.muted }}
       >
         {label}
