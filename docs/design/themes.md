@@ -11,19 +11,19 @@ Source of truth for values: [`packages/ui/src/theme/palettes.ts`](../../packages
 
 ## Token roles
 
-| Role              | Use                                                                                                    |
-| ----------------- | ------------------------------------------------------------------------------------------------------ |
-| `bg`              | Screen background                                                                                      |
-| `surface`         | Inputs, the dump bar, cards, the wide web right rail                                                   |
-| `text`            | Main text, and the fill of primary buttons (text on it uses `bg`)                                      |
-| `muted`           | Secondary text, inactive tab labels, placeholders                                                      |
-| `border`          | Hairlines and outlines (decorative, not text)                                                          |
-| `now` / `onNow`   | Wine fill and the text on it. Never text on `bg`: dark `now` reaches only 3.65:1                       |
-| `attBg` / `att`   | Soft wine background (selected echo option, birthday card) and its text; `att` is also the accent text |
-| `lateBg` / `late` | Overdue and error background and its text (always with an icon or text)                                |
-| `done`            | Completed state text and icons                                                                         |
-| `chip`            | Chip and tag background                                                                                |
-| `scrim`           | Behind bottom sheets; translucent, never text                                                          |
+| Role              | Use                                                                                                                                      |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `bg`              | Screen background                                                                                                                        |
+| `surface`         | Inputs, the dump bar, cards, the wide web right rail                                                                                     |
+| `text`            | Main text, and the fill of primary buttons (text on it uses `bg`)                                                                        |
+| `muted`           | Secondary text, inactive tab labels, placeholders                                                                                        |
+| `border`          | Hairlines and outlines (decorative, not text)                                                                                            |
+| `now` / `onNow`   | Wine fill and the text on it. One wine in both appearances (maintainer, 2026-11-23). Never text: on the dark `bg` it reaches only 2.57:1 |
+| `attBg` / `att`   | Soft wine background (selected echo option, birthday card) and its text; `att` is also the accent text                                   |
+| `lateBg` / `late` | Overdue and error background and its text (always with an icon or text)                                                                  |
+| `done`            | Completed state text and icons                                                                                                           |
+| `chip`            | Chip and tag background                                                                                                                  |
+| `scrim`           | Behind bottom sheets; translucent, never text                                                                                            |
 
 | Role          | Light                 | Dark                  |
 | ------------- | --------------------- | --------------------- |
@@ -32,9 +32,9 @@ Source of truth for values: [`packages/ui/src/theme/palettes.ts`](../../packages
 | text          | `#0B0B0B`             | `#F4F3F0`             |
 | muted         | `#6B6A66`             | `#9A9995`             |
 | border        | `#E6E5E2`             | `#262624`             |
-| now / onNow   | `#8A1630` / `#FFFFFF` | `#C2344D` / `#FFFFFF` |
-| attBg / att   | `#F6EAED` / `#8A1630` | `#2B1217` / `#F08A9C` |
-| lateBg / late | `#F6EAED` / `#6E0F24` | `#2B1217` / `#F08A9C` |
+| now / onNow   | `#9C2440` / `#FFFFFF` | `#9C2440` / `#FFFFFF` |
+| attBg / att   | `#F6EAED` / `#9C2440` | `#2B1217` / `#D46A80` |
+| lateBg / late | `#F6EAED` / `#7E1A30` | `#2B1217` / `#D46A80` |
 | done          | `#5F5E5B`             | `#8A8985`             |
 | chip          | `#EFEEEB`             | `#1E1E1C`             |
 | scrim         | `rgba(11,11,11,0.28)` | `rgba(0,0,0,0.55)`    |
