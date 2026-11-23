@@ -7,5 +7,5 @@ import type { Appearance } from './tokens';
  */
 export const moodScales: Record<Appearance, readonly [string, string, string, string, string]> = {
   light: ['#2E7D4F', '#5F8A1E', '#A87A0A', '#B9561C', '#9C2440'],
-  dark: ['#5DB37E', '#9DBB5A', '#D9AE47', '#E08A55', '#D46A80'],
+  dark: ['#5DB37E', '#9DBB5A', '#D9AE47', '#E08A55', '#E35560'],
 };

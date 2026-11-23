@@ -33,8 +33,8 @@ Source of truth for values: [`packages/ui/src/theme/palettes.ts`](../../packages
 | muted         | `#6B6A66`             | `#9A9995`             |
 | border        | `#E6E5E2`             | `#262624`             |
 | now / onNow   | `#9C2440` / `#FFFFFF` | `#9C2440` / `#FFFFFF` |
-| attBg / att   | `#F6EAED` / `#9C2440` | `#2B1217` / `#D46A80` |
-| lateBg / late | `#F6EAED` / `#7E1A30` | `#2B1217` / `#D46A80` |
+| attBg / att   | `#F6EAED` / `#9C2440` | `#1F0D11` / `#E35560` |
+| lateBg / late | `#F6EAED` / `#7E1A30` | `#1F0D11` / `#E35560` |
 | done          | `#5F5E5B`             | `#8A8985`             |
 | chip          | `#EFEEEB`             | `#1E1E1C`             |
 | scrim         | `rgba(11,11,11,0.28)` | `rgba(0,0,0,0.55)`    |
@@ -75,4 +75,4 @@ The mood faces go from green to wine, best to worst ([`mood-scale.ts`](../../pac
 | good  | `#5F8A1E` | `#9DBB5A` |
 | okay  | `#A87A0A` | `#D9AE47` |
 | low   | `#B9561C` | `#E08A55` |
-| rough | `#9C2440` | `#D46A80` |
+| rough | `#9C2440` | `#E35560` |
