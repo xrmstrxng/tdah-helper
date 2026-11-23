@@ -1,7 +1,7 @@
 import { eventRowSchema } from '@recto/contracts';
 import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
-import { DEFAULT_REMINDER_OFFSETS } from '@recto/core';
 import { generateId } from '../../shared/ids/generate-id';
+import { loadDefaultOffsets } from '../../shared/preferences/plan-options';
 import { insertReminders } from '../../shared/scheduling/insert-reminders';
 import { touchNote } from '../../shared/notes/touch-note';
 
@@ -48,7 +48,7 @@ export async function createNoteEvent(
        VALUES (?, ?, ?, ?, ?, 0, ?, ?)`,
       [id, row.note_id, row.source, row.starts_at, row.all_day ? 1 : 0, at, at],
     );
-    await insertReminders(tx, id, DEFAULT_REMINDER_OFFSETS.commitment, now);
+    await insertReminders(tx, id, await loadDefaultOffsets(tx, 'commitment'), now);
     await touchNote(tx, noteId, now);
   });
   return id;

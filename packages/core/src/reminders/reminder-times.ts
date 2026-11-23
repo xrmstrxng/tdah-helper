@@ -30,6 +30,8 @@ export interface ReminderTarget {
   occursOn: string;
   allDay: boolean;
   travelMinutes: number | null;
+  /** When all-day reminders count back from; the type's time of day (default 9:00). */
+  allDayAt?: { hour: number; minute: number };
 }
 
 /** When one reminder of one occurrence fires. */
@@ -41,7 +43,10 @@ export function calculateReminderTime(
   const day = parseLocalDate(target.occursOn);
   const base =
     target.allDay && day
-      ? fromLocalDateTime({ ...day, hour: ALL_DAY_REMINDER_HOUR, minute: 0 }, timeZone)
+      ? fromLocalDateTime(
+          { ...day, ...(target.allDayAt ?? { hour: ALL_DAY_REMINDER_HOUR, minute: 0 }) },
+          timeZone,
+        )
       : calculateLeaveTime(target.startsAt, target.travelMinutes);
   return new Date(base.getTime() - offsetMinutes * MINUTE_MS);
 }

@@ -454,5 +454,31 @@
     "autoArchiveHint": "Archived notes are still found by search.",
     "days_one": "{{count}} day",
     "days_other": "{{count}} days"
+  },
+  "notificationSettings": {
+    "title": "Notifications",
+    "hint": "Changes apply to new dates; dates you already set keep their reminders.",
+    "type": {
+      "commitment": "Commitments",
+      "bill": "Bills",
+      "birthday": "Birthdays"
+    },
+    "enabled": "Notify me",
+    "when": "Remind me",
+    "onTheDay": "On the day",
+    "minutesBefore_one": "{{count}} minute before",
+    "minutesBefore_other": "{{count}} minutes before",
+    "hoursBefore_one": "{{count}} hour before",
+    "hoursBefore_other": "{{count}} hours before",
+    "daysBefore_one": "{{count}} day before",
+    "daysBefore_other": "{{count}} days before",
+    "timeOfDay": "At",
+    "insistence": "How many times",
+    "once": "Once",
+    "untilDone": "Until I mark it done",
+    "quiet": "Quiet hours",
+    "quietWindow": "Silence notifications",
+    "range": "{{start}} to {{end}}",
+    "quietImportant": "Important things still notify"
   }
 }

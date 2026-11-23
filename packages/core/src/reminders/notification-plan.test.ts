@@ -84,3 +84,54 @@ describe('planNotifications (reminders rules 3, 5, 12 to 14, Phase 4 acceptance)
     expect(fireTimes([{ ...overdue, doneAt: '2027-10-14T12:30:00.000Z' }])).toEqual([]);
   });
 });
+
+describe('planNotifications with notification settings (Phase 5)', () => {
+  // The event starts Friday 15:00 in São Paulo; reminded at 14:00.
+  const quietAfternoon = {
+    start: { hour: 13, minute: 0 },
+    end: { hour: 16, minute: 0 },
+    allowsImportant: true,
+  };
+  const defaults = { untilDone: false, repeatEveryMinutes: 30, allDayAt: { hour: 9, minute: 0 } };
+
+  it('plans nothing for a type switched off (reminders rule 8)', () => {
+    const plan = planNotifications([event()], {
+      now: NOW,
+      timeZone: TZ,
+      settings: { commitment: { ...defaults, enabled: false } },
+    });
+    expect(plan).toEqual([]);
+  });
+
+  it('moves a reminder in quiet hours to their end (rule 9)', () => {
+    const plan = planNotifications([event()], {
+      now: NOW,
+      timeZone: TZ,
+      quietHours: quietAfternoon,
+    });
+    expect(plan.map((item) => item.fireAt.toISOString())).toEqual(['2027-10-15T19:00:00.000Z']);
+  });
+
+  it('lets an Important item through quiet hours when allowed (rule 9)', () => {
+    const plan = planNotifications([event({ isImportant: true })], {
+      now: NOW,
+      timeZone: TZ,
+      quietHours: quietAfternoon,
+    });
+    expect(plan.map((item) => item.fireAt.toISOString())).toEqual(['2027-10-15T17:00:00.000Z']);
+  });
+
+  it('reminds all-day items at the type time of day (rule 20)', () => {
+    const birthday = event({
+      type: 'birthday',
+      offsets: [0],
+      schedule: { startsAt: '2027-10-16T03:00:00.000Z', allDay: true, rrule: null },
+    });
+    const plan = planNotifications([birthday], {
+      now: NOW,
+      timeZone: TZ,
+      settings: { birthday: { ...defaults, enabled: true, allDayAt: { hour: 8, minute: 30 } } },
+    });
+    expect(plan.map((item) => item.fireAt.toISOString())).toEqual(['2027-10-16T11:30:00.000Z']);
+  });
+});

@@ -23,6 +23,7 @@ const mockEvents = [
     note_title: 'Dentista',
     note_content: '',
     note_priority: 'normal',
+    is_bill: 0,
     person_name: null,
   },
 ];

@@ -23,6 +23,7 @@ const row = (extra: Partial<SchedulableEventRow>): SchedulableEventRow => ({
   note_title: null,
   note_content: 'Dentista\nlevar exames',
   note_priority: 'normal',
+  is_bill: 0,
   person_name: null,
   ...extra,
 });

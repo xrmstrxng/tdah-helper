@@ -35,7 +35,7 @@ Theme choice, high contrast and readable font (Phase 6), motion (Phase 6), daily
 - [x] Optional home summary
 - [x] Preferences tables and sync
 - [x] Preferences screen
-- [ ] Notification settings per type and quiet hours
+- [x] Notification settings per type and quiet hours
 - [ ] Snooze to the same time tomorrow
 - [ ] Docs audit and review summary
 
@@ -56,6 +56,7 @@ Theme choice, high contrast and readable font (Phase 6), motion (Phase 6), daily
 - 2026-11-23: `user_preferences` (one row per user) and `notification_settings` (one row per user and type) sync like other tables, with the new [preferences rules](../domain/preferences.md). No row means defaults, so nothing is created at sign-up. Done before the Home summary, which needs a preference. `NotificationType` moved from `core` to `contracts`, where types belong.
 - 2026-11-23: the optional Home summary sits under the greeting: today's highlighted items (now and attention), at most three, hidden when off (the default) or empty. From now on checks run only when the maintainer asks (workflow rule 2).
 - 2026-11-23: the Preferences screen (Spaces, More) changes appearance, text size (scales every `Text`), list density (note and echo rows), reduce motion (stored for Phase 6), language, the Home summary, escalation and archive days; each applies at once through `PreferencesProvider` at the root. Not run: lint, typecheck, tests.
+- 2026-11-23: notification settings per type (on or off, when, once or until done, the birthday time) and quiet hours with the Important exception, applied by the pure notification plan in `core`. Bills are told apart by their collection's default priority (reminders rule 26). Tone is stored but not offered: the notification adapter does not apply it yet. The "Paid" button for bills is not built. Not run: lint, typecheck, tests.
 
 ## Review summary
 

@@ -43,3 +43,9 @@ Numbered after the rules above so existing references stay valid.
 22. The rolling window looks 30 days ahead and keeps 4 places free under the iOS limit.
 23. The browser cannot schedule local notifications: on web, reminders show only in Today.
 24. Done and Snooze from a notification work while the app runs or sleeps in the background; if the system had closed the app, the press may not reach it and the occurrence stays open (see [ADR 0030](../adr/0030-local-notifications-with-expo-notifications.md)).
+
+## Added in Phase 5
+
+25. Notification settings exist now ([preferences](preferences.md) rule 2); rule 19's defaults are what a type starts with. Changing a type's offsets applies to events created afterwards; events already made keep their reminders.
+26. A note's event is a **bill** when the note is in a collection whose default priority is Important (glossary); otherwise it is a commitment. The "Paid" label on the notification button is not built yet: bills show "Done".
+27. Quiet hours (rule 9) move a notification to the end of the window; several moved to the same moment for the same occurrence become one. A note whose stored priority is Important is exempt when `quiet_allows_important` is on.

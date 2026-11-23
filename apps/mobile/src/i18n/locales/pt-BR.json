@@ -454,5 +454,31 @@
     "autoArchiveHint": "Notas arquivadas continuam aparecendo na busca.",
     "days_one": "{{count}} dia",
     "days_other": "{{count}} dias"
+  },
+  "notificationSettings": {
+    "title": "Notificações",
+    "hint": "As mudanças valem para datas novas; as datas que você já marcou mantêm os lembretes.",
+    "type": {
+      "commitment": "Compromissos",
+      "bill": "Contas",
+      "birthday": "Aniversários"
+    },
+    "enabled": "Me avisar",
+    "when": "Lembrar",
+    "onTheDay": "No dia",
+    "minutesBefore_one": "{{count}} minuto antes",
+    "minutesBefore_other": "{{count}} minutos antes",
+    "hoursBefore_one": "{{count}} hora antes",
+    "hoursBefore_other": "{{count}} horas antes",
+    "daysBefore_one": "{{count}} dia antes",
+    "daysBefore_other": "{{count}} dias antes",
+    "timeOfDay": "Às",
+    "insistence": "Quantas vezes",
+    "once": "Uma vez",
+    "untilDone": "Até eu marcar como feito",
+    "quiet": "Horário silencioso",
+    "quietWindow": "Silenciar notificações",
+    "range": "{{start}} às {{end}}",
+    "quietImportant": "Coisas importantes ainda avisam"
   }
 }

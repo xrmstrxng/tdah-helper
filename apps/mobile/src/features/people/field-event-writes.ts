@@ -1,4 +1,5 @@
-import { DEFAULT_REMINDER_OFFSETS, FIELD_EVENT_RRULE, planFieldEvents } from '@recto/core';
+import { FIELD_EVENT_RRULE, planFieldEvents } from '@recto/core';
+import { loadDefaultOffsets } from '../../shared/preferences/plan-options';
 import type { LockContext } from '@powersync/common';
 import { generateId } from '../../shared/ids/generate-id';
 import { insertReminders } from '../../shared/scheduling/insert-reminders';
@@ -57,7 +58,7 @@ export async function syncFieldEvents(
           at,
         ],
       );
-      await insertReminders(tx, id, DEFAULT_REMINDER_OFFSETS.birthday, now);
+      await insertReminders(tx, id, await loadDefaultOffsets(tx, 'birthday'), now);
     } else if (change.kind === 'update') {
       await tx.execute(
         'UPDATE events SET starts_at = ?, deleted_at = NULL, updated_at = ? WHERE id = ?',

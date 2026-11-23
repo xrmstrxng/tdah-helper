@@ -1,6 +1,7 @@
 import { calculateSnoozedUntil, planNotifications } from '@recto/core';
 import type { CommonPowerSyncDatabase } from '@powersync/common';
 import { notificationAdapter } from '../../shared/notifications/notification-adapter';
+import { loadNotificationPlanSettings } from '../../shared/preferences/plan-options';
 import type { NotificationResponse } from '../../shared/notifications/notification-adapter-types';
 import { buildNotificationText, type TextContext } from './notification-texts';
 import { markOccurrenceDone, snoozeOccurrence } from './occurrence-repository';
@@ -25,6 +26,7 @@ export async function refreshNotifications(db: CommonPowerSyncDatabase, context:
   const plan = planNotifications(toSchedulableEvents(events, reminders, records), {
     now: new Date(),
     timeZone: context.timeZone,
+    ...(await loadNotificationPlanSettings(db)),
   });
   // Ask only once there is something to remind about.
   if (plan.length > 0 && !(await notificationAdapter.requestPermission())) return;
