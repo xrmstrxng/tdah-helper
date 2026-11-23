@@ -7,6 +7,7 @@ export { PasswordField, type PasswordFieldProps } from './molecules/password-fie
 export { WCAG_AA_TEXT_RATIO, calculateContrastRatio, textColorPairs } from './theme/contrast';
 export { createTheme, type ThemeOptions } from './theme/create-theme';
 export { fontAssets } from './theme/fonts';
+export { moodScales } from './theme/mood-scale';
 export { palettes } from './theme/palettes';
 export { radius } from './theme/shape';
 export { ThemeProvider, useTheme } from './theme/theme-provider';

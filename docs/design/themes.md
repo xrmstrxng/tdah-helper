@@ -64,3 +64,15 @@ The handoff's `faint` grey (`#A3A29E` light, `#5F5E5B` dark) fails 4.5:1 as text
 ## Logo
 
 The symbol is a straight, right-angled "r" (a 20 by 70 stem and a 46 by 20 arm on a 100 grid) plus a round dot (radius 13, centered at 78, 72) in `now`. The wordmark is "rec.to" in lowercase Geist Bold with the logo's straight r in place of the font's r: scaled to the x-height without stretching and set with the font r's side bearings. The dot is the logo's dot (the same share of the r's height), in `now`, centered on the x-height, with about the same space on both sides ("rec · to"). In the lockup the wordmark stands on the same line as the symbol's r. Letters are placed from the font's own metrics with -0.05em tracking ([`logo-wordmark.tsx`](../../packages/ui/src/atoms/logo-wordmark.tsx)). Decided by the maintainer on 2026-11-23, replacing the handoff's SemiBold wordmark with a baseline dot. In the lockup the wordmark is 0.8 times the symbol height, with a gap of 0.24 times. Mono versions are all black or all white, dot included. Never rotate, stretch, recolor the r, or put the dot in another color.
+
+## Mood scale
+
+The mood faces go from green to wine, best to worst ([`mood-scale.ts`](../../packages/ui/src/theme/mood-scale.ts)); the last step is the accent wine. They are graphics, not text, so each needs 3:1 on its background. Unpicked faces are outlined in their color; the picked one is filled, with a soft halo of the same color.
+
+| Face  | Light     | Dark      |
+| ----- | --------- | --------- |
+| great | `#2E7D4F` | `#5DB37E` |
+| good  | `#5F8A1E` | `#9DBB5A` |
+| okay  | `#A87A0A` | `#D9AE47` |
+| low   | `#B9561C` | `#E08A55` |
+| rough | `#9C2440` | `#D46A80` |

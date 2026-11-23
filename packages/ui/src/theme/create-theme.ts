@@ -1,3 +1,4 @@
+import { moodScales } from './mood-scale';
 import { palettes } from './palettes';
 import type { Appearance, Density, Theme } from './tokens';
 import { fonts } from './typography';
@@ -20,5 +21,6 @@ export function createTheme({
     fonts,
     textScale,
     density,
+    moodScale: moodScales[appearance],
   };
 }

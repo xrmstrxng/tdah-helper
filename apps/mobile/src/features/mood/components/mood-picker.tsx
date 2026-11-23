@@ -8,16 +8,20 @@ import { MoodFace } from './mood-face';
 /** Five faces; one tap saves today's mood, tapping it again clears it (mood rule 2). */
 export function MoodPicker() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, moodScale, appearance } = useTheme();
   const today = useTodayMood();
+  // On a light fill (dark mode) the features are drawn dark; on a dark fill, white.
+  const features = appearance === 'dark' ? colors.bg : colors.onNow;
   return (
     <View style={styles.section}>
       <Text variant="caption" tone="muted" accessibilityRole="header">
         {today.mood ? t('mood.feeling', { mood: t(`mood.value.${today.mood}`) }) : t('mood.ask')}
       </Text>
       <View style={styles.row} accessibilityRole="radiogroup">
-        {moodValues.map((value) => {
+        {moodValues.map((value, index) => {
           const isPicked = today.mood === value;
+          // moodValues go best to worst, like the scale: green to wine.
+          const color = moodScale[index] ?? colors.muted;
           return (
             <Pressable
               key={value}
@@ -26,13 +30,13 @@ export function MoodPicker() {
               accessibilityLabel={t(`mood.value.${value}`)}
               accessibilityState={{ checked: isPicked }}
               onPress={() => void today.tap(value)}
-              style={[styles.face, isPicked && { backgroundColor: colors.attBg }]}
+              style={[styles.face, isPicked && { backgroundColor: `${color}29` }]}
             >
               <MoodFace
                 value={value}
                 size={28}
-                ink={colors.muted}
-                picked={isPicked ? { fill: colors.now, features: colors.onNow } : undefined}
+                ink={color}
+                picked={isPicked ? { fill: color, features } : undefined}
               />
             </Pressable>
           );

@@ -57,4 +57,6 @@ export interface Theme {
   /** Multiplies every type size (the text size preference). */
   textScale: number;
   density: Density;
+  /** Green to wine, best to worst (mood faces). */
+  moodScale: readonly [string, string, string, string, string];
 }
