@@ -19,7 +19,7 @@ export function RepetitionSection({ event }: { event: EventRow }) {
 
   return (
     <View style={styles.section}>
-      <Text variant="caption" font="bodyStrong" accessibilityRole="header">
+      <Text variant="label" tone="muted" accessibilityRole="header">
         {t('repeat.title')}
       </Text>
       {repetition.rule ? (
@@ -64,6 +64,6 @@ export function RepetitionSection({ event }: { event: EventRow }) {
 }
 
 const styles = StyleSheet.create({
-  section: { gap: 8 },
+  section: { gap: 12 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

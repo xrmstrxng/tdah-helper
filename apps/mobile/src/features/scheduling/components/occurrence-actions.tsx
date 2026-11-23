@@ -59,6 +59,6 @@ export function OccurrenceActions({ event }: { event: EventRow }) {
 }
 
 const styles = StyleSheet.create({
-  section: { gap: 8 },
+  section: { gap: 12 },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 },
 });

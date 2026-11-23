@@ -11,7 +11,9 @@ export function NoteCollectionsSection({ noteId }: { noteId: string }) {
   const [isEditing, setIsEditing] = useState(false);
   return (
     <View style={styles.section}>
-      <Text font="bodyStrong">{t('note.collections')}</Text>
+      <Text variant="label" tone="muted" accessibilityRole="header">
+        {t('note.collections')}
+      </Text>
       <View style={styles.chips}>
         {isEditing ? (
           collections.choices.map((choice) => (
@@ -44,7 +46,7 @@ export function NoteCollectionsSection({ noteId }: { noteId: string }) {
 }
 
 const styles = StyleSheet.create({
-  section: { gap: 8 },
+  section: { gap: 12 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   toggle: { alignSelf: 'flex-start' },
 });

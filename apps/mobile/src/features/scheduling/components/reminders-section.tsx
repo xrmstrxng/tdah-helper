@@ -32,7 +32,7 @@ export function RemindersSection({ event }: { event: EventRow }) {
           saveTravel(travelMinutes);
         }}
       />
-      <Text variant="caption" font="bodyStrong">
+      <Text variant="label" tone="muted" accessibilityRole="header">
         {travelMinutes ? t('reminders.remindBeforeLeaving') : t('reminders.remind')}
       </Text>
       <View style={styles.row}>
@@ -52,7 +52,7 @@ export function RemindersSection({ event }: { event: EventRow }) {
         onPress={() => void reminders.toggleNag()}
       />
       {/* Under the reminders: travel time moves them earlier (reminders rule 4). */}
-      <Text variant="caption" font="bodyStrong">
+      <Text variant="label" tone="muted" accessibilityRole="header" style={styles.group}>
         {t('reminders.travel')}
       </Text>
       <View style={styles.row}>
@@ -79,6 +79,7 @@ export function RemindersSection({ event }: { event: EventRow }) {
 }
 
 const styles = StyleSheet.create({
-  section: { gap: 8 },
+  section: { gap: 12 },
+  group: { marginTop: 12 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

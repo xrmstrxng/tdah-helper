@@ -13,7 +13,9 @@ export function NoteEventSection({ noteId }: { noteId: string }) {
   const event = useNoteEvent(noteId);
   return (
     <View style={styles.section}>
-      <Text font="bodyStrong">{t('when.title')}</Text>
+      <Text variant="label" tone="muted" accessibilityRole="header">
+        {t('when.title')}
+      </Text>
       <DateChips
         when={event.when}
         onPick={(when) => void event.pick(when)}
@@ -31,5 +33,6 @@ export function NoteEventSection({ noteId }: { noteId: string }) {
 }
 
 const styles = StyleSheet.create({
-  section: { gap: 8 },
+  // Date, next occurrence, repetition and reminders read as separate steps.
+  section: { gap: 24 },
 });
