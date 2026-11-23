@@ -5,6 +5,7 @@ import { planCaptureShortcuts, type CaptureSuggestion } from '../capture-shortcu
 import { loadShortcutTargets } from '../load-shortcut-targets';
 import { applyCapturePlan, clearDraft, createNoteInCollections } from '../repository';
 import { useDraft } from './use-draft';
+import { emitSaveEcho } from '../../../shared/motion/save-echo';
 
 export { DRAFT_DEBOUNCE_MS } from './use-draft';
 
@@ -49,6 +50,7 @@ export function useCaptureNote(collectionId?: string, now: () => Date = currentT
     const targets = await loadShortcutTargets(db, noteId, t);
     const plan = planCaptureShortcuts(`${title}\n${content}`, targets);
     await applyCapturePlan(db, noteId, plan, now());
+    emitSaveEcho();
     return { noteId, suggestions: plan.suggestions };
   }
 
