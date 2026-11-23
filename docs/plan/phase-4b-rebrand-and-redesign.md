@@ -72,6 +72,7 @@ The maintainer asked to run the phase without stopping; these follow the handoff
 - 2026-11-20: from 1024 px wide, the same headless tabs render as a 244 px sidebar (logo, New note, Home, Echoes, Spaces, Search) with a 300 px right rail of what comes back today. The handoff's sidebar list of spaces with counts, the inline composer on wide Home and the three column grid on a space are not built: the phone screens are reused in the middle column.
 
 - 2026-11-20: docs audit, and `pnpm e2e:web` (24 steps, Phases 2 to 4b) passing in sequence.
+- 2026-11-23: the maintainer approved Phase 4b and asked to start Phase 5. The open questions above stay open.
 
 ## Review summary
 
