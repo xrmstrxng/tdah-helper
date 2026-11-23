@@ -70,6 +70,14 @@ export function PreferencesScreen({ account, extra }: PreferencesScreenProps) {
             onChange={(high_contrast) => void save({ high_contrast })}
           />
           <ChoiceRow
+            label={t('preferences.readableFont')}
+            hint={t('preferences.readableFontHint')}
+            testID="pref-readable-font"
+            value={preferences.readable_font}
+            choices={onOff}
+            onChange={(readable_font) => void save({ readable_font })}
+          />
+          <ChoiceRow
             label={t('preferences.reduceMotion')}
             hint={t('preferences.reduceMotionHint')}
             value={preferences.reduce_motion}

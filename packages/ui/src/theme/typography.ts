@@ -10,6 +10,19 @@ export const fonts: FontTokens = {
   monoStrong: 'GeistMono_500Medium',
 };
 
+/**
+ * The readable font preference (Phase 6): Atkinson Hyperlegible, drawn so similar letters
+ * (I, l, 1; b, d) stay apart, replaces the serif and Geist. Dates keep Geist Mono so columns
+ * still line up.
+ */
+export const readableFonts: FontTokens = {
+  ...fonts,
+  display: 'AtkinsonHyperlegible_700Bold',
+  title: 'AtkinsonHyperlegible_700Bold',
+  body: 'AtkinsonHyperlegible_400Regular',
+  bodyStrong: 'AtkinsonHyperlegible_700Bold',
+};
+
 export const typeScale = {
   /** Serif screen titles: phone 46, wide web 54. */
   display: { fontSize: 46, lineHeight: 48, letterSpacing: 0 },

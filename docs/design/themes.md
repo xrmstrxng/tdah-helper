@@ -73,6 +73,8 @@ In dark, accent and late text are white on a wine tint: a red light enough for 7
 | `caption`     | Geist             | 13 / 18     | Small text, tab labels                       |
 | `label`       | Geist Mono Medium | 11 / 14     | Uppercase section labels and note meta lines |
 
+With the readable font preference, Atkinson Hyperlegible replaces Instrument Serif and Geist (Bold for display, titles and strong text, Regular for body). Mono text keeps Geist Mono.
+
 ## Shape
 
 `radius.control` 14 (inputs), `radius.card` 16, `radius.tile` 18, `radius.sheet` 28 (bottom sheets), `radius.pill` 999 (buttons, chips). App icon corner 22.5%.

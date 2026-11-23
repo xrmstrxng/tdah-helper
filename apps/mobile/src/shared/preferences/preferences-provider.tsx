@@ -24,6 +24,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       textScale={textScales[preferences.text_size]}
       density={preferences.density}
       highContrast={preferences.high_contrast}
+      readableFont={preferences.readable_font}
     >
       {children}
     </ThemeProvider>

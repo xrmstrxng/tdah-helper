@@ -59,6 +59,8 @@ export interface Theme {
   density: Density;
   /** The high contrast palette is in use (every text pair at 7:1). */
   highContrast: boolean;
+  /** Atkinson Hyperlegible instead of the serif and Geist. */
+  readableFont: boolean;
   /** Green to wine, best to worst (mood faces). */
   moodScale: readonly [string, string, string, string, string];
 }

@@ -28,4 +28,4 @@ export {
   type Theme,
   type ThemeName,
 } from './theme/tokens';
-export { fonts, typeScale, type TypeVariant } from './theme/typography';
+export { fonts, readableFonts, typeScale, type TypeVariant } from './theme/typography';

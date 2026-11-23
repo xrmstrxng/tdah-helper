@@ -454,7 +454,9 @@
     "days_one": "{{count}} dia",
     "days_other": "{{count}} dias",
     "highContrast": "Alto contraste",
-    "highContrastHint": "Preto e branco puros e linhas mais fortes, para ler tudo com facilidade."
+    "highContrastHint": "Preto e branco puros e linhas mais fortes, para ler tudo com facilidade.",
+    "readableFont": "Fonte legível",
+    "readableFontHint": "Uma fonte desenhada para letras parecidas, como I, l e 1, nunca se confundirem."
   },
   "notificationSettings": {
     "title": "Notificações",

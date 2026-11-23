@@ -14,11 +14,12 @@ export function ThemeProvider({
   textScale,
   density,
   highContrast,
+  readableFont,
   children,
 }: ThemeProviderProps) {
   const theme = useMemo(
-    () => createTheme({ appearance, textScale, density, highContrast }),
-    [appearance, textScale, density, highContrast],
+    () => createTheme({ appearance, textScale, density, highContrast, readableFont }),
+    [appearance, textScale, density, highContrast, readableFont],
   );
   return <ThemeContext value={theme}>{children}</ThemeContext>;
 }
