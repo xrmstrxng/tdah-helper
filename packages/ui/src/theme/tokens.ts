@@ -61,6 +61,8 @@ export interface Theme {
   highContrast: boolean;
   /** Atkinson Hyperlegible instead of the serif and Geist. */
   readableFont: boolean;
+  /** No animation runs (the preference or the system setting). */
+  reduceMotion: boolean;
   /** Green to wine, best to worst (mood faces). */
   moodScale: readonly [string, string, string, string, string];
 }

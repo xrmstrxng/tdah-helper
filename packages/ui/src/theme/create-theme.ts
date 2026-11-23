@@ -9,6 +9,7 @@ export interface ThemeOptions {
   density?: Density;
   highContrast?: boolean;
   readableFont?: boolean;
+  reduceMotion?: boolean;
 }
 
 export function createTheme({
@@ -17,6 +18,7 @@ export function createTheme({
   density = 'comfortable',
   highContrast = false,
   readableFont = false,
+  reduceMotion = false,
 }: ThemeOptions): Theme {
   return {
     name: 'recto',
@@ -27,6 +29,7 @@ export function createTheme({
     density,
     highContrast,
     readableFont,
+    reduceMotion,
     moodScale: moodScales[appearance],
   };
 }

@@ -20,7 +20,7 @@ void SplashScreen.preventAutoHideAsync();
 
 function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
   const { t } = useTranslation();
-  const { colors, fonts, appearance } = useTheme();
+  const { colors, fonts, appearance, reduceMotion } = useTheme();
   useAutoArchive(isSignedIn);
   useNotificationScheduler(isSignedIn);
   return (
@@ -34,6 +34,7 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
           headerTitleStyle: { fontFamily: fonts.bodyStrong },
           headerShadowVisible: false,
           headerBackButtonDisplayMode: 'minimal',
+          animation: reduceMotion ? 'none' : 'default',
         }}
       >
         {/* Signing in or out swaps these groups; the router redirects to the first allowed screen. */}
