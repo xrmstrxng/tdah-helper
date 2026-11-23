@@ -14,14 +14,17 @@ const REFRESH_MS = 60_000;
 interface HomeScreenProps {
   /** Today's mood picker. */
   mood?: ReactNode;
+  /** The optional summary of what matters today (off by default). */
+  summary?: ReactNode;
   /** How many echoes come back today, linking to Echoes. */
   echoes?: ReactNode;
   /** The newest notes. */
   recent?: ReactNode;
 }
 
-// Order from ADR 0032: date, mood, greeting, dump bar, echoes today, recent notes.
-export function HomeScreen({ mood, echoes, recent }: HomeScreenProps) {
+// Order from ADR 0032: date, mood, greeting, the optional summary, dump bar, echoes today,
+// recent notes.
+export function HomeScreen({ mood, summary, echoes, recent }: HomeScreenProps) {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
@@ -42,6 +45,7 @@ export function HomeScreen({ mood, echoes, recent }: HomeScreenProps) {
         <Text variant="display" accessibilityRole="header">
           {t(`home.greeting.${getGreetingKey(now.getHours())}`)}
         </Text>
+        {summary}
         <DumpBar
           onPress={() => {
             router.push('/notes/new');
