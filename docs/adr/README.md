@@ -36,3 +36,4 @@ Format: Context, Options considered, Decision, Consequences ([template](0000-tem
 | [0030](0030-local-notifications-with-expo-notifications.md) | Local notifications with expo-notifications, planned in core                                |
 | [0031](0031-single-recto-theme.md)                          | One theme for rec.to, light and dark                                                        |
 | [0032](0032-product-name-recto-and-home.md)                 | Product name rec.to and a fuller Home                                                       |
+| [0033](0033-voice-capture-transcribed-on-the-server.md)     | Voice capture recorded in the app and transcribed on the server                             |

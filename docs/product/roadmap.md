@@ -18,11 +18,11 @@ Version **1.0.0** is released only when the maintainer declares the MVP stable, 
 
 ## After the MVP (separate planning)
 
-Google sign-in · AI screenshot capture (bills and events, bring your own key, confirmation card) · rating 1 to 5 · routines · daily summary · spaced resurfacing · voice and share capture · widget · semantic search · observability stack (metrics, tracing, crash reporting) · admin role · Postgres row level security · LGPD tooling · store publishing.
+Google sign-in · AI screenshot capture (bills and events, bring your own key, confirmation card) · rating 1 to 5 · routines · daily summary · spaced resurfacing · share capture · widget · semantic search · observability stack (metrics, tracing, crash reporting) · admin role · Postgres row level security · LGPD tooling · store publishing.
 
 ### Idea kept for later: capture from anywhere
 
 Raised by the maintainer on 2026-10-16, inspired by an Obsidian setup: a quick note that opens from anywhere on the phone, to type or record a voice note that is transcribed.
 
-- **Already possible once a development build is installed:** `recto://notes/new` opens the capture screen (keyboard up, draft autosaved). On iPhone, a Shortcuts "Open URL" action bound to Settings > Accessibility > Touch > Back Tap opens it with a double tap on the back of the phone. The keyboard's dictation covers speaking instead of typing. Expo Go does not open `echodump://` links.
-- **To build after the MVP:** a home screen widget and a lock screen or Control Center button that open capture (native extension, development build only); recording audio inside the app with transcription, keeping the audio with the note; Android equivalents (widget, quick settings tile).
+- **Already possible once a development build is installed:** `recto://notes/new` opens the capture screen (keyboard up, draft autosaved). On iPhone, a Shortcuts "Open URL" action bound to Settings > Accessibility > Touch > Back Tap opens it with a double tap on the back of the phone. The keyboard's dictation covers speaking instead of typing. Expo Go does not open `recto://` links.
+- **To build after the MVP:** a home screen widget and a lock screen or Control Center button that open capture (native extension, development build only); recording audio inside the app with transcription moved into Phase 7 (decided by the maintainer on 2026-11-23, [ADR 0033](../adr/0033-voice-capture-transcribed-on-the-server.md)); Android equivalents (widget, quick settings tile).
