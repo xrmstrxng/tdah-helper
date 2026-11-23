@@ -1,7 +1,7 @@
-import { Text } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';
-import { formatWhen } from '../format-when';
+import { DateLine } from '../../../shared/time/date-line';
+import { formatDateParts } from '../../../shared/time/format-date-parts';
 import { useNoteEvent } from '../hooks/use-note-event';
 
 /** The note's date under its text, apart from the words (scheduling rule 28). */
@@ -11,8 +11,14 @@ export function NoteWhenLine({ noteId }: { noteId: string }) {
   const { when } = useNoteEvent(noteId);
   if (!when) return null;
   return (
-    <Text testID="note-when" variant="label" tone="accent" font="mono">
-      {formatWhen(when, i18n.language, timeZone)}
-    </Text>
+    <DateLine
+      testID="note-when"
+      tone="text"
+      parts={formatDateParts(when.startsAt, {
+        locale: i18n.language,
+        timeZone,
+        withTime: !when.allDay,
+      })}
+    />
   );
 }

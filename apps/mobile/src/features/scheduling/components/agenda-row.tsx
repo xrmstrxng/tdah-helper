@@ -2,7 +2,8 @@ import { Button, Text, radius, useTheme } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { formatWhen } from '../format-when';
+import { DateLine } from '../../../shared/time/date-line';
+import { formatDateParts } from '../../../shared/time/format-date-parts';
 import type { TodayItem } from '../hooks/use-today';
 
 /** Priority rule 8: the strong card, a marked row, or plain text. */
@@ -27,7 +28,11 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: A
   const { colors, density } = useTheme();
   const router = useRouter();
   const isDone = item.status === 'done';
-  const when = formatWhen(item, i18n.language, timeZone);
+  const parts = formatDateParts(item.startsAt, {
+    locale: i18n.language,
+    timeZone,
+    withTime: !item.allDay,
+  });
   const reason = item.isOverdue ? t('priority.overdue') : t('priority.high');
   const open = () => {
     if (item.noteId) router.push({ pathname: '/notes/[id]', params: { id: item.noteId } });
@@ -46,9 +51,11 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: A
       ]}
     >
       <Pressable accessibilityRole="link" onPress={open} style={styles.text}>
-        <Text variant="label" tone={level === 'calm' ? 'muted' : 'accent'} font="mono">
-          {level === 'calm' ? (isDone ? t('today.doneAt', { when }) : when) : `${reason} · ${when}`}
-        </Text>
+        <DateLine
+          parts={parts}
+          tone={level === 'calm' ? 'muted' : 'accent'}
+          prefix={level === 'calm' ? (isDone ? t('occurrence.done') : undefined) : reason}
+        />
         <Text
           variant={level === 'now' ? 'title' : 'body'}
           font="bodyStrong"

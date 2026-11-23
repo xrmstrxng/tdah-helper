@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { DateLine } from '../../../shared/time/date-line';
+import { formatDateParts } from '../../../shared/time/format-date-parts';
 import { useNow } from '../../../shared/time/use-now';
 import { getGreetingKey } from '../greeting';
 import { DumpBar } from './dump-bar';
@@ -29,18 +31,11 @@ export function HomeScreen({ mood, summary, echoes, recent }: HomeScreenProps) {
   const { colors } = useTheme();
   const router = useRouter();
   const now = useNow(REFRESH_MS);
-  const date = new Intl.DateTimeFormat(i18n.language, {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  }).format(now);
 
   return (
     <SafeAreaView edges={['top']} style={[styles.screen, { backgroundColor: colors.bg }]}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        <Text variant="label" tone="muted">
-          {date}
-        </Text>
+        <DateLine parts={formatDateParts(now, { locale: i18n.language, withTime: false })} />
         {mood}
         <Text variant="display" accessibilityRole="header">
           {t(`home.greeting.${getGreetingKey(now.getHours())}`)}

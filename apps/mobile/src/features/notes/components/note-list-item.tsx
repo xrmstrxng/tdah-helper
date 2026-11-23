@@ -1,5 +1,6 @@
 import { Button, Text, useTheme } from '@recto/ui';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { DateLine } from '../../../shared/time/date-line';
 import { getNotePreview } from '../note-preview';
 import { NoteBody } from './note-body';
 import type { NoteListRow } from '../queries';
@@ -8,21 +9,15 @@ interface NoteListItemProps {
   note: NoteListRow;
   /** Mono meta line above the text, for example the time. */
   meta?: string | undefined;
-  /** `accent` marks the meta as the note's date rather than when it was written. */
-  metaTone?: 'muted' | 'accent';
+  /** The note's date, shown as "terça • 24 de nov • 09:00" instead of `meta`. */
+  dateParts?: readonly string[] | undefined;
   /** Opens the note; rows without it (Trash) are read only. */
   onOpen?: (() => void) | undefined;
   action?: { label: string; onPress: () => void } | undefined;
 }
 
 /** A calm row on a hairline: meta, heading, a two-line preview and at most one quiet action. */
-export function NoteListItem({
-  note,
-  meta,
-  metaTone = 'muted',
-  onOpen,
-  action,
-}: NoteListItemProps) {
+export function NoteListItem({ note, meta, dateParts, onOpen, action }: NoteListItemProps) {
   const { colors, density } = useTheme();
   const { heading, body } = getNotePreview(note);
   return (
@@ -38,8 +33,10 @@ export function NoteListItem({
         accessibilityRole={onOpen ? 'link' : undefined}
         onPress={onOpen}
       >
-        {meta ? (
-          <Text variant="label" tone={metaTone} font="mono">
+        {dateParts ? (
+          <DateLine parts={dateParts} />
+        ) : meta ? (
+          <Text variant="label" tone="muted" font="mono">
             {meta}
           </Text>
         ) : null}

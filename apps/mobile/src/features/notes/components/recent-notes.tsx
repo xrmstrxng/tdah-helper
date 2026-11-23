@@ -2,6 +2,7 @@ import { Text } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import { formatDateParts } from '../../../shared/time/format-date-parts';
 import { useRecentNotes } from '../hooks/use-recent-notes';
 import { NoteListItem } from './note-list-item';
 
@@ -10,24 +11,14 @@ export function RecentNotes() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const recent = useRecentNotes();
-  const day = new Intl.DateTimeFormat(i18n.language, {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  });
-  const dayAndTime = new Intl.DateTimeFormat(i18n.language, {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  });
   // A dated note shows its date; others show when they were written.
-  const metaOf = (note: (typeof recent.notes)[number]) => {
-    if (!note.starts_at) return time.format(new Date(note.last_touched_at));
-    const startsAt = new Date(note.starts_at);
-    return note.all_day === 1 ? day.format(startsAt) : dayAndTime.format(startsAt);
-  };
+  const datePartsOf = (note: (typeof recent.notes)[number]) =>
+    note.starts_at
+      ? formatDateParts(new Date(note.starts_at), {
+          locale: i18n.language,
+          withTime: note.all_day !== 1,
+        })
+      : undefined;
   const time = new Intl.DateTimeFormat(i18n.language, {
     month: 'short',
     day: 'numeric',
@@ -46,8 +37,8 @@ export function RecentNotes() {
         <NoteListItem
           key={note.id}
           note={note}
-          meta={metaOf(note)}
-          metaTone={note.starts_at ? 'accent' : 'muted'}
+          meta={time.format(new Date(note.last_touched_at))}
+          dateParts={datePartsOf(note)}
           onOpen={() => {
             router.push({ pathname: '/notes/[id]', params: { id: note.id } });
           }}
