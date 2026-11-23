@@ -33,19 +33,30 @@ const C_X = E_X + 605 + TRACKING;
 const C_INK_END = C_X + 571;
 
 /** The dot: the logo's proportion (diameter 26 of a 70 tall r), centered on the x-height. */
-const DOT = { diameter: 26 * UNIT, gapAfterC: 60 };
-const DOT_CX = C_INK_END + DOT.gapAfterC + DOT.diameter / 2;
+const DOT = { diameter: 26 * UNIT };
+/**
+ * "rec · to": about the same breathing room on both sides of the dot. The t's crossbar sticks out
+ * left of its stem and is what the eye measures, so it sits a little closer than the c (the
+ * offset below is less than the crossbar's real reach of about 90 units).
+ */
+const DOT_SPACE = 150;
+const T_STEM_FROM_INK = 30;
+const DOT_CX = C_INK_END + DOT_SPACE + DOT.diameter / 2;
 const DOT_RIGHT = DOT_CX + DOT.diameter / 2;
-
-// "to" sits close: the t's ink starts right at the dot's edge. Its crossbar is above the dot
-// and its stem starts further in, so the two never touch.
-const T_X = DOT_RIGHT - 41;
+const T_X = DOT_RIGHT + DOT_SPACE - T_STEM_FROM_INK - 41;
 const O_X = T_X + 445 + TRACKING;
 const INK_RIGHT = O_X + 581;
 
-const ASCENT = 662; // top of the t
-const DESCENT = 12; // round letters overshoot the baseline
-const VIEW_BOX = `0 ${String(-ASCENT)} ${String(INK_RIGHT)} ${String(ASCENT + DESCENT)}`;
+/** Room around the ink, so no platform's rendering clips the round letters or the t. */
+const PAD = 60;
+const ASCENT = 662 + PAD; // top of the t
+const DESCENT = 12 + PAD; // round letters overshoot the baseline
+const VIEW_BOX = `0 ${String(-ASCENT)} ${String(INK_RIGHT + PAD)} ${String(ASCENT + DESCENT)}`;
+
+/** Distance from the wordmark's top edge to its baseline, for aligning it with the symbol. */
+export function getWordmarkBaseline(fontSize: number): number {
+  return (ASCENT * fontSize) / 1000;
+}
 
 /** "rec.to" with the straight r and a centered accent dot, all bold. */
 export function LogoWordmark({ fontSize }: { fontSize: number }) {
@@ -60,7 +71,7 @@ export function LogoWordmark({ fontSize }: { fontSize: number }) {
   );
   return (
     <Svg
-      width={INK_RIGHT * scale}
+      width={(INK_RIGHT + PAD) * scale}
       height={(ASCENT + DESCENT) * scale}
       viewBox={VIEW_BOX}
       importantForAccessibility="no-hide-descendants"
