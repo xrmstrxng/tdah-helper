@@ -10,12 +10,17 @@ export const resources = {
   'pt-BR': { translation: ptBR },
 } as const;
 
-// The preferences screen (Phase 5) adds a manual override; until then the device decides.
+/** The device language, when the user has not picked one in preferences. */
+export function getDeviceLocale(): string {
+  return resolveLocale(getLocales().map((locale) => locale.languageTag));
+}
+
+// Starts in the device language; PreferencesProvider switches to the user's choice.
 export function initI18n(): void {
   if (i18next.isInitialized) return;
   void i18next.use(initReactI18next).init({
     resources,
-    lng: resolveLocale(getLocales().map((locale) => locale.languageTag)),
+    lng: getDeviceLocale(),
     fallbackLng: FALLBACK_LOCALE,
     interpolation: { escapeValue: false },
     initAsync: false,

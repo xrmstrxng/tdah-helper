@@ -10,6 +10,7 @@ import {
 import { usePowerSync, useQuery } from '@powersync/react';
 import { useTranslation } from 'react-i18next';
 import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';
+import { usePreferences } from '../../../shared/preferences/use-preferences';
 import { useNow } from '../../../shared/time/use-now';
 import { getEventTitle } from '../notification-texts';
 import {
@@ -46,6 +47,7 @@ export function useToday() {
   const { t } = useTranslation();
   const db = usePowerSync();
   const timeZone = useUserTimeZone();
+  const { preferences } = usePreferences();
   const now = useNow(REFRESH_MS);
   const events = useQuery<SchedulableEventRow>(SCHEDULABLE_EVENTS_SQL);
   const records = useQuery<EventOccurrenceRow>(LIVE_OCCURRENCE_RECORDS_SQL);
@@ -56,12 +58,12 @@ export function useToday() {
   const byId = new Map(events.data.map((row) => [row.id, row]));
   const withTitle = (item: AgendaItem): TodayItem => {
     const row = byId.get(item.eventId);
-    // Priority rules 5 to 7, with escalation on until the preference exists.
+    // Priority rules 5 to 7.
     const effective = calculateEffectivePriority({
       stored: prioritySchema.catch('normal').parse(row?.note_priority ?? 'normal'),
       dueAt: item.startsAt,
       isOpen: item.status === 'pending',
-      autoEscalate: true,
+      autoEscalate: preferences.auto_escalate,
       now,
       timeZone,
     });

@@ -1,4 +1,4 @@
-import { ThemeProvider, fontAssets, useTheme } from '@recto/ui';
+import { fontAssets, useTheme } from '@recto/ui';
 import { PowerSyncContext } from '@powersync/react';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
@@ -11,9 +11,9 @@ import { useNotificationScheduler } from '../src/features/scheduling/hooks/use-n
 import { initI18n } from '../src/i18n/i18n';
 import { authSession } from '../src/shared/auth/auth-session-instance';
 import { useAuthState } from '../src/shared/auth/use-auth-state';
+import { PreferencesProvider } from '../src/shared/preferences/preferences-provider';
 import { localDatabase } from '../src/shared/sync/local-database';
 import { useSyncConnection } from '../src/shared/sync/use-sync-connection';
-import { useAppearance } from '../src/shared/theme/use-appearance';
 
 initI18n();
 void SplashScreen.preventAutoHideAsync();
@@ -58,6 +58,7 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
           <Stack.Screen name="people/index" options={{ title: t('people.title') }} />
           <Stack.Screen name="people/[id]" options={{ title: '' }} />
           <Stack.Screen name="review" options={{ title: t('review.title') }} />
+          <Stack.Screen name="preferences" options={{ title: '' }} />
           <Stack.Screen name="views/[view]" options={{ title: '' }} />
         </Stack.Protected>
         <Stack.Protected guard={!isSignedIn}>
@@ -70,7 +71,6 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
 }
 
 export default function RootLayout() {
-  const appearance = useAppearance();
   const auth = useAuthState();
   // A font that fails to load falls back to the system font instead of blocking the app.
   const [fontsLoaded, fontError] = useFonts(fontAssets);
@@ -89,9 +89,9 @@ export default function RootLayout() {
 
   return (
     <PowerSyncContext.Provider value={localDatabase}>
-      <ThemeProvider appearance={appearance}>
+      <PreferencesProvider>
         <ThemedStack isSignedIn={auth.status === 'signed-in'} />
-      </ThemeProvider>
+      </PreferencesProvider>
     </PowerSyncContext.Provider>
   );
 }

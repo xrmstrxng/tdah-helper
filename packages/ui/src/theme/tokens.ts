@@ -46,9 +46,15 @@ export interface FontTokens {
   monoStrong: string;
 }
 
+/** How roomy lists are. */
+export type Density = 'comfortable' | 'compact';
+
 export interface Theme {
   name: ThemeName;
   appearance: Appearance;
   colors: ColorTokens;
   fonts: FontTokens;
+  /** Multiplies every type size (the text size preference). */
+  textScale: number;
+  density: Density;
 }

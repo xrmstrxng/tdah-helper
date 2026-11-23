@@ -1,7 +1,24 @@
 import { palettes } from './palettes';
-import type { Appearance, Theme } from './tokens';
+import type { Appearance, Density, Theme } from './tokens';
 import { fonts } from './typography';
 
-export function createTheme(appearance: Appearance): Theme {
-  return { name: 'recto', appearance, colors: palettes.recto[appearance], fonts };
+export interface ThemeOptions {
+  appearance: Appearance;
+  textScale?: number;
+  density?: Density;
+}
+
+export function createTheme({
+  appearance,
+  textScale = 1,
+  density = 'comfortable',
+}: ThemeOptions): Theme {
+  return {
+    name: 'recto',
+    appearance,
+    colors: palettes.recto[appearance],
+    fonts,
+    textScale,
+    density,
+  };
 }

@@ -15,10 +15,15 @@ interface NoteListItemProps {
 
 /** A calm row on a hairline: meta, heading, a two-line preview and at most one quiet action. */
 export function NoteListItem({ note, meta, onOpen, action }: NoteListItemProps) {
-  const { colors } = useTheme();
+  const { colors, density } = useTheme();
   const { heading, body } = getNotePreview(note);
   return (
-    <View style={[styles.row, { borderBottomColor: colors.border }]}>
+    <View
+      style={[
+        styles.row,
+        { borderBottomColor: colors.border, paddingVertical: density === 'compact' ? 8 : 14 },
+      ]}
+    >
       <Pressable
         style={styles.text}
         disabled={!onOpen}

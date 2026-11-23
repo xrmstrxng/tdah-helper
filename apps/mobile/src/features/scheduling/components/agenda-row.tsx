@@ -23,7 +23,7 @@ interface AgendaRowProps {
  */
 export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: AgendaRowProps) {
   const { t, i18n } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, density } = useTheme();
   const router = useRouter();
   const isDone = item.status === 'done';
   const when = formatWhen(item, i18n.language, timeZone);
@@ -39,7 +39,7 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: A
       testID={`agenda-${level}`}
       style={[
         styles.row,
-        { borderBottomColor: colors.border },
+        { borderBottomColor: colors.border, paddingVertical: density === 'compact' ? 8 : 14 },
         level === 'now' && [styles.now, { backgroundColor: colors.attBg }],
         level === 'attention' && [styles.attention, { borderLeftColor: colors.att }],
       ]}

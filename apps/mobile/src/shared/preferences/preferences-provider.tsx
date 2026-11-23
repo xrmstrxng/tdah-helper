@@ -1,0 +1,30 @@
+import type { TextSize } from '@recto/contracts';
+import { ThemeProvider } from '@recto/ui';
+import i18next from 'i18next';
+import { useEffect, type ReactNode } from 'react';
+import { getDeviceLocale } from '../../i18n/i18n';
+import { useAppearance } from '../theme/use-appearance';
+import { usePreferences } from './use-preferences';
+
+const textScales: Record<TextSize, number> = { default: 1, large: 1.15, larger: 1.3 };
+
+/** Applies the user's appearance, text size, density and language to everything inside. */
+export function PreferencesProvider({ children }: { children: ReactNode }) {
+  const system = useAppearance();
+  const { preferences } = usePreferences();
+  const locale = preferences.locale ?? getDeviceLocale();
+
+  useEffect(() => {
+    if (i18next.language !== locale) void i18next.changeLanguage(locale);
+  }, [locale]);
+
+  return (
+    <ThemeProvider
+      appearance={preferences.appearance === 'auto' ? system : preferences.appearance}
+      textScale={textScales[preferences.text_size]}
+      density={preferences.density}
+    >
+      {children}
+    </ThemeProvider>
+  );
+}

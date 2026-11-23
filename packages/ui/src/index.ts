@@ -5,7 +5,7 @@ export { Text, type TextProps } from './atoms/text';
 export { TextField, type TextFieldProps } from './atoms/text-field';
 export { PasswordField, type PasswordFieldProps } from './molecules/password-field';
 export { WCAG_AA_TEXT_RATIO, calculateContrastRatio, textColorPairs } from './theme/contrast';
-export { createTheme } from './theme/create-theme';
+export { createTheme, type ThemeOptions } from './theme/create-theme';
 export { fontAssets } from './theme/fonts';
 export { palettes } from './theme/palettes';
 export { radius } from './theme/shape';
@@ -16,6 +16,7 @@ export {
   type Appearance,
   type ColorRole,
   type ColorTokens,
+  type Density,
   type FontTokens,
   type Theme,
   type ThemeName,

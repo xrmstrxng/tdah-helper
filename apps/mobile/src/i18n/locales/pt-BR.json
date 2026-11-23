@@ -416,5 +416,43 @@
     "overdue": "Atrasado",
     "more_one": "+{{count}} importante",
     "more_other": "+{{count}} importantes"
+  },
+  "preferences": {
+    "title": "Preferências",
+    "looks": "Aparência",
+    "behavior": "Comportamento",
+    "on": "Ligado",
+    "off": "Desligado",
+    "appearance": "Tema",
+    "appearanceValue": {
+      "auto": "Igual ao sistema",
+      "light": "Claro",
+      "dark": "Escuro"
+    },
+    "textSize": "Tamanho do texto",
+    "textSizeValue": {
+      "default": "Padrão",
+      "large": "Grande",
+      "larger": "Maior"
+    },
+    "density": "Listas",
+    "densityValue": {
+      "comfortable": "Espaçadas",
+      "compact": "Compactas"
+    },
+    "reduceMotion": "Reduzir movimento",
+    "reduceMotionHint": "Desliga as animações conforme elas chegarem.",
+    "language": "Idioma",
+    "languageDevice": "Igual ao aparelho",
+    "languageEn": "English",
+    "languagePt": "Português (Brasil)",
+    "homeSummary": "Resumo no Início",
+    "homeSummaryHint": "Até três coisas importantes de hoje, embaixo da saudação.",
+    "autoEscalate": "Subir a prioridade quando a data chega perto",
+    "autoEscalateHint": "Pode esperar vira Normal 3 dias antes, e tudo vira Importante na véspera.",
+    "autoArchive": "Arquivar notas paradas em Coisas aleatórias depois de",
+    "autoArchiveHint": "Notas arquivadas continuam aparecendo na busca.",
+    "days_one": "{{count}} dia",
+    "days_other": "{{count}} dias"
   }
 }

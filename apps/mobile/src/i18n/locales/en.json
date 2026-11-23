@@ -416,5 +416,43 @@
     "overdue": "Overdue",
     "more_one": "+{{count}} more important",
     "more_other": "+{{count}} more important"
+  },
+  "preferences": {
+    "title": "Preferences",
+    "looks": "How it looks",
+    "behavior": "How it behaves",
+    "on": "On",
+    "off": "Off",
+    "appearance": "Appearance",
+    "appearanceValue": {
+      "auto": "Like the system",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "textSize": "Text size",
+    "textSizeValue": {
+      "default": "Default",
+      "large": "Large",
+      "larger": "Larger"
+    },
+    "density": "Lists",
+    "densityValue": {
+      "comfortable": "Roomy",
+      "compact": "Compact"
+    },
+    "reduceMotion": "Reduce motion",
+    "reduceMotionHint": "Turns off animations as they arrive.",
+    "language": "Language",
+    "languageDevice": "Like the device",
+    "languageEn": "English",
+    "languagePt": "Português (Brasil)",
+    "homeSummary": "Summary on Home",
+    "homeSummaryHint": "Up to three important things for today, under the greeting.",
+    "autoEscalate": "Raise priority as dates get close",
+    "autoEscalateHint": "Can wait counts as Normal 3 days before, anything as Important the day before.",
+    "autoArchive": "Archive untouched notes in Random stuff after",
+    "autoArchiveHint": "Archived notes are still found by search.",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days"
   }
 }
