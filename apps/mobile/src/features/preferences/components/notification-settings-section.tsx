@@ -1,5 +1,5 @@
 import { notificationTypes, type NotificationType } from '@recto/contracts';
-import { Text } from '@recto/ui';
+import { CollapsibleSection, Text } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import {
@@ -44,10 +44,7 @@ export function NotificationSettingsSection() {
   const quietValue = `${preferences.quiet_start ?? ''}-${preferences.quiet_end ?? ''}`;
 
   return (
-    <View style={styles.section}>
-      <Text variant="label" tone="muted" accessibilityRole="header">
-        {t('notificationSettings.title')}
-      </Text>
+    <CollapsibleSection title={t('notificationSettings.title')} testID="pref-notifications">
       <Text variant="caption" tone="muted">
         {t('notificationSettings.hint')}
       </Text>
@@ -133,11 +130,10 @@ export function NotificationSettingsSection() {
           />
         ) : null}
       </View>
-    </View>
+    </CollapsibleSection>
   );
 }
 
 const styles = StyleSheet.create({
-  section: { gap: 18 },
   type: { gap: 12 },
 });
