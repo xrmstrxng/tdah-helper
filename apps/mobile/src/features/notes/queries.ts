@@ -186,14 +186,20 @@ export const INBOX_CANDIDATES_SQL = `
 
 export interface RecentNoteRow extends NoteListRow {
   last_touched_at: string;
+  /** The note's date, when it has one (scheduling rule 28: shown apart from the text). */
+  starts_at: string | null;
+  all_day: number | null;
 }
 
 /** Home's recent list: live, unarchived notes in any collection, newest touched first. */
 export const RECENT_NOTES_SQL = `
-  SELECT id, title, content, last_touched_at
-  FROM notes
-  WHERE deleted_at IS NULL AND archived_at IS NULL
-  ORDER BY last_touched_at DESC
+  SELECT n.id, n.title, n.content, n.last_touched_at, e.starts_at, e.all_day
+  FROM notes n
+  LEFT JOIN events e ON e.id = (
+    SELECT id FROM events WHERE note_id = n.id AND deleted_at IS NULL ORDER BY starts_at LIMIT 1
+  )
+  WHERE n.deleted_at IS NULL AND n.archived_at IS NULL
+  ORDER BY n.last_touched_at DESC
   LIMIT 20`;
 
 export interface CaptureCollectionRow extends CollectionOptionRow {

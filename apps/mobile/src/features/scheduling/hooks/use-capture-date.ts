@@ -26,6 +26,8 @@ export function useCaptureDate() {
     when,
     mode,
     isPrefilled: !isLater && picked === undefined && prefill !== undefined,
+    /** The words read as the date, while they are the note's date (scheduling rule 28). */
+    mentionText: !isLater && picked === undefined ? prefill?.text : undefined,
     readText: (text: string) => {
       const mention = parse(text);
       setPrefill(mention && mention.text !== dismissedText ? mention : undefined);

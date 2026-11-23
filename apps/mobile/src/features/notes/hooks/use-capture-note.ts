@@ -30,11 +30,15 @@ export function useCaptureNote(collectionId?: string, now: () => Date = currentT
   );
 
   /**
-   * Saves the note, applies its shortcuts and clears the draft. Returns what to offer next,
-   * or undefined when there was nothing to save.
+   * Saves the note, applies its shortcuts and clears the draft. `cleanContent` can take words
+   * out first, such as a date that became the event. Returns what to offer next, or undefined
+   * when there was nothing to save.
    */
-  async function finish(): Promise<CaptureResult | undefined> {
-    const { title, content } = draft.stopSaving();
+  async function finish(
+    cleanContent: (content: string) => string = (content) => content,
+  ): Promise<CaptureResult | undefined> {
+    const { title, content: typed } = draft.stopSaving();
+    const content = cleanContent(typed);
     const isEmpty = title.trim() === '' && content.trim() === '';
     if (isEmpty) {
       await clearDraft(db);

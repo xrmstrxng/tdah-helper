@@ -12,12 +12,14 @@ import { PriorityChip } from './priority-chip';
 
 interface NoteScreenProps {
   noteId: string;
+  /** Right under the text, always visible, such as the note's date. Composed by the route. */
+  summary?: ReactNode;
   /** Shown after the text, such as the date section. Composed by the route. */
   extra?: ReactNode;
 }
 
 /** One note, edited in place: text, the collections it is in, its links and backlinks. */
-export function NoteScreen({ noteId, extra }: NoteScreenProps) {
+export function NoteScreen({ noteId, summary, extra }: NoteScreenProps) {
   const { t } = useTranslation();
   const { colors, fonts } = useTheme();
   const editor = useNoteEditor(noteId);
@@ -68,6 +70,7 @@ export function NoteScreen({ noteId, extra }: NoteScreenProps) {
             { color: colors.text, fontFamily: fonts.body },
           ]}
         />
+        {summary}
         <Button
           testID="note-settings"
           label={showSettings ? t('note.hideSettings') : t('note.settings')}

@@ -17,13 +17,21 @@ interface CaptureScreenProps {
   onTextChange?: (text: string) => void;
   /** Runs once the note exists, before leaving: for example to save its recap. */
   onSaved?: (noteId: string) => Promise<void>;
+  /** Changes the text right before saving, such as removing a date that became the event. */
+  cleanContent?: (content: string) => string;
 }
 
 /**
  * Capture in under 3 seconds: a sheet with the keyboard up, and nothing below the text is
  * mandatory (principle 1).
  */
-export function CaptureScreen({ collectionId, extra, onTextChange, onSaved }: CaptureScreenProps) {
+export function CaptureScreen({
+  collectionId,
+  extra,
+  onTextChange,
+  onSaved,
+  cleanContent,
+}: CaptureScreenProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
@@ -45,7 +53,7 @@ export function CaptureScreen({ collectionId, extra, onTextChange, onSaved }: Ca
   };
 
   async function finish() {
-    const result = await capture.finish();
+    const result = await capture.finish(cleanContent);
     if (result) await onSaved?.(result.noteId);
     if (result && result.suggestions.length > 0) setSaved(result);
     else leave();
