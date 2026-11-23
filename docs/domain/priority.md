@@ -10,7 +10,7 @@
 ## Escalation by deadline
 
 5. When the `auto_escalate` preference is on (default), a note with a date gets a higher **effective** priority as the date approaches. The stored priority does not change.
-6. Escalation is calculated by a pure function in `core` with `now` and the timezone as parameters. Proposed thresholds (to confirm in Phase 5): `low` becomes `normal` 3 days before; `normal` becomes `high` 1 day before; anything overdue is shown as overdue regardless of priority.
+6. Escalation is calculated by a pure function in `core` with `now` and the timezone as parameters. Thresholds (confirmed by the maintainer on 2026-11-23), counted in local calendar days: `low` becomes `normal` 3 days before; anything becomes `high` 1 day before; anything overdue is shown as overdue regardless of priority.
 7. Done, skipped or snoozed occurrences do not escalate until they are due again.
 
 ## Highlight budget
@@ -22,3 +22,7 @@
 9. Items are ranked for the budget by effective priority, then by how soon they are due, then by manual order.
 10. Color is never the only signal: each level also differs by size, position and an icon or text.
 11. An item ignored repeatedly changes shape (for example moves to a neutral, quieter style with a "still relevant?" prompt). It never turns into a nagging red.
+
+## Added in Phase 5
+
+12. Only items whose effective priority is Important, or that are overdue, are highlighted. When there are fewer than four, the remaining slots stay empty: a Normal or Can wait item is never highlighted to fill the budget.

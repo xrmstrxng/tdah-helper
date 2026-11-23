@@ -4,30 +4,39 @@
 
 What matters stands out; the user controls notifications and appearance.
 
+## Decisions taken before coding (maintainer, 2026-11-23)
+
+1. **Escalation thresholds** as proposed in [priority](../domain/priority.md) rule 6: `low` becomes `normal` 3 days before, `normal` becomes `high` 1 day before, overdue shows as overdue.
+2. **Home summary** stays, optional and off by default, under the greeting of the rec.to Home.
+3. **Preferences** offer only what works now: appearance (auto, light, dark), text size, density, reduce motion, locale and auto-archive days. There is no theme choice (one rec.to theme, ADR 0031); high contrast and readable font arrive with Phase 6.
+4. **Snooze** moves an occurrence to the same time tomorrow, not 24 hours from the tap (changes scheduling rule 20; Phase 4 open question 2).
+
 ## In scope
 
 - Priority chip (tap for Important, long-press for the three options).
 - Default priority per collection.
-- Escalation by deadline (setting; confirm the thresholds proposed in [priority](../domain/priority.md) rule 6).
+- Escalation by deadline (setting).
 - Highlight budget (1 now, 3 attention, "+N more").
-- Optional home summary (max 3, hidden when empty).
+- Optional home summary (max 3, hidden by default and when empty).
 - `user_preferences` and `notification_settings` tables.
-- Preferences screen: appearance, theme, text size, density, reduce motion, high contrast, readable font, locale, auto-archive days.
+- Preferences screen: appearance, text size, density, reduce motion, locale, auto-archive days.
 - Notification settings per type: offsets, insistence, quiet hours with the Important exception, daily limit, tone.
+- Snooze to the same time tomorrow.
 
 ## Out of scope
 
-New themes and motion (Phase 6), daily summary notification.
+Theme choice, high contrast and readable font (Phase 6), motion (Phase 6), daily summary notification.
 
 ## Tasks
 
-- [ ] Escalation and highlight budget in `core`
+- [x] Escalation and highlight budget in `core`
 - [ ] Priority chip and collection default priority
 - [ ] Highlight levels in lists
 - [ ] Optional home summary
 - [ ] Preferences tables and sync
 - [ ] Preferences screen
 - [ ] Notification settings per type and quiet hours
+- [ ] Snooze to the same time tomorrow
 - [ ] Docs audit and review summary
 
 ## Acceptance criteria
@@ -36,10 +45,12 @@ New themes and motion (Phase 6), daily summary notification.
 - Quiet hours suppress non-Important notifications in the window.
 - The home summary is hidden by default and when nothing is due.
 - All settings persist and sync to another device.
+- Snoozing an occurrence brings it back at the same local time the next day.
 
 ## Progress log
 
-_No entries yet._
+- 2026-11-23: the maintainer approved Phase 4b and confirmed the four decisions above. Phase 4 itself is still formally in review.
+- 2026-11-23: escalation and the highlight budget are pure functions in `core`. Only Important or overdue items are highlighted, so a calm list stays calm (new priority rule 12).
 
 ## Review summary
 

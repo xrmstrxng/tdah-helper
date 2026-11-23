@@ -8,6 +8,8 @@ export * from './collections/note-kind.js';
 export * from './collections/system-collections.js';
 export * from './collections/tree.js';
 export * from './mood/mood.js';
+export * from './priority/escalation.js';
+export * from './priority/highlight-budget.js';
 export * from './people/date-field.js';
 export * from './people/field-events.js';
 export * from './people/field-suggestions.js';
