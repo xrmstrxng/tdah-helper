@@ -45,6 +45,22 @@ The handoff's `faint` grey (`#A3A29E` light, `#5F5E5B` dark) fails 4.5:1 as text
 
 [`contrast.test.ts`](../../packages/ui/src/theme/contrast.test.ts) checks these pairs for both appearances and fails CI below **4.5:1**: `text` on `bg`, `surface` and `chip`; `muted` on `bg`, `surface` and `chip`; `onNow` on `now`; `att` on `attBg`, `bg` and `surface`; `late` on `lateBg`; `done` on `bg` and `surface`. Every handoff value passed without adjustment.
 
+## High contrast
+
+A preference (Phase 6) that swaps in a second palette, where the same pairs must reach **7:1** (WCAG AAA); the contrast test checks it too.
+
+| Role          | Light                 | Dark                  |
+| ------------- | --------------------- | --------------------- |
+| bg / surface  | `#FFFFFF` / `#F2F1EE` | `#000000` / `#0F0F0E` |
+| text / muted  | `#000000` / `#3A3936` | `#FFFFFF` / `#CFCECA` |
+| border / chip | `#6B6A66` / `#E8E7E3` | `#8A8985` / `#1C1C1A` |
+| now / onNow   | `#7E1A30` / `#FFFFFF` | `#9C2440` / `#FFFFFF` |
+| attBg / att   | `#F6EAED` / `#6A1226` | `#24090F` / `#FFFFFF` |
+| lateBg / late | `#F6EAED` / `#6A1226` | `#24090F` / `#FFFFFF` |
+| done          | `#3A3936`             | `#CFCECA`             |
+
+In dark, accent and late text are white on a wine tint: a red light enough for 7:1 on black reads as pink. They stay recognizable by their tint, their dots and the words that always go with them.
+
 ## Typography
 
 | Variant       | Font              | Size / line | Use                                          |

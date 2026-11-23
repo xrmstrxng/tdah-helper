@@ -23,6 +23,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       appearance={preferences.appearance === 'auto' ? system : preferences.appearance}
       textScale={textScales[preferences.text_size]}
       density={preferences.density}
+      highContrast={preferences.high_contrast}
     >
       {children}
     </ThemeProvider>

@@ -135,6 +135,8 @@ const user_preferences = new Table({
   text_size: column.text,
   density: column.text,
   reduce_motion: column.integer,
+  high_contrast: column.integer,
+  readable_font: column.integer,
   home_summary: column.integer,
   auto_escalate: column.integer,
   auto_archive_days: column.integer,

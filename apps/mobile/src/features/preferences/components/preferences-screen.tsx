@@ -62,6 +62,14 @@ export function PreferencesScreen({ account, extra }: PreferencesScreenProps) {
             onChange={(density) => void save({ density })}
           />
           <ChoiceRow
+            label={t('preferences.highContrast')}
+            hint={t('preferences.highContrastHint')}
+            testID="pref-high-contrast"
+            value={preferences.high_contrast}
+            choices={onOff}
+            onChange={(high_contrast) => void save({ high_contrast })}
+          />
+          <ChoiceRow
             label={t('preferences.reduceMotion')}
             hint={t('preferences.reduceMotionHint')}
             value={preferences.reduce_motion}

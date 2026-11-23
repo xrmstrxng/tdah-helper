@@ -33,6 +33,8 @@ export const userPreferencesRowSchema = z.object({
   text_size: textSizeSchema.default('default'),
   density: densitySchema.default('comfortable'),
   reduce_motion: sqliteBooleanSchema.default(false),
+  high_contrast: sqliteBooleanSchema.default(false),
+  readable_font: sqliteBooleanSchema.default(false),
   home_summary: sqliteBooleanSchema.default(false),
   auto_escalate: sqliteBooleanSchema.default(true),
   auto_archive_days: z

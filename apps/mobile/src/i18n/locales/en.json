@@ -452,7 +452,9 @@
     "autoArchive": "Archive untouched notes in Random stuff after",
     "autoArchiveHint": "Archived notes are still found by search.",
     "days_one": "{{count}} day",
-    "days_other": "{{count}} days"
+    "days_other": "{{count}} days",
+    "highContrast": "High contrast",
+    "highContrastHint": "Pure black and white and stronger lines, so every text is easy to read."
   },
   "notificationSettings": {
     "title": "Notifications",

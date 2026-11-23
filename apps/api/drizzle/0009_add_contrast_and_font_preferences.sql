@@ -1,0 +1,2 @@
+ALTER TABLE "user_preferences" ADD COLUMN "high_contrast" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "user_preferences" ADD COLUMN "readable_font" boolean DEFAULT false NOT NULL;

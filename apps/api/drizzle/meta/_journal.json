@@ -64,6 +64,13 @@
       "when": 1795439340861,
       "tag": "0008_create_preferences",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795459141951,
+      "tag": "0009_add_contrast_and_font_preferences",
+      "breakpoints": true
     }
   ]
 }

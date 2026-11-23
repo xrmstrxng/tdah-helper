@@ -57,6 +57,8 @@ export interface Theme {
   /** Multiplies every type size (the text size preference). */
   textScale: number;
   density: Density;
+  /** The high contrast palette is in use (every text pair at 7:1). */
+  highContrast: boolean;
   /** Green to wine, best to worst (mood faces). */
   moodScale: readonly [string, string, string, string, string];
 }

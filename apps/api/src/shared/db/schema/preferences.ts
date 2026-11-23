@@ -12,6 +12,8 @@ export const userPreferences = pgTable(
     textSize: text('text_size').notNull().default('default'),
     density: text('density').notNull().default('comfortable'),
     reduceMotion: boolean('reduce_motion').notNull().default(false),
+    highContrast: boolean('high_contrast').notNull().default(false),
+    readableFont: boolean('readable_font').notNull().default(false),
     homeSummary: boolean('home_summary').notNull().default(false),
     autoEscalate: boolean('auto_escalate').notNull().default(true),
     autoArchiveDays: integer('auto_archive_days').notNull().default(30),

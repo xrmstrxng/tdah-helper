@@ -1,20 +1,24 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { createTheme } from './create-theme';
-import type { Appearance, Density, Theme } from './tokens';
+import type { ThemeOptions } from './create-theme';
+import type { Theme } from './tokens';
 
 const ThemeContext = createContext<Theme>(createTheme({ appearance: 'light' }));
 
-interface ThemeProviderProps {
-  appearance: Appearance;
-  textScale?: number;
-  density?: Density;
+interface ThemeProviderProps extends ThemeOptions {
   children: ReactNode;
 }
 
-export function ThemeProvider({ appearance, textScale, density, children }: ThemeProviderProps) {
+export function ThemeProvider({
+  appearance,
+  textScale,
+  density,
+  highContrast,
+  children,
+}: ThemeProviderProps) {
   const theme = useMemo(
-    () => createTheme({ appearance, textScale, density }),
-    [appearance, textScale, density],
+    () => createTheme({ appearance, textScale, density, highContrast }),
+    [appearance, textScale, density, highContrast],
   );
   return <ThemeContext value={theme}>{children}</ThemeContext>;
 }

@@ -39,3 +39,43 @@ export const palettes: Record<ThemeName, Record<Appearance, ColorTokens>> = {
     },
   },
 };
+
+/**
+ * High contrast (Phase 6): every text pair reaches WCAG AAA (7:1). Pure black and white, darker
+ * muted text, visible hairlines. In dark, accent and late text are white on a wine tint: a red
+ * light enough for 7:1 on black reads as pink, which the maintainer rejected.
+ */
+export const highContrastPalettes: Record<Appearance, ColorTokens> = {
+  light: {
+    bg: '#FFFFFF',
+    surface: '#F2F1EE',
+    text: '#000000',
+    muted: '#3A3936',
+    border: '#6B6A66',
+    now: '#7E1A30',
+    onNow: '#FFFFFF',
+    attBg: '#F6EAED',
+    att: '#6A1226',
+    lateBg: '#F6EAED',
+    late: '#6A1226',
+    done: '#3A3936',
+    chip: '#E8E7E3',
+    scrim: 'rgba(0,0,0,0.4)',
+  },
+  dark: {
+    bg: '#000000',
+    surface: '#0F0F0E',
+    text: '#FFFFFF',
+    muted: '#CFCECA',
+    border: '#8A8985',
+    now: '#9C2440',
+    onNow: '#FFFFFF',
+    attBg: '#24090F',
+    att: '#FFFFFF',
+    lateBg: '#24090F',
+    late: '#FFFFFF',
+    done: '#CFCECA',
+    chip: '#1C1C1A',
+    scrim: 'rgba(0,0,0,0.7)',
+  },
+};
