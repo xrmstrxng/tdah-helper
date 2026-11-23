@@ -3,6 +3,7 @@ import { CollapsibleSection, Text, useTheme } from '@recto/ui';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { useTabBarInset } from '../../../shared/navigation/tab-bar-inset';
 import { usePreferences } from '../../../shared/preferences/use-preferences';
 import { ChoiceRow } from './choice-row';
 
@@ -19,6 +20,7 @@ interface PreferencesScreenProps {
 export function PreferencesScreen({ account, extra }: PreferencesScreenProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  const tabBarInset = useTabBarInset();
   const { preferences, save } = usePreferences();
   const onOff = [
     { value: true, label: t('preferences.on') },
@@ -26,7 +28,10 @@ export function PreferencesScreen({ account, extra }: PreferencesScreenProps) {
   ] as const;
 
   return (
-    <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={{ backgroundColor: colors.bg }}
+      contentContainerStyle={[styles.content, { paddingBottom: 40 + tabBarInset }]}
+    >
       <Text variant="display" accessibilityRole="header">
         {t('profile.title')}
       </Text>

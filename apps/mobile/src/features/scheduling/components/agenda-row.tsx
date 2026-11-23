@@ -2,6 +2,9 @@ import { Button, Text, radius, useTheme } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { tapSuccess } from '../../../shared/motion/haptics';
+import { useRevealMotion } from '../../../shared/motion/use-reveal-motion';
 import { DateLine } from '../../../shared/time/date-line';
 import { formatDateParts } from '../../../shared/time/format-date-parts';
 import type { TodayItem } from '../hooks/use-today';
@@ -27,6 +30,7 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: A
   const { t, i18n } = useTranslation();
   const { colors, density } = useTheme();
   const router = useRouter();
+  const reveal = useRevealMotion();
   const isDone = item.status === 'done';
   const parts = formatDateParts(item.startsAt, {
     locale: i18n.language,
@@ -41,7 +45,8 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: A
     }
   };
   return (
-    <View
+    <Animated.View
+      {...reveal}
       testID={`agenda-${level}`}
       style={[
         styles.row,
@@ -67,7 +72,14 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: A
       </Pressable>
       {isDone || !onDone ? null : (
         <View style={styles.actions}>
-          <Button testID="agenda-done" label={t('occurrence.done')} onPress={onDone} />
+          <Button
+            testID="agenda-done"
+            label={t('occurrence.done')}
+            onPress={() => {
+              tapSuccess();
+              onDone();
+            }}
+          />
           {onLater ? (
             <Button
               testID="agenda-later"
@@ -78,7 +90,7 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: A
           ) : null}
         </View>
       )}
-    </View>
+    </Animated.View>
   );
 }
 

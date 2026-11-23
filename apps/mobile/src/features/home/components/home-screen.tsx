@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { useTabBarInset } from '../../../shared/navigation/tab-bar-inset';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { DateLine } from '../../../shared/time/date-line';
 import { formatDateParts } from '../../../shared/time/format-date-parts';
@@ -29,12 +30,16 @@ interface HomeScreenProps {
 export function HomeScreen({ mood, summary, echoes, recent }: HomeScreenProps) {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
+  const tabBarInset = useTabBarInset();
   const router = useRouter();
   const now = useNow(REFRESH_MS);
 
   return (
     <SafeAreaView edges={['top']} style={[styles.screen, { backgroundColor: colors.bg }]}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={[styles.content, { paddingBottom: 32 + tabBarInset }]}
+        keyboardShouldPersistTaps="handled"
+      >
         <DateLine parts={formatDateParts(now, { locale: i18n.language, withTime: false })} />
         {mood}
         <Text variant="display" accessibilityRole="header">

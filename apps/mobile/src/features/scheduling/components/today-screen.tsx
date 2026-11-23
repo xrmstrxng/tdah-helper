@@ -2,6 +2,7 @@ import { Text, useTheme } from '@recto/ui';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { useTabBarInset } from '../../../shared/navigation/tab-bar-inset';
 import { SyncStatus } from '../../../shared/sync/sync-status';
 import { useToday, type TodayItem } from '../hooks/use-today';
 import { AgendaRow, type HighlightLevel } from './agenda-row';
@@ -20,6 +21,7 @@ interface TodayScreenProps {
 export function TodayScreen({ search, results }: TodayScreenProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  const tabBarInset = useTabBarInset();
   const today = useToday();
   const key = (item: TodayItem) => `${item.eventId}:${item.occursOn}`;
   const todayRow = (item: TodayItem, level: HighlightLevel) => (
@@ -42,7 +44,7 @@ export function TodayScreen({ search, results }: TodayScreenProps) {
   return (
     <ScrollView
       style={{ backgroundColor: colors.bg }}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[styles.content, { paddingBottom: 32 + tabBarInset }]}
       keyboardShouldPersistTaps="handled"
     >
       <SyncStatus />

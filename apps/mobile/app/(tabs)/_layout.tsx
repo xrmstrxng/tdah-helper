@@ -1,4 +1,6 @@
 import { Button, Logo, useTheme } from '@recto/ui';
+import { BlurView } from 'expo-blur';
+import { useState } from 'react';
 import { useRouter } from 'expo-router';
 import { TabList, TabSlot, TabTrigger, Tabs } from 'expo-router/ui';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TodayRail } from '../../src/features/scheduling/components/today-rail';
 import { useIsWide } from '../../src/shared/layout/use-is-wide';
 import { RecordButton } from '../../src/shared/navigation/record-button';
+import { TabBarInsetContext } from '../../src/shared/navigation/tab-bar-inset';
 import { TabButton } from '../../src/shared/navigation/tab-button';
 
 const tabs = [
@@ -22,7 +25,8 @@ const tabs = [
  */
 export default function TabsLayout() {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, appearance, highContrast } = useTheme();
+  const [barHeight, setBarHeight] = useState(0);
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const isWide = useIsWide();
@@ -59,17 +63,30 @@ export default function TabsLayout() {
   const [home, echoes, spaces, profile] = triggers('bar');
   return (
     <Tabs style={[styles.fill, { backgroundColor: colors.bg }]}>
-      <TabSlot style={styles.fill} />
+      <TabBarInsetContext value={barHeight}>
+        <TabSlot style={styles.fill} />
+      </TabBarInsetContext>
       <TabList
+        onLayout={(event) => {
+          setBarHeight(event.nativeEvent.layout.height);
+        }}
         style={[
           styles.bar,
           {
-            backgroundColor: colors.bg,
+            // High contrast keeps a solid bar: text behind a blur is harder to read.
+            backgroundColor: highContrast ? colors.bg : `${colors.bg}CC`,
             borderTopColor: colors.border,
             paddingBottom: Math.max(insets.bottom, 12),
           },
         ]}
       >
+        {highContrast ? null : (
+          <BlurView
+            tint={appearance === 'dark' ? 'dark' : 'light'}
+            intensity={40}
+            style={StyleSheet.absoluteFill}
+          />
+        )}
         {home}
         {echoes}
         <RecordButton />
@@ -84,6 +101,11 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   row: { flexDirection: 'row' },
   bar: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    overflow: 'hidden',
     alignItems: 'center',
     paddingTop: 10,
     paddingHorizontal: 8,
