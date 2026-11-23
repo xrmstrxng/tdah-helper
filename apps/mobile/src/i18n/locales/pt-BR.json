@@ -430,9 +430,9 @@
     },
     "textSize": "Tamanho do texto",
     "textSizeValue": {
+      "small": "Pequeno",
       "default": "Padrão",
-      "large": "Grande",
-      "larger": "Maior"
+      "large": "Grande"
     },
     "density": "Listas",
     "densityValue": {

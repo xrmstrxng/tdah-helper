@@ -37,10 +37,10 @@ export function CollapsibleSection({ title, testID, children }: CollapsibleSecti
 const styles = StyleSheet.create({
   section: { borderBottomWidth: StyleSheet.hairlineWidth },
   header: {
-    minHeight: 56,
+    minHeight: 68,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  content: { gap: 18, paddingBottom: 24 },
+  content: { gap: 32, paddingTop: 8, paddingBottom: 36 },
 });

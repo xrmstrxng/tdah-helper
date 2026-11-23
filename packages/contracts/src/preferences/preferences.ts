@@ -9,8 +9,12 @@ export const appearancePreferences = ['auto', 'light', 'dark'] as const;
 export const appearancePreferenceSchema = z.enum(appearancePreferences);
 export type AppearancePreference = z.infer<typeof appearancePreferenceSchema>;
 
-export const textSizes = ['default', 'large', 'larger'] as const;
-export const textSizeSchema = z.enum(textSizes);
+export const textSizes = ['small', 'default', 'large'] as const;
+/** "larger" was the old biggest size, before "small" existed: it reads as "large". */
+export const textSizeSchema = z.preprocess(
+  (value) => (value === 'larger' ? 'large' : value),
+  z.enum(textSizes),
+);
 export type TextSize = z.infer<typeof textSizeSchema>;
 
 export const densities = ['comfortable', 'compact'] as const;

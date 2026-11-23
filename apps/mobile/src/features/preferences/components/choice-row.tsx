@@ -50,6 +50,6 @@ export function ChoiceRow<T extends string | number | boolean | null>({
 }
 
 const styles = StyleSheet.create({
-  row: { gap: 8 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  row: { gap: 12 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
 });

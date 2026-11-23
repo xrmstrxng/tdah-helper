@@ -135,5 +135,5 @@ export function NotificationSettingsSection() {
 }
 
 const styles = StyleSheet.create({
-  type: { gap: 12 },
+  type: { gap: 24 },
 });

@@ -6,7 +6,7 @@ import { getDeviceLocale } from '../../i18n/i18n';
 import { useAppearance } from '../theme/use-appearance';
 import { usePreferences } from './use-preferences';
 
-const textScales: Record<TextSize, number> = { default: 1, large: 1.15, larger: 1.3 };
+const textScales: Record<TextSize, number> = { small: 0.9, default: 1, large: 1.15 };
 
 /** Applies the user's appearance, text size, density and language to everything inside. */
 export function PreferencesProvider({ children }: { children: ReactNode }) {
