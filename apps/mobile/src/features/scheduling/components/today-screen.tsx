@@ -24,13 +24,9 @@ export function TodayScreen() {
       onLater={() => void today.snooze(item)}
     />
   );
+  // Still ahead: just the date and the note, no actions (scheduling rule 26).
   const aheadRow = (item: TodayItem) => (
-    <AgendaRow
-      key={key(item)}
-      item={item}
-      timeZone={today.timeZone}
-      onDone={() => void today.markDone(item)}
-    />
+    <AgendaRow key={key(item)} item={item} timeZone={today.timeZone} />
   );
   const todayItems = [...today.overdue, ...today.today];
   const isEmpty = todayItems.length + today.scheduled.length + today.later.length === 0;

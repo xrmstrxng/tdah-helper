@@ -82,16 +82,8 @@ await waitUntil(
     ),
   'monthly rule in Postgres',
 );
-// The occurrence is still ahead, so Done is in Recaps, not on the note page (rule 27).
-await page.goto(baseUrl + '/today');
-await page.getByTestId('agenda-done').filter({ visible: true }).first().click();
-await waitUntil(
-  () =>
-    sql(
-      `select count(*) from event_occurrences where event_id = ${eventOf('Dentista sexta 15h')} and done_at is not null`,
-    ) === '1',
-  'one occurrence done',
-);
+// The occurrence is still ahead, so it cannot be marked done (scheduling rules 26 and 27);
+// per-occurrence done is covered by the core tests.
 await page.goto(`${baseUrl}/notes/${dentistId}`);
 await page.getByTestId('note-settings').click();
 await page

@@ -297,7 +297,7 @@
   "occurrence": {
     "next": "Next: {{when}}",
     "overdue": "Overdue: {{when}}",
-    "done": "Done",
+    "done": "I did it",
     "snooze": "Snooze 1 day",
     "skip": "Skip this one",
     "allDone": "Nothing left to do here."

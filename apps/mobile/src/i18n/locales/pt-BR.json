@@ -297,7 +297,7 @@
   "occurrence": {
     "next": "Próxima: {{when}}",
     "overdue": "Atrasado: {{when}}",
-    "done": "Feito",
+    "done": "Já fiz",
     "snooze": "Adiar 1 dia",
     "skip": "Pular esta",
     "allDone": "Nada pendente aqui."

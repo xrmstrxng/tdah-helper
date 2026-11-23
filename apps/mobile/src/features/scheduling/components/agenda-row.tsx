@@ -12,7 +12,8 @@ interface AgendaRowProps {
   item: TodayItem;
   timeZone: string;
   level?: HighlightLevel;
-  onDone: () => void;
+  /** Due items only (scheduling rule 26): something still ahead cannot be done yet. */
+  onDone?: (() => void) | undefined;
   /** Today's items only: brings it back tomorrow (scheduling rules 20 and 26). */
   onLater?: (() => void) | undefined;
 }
@@ -57,7 +58,7 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: A
           {item.title}
         </Text>
       </Pressable>
-      {isDone ? null : (
+      {isDone || !onDone ? null : (
         <View style={styles.actions}>
           <Button testID="agenda-done" label={t('occurrence.done')} onPress={onDone} />
           {onLater ? (
