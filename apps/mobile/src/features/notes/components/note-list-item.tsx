@@ -1,5 +1,7 @@
 import { Button, Text, useTheme } from '@recto/ui';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { useRevealMotion } from '../../../shared/motion/use-reveal-motion';
 import { DateLine } from '../../../shared/time/date-line';
 import { getNotePreview } from '../note-preview';
 import { NoteBody } from './note-body';
@@ -29,8 +31,10 @@ export function NoteListItem({
 }: NoteListItemProps) {
   const { colors, density } = useTheme();
   const { heading, body } = getNotePreview(note);
+  const reveal = useRevealMotion();
   return (
-    <View
+    <Animated.View
+      {...reveal}
       style={[
         styles.row,
         { borderBottomColor: colors.border, paddingVertical: density === 'compact' ? 8 : 14 },
@@ -55,7 +59,7 @@ export function NoteListItem({
         {body ? <NoteBody text={body} /> : null}
       </Pressable>
       {action ? <Button label={action.label} variant="quiet" onPress={action.onPress} /> : null}
-    </View>
+    </Animated.View>
   );
 }
 

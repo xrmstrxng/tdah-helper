@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';
 import { Text } from '../atoms/text';
 import { useTheme } from '../theme/theme-provider';
 
@@ -13,10 +14,13 @@ export interface CollapsibleSectionProps {
 
 /** A titled row on a hairline that opens to show its content; starts closed. */
 export function CollapsibleSection({ title, testID, children }: CollapsibleSectionProps) {
-  const { colors } = useTheme();
+  const { colors, reduceMotion } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <View style={[styles.section, { borderBottomColor: colors.border }]}>
+    <Animated.View
+      layout={reduceMotion ? undefined : LinearTransition.duration(220)}
+      style={[styles.section, { borderBottomColor: colors.border }]}
+    >
       <Pressable
         testID={testID}
         accessibilityRole="button"
@@ -29,8 +33,15 @@ export function CollapsibleSection({ title, testID, children }: CollapsibleSecti
         <Text variant="title">{title}</Text>
         <Ionicons name={isOpen ? 'chevron-up' : 'chevron-down'} size={20} color={colors.muted} />
       </Pressable>
-      {isOpen ? <View style={styles.content}>{children}</View> : null}
-    </View>
+      {isOpen ? (
+        <Animated.View
+          entering={reduceMotion ? undefined : FadeIn.duration(220)}
+          exiting={reduceMotion ? undefined : FadeOut.duration(140)}
+        >
+          <View style={styles.content}>{children}</View>
+        </Animated.View>
+      ) : null}
+    </Animated.View>
   );
 }
 
