@@ -31,6 +31,10 @@ Use these names everywhere: code, docs, UI translation keys, commits. Do not inv
 | **Echo**                    | UI word for a note coming back: at a time, or later on a day the app picks. The Today agenda is shown as "Echoes".           | [scheduling](scheduling.md)                       |
 | **Mood of the day**         | One of five faces per local day, optional and clearable.                                                                     | [mood](mood.md)                                   |
 | **Auto list**               | "- " typed at a line start becomes "• "; Enter continues the list.                                                           | [notes-and-collections](notes-and-collections.md) |
+| **Effective priority**      | The priority a note is shown with: its stored priority, raised as its date approaches.                                       | [priority](priority.md)                           |
+| **Highlight budget**        | At most one strong item and three marked ones on a screen; the rest is calm.                                                 | [priority](priority.md)                           |
+| **Bill**                    | A commitment in a collection whose default priority is Important; has its own notification settings.                         | [reminders](reminders.md)                         |
+| **Quiet hours**             | A daily window when notifications wait until it ends; Important ones can still come through.                                 | [reminders](reminders.md)                         |
 
 ## Naming notes
 

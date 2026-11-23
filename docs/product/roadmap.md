@@ -10,7 +10,7 @@ Delivery happens phase by phase. Each phase has its own file in [docs/plan](../p
 | [3. Organization](../plan/phase-3-organization.md)                         | Collections, people, tags, links and search                                         | Done        |
 | [4. Scheduling](../plan/phase-4-scheduling.md)                             | Commitments, repetition, reminders and Today                                        | In review   |
 | [4b. Rebrand and redesign](../plan/phase-4b-rebrand-and-redesign.md)       | rec.to identity, tabs, Home stream, capture sheet, Echoes, Spaces, mood, auto lists | Done        |
-| [5. Priority and preferences](../plan/phase-5-priority-and-preferences.md) | What matters stands out; the user controls notifications and appearance             | Not started |
+| [5. Priority and preferences](../plan/phase-5-priority-and-preferences.md) | What matters stands out; the user controls notifications and appearance             | In review   |
 | [6. Themes and motion](../plan/phase-6-themes-and-motion.md)               | Motion, haptics, reduce motion, high contrast and readable font                     | Not started |
 | [7. MVP extras](../plan/phase-7-mvp-extras.md)                             | Attachments, export and import, biometric lock, comfort mode, resurfacing           | Not started |
 
