@@ -348,13 +348,13 @@
     "inHours": "{{hours}} h {{minutes}} min",
     "inMinutes_one": "{{count}} min",
     "inMinutes_other": "{{count}} min",
-    "comingBack_one": "{{count}} coming back today",
-    "comingBack_other": "{{count}} coming back today",
+    "comingBack_one": "{{count}} recap today",
+    "comingBack_other": "{{count}} recaps today",
     "subtitle": "What is coming back, and when.",
     "today": "Today",
     "scheduled": "Scheduled",
     "later": "Later, picked for you",
-    "comingBackTitle": "Coming back today"
+    "comingBackTitle": "Recaps today"
   },
   "tabs": {
     "home": "Home",
@@ -364,7 +364,7 @@
     "search": "Search"
   },
   "echo": {
-    "title": "Bring it back",
+    "title": "Recap",
     "time": "At a time",
     "timeHint": "You pick when",
     "later": "Later",

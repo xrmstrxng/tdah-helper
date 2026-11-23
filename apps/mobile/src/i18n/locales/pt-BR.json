@@ -348,13 +348,13 @@
     "inHours": "{{hours}} h {{minutes}} min",
     "inMinutes_one": "{{count}} min",
     "inMinutes_other": "{{count}} min",
-    "comingBack_one": "{{count}} voltando hoje",
-    "comingBack_other": "{{count}} voltando hoje",
+    "comingBack_one": "{{count}} recap hoje",
+    "comingBack_other": "{{count}} recaps hoje",
     "subtitle": "O que vai voltar, e quando.",
     "today": "Hoje",
     "scheduled": "Agendados",
     "later": "Mais tarde, escolhido pra você",
-    "comingBackTitle": "Voltando hoje"
+    "comingBackTitle": "Recaps de hoje"
   },
   "tabs": {
     "home": "Início",
@@ -364,7 +364,7 @@
     "search": "Buscar"
   },
   "echo": {
-    "title": "Trazer de volta",
+    "title": "Recap",
     "time": "Num horário",
     "timeHint": "Você escolhe quando",
     "later": "Mais tarde",

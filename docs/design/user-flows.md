@@ -22,7 +22,7 @@ Sign-out lives at the bottom of Browse until a settings screen exists.
 
 ## Home
 
-Home is a calm stream ([ADR 0032](../adr/0032-product-name-recto-and-home.md)), in this order: the date, the mood of the day, a greeting, the dump bar (one tap to capture), how many echoes come back today (hidden when none) and the recent notes. The tabs below are Home, Recaps, the record button, Spaces and Search, so capture is one tap from every tab. On wide web the tabs become a sidebar and a right rail lists what comes back today.
+Home is a calm stream ([ADR 0032](../adr/0032-product-name-recto-and-home.md)), in this order: the date, the mood of the day, a greeting, the dump bar (one tap to capture), how many recaps come back today (hidden when none) and the recent notes. The tabs below are Home, Recaps, the record button, Spaces and Search, so capture is one tap from every tab. On wide web the tabs become a sidebar and a right rail lists what comes back today.
 
 ```mermaid
 flowchart TD
@@ -33,7 +33,7 @@ flowchart TD
   Home -->|Spaces tab| Spaces[Spaces]
 ```
 
-The capture sheet has Text and Link modes, list buttons, "About" (a person, pet or place), Spaces chips and "Bring it back" (scheduling rule 25). Spaces lists People, Pets, Places and the top-level collections, then "More" (Random stuff, all collections, Trash, automatic views) and the account with sign-out.
+The capture sheet has Text and Link modes, list buttons, "About" (a person, pet or place), Spaces chips and "Recap" (scheduling rule 25). Spaces lists People, Pets, Places and the top-level collections, then "More" (Random stuff, all collections, Trash, automatic views) and the account with sign-out.
 
 ## Create note
 
