@@ -95,6 +95,16 @@ export function useToday() {
     later: upcoming.filter((item) => item.isLater),
     markDone: (item: AgendaItem) => markOccurrenceDone(db, toTarget(item), new Date()),
     snooze: (item: AgendaItem) =>
-      snoozeOccurrence(db, toTarget(item), calculateSnoozedUntil(new Date()), new Date()),
+      snoozeOccurrence(
+        db,
+        toTarget(item),
+        calculateSnoozedUntil({
+          now: new Date(),
+          startsAt: item.startsAt,
+          allDay: item.allDay,
+          timeZone,
+        }),
+        new Date(),
+      ),
   };
 }

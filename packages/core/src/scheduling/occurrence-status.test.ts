@@ -79,7 +79,29 @@ describe('findCurrentOccurrence', () => {
     expect(findCurrentOccurrence(states, now)?.occursOn).toBe('2027-12-10');
   });
 
-  it('snoozes for one day', () => {
-    expect(calculateSnoozedUntil(now).toISOString()).toBe('2027-11-16T12:00:00.000Z');
+  it('snoozes to the same time tomorrow, not 24 hours from the tap (rule 20)', () => {
+    const tap = new Date('2027-11-16T02:00:00.000Z'); // 23:00 on the 15th in São Paulo
+    const startsAt = new Date('2027-11-15T18:00:00.000Z'); // 15:00
+    expect(
+      calculateSnoozedUntil({
+        now: tap,
+        startsAt,
+        allDay: false,
+        timeZone: 'America/Sao_Paulo',
+      }).toISOString(),
+    ).toBe('2027-11-16T18:00:00.000Z');
+  });
+
+  it('snoozes an all-day item to the all-day reminder hour tomorrow', () => {
+    const tap = new Date('2027-11-15T15:00:00.000Z');
+    const startsAt = new Date('2027-11-15T03:00:00.000Z');
+    expect(
+      calculateSnoozedUntil({
+        now: tap,
+        startsAt,
+        allDay: true,
+        timeZone: 'America/Sao_Paulo',
+      }).toISOString(),
+    ).toBe('2027-11-16T12:00:00.000Z');
   });
 });

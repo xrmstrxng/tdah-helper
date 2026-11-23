@@ -58,7 +58,14 @@ export function useCurrentOccurrence(event: EventRow) {
       if (target) await markOccurrenceDone(db, target, new Date());
     },
     snooze: async () => {
-      if (target) await snoozeOccurrence(db, target, calculateSnoozedUntil(new Date()), new Date());
+      if (!target || !current) return;
+      const snoozedUntil = calculateSnoozedUntil({
+        now: new Date(),
+        startsAt: current.startsAt,
+        allDay: event.all_day === 1,
+        timeZone,
+      });
+      await snoozeOccurrence(db, target, snoozedUntil, new Date());
     },
     skip: async () => {
       if (target) await skipOccurrence(db, target, new Date());

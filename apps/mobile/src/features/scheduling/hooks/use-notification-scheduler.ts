@@ -40,7 +40,7 @@ export function useNotificationScheduler(isSignedIn: boolean) {
           router.push({ pathname: '/people/[id]', params: { id: collectionId } });
         return;
       }
-      void applyNotificationAction(db, response).then(refresh);
+      void applyNotificationAction(db, response, timeZone).then(refresh);
     });
     return () => {
       appState.remove();

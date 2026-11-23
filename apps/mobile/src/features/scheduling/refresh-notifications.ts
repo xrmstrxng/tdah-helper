@@ -54,10 +54,22 @@ export async function refreshNotifications(db: CommonPowerSyncDatabase, context:
 export async function applyNotificationAction(
   db: CommonPowerSyncDatabase,
   { action, data }: NotificationResponse,
+  timeZone: string,
 ): Promise<void> {
   const target = { ...data };
   if (action === 'done') await markOccurrenceDone(db, target, new Date());
   if (action === 'snooze') {
-    await snoozeOccurrence(db, target, calculateSnoozedUntil(new Date()), new Date());
+    const event = await db.getOptional<{ starts_at: string; all_day: number }>(
+      'SELECT starts_at, all_day FROM events WHERE id = ?',
+      [data.eventId],
+    );
+    if (!event) return;
+    const snoozedUntil = calculateSnoozedUntil({
+      now: new Date(),
+      startsAt: new Date(event.starts_at),
+      allDay: event.all_day === 1,
+      timeZone,
+    });
+    await snoozeOccurrence(db, target, snoozedUntil, new Date());
   }
 }
