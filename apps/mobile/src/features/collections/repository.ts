@@ -64,6 +64,20 @@ export async function setCollectionPinned(
   ]);
 }
 
+/** Notes and collections rule 23: comfort collections fill the hard day cards. */
+export async function setCollectionComfort(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  comfort: boolean,
+  now: Date,
+): Promise<void> {
+  await db.execute('UPDATE collections SET comfort = ?, updated_at = ? WHERE id = ?', [
+    comfort ? 1 : 0,
+    now.toISOString(),
+    id,
+  ]);
+}
+
 /** Lock rule 1: a locked collection hides itself, its sub-collections and their notes. */
 export async function setCollectionLocked(
   db: CommonPowerSyncDatabase,

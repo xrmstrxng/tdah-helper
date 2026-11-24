@@ -39,7 +39,7 @@
 
 ## Comfort collections
 
-23. A collection marked `comfort` is shown as cards in "hard day" mode. The mode is optional and off by default.
+23. A collection marked `comfort` (its options: "Comfort collection") is shown as cards in "hard day" mode. The mode is optional and off by default (Profile > Behavior > Hard day mode); when on, Home shows "Hard day?", which opens the live notes of every comfort collection (archived ones too) as cards, one at a time. Their order changes each day and stays the same all day. Nothing suggests the mode or reacts to the mood: the user opens it.
 
 ## Trash
 

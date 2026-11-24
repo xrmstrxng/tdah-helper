@@ -138,6 +138,8 @@ const user_preferences = new Table({
   high_contrast: column.integer,
   readable_font: column.integer,
   home_summary: column.integer,
+  hard_day_mode: column.integer,
+  resurfacing_daily_limit: column.integer,
   auto_escalate: column.integer,
   auto_archive_days: column.integer,
   quiet_start: column.text,

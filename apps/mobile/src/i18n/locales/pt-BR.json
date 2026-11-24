@@ -463,7 +463,9 @@
     "highContrast": "Alto contraste",
     "highContrastHint": "Preto e branco puros e linhas mais fortes, para ler tudo com facilidade.",
     "readableFont": "Fonte legível",
-    "readableFontHint": "Uma fonte desenhada para letras parecidas, como I, l e 1, nunca se confundirem."
+    "readableFontHint": "Uma fonte desenhada para letras parecidas, como I, l e 1, nunca se confundirem.",
+    "hardDayMode": "Modo dia difícil",
+    "hardDayModeHint": "Mostra \"Dia difícil?\" na Home, abrindo suas coleções de conforto como cartões."
   },
   "notificationSettings": {
     "title": "Notificações",
@@ -545,5 +547,13 @@
     "next": "Próximo mês",
     "hasNotes": "tem notas",
     "noNotes": "Nenhuma nota escrita neste dia."
+  },
+  "comfort": {
+    "title": "Dia difícil",
+    "hardDay": "Dia difícil? 🫂",
+    "intro": "Coisas que você guardou para dias assim. Vá no seu tempo.",
+    "empty": "Nada aqui ainda. Marque uma coleção como \"Conforto\" nas opções dela: frases, fotos, mensagens carinhosas, o que ajudar.",
+    "mark": "Coleção de conforto",
+    "unmark": "Não é coleção de conforto"
   }
 }

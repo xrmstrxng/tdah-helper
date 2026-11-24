@@ -12,6 +12,7 @@ const row = (id: string, parentId: string | null): CollectionRow => ({
   default_priority: null,
   offline_attachments: 0,
   locked: 0,
+  comfort: 0,
 });
 
 describe('flattenTree', () => {

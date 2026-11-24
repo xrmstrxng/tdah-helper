@@ -1,3 +1,4 @@
+import { HardDayLink } from '../../src/features/comfort/components/hard-day-link';
 import { HomeScreen } from '../../src/features/home/components/home-screen';
 import { MoodPicker } from '../../src/features/mood/components/mood-picker';
 import { RecentNotes } from '../../src/features/notes/components/recent-notes';
@@ -7,7 +8,12 @@ import { HomeSummary } from '../../src/features/scheduling/components/home-summa
 export default function HomeTab() {
   return (
     <HomeScreen
-      mood={<MoodPicker />}
+      mood={
+        <>
+          <MoodPicker />
+          <HardDayLink />
+        </>
+      }
       summary={<HomeSummary />}
       echoes={<EchoesTodayLink />}
       recent={<RecentNotes />}

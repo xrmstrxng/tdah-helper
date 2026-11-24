@@ -78,6 +78,13 @@
       "when": 1795536685558,
       "tag": "0010_create_attachments",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795543066932,
+      "tag": "0011_add_hard_day_and_resurfacing_limit",
+      "breakpoints": true
     }
   ]
 }

@@ -5,6 +5,7 @@ export * from './capture/date-mention-text.js';
 export * from './capture/lists.js';
 export * from './capture/parse-date.js';
 export * from './capture/shortcuts.js';
+export * from './comfort/day-order.js';
 export * from './collections/note-kind.js';
 export * from './collections/system-collections.js';
 export * from './collections/tree.js';

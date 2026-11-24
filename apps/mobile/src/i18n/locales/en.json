@@ -463,7 +463,9 @@
     "highContrast": "High contrast",
     "highContrastHint": "Pure black and white and stronger lines, so every text is easy to read.",
     "readableFont": "Readable font",
-    "readableFontHint": "A font drawn so similar letters, like I, l and 1, never look alike."
+    "readableFontHint": "A font drawn so similar letters, like I, l and 1, never look alike.",
+    "hardDayMode": "Hard day mode",
+    "hardDayModeHint": "Shows \"Hard day?\" on Home, opening your comfort collections as cards."
   },
   "notificationSettings": {
     "title": "Notifications",
@@ -545,5 +547,13 @@
     "next": "Next month",
     "hasNotes": "has notes",
     "noNotes": "No notes written on this day."
+  },
+  "comfort": {
+    "title": "Hard day",
+    "hardDay": "Hard day? 🫂",
+    "intro": "Things you saved for days like this. Take your time.",
+    "empty": "Nothing here yet. Mark a collection as \"Comfort\" in its options: favorite quotes, photos, kind messages, things that help.",
+    "mark": "Comfort collection",
+    "unmark": "Not a comfort collection"
   }
 }

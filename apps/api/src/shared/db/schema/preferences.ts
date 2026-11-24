@@ -15,6 +15,8 @@ export const userPreferences = pgTable(
     highContrast: boolean('high_contrast').notNull().default(false),
     readableFont: boolean('readable_font').notNull().default(false),
     homeSummary: boolean('home_summary').notNull().default(false),
+    hardDayMode: boolean('hard_day_mode').notNull().default(false),
+    resurfacingDailyLimit: integer('resurfacing_daily_limit').notNull().default(1),
     autoEscalate: boolean('auto_escalate').notNull().default(true),
     autoArchiveDays: integer('auto_archive_days').notNull().default(30),
     quietStart: text('quiet_start'),

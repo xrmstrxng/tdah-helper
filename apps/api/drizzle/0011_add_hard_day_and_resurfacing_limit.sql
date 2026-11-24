@@ -1,0 +1,2 @@
+ALTER TABLE "user_preferences" ADD COLUMN "hard_day_mode" boolean DEFAULT false NOT NULL;--> statement-breakpoint
+ALTER TABLE "user_preferences" ADD COLUMN "resurfacing_daily_limit" integer DEFAULT 1 NOT NULL;

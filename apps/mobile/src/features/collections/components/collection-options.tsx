@@ -63,6 +63,13 @@ export function CollectionOptions({ collection }: CollectionOptionsProps) {
         onPress={() => void run(collection.toggleImagesOffline)}
       />
       <Button
+        testID="collection-comfort"
+        label={collection.isComfort ? t('comfort.unmark') : t('comfort.mark')}
+        variant="secondary"
+        accessibilityState={{ checked: collection.isComfort }}
+        onPress={() => void run(collection.toggleComfort)}
+      />
+      <Button
         testID="collection-lock"
         label={collection.isLocked ? t('lock.unlockCollection') : t('lock.lockCollection')}
         variant="secondary"

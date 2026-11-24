@@ -42,6 +42,8 @@ export async function savePreferences(
       bit(next.high_contrast),
       bit(next.readable_font),
       bit(next.home_summary),
+      bit(next.hard_day_mode),
+      next.resurfacing_daily_limit,
       bit(next.auto_escalate),
       next.auto_archive_days,
       next.quiet_start,
@@ -52,7 +54,7 @@ export async function savePreferences(
     if (existing) {
       await tx.execute(
         `UPDATE user_preferences SET appearance = ?, text_size = ?, density = ?,
-           reduce_motion = ?, high_contrast = ?, readable_font = ?, home_summary = ?, auto_escalate = ?, auto_archive_days = ?,
+           reduce_motion = ?, high_contrast = ?, readable_font = ?, home_summary = ?, hard_day_mode = ?, resurfacing_daily_limit = ?, auto_escalate = ?, auto_archive_days = ?,
            quiet_start = ?, quiet_end = ?, quiet_allows_important = ?, locale = ?,
            updated_at = ?
          WHERE id = ?`,
@@ -62,9 +64,9 @@ export async function savePreferences(
     }
     await tx.execute(
       `INSERT INTO user_preferences (appearance, text_size, density, reduce_motion,
-         high_contrast, readable_font, home_summary, auto_escalate, auto_archive_days, quiet_start, quiet_end,
+         high_contrast, readable_font, home_summary, hard_day_mode, resurfacing_daily_limit, auto_escalate, auto_archive_days, quiet_start, quiet_end,
          quiet_allows_important, locale, created_at, updated_at, id)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [...values, at, at, generateId()],
     );
   });

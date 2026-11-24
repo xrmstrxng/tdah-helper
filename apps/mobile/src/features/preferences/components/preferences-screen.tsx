@@ -110,6 +110,14 @@ export function PreferencesScreen({ account, extra }: PreferencesScreenProps) {
             onChange={(home_summary) => void save({ home_summary })}
           />
           <ChoiceRow
+            label={t('preferences.hardDayMode')}
+            hint={t('preferences.hardDayModeHint')}
+            testID="pref-hard-day"
+            value={preferences.hard_day_mode}
+            choices={onOff}
+            onChange={(hard_day_mode) => void save({ hard_day_mode })}
+          />
+          <ChoiceRow
             label={t('preferences.autoEscalate')}
             hint={t('preferences.autoEscalateHint')}
             value={preferences.auto_escalate}

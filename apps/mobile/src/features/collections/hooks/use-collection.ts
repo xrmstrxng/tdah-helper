@@ -10,6 +10,7 @@ import {
   moveCollection,
   moveCollectionToTrash,
   renameCollection,
+  setCollectionComfort,
   setCollectionDefaultPriority,
   setCollectionLocked,
   setCollectionOfflineAttachments,
@@ -69,6 +70,8 @@ export function useCollection(id: string) {
     togglePinned: () => setCollectionPinned(db, id, row?.pinned !== 1, new Date()),
     keepsImagesOffline: row?.offline_attachments === 1,
     isLocked: row?.locked === 1,
+    isComfort: row?.comfort === 1,
+    toggleComfort: () => setCollectionComfort(db, id, row?.comfort !== 1, new Date()),
     /** Locking and unlocking both confirm the owner first (lock rule 3). */
     toggleLocked: async (): Promise<'changed' | 'unavailable' | 'cancelled'> => {
       if (!(await canUseDeviceLock())) return 'unavailable';

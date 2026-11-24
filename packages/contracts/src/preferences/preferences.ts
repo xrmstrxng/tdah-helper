@@ -27,6 +27,9 @@ export const localTimeOfDaySchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/
 export const AUTO_ARCHIVE_DAYS_MIN = 7;
 export const AUTO_ARCHIVE_DAYS_MAX = 365;
 
+/** "Remember this?" a day at most (reminders rule 10); 0 turns it off. */
+export const RESURFACING_DAILY_LIMIT_MAX = 3;
+
 /** One row per user (preferences rule 1). */
 export const userPreferencesRowSchema = z.object({
   appearance: appearancePreferenceSchema.default('auto'),
@@ -36,6 +39,9 @@ export const userPreferencesRowSchema = z.object({
   high_contrast: sqliteBooleanSchema.default(false),
   readable_font: sqliteBooleanSchema.default(false),
   home_summary: sqliteBooleanSchema.default(false),
+  /** Off by default (notes and collections rule 23). */
+  hard_day_mode: sqliteBooleanSchema.default(false),
+  resurfacing_daily_limit: z.number().int().min(0).max(RESURFACING_DAILY_LIMIT_MAX).default(1),
   auto_escalate: sqliteBooleanSchema.default(true),
   auto_archive_days: z
     .number()
