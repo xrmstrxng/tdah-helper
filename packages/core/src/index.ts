@@ -12,6 +12,7 @@ export * from './export/markdown-export.js';
 export * from './export/markdown-format.js';
 export * from './export/markdown-import.js';
 export * from './mood/mood.js';
+export * from './mood/month-grid.js';
 export * from './priority/creation-priority.js';
 export * from './priority/escalation.js';
 export * from './priority/highlight-budget.js';
