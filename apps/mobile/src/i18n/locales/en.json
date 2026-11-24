@@ -9,7 +9,8 @@
     "recent": "Recent",
     "recentEmpty": "Nothing here yet. What is on your mind?",
     "writtenAt": "Written {{when}}",
-    "dueOn": "For"
+    "dueOn": "For",
+    "rememberThis": "Remember this?"
   },
   "createNote": {
     "title": "New note"
@@ -335,7 +336,8 @@
     "at": "At {{time}}",
     "leave": "Time to leave to be there at {{time}}",
     "stillOpen": "Still open. Mark it done or snooze it.",
-    "backFromSnooze": "Back from snooze"
+    "backFromSnooze": "Back from snooze",
+    "rememberThis": "Remember this?"
   },
   "today": {
     "title": "Recaps",
@@ -473,7 +475,8 @@
     "type": {
       "commitment": "Commitments",
       "bill": "Bills",
-      "birthday": "Birthdays"
+      "birthday": "Birthdays",
+      "resurfacing": "Remember this?"
     },
     "enabled": "Notify me",
     "when": "Remind me",
@@ -491,7 +494,10 @@
     "quiet": "Quiet hours",
     "quietWindow": "Silence notifications",
     "range": "{{start}} to {{end}}",
-    "quietImportant": "Important things still notify"
+    "quietImportant": "Important things still notify",
+    "dailyLimit": "How many a day",
+    "perDay_one": "{{count}} a day",
+    "perDay_other": "{{count}} a day"
   },
   "attachments": {
     "title": "Images",
@@ -555,5 +561,9 @@
     "empty": "Nothing here yet. Mark a collection as \"Comfort\" in its options: favorite quotes, photos, kind messages, things that help.",
     "mark": "Comfort collection",
     "unmark": "Not a comfort collection"
+  },
+  "resurfacing": {
+    "mark": "Bring notes back (\"Remember this?\")",
+    "unmark": "Stop bringing notes back"
   }
 }

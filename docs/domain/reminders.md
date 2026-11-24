@@ -29,8 +29,8 @@
 
 ## Resurfacing ("remember this?")
 
-16. Only notes from collections marked `resurfacing` are resurfaced. Archived notes are included.
-17. Resurfacing rotates content: a note shown recently is not shown again before the others in the pool.
+16. Only notes from collections marked `resurfacing` (the collection's options: "Bring notes back") are resurfaced. Archived notes are included. Each day, up to the daily limit (rule 10, default 1, 0 turns it off) come back: as a "Remember this?" notification at the type's time of day (several in a day come three hours apart) and as a "Remember this?" section on Home, which shows the same notes, so the web has it too.
+17. Resurfacing rotates content: the pool is walked in a fixed order day after day, so every note comes back before any repeats. The day's pick depends only on the pool and the day, never on what was tapped.
 18. Spaced repetition is out of the MVP.
 
 ## Added in Phase 4

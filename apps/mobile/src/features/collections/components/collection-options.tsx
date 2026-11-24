@@ -12,7 +12,7 @@ interface CollectionOptionsProps {
   collection: ReturnType<typeof useCollection>;
 }
 
-/** Rename, pin, keep images offline, lock, move and delete. System collections can do all but delete (rule 15). */
+/** Rename, pin, keep images offline, resurfacing, comfort, lock, move and delete. System collections can do all but delete (rule 15). */
 export function CollectionOptions({ collection }: CollectionOptionsProps) {
   const { t } = useTranslation();
   const router = useRouter();
@@ -61,6 +61,13 @@ export function CollectionOptions({ collection }: CollectionOptionsProps) {
         variant="secondary"
         accessibilityState={{ checked: collection.keepsImagesOffline }}
         onPress={() => void run(collection.toggleImagesOffline)}
+      />
+      <Button
+        testID="collection-resurfacing"
+        label={collection.isResurfacing ? t('resurfacing.unmark') : t('resurfacing.mark')}
+        variant="secondary"
+        accessibilityState={{ checked: collection.isResurfacing }}
+        onPress={() => void run(collection.toggleResurfacing)}
       />
       <Button
         testID="collection-comfort"

@@ -29,7 +29,7 @@ Everything in the post-MVP list of the [roadmap](../product/roadmap.md).
 - [x] Biometric lock
 - [x] Monthly mood calendar (the `mood_entries` table and the daily picker exist since Phase 4b)
 - [x] Comfort collections and hard day mode
-- [ ] Resurfacing with daily limit
+- [x] Resurfacing with daily limit
 - [ ] Docs audit and review summary
 
 ## Acceptance criteria
@@ -55,6 +55,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-24: biometric lock ([lock](../domain/lock.md)) with expo-local-authentication (works in Expo Go): a toggle in the collection options confirms the owner, `LockedContentProvider` finds locked collections, their sub-collections (recursive query) and notes, `LockGate` covers the note, collection and person screens, and list rows show "🔒 Locked note". One unlock lasts until the app goes to the background. No passcode on the device means no lock; the web never unlocks. It is a privacy screen, not encryption.
 - 2026-11-24: monthly mood calendar (mood rules 5 and 6), at Home > "See the month" (`/calendar`): the grid comes from `buildMonthGrid` in `core`, each day shows its face, a dot marks days with notes, and tapping a day lists the notes written that day (the maintainer asked for notes and moods together). The route composes the mood calendar and the notes list, so features stay apart.
 - 2026-11-24: comfort collections and hard day mode (notes and collections rule 23): "Comfort collection" in the collection options; "Hard day mode" in Profile > Behavior (off by default; migration 0011 adds `hard_day_mode` and, for the next task, `resurfacing_daily_limit`); when on, Home shows "Hard day?", which opens the comfort notes as swipeable cards in an order that changes daily (`orderForDay` in `core`). Nothing reacts to the mood: the user opens it.
+- 2026-11-24: "Remember this?" (reminders rules 10, 16 and 17): `pickResurfacedNotes` in `core` walks the pool in a fixed order day by day, so Home and the notifications agree without a log of what was shown; `planResurfacing` schedules up to the daily limit (preference, 0 to 3, default 1) at the new `resurfacing` notification type's time of day, three hours apart, merged with the occurrence plan under the iOS limit. Those notifications carry no Done or Snooze. "Bring notes back" sits in the collection options; the daily limit and the time in Profile > Notifications.
 
 ## Review summary
 

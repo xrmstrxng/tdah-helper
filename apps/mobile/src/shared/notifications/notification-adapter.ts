@@ -59,7 +59,7 @@ export const notificationAdapter: NotificationAdapter = {
           title: notification.title,
           body: notification.body,
           data: { ...notification.data },
-          categoryIdentifier: CATEGORY,
+          ...(notification.category === 'occurrence' ? { categoryIdentifier: CATEGORY } : {}),
         },
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.DATE,

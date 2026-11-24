@@ -15,10 +15,11 @@ export interface CollectionRow {
   offline_attachments: number;
   locked: number;
   comfort: number;
+  resurfacing: number;
 }
 
 const COLLECTION_COLUMNS =
-  'id, parent_id, name, system_key, model, pinned, sort_order, default_priority, offline_attachments, locked, comfort';
+  'id, parent_id, name, system_key, model, pinned, sort_order, default_priority, offline_attachments, locked, comfort, resurfacing';
 
 /** Every live collection: the tree rules in `core` need all of them, people included. */
 export const LIVE_COLLECTIONS_SQL = `

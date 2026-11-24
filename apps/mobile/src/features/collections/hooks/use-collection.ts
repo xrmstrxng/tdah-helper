@@ -15,6 +15,7 @@ import {
   setCollectionLocked,
   setCollectionOfflineAttachments,
   setCollectionPinned,
+  setCollectionResurfacing,
 } from '../repository';
 
 /** Stands for a collection not created yet when asking the tree rules. */
@@ -27,6 +28,32 @@ export interface MoveTarget {
   depth: number;
 }
 
+/** The collection's switches (notes and collections rule 11), all off until it has loaded. */
+function readFlags(row: CollectionRow | undefined) {
+  return {
+    isPinned: row?.pinned === 1,
+    keepsImagesOffline: row?.offline_attachments === 1,
+    isLocked: row?.locked === 1,
+    isComfort: row?.comfort === 1,
+    isResurfacing: row?.resurfacing === 1,
+  };
+}
+
+type LockOutcome = 'changed' | 'unavailable' | 'cancelled';
+
+/** Locking and unlocking both confirm the owner first (lock rule 3). */
+async function toggleLockedWithOwner(
+  db: ReturnType<typeof usePowerSync>,
+  id: string,
+  locked: boolean,
+  prompt: string,
+): Promise<LockOutcome> {
+  if (!(await canUseDeviceLock())) return 'unavailable';
+  if (!(await confirmOwner(prompt))) return 'cancelled';
+  await setCollectionLocked(db, id, locked, new Date());
+  return 'changed';
+}
+
 /** One collection: its sub-collections, what it can do and where it can move. */
 export function useCollection(id: string) {
   const { t } = useTranslation();
@@ -35,6 +62,7 @@ export function useCollection(id: string) {
   const nodes = collections.data.map((row) => ({ id: row.id, parentId: row.parent_id }));
   const row = collections.data.find((collection) => collection.id === id);
   const isSystem = row?.system_key != null;
+  const flags = readFlags(row);
 
   const moveTargets: MoveTarget[] = [
     { parentId: null, name: t('collections.topLevel'), depth: 0 },
@@ -58,7 +86,7 @@ export function useCollection(id: string) {
     name: row ? getCollectionName(row, t) : '',
     storedName: row?.name ?? '',
     isProfile: isProfileModel(row?.model),
-    isPinned: row?.pinned === 1,
+    ...flags,
     isSystem,
     // Rule 9: a new sub-collection must still fit within 3 levels.
     canAddChild: row?.system_key !== 'inbox' && canPlaceCollection(NEW_COLLECTION, id, nodes),
@@ -67,20 +95,12 @@ export function useCollection(id: string) {
       .map((child) => ({ id: child.id, name: getCollectionName(child, t) })),
     moveTargets,
     rename: (name: string) => renameCollection(db, id, name, new Date()),
-    togglePinned: () => setCollectionPinned(db, id, row?.pinned !== 1, new Date()),
-    keepsImagesOffline: row?.offline_attachments === 1,
-    isLocked: row?.locked === 1,
-    isComfort: row?.comfort === 1,
-    toggleComfort: () => setCollectionComfort(db, id, row?.comfort !== 1, new Date()),
-    /** Locking and unlocking both confirm the owner first (lock rule 3). */
-    toggleLocked: async (): Promise<'changed' | 'unavailable' | 'cancelled'> => {
-      if (!(await canUseDeviceLock())) return 'unavailable';
-      if (!(await confirmOwner(t('lock.prompt')))) return 'cancelled';
-      await setCollectionLocked(db, id, row?.locked !== 1, new Date());
-      return 'changed';
-    },
+    togglePinned: () => setCollectionPinned(db, id, !flags.isPinned, new Date()),
+    toggleResurfacing: () => setCollectionResurfacing(db, id, !flags.isResurfacing, new Date()),
+    toggleComfort: () => setCollectionComfort(db, id, !flags.isComfort, new Date()),
+    toggleLocked: () => toggleLockedWithOwner(db, id, !flags.isLocked, t('lock.prompt')),
     toggleImagesOffline: () =>
-      setCollectionOfflineAttachments(db, id, row?.offline_attachments !== 1, new Date()),
+      setCollectionOfflineAttachments(db, id, !flags.keepsImagesOffline, new Date()),
     defaultPriority: prioritySchema
       .nullable()
       .catch(null)

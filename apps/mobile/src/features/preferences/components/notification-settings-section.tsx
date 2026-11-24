@@ -1,4 +1,8 @@
-import { notificationTypes, type NotificationType } from '@recto/contracts';
+import {
+  notificationTypes,
+  RESURFACING_DAILY_LIMIT_MAX,
+  type NotificationType,
+} from '@recto/contracts';
 import { CollapsibleSection, Text } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -13,7 +17,9 @@ const OFFSET_CHOICES: Record<NotificationType, readonly number[]> = {
   commitment: [10, 30, 60, 24 * 60],
   bill: [60, 24 * 60, 3 * 24 * 60],
   birthday: [0, 24 * 60, 7 * 24 * 60],
+  resurfacing: [0],
 };
+const DAILY_LIMIT_CHOICES = Array.from({ length: RESURFACING_DAILY_LIMIT_MAX + 1 }, (_, n) => n);
 const TIME_OF_DAY_CHOICES = ['08:00', '09:00', '12:00', '19:00'] as const;
 const QUIET_CHOICES = [
   { start: null, end: null },
@@ -64,7 +70,31 @@ export function NotificationSettingsSection() {
                 saveType({ enabled });
               }}
             />
-            {settings.enabled ? (
+            {settings.enabled && type === 'resurfacing' ? (
+              <>
+                <ChoiceRow
+                  label={t('notificationSettings.dailyLimit')}
+                  testID="resurfacing-daily-limit"
+                  value={preferences.resurfacing_daily_limit}
+                  choices={DAILY_LIMIT_CHOICES.map((value) => ({
+                    value,
+                    label:
+                      value === 0
+                        ? t('preferences.off')
+                        : t('notificationSettings.perDay', { count: value }),
+                  }))}
+                  onChange={(resurfacing_daily_limit) => void save({ resurfacing_daily_limit })}
+                />
+                <ChoiceRow
+                  label={t('notificationSettings.timeOfDay')}
+                  value={settings.time_of_day}
+                  choices={TIME_OF_DAY_CHOICES.map((value) => ({ value, label: value }))}
+                  onChange={(time_of_day) => {
+                    saveType({ time_of_day });
+                  }}
+                />
+              </>
+            ) : settings.enabled ? (
               <>
                 <ChoiceRow
                   label={t('notificationSettings.when')}

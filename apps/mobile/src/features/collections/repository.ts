@@ -64,6 +64,20 @@ export async function setCollectionPinned(
   ]);
 }
 
+/** Reminders rule 16: only notes of collections marked for resurfacing come back. */
+export async function setCollectionResurfacing(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  resurfacing: boolean,
+  now: Date,
+): Promise<void> {
+  await db.execute('UPDATE collections SET resurfacing = ?, updated_at = ? WHERE id = ?', [
+    resurfacing ? 1 : 0,
+    now.toISOString(),
+    id,
+  ]);
+}
+
 /** Notes and collections rule 23: comfort collections fill the hard day cards. */
 export async function setCollectionComfort(
   db: CommonPowerSyncDatabase,
