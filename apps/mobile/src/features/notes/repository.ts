@@ -144,7 +144,12 @@ export async function loadDraft(db: CommonPowerSyncDatabase): Promise<Draft | un
   return row ?? undefined;
 }
 
+/** Writes the draft; an empty one is removed instead, so nothing stale greets the next capture. */
 export async function saveDraft(db: CommonPowerSyncDatabase, draft: Draft, now: Date) {
+  if (draft.title.trim() === '' && draft.content.trim() === '') {
+    await clearDraft(db);
+    return;
+  }
   await db.execute(
     `INSERT OR REPLACE INTO drafts (id, title, content, updated_at) VALUES (?, ?, ?, ?)`,
     [CAPTURE_DRAFT_ID, draft.title, draft.content, now.toISOString()],

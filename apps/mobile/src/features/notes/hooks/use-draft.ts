@@ -11,8 +11,10 @@ export const DRAFT_DEBOUNCE_MS = 300;
  * immediately when the app goes to the background or the screen closes, and restored on the
  * next open. `now` must be a stable function.
  */
+const EMPTY_DRAFT: Draft = { title: '', content: '' };
+
 export function useDraft(db: CommonPowerSyncDatabase, now: () => Date) {
-  const [draft, setDraft] = useState<Draft>({ title: '', content: '' });
+  const [draft, setDraft] = useState<Draft>(EMPTY_DRAFT);
   const [isRestored, setIsRestored] = useState(false);
   const latest = useRef(draft);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -62,11 +64,18 @@ export function useDraft(db: CommonPowerSyncDatabase, now: () => Date) {
         void saveDraft(db, next, now());
       }, DRAFT_DEBOUNCE_MS);
     },
-    /** Stops the pending save and returns the latest text, for saving it as a note. */
-    stopSaving: (): Draft => {
+    /**
+     * Stops the pending save and hands over the text, for saving it as a note. The draft is
+     * empty from here on, so a later save (leaving the screen, the app going to the
+     * background) never brings the saved note's words back into the next capture.
+     */
+    take: (): Draft => {
       clearTimeout(timer.current);
       timer.current = undefined;
-      return latest.current;
+      const taken = latest.current;
+      latest.current = EMPTY_DRAFT;
+      setDraft(EMPTY_DRAFT);
+      return taken;
     },
   };
 }

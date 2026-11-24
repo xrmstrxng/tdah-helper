@@ -124,6 +124,25 @@ describe('useCaptureNote', () => {
     expect(sqlCalls(db, 'INSERT OR REPLACE INTO drafts')).toHaveLength(0);
   });
 
+  it('does not bring the saved note back as the next draft', async () => {
+    const db = fakeDatabase();
+    const { result, unmount } = await renderCapture(db);
+    await act(() => {
+      result.current.setContent('call the dentist');
+    });
+    await act(async () => {
+      await result.current.finish();
+    });
+    // The app goes to the background and the screen closes after Done: both save the draft,
+    // which must be empty by now, never the note that was just created.
+    appStateListener?.('background');
+    await unmount();
+    expect(result.current.content).toBe('');
+    for (const [, params] of sqlCalls(db, 'INSERT OR REPLACE INTO drafts')) {
+      expect(params).not.toContain('call the dentist');
+    }
+  });
+
   it('puts the note in every collection picked on capture', async () => {
     const db = fakeDatabase();
     const { result } = await renderCapture(db);

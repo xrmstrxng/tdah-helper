@@ -38,7 +38,7 @@ export function useCaptureNote(collectionId?: string, now: () => Date = currentT
   async function finish(
     cleanContent: (content: string) => string = (content) => content,
   ): Promise<CaptureResult | undefined> {
-    const { title, content: typed } = draft.stopSaving();
+    const { title, content: typed } = draft.take();
     const content = cleanContent(typed);
     const isEmpty = title.trim() === '' && content.trim() === '';
     if (isEmpty) {
