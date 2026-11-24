@@ -130,7 +130,9 @@
     "attachmentTooLarge": "Esta imagem é grande demais. O limite é 10 MB.",
     "unsupportedMediaType": "Só dá para anexar imagens JPEG, PNG, WebP e HEIC.",
     "invalidRecurrenceRule": "Essa repetição não é aceita. Escolha uma das opções.",
-    "occurrenceNotInSeries": "Esse compromisso não acontece nesse dia."
+    "occurrenceNotInSeries": "Esse compromisso não acontece nesse dia.",
+    "payloadTooLarge": "Isso é grande demais para enviar.",
+    "transcriptionUnavailable": "A gravação de voz não está disponível agora. Digite ou use o ditado do teclado."
   },
   "note": {
     "title": "Nota",
@@ -502,5 +504,13 @@
     "availableOnline": "Disponível quando estiver online",
     "count_one": "{{count}} imagem",
     "count_other": "{{count}} imagens"
+  },
+  "voice": {
+    "record": "🎙 Gravar",
+    "stop": "Parar de gravar",
+    "transcribing": "Transcrevendo…",
+    "offline": "A gravação de voz precisa de internet. Digite ou use o ditado do teclado.",
+    "permissionDenied": "O rec.to precisa do microfone para gravar. Você pode liberar nos Ajustes.",
+    "nothingHeard": "Não deu para entender. Tente de novo, um pouco mais perto."
   }
 }

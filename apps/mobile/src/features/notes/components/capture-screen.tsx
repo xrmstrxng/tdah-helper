@@ -19,6 +19,8 @@ interface CaptureScreenProps {
   onSaved?: (noteId: string) => Promise<void>;
   /** Changes the text right before saving, such as removing a date that became the event. */
   cleanContent?: (content: string) => string;
+  /** Right under the text, such as voice capture; `addText` appends to the note. */
+  voice?: (addText: (text: string) => void) => ReactNode;
 }
 
 /**
@@ -31,6 +33,7 @@ export function CaptureScreen({
   onTextChange,
   onSaved,
   cleanContent,
+  voice,
 }: CaptureScreenProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -50,6 +53,11 @@ export function CaptureScreen({
   const leave = () => {
     if (router.canGoBack()) router.back();
     else router.replace('/');
+  };
+
+  const addText = (text: string) => {
+    const current = capture.content.trimEnd();
+    capture.setContent(current === '' ? text : `${current} ${text}`);
   };
 
   async function finish() {
@@ -84,6 +92,7 @@ export function CaptureScreen({
       {capture.isRestored ? (
         <ScrollView contentContainerStyle={styles.fields} keyboardShouldPersistTaps="handled">
           <CaptureComposer value={capture.content} onChangeText={capture.setContent} />
+          {voice?.(addText)}
           <CaptureCollectionChips
             selectedIds={capture.collectionIds}
             onChange={capture.setCollectionIds}

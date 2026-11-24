@@ -130,7 +130,9 @@
     "attachmentTooLarge": "This image is too large. The limit is 10 MB.",
     "unsupportedMediaType": "Only JPEG, PNG, WebP and HEIC images can be attached.",
     "invalidRecurrenceRule": "This repetition is not supported. Pick one of the options.",
-    "occurrenceNotInSeries": "This event does not happen on that day."
+    "occurrenceNotInSeries": "This event does not happen on that day.",
+    "payloadTooLarge": "This is too large to send.",
+    "transcriptionUnavailable": "Voice capture isn't available right now. Type or use the keyboard's dictation."
   },
   "note": {
     "title": "Note",
@@ -502,5 +504,13 @@
     "availableOnline": "Available when online",
     "count_one": "{{count}} image",
     "count_other": "{{count}} images"
+  },
+  "voice": {
+    "record": "🎙 Record",
+    "stop": "Stop recording",
+    "transcribing": "Transcribing…",
+    "offline": "Voice capture needs a connection. Type or use the keyboard's dictation.",
+    "permissionDenied": "rec.to needs the microphone to record. You can allow it in Settings.",
+    "nothingHeard": "Didn't catch anything. Try again a little closer."
   }
 }

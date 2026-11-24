@@ -1,6 +1,7 @@
 import { removeDateMention } from '@recto/core';
 import { useLocalSearchParams } from 'expo-router';
 import { CaptureScreen } from '../../src/features/notes/components/capture-screen';
+import { VoiceCaptureButton } from '../../src/features/voice/components/voice-capture-button';
 import { EchoPicker } from '../../src/features/scheduling/components/echo-picker';
 import { useCaptureDate } from '../../src/features/scheduling/hooks/use-capture-date';
 
@@ -17,6 +18,7 @@ export default function NewNoteRoute() {
       cleanContent={(content) =>
         echo.mentionText ? removeDateMention(content, echo.mentionText) : content
       }
+      voice={(addText) => <VoiceCaptureButton onText={addText} />}
       extra={
         <EchoPicker
           mode={echo.mode}

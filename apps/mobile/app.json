@@ -51,6 +51,12 @@
           "cameraPermission": false,
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "rec.to records your voice when you tap Record, to turn it into a note."
+        }
       ]
     ],
     "experiments": {
