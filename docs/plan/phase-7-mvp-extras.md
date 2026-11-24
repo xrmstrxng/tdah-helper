@@ -30,7 +30,7 @@ Everything in the post-MVP list of the [roadmap](../product/roadmap.md).
 - [x] Monthly mood calendar (the `mood_entries` table and the daily picker exist since Phase 4b)
 - [x] Comfort collections and hard day mode
 - [x] Resurfacing with daily limit
-- [ ] Docs audit and review summary
+- [x] Docs audit and review summary
 
 ## Acceptance criteria
 
@@ -56,7 +56,53 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-24: monthly mood calendar (mood rules 5 and 6), at Home > "See the month" (`/calendar`): the grid comes from `buildMonthGrid` in `core`, each day shows its face, a dot marks days with notes, and tapping a day lists the notes written that day (the maintainer asked for notes and moods together). The route composes the mood calendar and the notes list, so features stay apart.
 - 2026-11-24: comfort collections and hard day mode (notes and collections rule 23): "Comfort collection" in the collection options; "Hard day mode" in Profile > Behavior (off by default; migration 0011 adds `hard_day_mode` and, for the next task, `resurfacing_daily_limit`); when on, Home shows "Hard day?", which opens the comfort notes as swipeable cards in an order that changes daily (`orderForDay` in `core`). Nothing reacts to the mood: the user opens it.
 - 2026-11-24: "Remember this?" (reminders rules 10, 16 and 17): `pickResurfacedNotes` in `core` walks the pool in a fixed order day by day, so Home and the notifications agree without a log of what was shown; `planResurfacing` schedules up to the daily limit (preference, 0 to 3, default 1) at the new `resurfacing` notification type's time of day, three hours apart, merged with the occurrence plan under the iOS limit. Those notifications carry no Done or Snooze. "Bring notes back" sits in the collection options; the daily limit and the time in Profile > Notifications.
+- 2026-11-24: docs audit: both READMEs, roadmap, architecture overview, security, user flows, offline behavior, the guides, [ADR 0035](../adr/0035-markdown-export-as-an-obsidian-vault.md) (export layout) and [ADR 0036](../adr/0036-voice-recordings-are-not-kept.md) (audio not kept).
 
 ## Review summary
 
-_Filled at the end of the phase._
+### What was built
+
+- **Images on notes:** "Add image" in the note settings; compressed on the device (2048 px, JPEG), kept locally, uploaded through a presigned URL when online, shown under the note's text, 📎 count in lists, "Keep images offline" per collection, files deleted with the Trash purge ([attachments](../domain/attachments.md)).
+- **Voice capture:** "🎙 Record" on the capture sheet; the recording is transcribed by the self-hosted Whisper service (new `whisper` compose service) and appended to the note, then read for dates like typed text. The audio is never kept ([voice capture](../domain/voice-capture.md), ADR 0036).
+- **Your data** (Profile): Markdown export as a zip laid out as an Obsidian vault, and import of such a zip or any zipped vault ([export and import](../domain/export-and-import.md), ADR 0035).
+- **Biometric lock:** per collection, person, pet or place; Face ID, fingerprint or passcode; one unlock until the app goes to the background; "🔒 Locked note" in lists ([lock](../domain/lock.md)).
+- **Calendar** (Home > "See the month"): the month's mood faces, a dot on days with notes, the picked day's notes (mood rules 5 and 6).
+- **Hard day mode** (off by default) and comfort collections: "Hard day?" on Home opens the comfort notes as cards (notes and collections rule 23).
+- **"Remember this?":** collections marked "Bring notes back" resurface up to a daily limit (0 to 3, default 1) as a notification at a chosen time and as a Home section, rotating through the pool (reminders rules 10, 16 and 17).
+- **Server:** `attachments` table (migration 0010), `hard_day_mode` and `resurfacing_daily_limit` preferences (0011), `POST /v1/attachments/presign`, `GET /v1/attachments/:id/download`, `POST /v1/transcriptions`, new error codes `ATTACHMENT_NOT_FOUND`, `ATTACHMENT_TOO_LARGE`, `UNSUPPORTED_MEDIA_TYPE`, `PAYLOAD_TOO_LARGE`, `TRANSCRIPTION_UNAVAILABLE`; `S3_PUBLIC_ENDPOINT` and `TRANSCRIPTION_URL`.
+
+### How to try it
+
+Rebuild the API image, start the stack (the `whisper` service downloads its model on first start), set `S3_PUBLIC_ENDPOINT` and `POWERSYNC_PUBLIC_URL` in `infra/.env` to the computer's LAN address, then on the phone: add an image to a note offline and watch it upload when back online; tap Record and say "consulta amanhã 9h"; export from Profile > Your data and open the zip in Obsidian, then import it back; lock a collection and reopen it; open the calendar from Home; turn on hard day mode and mark a collection as comfort; mark a collection "Bring notes back" and look at Home the next day.
+
+### Checks
+
+Following the maintainer's decision of 2026-11-23, checks were **not run** on this branch: lint (beyond the commit hook on staged files), typecheck, unit tests, API integration tests and `pnpm e2e:web`. `contracts` and `core` were built after each change and the API built once for `openapi.json`. Nothing was tried on a device.
+
+### Acceptance criteria
+
+| Criterion                                                                         | Result                                                                                                |
+| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| An attachment added offline uploads after reconnecting                            | Built (the queue runs when the connection returns), not checked on a device                           |
+| An oversized file returns `ATTACHMENT_TOO_LARGE`, shown with a translated message | Written, not run (`attachments.integration.test.ts`); the device also refuses before keeping the file |
+| Export then import round trip preserves notes, collections, links and attachments | Written, not run (`markdown-import.test.ts` round trips notes, collections, links and image embeds)   |
+| A locked collection requires biometrics                                           | Built, not checked on a device                                                                        |
+| Mood data never leaves through any AI related code path                           | Holds: voice capture only carries the recording made on the capture sheet (voice capture rule 6)      |
+| Resurfacing respects the daily limit                                              | Written, not run (`resurfacing.test.ts`)                                                              |
+
+### Deviations
+
+- **Audio is not kept** with the note (ADR 0036); ADR 0033 had left it open.
+- **The lock is a privacy screen**, not encryption (lock rule 7).
+- **The export leaves out** dates and repetitions, moods and preferences; **importing twice makes copies**.
+- **On the web:** images picked stay in memory for the session, there are no biometrics (locked collections stay locked) and no voice recording file system.
+- **Whisper runs on the CPU** and is slower than on-device recognition; the model (`small`) was chosen for Portuguese without measuring.
+- **Comfort cards do not react to the mood** of the day; the user opens them.
+- Limits chosen without a written rule: images at most 10 MB after compression, recordings at most 2 minutes and 10 MB.
+
+### Open questions for the maintainer
+
+1. Should the checks (`pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm e2e:web`) run now on this branch before you review?
+2. Keep "Remember this?" as built (invisible until a collection is marked), or drop it from the MVP?
+3. After this review: declare the MVP stable and release 1.0.0 ([ADR 0022](../adr/0022-release-please-semver-from-commits.md))? Phase 4 is still formally in review.
+4. The maintainer asked to look at people and places next; that work is not part of this phase.
