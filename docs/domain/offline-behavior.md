@@ -11,9 +11,9 @@ Principle 5: **queue instead of block**. Without internet the action still happe
 6. If many changes have waited a long time, a discreet notice explains that they are safe on this device.
 7. An upload rejected with a retryable error is retried later. A non-retryable rejection drops that change, shows a notice and lets the queue continue. The queue is never blocked forever.
 
-| Works offline (`none`)                                                                                          | Queued until online (`queue`)                                         | Online only (`online`)                |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------- |
-| Read, create, edit and delete everything; validation; reminder calculation; local notifications; search; export | Upload of changes; attachment uploads; changes reaching other devices | Sign in and sign up; account settings |
+| Works offline (`none`)                                                                                          | Queued until online (`queue`)                                         | Online only (`online`)                                                        |
+| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Read, create, edit and delete everything; validation; reminder calculation; local notifications; search; export | Upload of changes; attachment uploads; changes reaching other devices | Sign in and sign up; account settings; voice capture (the server transcribes) |
 
 ## Added in Phase 4
 

@@ -51,6 +51,8 @@ The app talks to the API at `EXPO_PUBLIC_API_URL` (default `http://localhost:300
 
 **Quick check on a phone with Expo Go** (no native build): install Expo Go for the same SDK, put the phone on the same Wi-Fi, then run `EXPO_PUBLIC_API_URL=http://<your LAN IP>:3000 npx expo start --go` inside `apps/mobile` and scan the QR code. Expo Go covers every native module the app uses today; once a module outside Expo Go is added, use a development build. If the phone cannot reach your computer (VPN, guest network), add `--tunnel` for Metro, but the API still has to be reachable at that URL.
 
+On a phone, two more addresses matter: set `S3_PUBLIC_ENDPOINT=http://<your LAN IP>:8333` in `infra/.env` so images upload and download from the phone, and `POWERSYNC_PUBLIC_URL` as above. The `whisper` service downloads its model (a few hundred MB) on first start and transcribes on the CPU; `WHISPER_MODEL=base` in `infra/.env` is faster on a slow machine.
+
 To check the Portuguese UI, set the device or browser language to Portuguese. The app follows the system light or dark setting.
 
 ## Everyday commands

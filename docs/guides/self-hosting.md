@@ -39,6 +39,7 @@ Validated at boot ([`env.ts`](../../apps/api/src/shared/config/env.ts)); the pro
 
 ## Production checklist
 
+- The `whisper` service transcribes voice capture on the CPU and needs a few GB of RAM; leave `TRANSCRIPTION_URL` unset to run without it (the record button then says voice capture is off). Set `S3_PUBLIC_ENDPOINT` to the address devices reach the storage at.
 - Put the API behind a reverse proxy that terminates **HTTPS** (Caddy, Traefik, nginx) and set `TRUST_PROXY=true`. Never expose it over plain HTTP.
 - Generate `BETTER_AUTH_SECRET` with `openssl rand -base64 32` and keep it stable: changing it signs everyone out.
 - Set `NODE_ENV=production`, strong database and storage credentials, and an explicit `CORS_ORIGINS`.

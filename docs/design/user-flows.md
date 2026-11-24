@@ -22,7 +22,7 @@ The account, sign-out and every preference live in the Profile tab.
 
 ## Home
 
-Home is a calm stream ([ADR 0032](../adr/0032-product-name-recto-and-home.md)), in this order: the date, the mood of the day, a greeting, the dump bar (one tap to capture), how many recaps come back today (hidden when none) and the recent notes. The tabs below are Home, Recaps (with search at the top), the record button, Spaces and Profile, so capture is one tap from every tab. Under each note, Home shows when it is for ("For") and when it was written ("Written"). On wide web the tabs become a sidebar and a right rail lists what comes back today.
+Home is a calm stream ([ADR 0032](../adr/0032-product-name-recto-and-home.md)), in this order: the date, the mood of the day, a greeting, the dump bar (one tap to capture), how many recaps come back today (hidden when none), "Remember this?" (today's resurfaced notes, only when a collection brings notes back) and the recent notes. Under the mood faces, "See the month" opens the calendar of moods and notes and, with hard day mode on, "Hard day?" opens the comfort cards. The tabs below are Home, Recaps (with search at the top), the record button, Spaces and Profile, so capture is one tap from every tab. Under each note, Home shows when it is for ("For") and when it was written ("Written"). On wide web the tabs become a sidebar and a right rail lists what comes back today.
 
 ```mermaid
 flowchart TD
@@ -33,7 +33,7 @@ flowchart TD
   Home -->|Spaces tab| Spaces[Spaces]
 ```
 
-The capture sheet has Text and Link modes, list buttons, "About" (a person, pet or place), Spaces chips and "Recap" (scheduling rule 25). Spaces lists People, Pets, Places and the top-level collections, then "More" (Random stuff, all collections, Trash, automatic views). Profile holds the account and the collapsible Appearance, Behavior and Notifications sections.
+The capture sheet has Text and Link modes, a Record button (voice capture, transcribed on the server), list buttons, "About" (a person, pet or place), Spaces chips and "Recap" (scheduling rule 25). Spaces lists People, Pets, Places and the top-level collections, then "More" (Random stuff, all collections, Trash, automatic views). Profile holds the account and the collapsible Appearance, Behavior, Notifications and Your data (Markdown export and import) sections. A note shows its images under the text and adds them from its settings; a locked collection asks for Face ID before opening.
 
 ## Create note
 

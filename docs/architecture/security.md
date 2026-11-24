@@ -54,3 +54,10 @@ Decision: [ADR 0026](../adr/0026-better-auth-sessions-and-short-lived-jwt.md). B
 ## Reporting vulnerabilities
 
 See [SECURITY.md](../../SECURITY.md).
+
+## Added in Phase 7
+
+- **Attachment files** live in object storage under `users/<user id>/attachments/<attachment id>`. The API signs an upload URL (15 minutes, content type and length signed) only for that key, and a device can only point a row at its own key ([attachments](../domain/attachments.md) rule 5). Download URLs last an hour and are signed only for the caller's live, uploaded attachments. The storage is never public.
+- **Voice recordings** go to the API over the authenticated route and from there only to the self-hosted Whisper service; they are not stored ([voice capture](../domain/voice-capture.md) rule 5, [ADR 0036](../adr/0036-voice-recordings-are-not-kept.md)).
+- **The biometric lock** is a privacy screen on the device, not encryption: locked notes sync and are stored like any other ([lock](../domain/lock.md) rule 7). On the web, locked collections stay locked.
+- **Exports** hold every note in plain Markdown; when anything is locked, the export asks to unlock first. The zip goes wherever the user shares it.

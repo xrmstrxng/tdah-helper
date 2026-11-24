@@ -8,7 +8,7 @@ rec.to is an open source, local-first note app designed for people with ADHD. Yo
 
 > **rec.to is a support tool, not a treatment.** It does not diagnose or treat ADHD and does not replace professional care. Its design draws on evidence-informed strategies for adult ADHD ([sources](docs/product/adhd-principles.md)).
 
-**Status:** early development. Phases 0 to 4 (foundation, accounts, capture and sync, organization, scheduling) are built, Phases 4b and 5 (the rec.to rebrand, priority and preferences) are done and Phase 6 (motion and accessibility) is in review: capture from a sheet with auto lists, bring a note back at a time or "later", see what comes back in Recaps, keep people, pets and places in Spaces, log the mood of the day, mark what is Important, set notifications and quiet hours, and turn on high contrast, a readable font or reduce motion, all offline first. See the [roadmap](docs/product/roadmap.md).
+**Status:** early development. Phases 0 to 6 are built (foundation, accounts, capture and sync, organization, scheduling, the rec.to rebrand, priority and preferences, motion and accessibility) and Phase 7, the last of the MVP, is in review: attach images to notes, speak a note and see it as text, export everything as Markdown (and import it, or an Obsidian vault), lock collections behind Face ID, a monthly calendar of moods and notes, an optional hard day mode and "Remember this?", on top of capture from a sheet, recaps, people, pets and places, mood of the day, priority and notifications, all offline first. See the [roadmap](docs/product/roadmap.md).
 
 ## Principles
 

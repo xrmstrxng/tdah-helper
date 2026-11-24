@@ -8,7 +8,7 @@ rec.to é um app de notas de código aberto e local-first, pensado para pessoas 
 
 > **O rec.to é uma ferramenta de apoio, não um tratamento.** Ele não diagnostica nem trata TDAH e não substitui acompanhamento profissional. O design se baseia em estratégias com base em evidências para TDAH em adultos ([fontes](docs/product/adhd-principles.md), em inglês).
 
-**Status:** início do desenvolvimento. As Fases 0 a 4 (fundação, contas, captura e sincronização, organização, agenda) estão feitas a Fase 4b (o rebrand e redesign do rec.to) está pronta e a Fase 5 (prioridade e preferências) está em revisão: capturar numa folha com listas automáticas, trazer uma nota de volta num horário ou "mais tarde", ver o que volta em Recaps, guardar pessoas, pets e lugares em Espaços registrar o humor do dia, marcar o que é Importante e ajustar notificações e horário silencioso, tudo offline primeiro. Veja o [roadmap](docs/product/roadmap.md).
+**Status:** início do desenvolvimento. As Fases 0 a 6 estão feitas (fundação, contas, captura e sincronização, organização, agenda, o rebrand do rec.to, prioridade e preferências, movimento e acessibilidade) e a Fase 7, a última do MVP, está em revisão: anexar imagens às notas, falar uma nota e vê-la como texto, exportar tudo em Markdown (e importar, inclusive um cofre do Obsidian), bloquear coleções com Face ID, um calendário mensal de humores e notas, um modo dia difícil opcional e o "Lembra disso?", além da captura numa folha, recaps, pessoas, pets e lugares, humor do dia, prioridade e notificações, tudo offline primeiro. Veja o [roadmap](docs/product/roadmap.md) (em inglês).
 
 ## Princípios
 
