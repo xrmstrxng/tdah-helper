@@ -1,6 +1,7 @@
 import {
   ATTACHMENT_MAX_BYTES,
   attachmentStorageKey,
+  type AttachmentDownloadResponse,
   type AttachmentPresignResponse,
   type SyncUploadResponse,
 } from '@recto/contracts';
@@ -127,6 +128,32 @@ describe('attachments (Postgres)', () => {
     expect(await upload(ana.token, [patch(attachmentStorageKey(ana.id, id))])).toEqual(['applied']);
     // Bia cannot hang an attachment on Ana's note.
     expect(await upload(bia.token, [putAttachment(uuidv7())])).toEqual(['NOTE_NOT_FOUND']);
+  });
+
+  it('gives a download URL only for an uploaded attachment of the caller (rule 8)', async () => {
+    const id = uuidv7();
+    const download = (token: string) =>
+      request(harness.server)
+        .get(`/v1/attachments/${id}/download`)
+        .set('authorization', `Bearer ${token}`);
+    expect(await upload(ana.token, [putAttachment(id)])).toEqual(['applied']);
+    expect((await download(ana.token)).status).toBe(404);
+
+    const key = attachmentStorageKey(ana.id, id);
+    expect(
+      await upload(ana.token, [
+        {
+          op: 'PATCH',
+          table: 'attachments',
+          id,
+          data: { storage_key: key, status: 'uploaded', updated_at: now },
+        },
+      ]),
+    ).toEqual(['applied']);
+    const response = await download(ana.token);
+    expect(response.status).toBe(200);
+    expect((response.body as AttachmentDownloadResponse).url).toContain(key);
+    expect((await download(bia.token)).status).toBe(404);
   });
 
   it('removes the file when the Trash purge removes the attachment', async () => {

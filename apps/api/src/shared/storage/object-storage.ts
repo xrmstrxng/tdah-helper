@@ -1,5 +1,6 @@
 import {
   DeleteObjectsCommand,
+  GetObjectCommand,
   HeadBucketCommand,
   PutObjectCommand,
   S3Client,
@@ -16,6 +17,8 @@ export interface PresignedUpload {
 
 /** How long a presigned upload URL stays valid. */
 const UPLOAD_URL_TTL_SECONDS = 15 * 60;
+/** How long a presigned download URL stays valid; the app caches the image itself. */
+const DOWNLOAD_URL_TTL_SECONDS = 60 * 60;
 /** S3 accepts at most this many keys per DeleteObjects call. */
 const DELETE_BATCH = 1000;
 
@@ -76,6 +79,16 @@ export class ObjectStorage implements OnApplicationShutdown {
       headers: { 'Content-Type': contentType },
       expiresAt: new Date(now.getTime() + UPLOAD_URL_TTL_SECONDS * 1000),
     };
+  }
+
+  /** A URL the device GETs one file from. */
+  async presignDownload(key: string, now: Date): Promise<{ url: string; expiresAt: Date }> {
+    const url = await getSignedUrl(
+      this.publicClient,
+      new GetObjectCommand({ Bucket: this.bucket, Key: key }),
+      { expiresIn: DOWNLOAD_URL_TTL_SECONDS, signingDate: now },
+    );
+    return { url, expiresAt: new Date(now.getTime() + DOWNLOAD_URL_TTL_SECONDS * 1000) };
   }
 
   /** Removes files; keys that do not exist are ignored. */

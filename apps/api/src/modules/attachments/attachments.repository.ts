@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { inArray, lt, or } from 'drizzle-orm';
+import { and, eq, inArray, isNull, lt, or } from 'drizzle-orm';
 import { Database } from '../../shared/db/database.js';
+import { ownedBy } from '../../shared/db/ownership.js';
 import { attachments, notes } from '../../shared/db/schema/index.js';
 import type { SyncedRowRepository } from '../../shared/sync/apply-row-operation.js';
 import { createSyncedTableRepository } from '../../shared/sync/synced-table-repository.js';
@@ -17,6 +18,17 @@ export class AttachmentsRepository {
 
   constructor(private readonly database: Database) {
     this.rows = createSyncedTableRepository(database.db, attachments);
+  }
+
+  /** The storage key of one of the user's live attachments; null when it has no file yet. */
+  async findStorageKey(userId: string, id: string): Promise<string | null | undefined> {
+    const [row] = await this.database.db
+      .select({ storageKey: attachments.storageKey })
+      .from(attachments)
+      .where(
+        and(ownedBy(attachments, userId), eq(attachments.id, id), isNull(attachments.deletedAt)),
+      );
+    return row?.storageKey;
   }
 
   /**

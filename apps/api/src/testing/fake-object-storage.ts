@@ -3,7 +3,7 @@ import type { ObjectStorage, PresignedUpload } from '../shared/storage/object-st
 /** Object storage for integration tests: signs fake URLs and remembers deleted keys. */
 export class FakeObjectStorage implements Pick<
   ObjectStorage,
-  'ping' | 'presignUpload' | 'deleteObjects'
+  'ping' | 'presignUpload' | 'presignDownload' | 'deleteObjects'
 > {
   readonly deletedKeys: string[] = [];
 
@@ -18,6 +18,13 @@ export class FakeObjectStorage implements Pick<
       expiresAt: new Date(now.getTime() + 15 * 60 * 1000),
     };
     return Promise.resolve(upload);
+  }
+
+  presignDownload(key: string, now: Date) {
+    return Promise.resolve({
+      url: `http://storage.test/echodump/${key}?X-Amz-Signature=fake`,
+      expiresAt: new Date(now.getTime() + 60 * 60 * 1000),
+    });
   }
 
   deleteObjects(keys: readonly string[]): Promise<void> {

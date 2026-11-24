@@ -5,6 +5,7 @@ import {
   attachmentMimeTypeSchema,
   attachmentRowSchema,
   attachmentStorageKey,
+  type AttachmentDownloadResponse,
   type AttachmentPresignRequest,
   type AttachmentPresignResponse,
   type SyncOperation,
@@ -62,6 +63,19 @@ export class AttachmentsService {
       storage_key: key,
       expires_at: upload.expiresAt.toISOString(),
     };
+  }
+
+  /** A URL to read one of the caller's uploaded attachments (attachments rule 8). */
+  async presignDownload(
+    userId: string,
+    attachmentId: string,
+    now: Date,
+  ): Promise<AttachmentDownloadResponse> {
+    const key = await this.repository.findStorageKey(userId, attachmentId);
+    // Missing, trashed, someone else's or not uploaded yet all look the same.
+    if (!key) throw new AppError('ATTACHMENT_NOT_FOUND');
+    const download = await this.storage.presignDownload(key, now);
+    return { url: download.url, expires_at: download.expiresAt.toISOString() };
   }
 
   /** Removes purged attachments and their files; runs before the notes purge. */

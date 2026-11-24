@@ -54,3 +54,10 @@ export const attachmentPresignResponseSchema = z.object({
   expires_at: z.iso.datetime({ offset: true }),
 });
 export type AttachmentPresignResponse = z.output<typeof attachmentPresignResponseSchema>;
+
+/** A short-lived URL to read one attachment's file. */
+export const attachmentDownloadResponseSchema = z.object({
+  url: z.url(),
+  expires_at: z.iso.datetime({ offset: true }),
+});
+export type AttachmentDownloadResponse = z.output<typeof attachmentDownloadResponseSchema>;
