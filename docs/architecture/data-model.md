@@ -45,7 +45,7 @@ PostgreSQL on the server (Drizzle ORM), SQLite on the device (PowerSync). Each t
 ## Local-only data on the device
 
 - `drafts` (PowerSync local-only table): the note being typed, see autosave in [mvp-scope](../product/mvp-scope.md).
-- `pending_jobs`: local queue for attachment uploads.
+- Attachment files: kept in the app folder (`attachments/<id>.jpg`); the upload queue is the `attachments` rows still `pending` whose file is on this device ([attachments](../domain/attachments.md) rule 4).
 - Secure store values: tokens, biometric settings.
 
 ## Search

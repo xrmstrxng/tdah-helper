@@ -486,5 +486,16 @@
     "quietWindow": "Silence notifications",
     "range": "{{start}} to {{end}}",
     "quietImportant": "Important things still notify"
+  },
+  "attachments": {
+    "title": "Images",
+    "none": "No images yet.",
+    "add": "Add image",
+    "adding": "Adding…",
+    "image": "Image {{number}}",
+    "pending": "waiting to upload",
+    "uploaded": "saved",
+    "failed": "couldn't upload",
+    "remove": "Remove"
   }
 }

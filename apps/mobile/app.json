@@ -42,7 +42,16 @@
       "expo-status-bar",
       "expo-localization",
       "expo-dev-client",
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-image",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "rec.to attaches the images you pick to your notes.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

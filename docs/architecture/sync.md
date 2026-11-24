@@ -35,7 +35,7 @@ sequenceDiagram
    - Collections, links and tags are checked with the `core` rules on upload: `COLLECTION_CYCLE`, `COLLECTION_DEPTH_EXCEEDED`, `SYSTEM_COLLECTION_PROTECTED` (on DELETE and on a PATCH that sets `deleted_at`), `NOTE_LINK_TO_SELF`, `TAG_NAME_TAKEN`.
    - Events, occurrences and reminders hang off the caller's own note, person or event. An event's `rrule` must parse (`INVALID_RECURRENCE_RULE`); an occurrence's day must be one the series produces in the user's timezone (`OCCURRENCE_NOT_IN_SERIES`).
    - **One row per pair** in join tables (`note_collections`, `note_links`, `collection_tags`, `event_occurrences` by event and day, and `mood_entries` by day; `user_preferences` is one row per user and `notification_settings` one per user and type). The device brings back the existing row (even one removed earlier) instead of inserting a second one ([`pair-rows.ts`](../../apps/mobile/src/shared/sync/pair-rows.ts)). If two devices still create different rows for the same pair, the API rejects the second with `SYNC_INVALID_OPERATION` instead of hitting the unique index, so the queue never blocks; both devices then converge on the first row.
-7. **Local-only data:** drafts, `pending_jobs` (attachment uploads), secure-store values.
+7. **Local-only data:** drafts, attachment files waiting to upload (the queue is their `pending` rows), secure-store values.
 8. **Durability:** SQLite writes are atomic. Only text being typed is at risk, and autosave covers it (300 ms debounce, save on background, restore on reopen).
 
 ## On the device

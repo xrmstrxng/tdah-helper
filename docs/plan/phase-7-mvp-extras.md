@@ -21,7 +21,7 @@ Everything in the post-MVP list of the [roadmap](../product/roadmap.md).
 ## Tasks
 
 - [x] `attachments` table, presign endpoint and attachment error codes
-- [ ] Attachment picker, compression and upload queue
+- [x] Attachment picker, compression and upload queue
 - [ ] Attachment display, cache and offline download
 - [ ] Voice capture with server transcription (Whisper container, record button, upload)
 - [ ] Markdown export
@@ -47,6 +47,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 
 - 2026-11-24: Phase 6 approved; this phase started on `feat/phase-7-mvp-extras`, branched from the Phase 6 branch.
 - 2026-11-24: attachments rules written ([attachments](../domain/attachments.md)): JPEG, PNG, WebP or HEIC, at most 10 MB after compression (chosen here; no rule existed). `POST /v1/attachments/presign` signs a 15 minute PUT to `users/<user>/attachments/<id>`, with type and length signed; the row syncs on its own and may only point at that key. The Trash purge deletes attachments (and their files) before notes, including those of purged notes. `S3_PUBLIC_ENDPOINT` is where devices reach the storage. Migration 0010; the AWS SDK moved to 3.1175 so the presigner and the client match.
+- 2026-11-24: "Add image" sits in the note settings, under the date. The picked image is resized to 2048 px and saved as JPEG on the device (expo-image-manipulator), kept in the app folder (expo-file-system) and its row written `pending`, touching the note. The queue (`useAttachmentUploads`, mounted at the root) runs when an image is added, the connection returns or the app comes back; it presigns, PUTs and records the key. No local `pending_jobs` table: the pending rows are the queue. On the web the file lives in memory for the session only.
 
 ## Review summary
 

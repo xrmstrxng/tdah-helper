@@ -6,6 +6,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useAttachmentUploads } from '../src/features/attachments/hooks/use-attachment-uploads';
 import { useAutoArchive } from '../src/features/notes/hooks/use-auto-archive';
 import { useNotificationScheduler } from '../src/features/scheduling/hooks/use-notification-scheduler';
 import { initI18n } from '../src/i18n/i18n';
@@ -23,6 +24,7 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
   const { colors, fonts, appearance, reduceMotion } = useTheme();
   useAutoArchive(isSignedIn);
   useNotificationScheduler(isSignedIn);
+  useAttachmentUploads(isSignedIn);
   return (
     <>
       <StatusBar style={appearance === 'dark' ? 'light' : 'dark'} />
