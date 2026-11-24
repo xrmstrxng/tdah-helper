@@ -54,7 +54,7 @@
         "expo-image-picker",
         {
           "photosPermission": "rec.to attaches the images you pick to your notes.",
-          "cameraPermission": false,
+          "cameraPermission": "rec.to opens the camera when you choose to take a photo for a note.",
           "microphonePermission": false
         }
       ],

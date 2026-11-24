@@ -1,6 +1,6 @@
 import { Button, Text } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { useNoteAttachments } from '../hooks/use-note-attachments';
 
 const statusKeys = {
@@ -48,14 +48,25 @@ export function NoteAttachmentsSection({ noteId }: { noteId: string }) {
           {t(attachments.error)}
         </Text>
       ) : null}
-      <Button
-        testID="note-add-attachment"
-        label={attachments.isAdding ? t('attachments.adding') : t('attachments.add')}
-        variant="secondary"
-        disabled={attachments.isAdding}
-        style={styles.add}
-        onPress={() => void attachments.add()}
-      />
+      <View style={styles.actions}>
+        {/* The browser has no camera sheet worth offering; the library picker covers it. */}
+        {Platform.OS === 'web' ? null : (
+          <Button
+            testID="note-take-photo"
+            label={t('attachments.takePhoto')}
+            variant="secondary"
+            disabled={attachments.isAdding}
+            onPress={() => void attachments.add('camera')}
+          />
+        )}
+        <Button
+          testID="note-add-attachment"
+          label={attachments.isAdding ? t('attachments.adding') : t('attachments.add')}
+          variant="secondary"
+          disabled={attachments.isAdding}
+          onPress={() => void attachments.add('library')}
+        />
+      </View>
     </View>
   );
 }
@@ -64,5 +75,5 @@ const styles = StyleSheet.create({
   section: { gap: 12 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   name: { flexShrink: 1 },
-  add: { alignSelf: 'flex-start' },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

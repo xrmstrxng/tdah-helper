@@ -58,6 +58,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-24: "Remember this?" (reminders rules 10, 16 and 17): `pickResurfacedNotes` in `core` walks the pool in a fixed order day by day, so Home and the notifications agree without a log of what was shown; `planResurfacing` schedules up to the daily limit (preference, 0 to 3, default 1) at the new `resurfacing` notification type's time of day, three hours apart, merged with the occurrence plan under the iOS limit. Those notifications carry no Done or Snooze. "Bring notes back" sits in the collection options; the daily limit and the time in Profile > Notifications.
 - 2026-11-24: docs audit: both READMEs, roadmap, architecture overview, security, user flows, offline behavior, the guides, [ADR 0035](../adr/0035-markdown-export-as-an-obsidian-vault.md) (export layout) and [ADR 0036](../adr/0036-voice-recordings-are-not-kept.md) (audio not kept).
 - 2026-11-24: fix found in review: after saving a note the capture draft kept the note's text in memory, so a later autosave (the app going to the background, the screen closing) wrote it back and the next capture opened with it. `take()` now empties the draft when the note is saved, and saving an empty draft removes the row.
+- 2026-11-24: asked in review: "Take photo" next to "Add image" opens the camera (permission asked first; a refusal is explained, not an error).
 
 ## Review summary
 

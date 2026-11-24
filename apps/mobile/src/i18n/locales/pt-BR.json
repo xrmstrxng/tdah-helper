@@ -511,7 +511,9 @@
     "remove": "Remover",
     "availableOnline": "Disponível quando estiver online",
     "count_one": "{{count}} imagem",
-    "count_other": "{{count}} imagens"
+    "count_other": "{{count}} imagens",
+    "takePhoto": "Tirar foto",
+    "cameraDenied": "O rec.to precisa da câmera para tirar a foto. Você pode liberar nos Ajustes."
   },
   "voice": {
     "record": "🎙 Gravar",
