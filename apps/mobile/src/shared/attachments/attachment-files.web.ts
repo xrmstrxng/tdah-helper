@@ -28,6 +28,11 @@ export async function downloadFile(attachmentId: string, url: string): Promise<v
   files.set(attachmentId, { blob, url: URL.createObjectURL(blob) });
 }
 
+export async function readLocalFile(attachmentId: string): Promise<Uint8Array | null> {
+  const kept = files.get(attachmentId);
+  return kept ? new Uint8Array(await kept.blob.arrayBuffer()) : null;
+}
+
 export function removeLocalFile(attachmentId: string): void {
   const kept = files.get(attachmentId);
   if (kept) URL.revokeObjectURL(kept.url);

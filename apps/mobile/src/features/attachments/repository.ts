@@ -7,7 +7,7 @@ import {
 import type { CommonPowerSyncDatabase } from '@powersync/common';
 import { generateId } from '../../shared/ids/generate-id';
 import { touchNote } from '../../shared/notes/touch-note';
-import { keepFile, removeLocalFile } from './attachment-files';
+import { keepFile, removeLocalFile } from '../../shared/attachments/attachment-files';
 import type { PickedImage } from './pick-image';
 
 /**

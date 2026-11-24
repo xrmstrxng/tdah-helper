@@ -24,7 +24,7 @@ Everything in the post-MVP list of the [roadmap](../product/roadmap.md).
 - [x] Attachment picker, compression and upload queue
 - [x] Attachment display, cache and offline download
 - [x] Voice capture with server transcription (Whisper container, record button, upload)
-- [ ] Markdown export
+- [x] Markdown export
 - [ ] Markdown import
 - [ ] Biometric lock
 - [ ] Monthly mood calendar (the `mood_entries` table and the daily picker exist since Phase 4b)
@@ -50,6 +50,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-24: "Add image" sits in the note settings, under the date. The picked image is resized to 2048 px and saved as JPEG on the device (expo-image-manipulator), kept in the app folder (expo-file-system) and its row written `pending`, touching the note. The queue (`useAttachmentUploads`, mounted at the root) runs when an image is added, the connection returns or the app comes back; it presigns, PUTs and records the key. No local `pending_jobs` table: the pending rows are the queue. On the web the file lives in memory for the session only.
 - 2026-11-24: `GET /v1/attachments/:id/download` signs a one hour GET. The note shows its images under the text (expo-image, disk cache keyed by the attachment id, so a new URL does not download again); offline and not on the device, a placeholder says "Available when online". Lists show a 📎 count from one shared live query. Collections get "Keep images offline" (`offline_attachments`): their notes' uploaded images download into the app folder.
 - 2026-11-24: voice capture ([voice capture](../domain/voice-capture.md)): "🎙 Record" under the capture text records with expo-audio (at most 2 minutes), sends the file to `POST /v1/transcriptions` (multipart, at most 10 MB, `PAYLOAD_TOO_LARGE` above), which forwards it to the `whisper` compose service (`onerahmet/openai-whisper-asr-webservice:v1.10.0`, faster-whisper, model `small` by default via `WHISPER_MODEL`). The text is appended to the note and read for dates like typed text. The audio is never kept (the question ADR 0033 left open): the server forgets it and the device deletes it. Without `TRANSCRIPTION_URL` the API answers `TRANSCRIPTION_UNAVAILABLE`; offline the button says so before recording.
+- 2026-11-24: Markdown export ([export and import](../domain/export-and-import.md)): no rule existed, so the format was chosen here: one file per note in its first collection's folder, YAML frontmatter, Obsidian links by path, images under `attachments/`, collections in `recto.json`. Built by `buildMarkdownExport` in `core`; the app zips it with fflate and shares it with expo-sharing, from Profile > Your data. Attachment file helpers moved to `shared/attachments` so features do not import each other. Events, moods and preferences are not exported yet.
 
 ## Review summary
 

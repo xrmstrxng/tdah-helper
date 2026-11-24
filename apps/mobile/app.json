@@ -57,7 +57,8 @@
         {
           "microphonePermission": "rec.to records your voice when you tap Record, to turn it into a note."
         }
-      ]
+      ],
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,

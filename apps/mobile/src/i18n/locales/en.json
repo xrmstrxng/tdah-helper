@@ -512,5 +512,14 @@
     "offline": "Voice capture needs a connection. Type or use the keyboard's dictation.",
     "permissionDenied": "rec.to needs the microphone to record. You can allow it in Settings.",
     "nothingHeard": "Didn't catch anything. Try again a little closer."
+  },
+  "dataExport": {
+    "title": "Your data",
+    "hint": "Every note as a Markdown file, with its images, in one zip. Opens in Obsidian or any editor.",
+    "export": "Export as Markdown",
+    "exporting": "Exporting…",
+    "done": "Exported {{notes}} notes and {{images}} images.",
+    "missingImages_one": "{{count}} image was left out: it is not on this device and there is no connection.",
+    "missingImages_other": "{{count}} images were left out: they are not on this device and there is no connection."
   }
 }

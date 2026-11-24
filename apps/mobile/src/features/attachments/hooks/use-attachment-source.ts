@@ -1,8 +1,8 @@
 import { useStatus } from '@powersync/react';
 import { useEffect, useState } from 'react';
 import { authSession } from '../../../shared/auth/auth-session-instance';
-import { findLocalFile } from '../attachment-files';
-import { fetchDownloadUrl } from '../fetch-download-url';
+import { findLocalFile } from '../../../shared/attachments/attachment-files';
+import { fetchDownloadUrl } from '../../../shared/attachments/fetch-download-url';
 import type { AttachmentListRow } from '../queries';
 
 export type AttachmentSource =

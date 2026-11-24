@@ -3,7 +3,7 @@ import type { CommonPowerSyncDatabase } from '@powersync/common';
 import { isApiError, NETWORK_ERROR } from '../../shared/api/api-error';
 import { requestAuthorized } from '../../shared/api/request-authorized';
 import type { AuthSession } from '../../shared/auth/auth-session';
-import { findLocalFile, uploadFile } from './attachment-files';
+import { findLocalFile, uploadFile } from '../../shared/attachments/attachment-files';
 import type { AttachmentListRow } from './queries';
 import { setUploadStatus } from './repository';
 

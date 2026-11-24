@@ -37,6 +37,12 @@ export async function downloadFile(attachmentId: string, url: string): Promise<v
   await File.downloadFileAsync(url, fileFor(attachmentId), { idempotent: true });
 }
 
+/** The kept file's bytes, or null when this device does not have it. */
+export async function readLocalFile(attachmentId: string): Promise<Uint8Array | null> {
+  const file = fileFor(attachmentId);
+  return file.exists ? file.bytes() : null;
+}
+
 export function removeLocalFile(attachmentId: string): void {
   const file = fileFor(attachmentId);
   if (file.exists) file.delete();

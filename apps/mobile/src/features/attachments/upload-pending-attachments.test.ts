@@ -1,10 +1,10 @@
 import type { CommonPowerSyncDatabase } from '@powersync/common';
 import type { AuthSession } from '../../shared/auth/auth-session';
-import { findLocalFile, uploadFile } from './attachment-files';
+import { findLocalFile, uploadFile } from '../../shared/attachments/attachment-files';
 import type { AttachmentListRow } from './queries';
 import { uploadAttachment, uploadPendingAttachments } from './upload-pending-attachments';
 
-jest.mock('./attachment-files', () => ({
+jest.mock('../../shared/attachments/attachment-files', () => ({
   findLocalFile: jest.fn(),
   uploadFile: jest.fn(),
 }));

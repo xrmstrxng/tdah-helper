@@ -512,5 +512,14 @@
     "offline": "A gravação de voz precisa de internet. Digite ou use o ditado do teclado.",
     "permissionDenied": "O rec.to precisa do microfone para gravar. Você pode liberar nos Ajustes.",
     "nothingHeard": "Não deu para entender. Tente de novo, um pouco mais perto."
+  },
+  "dataExport": {
+    "title": "Seus dados",
+    "hint": "Cada nota como um arquivo Markdown, com as imagens, num zip. Abre no Obsidian ou em qualquer editor.",
+    "export": "Exportar em Markdown",
+    "exporting": "Exportando…",
+    "done": "{{notes}} notas e {{images}} imagens exportadas.",
+    "missingImages_one": "{{count}} imagem ficou de fora: não está neste aparelho e não há internet.",
+    "missingImages_other": "{{count}} imagens ficaram de fora: não estão neste aparelho e não há internet."
   }
 }

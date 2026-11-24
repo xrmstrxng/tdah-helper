@@ -1,6 +1,6 @@
 import type { AuthSession } from '../../shared/auth/auth-session';
-import { downloadFile, findLocalFile } from './attachment-files';
-import { fetchDownloadUrl } from './fetch-download-url';
+import { downloadFile, findLocalFile } from '../../shared/attachments/attachment-files';
+import { fetchDownloadUrl } from '../../shared/attachments/fetch-download-url';
 import type { AttachmentListRow } from './queries';
 
 /** Attachments being downloaded right now, so overlapping runs never fetch one twice. */
