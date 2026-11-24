@@ -1,4 +1,4 @@
-import { Button, TextField } from '@recto/ui';
+import { Button, Text, TextField } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -12,13 +12,14 @@ interface CollectionOptionsProps {
   collection: ReturnType<typeof useCollection>;
 }
 
-/** Rename, pin, keep images offline, move and delete. System collections can do all but delete (rule 15). */
+/** Rename, pin, keep images offline, lock, move and delete. System collections can do all but delete (rule 15). */
 export function CollectionOptions({ collection }: CollectionOptionsProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const [name, setName] = useState(collection.name);
   const [isMoving, setIsMoving] = useState(false);
   const [error, setError] = useState<ErrorTranslationKey | undefined>(undefined);
+  const [lockMessage, setLockMessage] = useState<'lock.unavailable' | undefined>(undefined);
 
   async function run(action: () => Promise<void>) {
     try {
@@ -61,6 +62,23 @@ export function CollectionOptions({ collection }: CollectionOptionsProps) {
         accessibilityState={{ checked: collection.keepsImagesOffline }}
         onPress={() => void run(collection.toggleImagesOffline)}
       />
+      <Button
+        testID="collection-lock"
+        label={collection.isLocked ? t('lock.unlockCollection') : t('lock.lockCollection')}
+        variant="secondary"
+        accessibilityState={{ checked: collection.isLocked }}
+        onPress={() =>
+          void (async () => {
+            const result = await collection.toggleLocked();
+            setLockMessage(result === 'unavailable' ? 'lock.unavailable' : undefined);
+          })()
+        }
+      />
+      {lockMessage ? (
+        <Text tone="muted" variant="caption" accessibilityRole="alert">
+          {t(lockMessage)}
+        </Text>
+      ) : null}
       <DefaultPriorityPicker
         value={collection.defaultPriority}
         onChange={collection.setDefaultPriority}

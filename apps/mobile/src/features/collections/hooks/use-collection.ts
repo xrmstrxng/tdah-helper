@@ -2,6 +2,7 @@ import { isProfileModel, prioritySchema, type Priority } from '@recto/contracts'
 import { canPlaceCollection } from '@recto/core';
 import { usePowerSync, useQuery } from '@powersync/react';
 import { useTranslation } from 'react-i18next';
+import { canUseDeviceLock, confirmOwner } from '../../../shared/lock/device-auth';
 import { getCollectionName } from '../../../shared/collections/collection-name';
 import { excludeProfiles, flattenTree } from '../collection-tree';
 import { LIVE_COLLECTIONS_SQL, type CollectionRow } from '../queries';
@@ -10,6 +11,7 @@ import {
   moveCollectionToTrash,
   renameCollection,
   setCollectionDefaultPriority,
+  setCollectionLocked,
   setCollectionOfflineAttachments,
   setCollectionPinned,
 } from '../repository';
@@ -66,6 +68,14 @@ export function useCollection(id: string) {
     rename: (name: string) => renameCollection(db, id, name, new Date()),
     togglePinned: () => setCollectionPinned(db, id, row?.pinned !== 1, new Date()),
     keepsImagesOffline: row?.offline_attachments === 1,
+    isLocked: row?.locked === 1,
+    /** Locking and unlocking both confirm the owner first (lock rule 3). */
+    toggleLocked: async (): Promise<'changed' | 'unavailable' | 'cancelled'> => {
+      if (!(await canUseDeviceLock())) return 'unavailable';
+      if (!(await confirmOwner(t('lock.prompt')))) return 'cancelled';
+      await setCollectionLocked(db, id, row?.locked !== 1, new Date());
+      return 'changed';
+    },
     toggleImagesOffline: () =>
       setCollectionOfflineAttachments(db, id, row?.offline_attachments !== 1, new Date()),
     defaultPriority: prioritySchema

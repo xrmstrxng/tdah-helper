@@ -26,7 +26,7 @@ Everything in the post-MVP list of the [roadmap](../product/roadmap.md).
 - [x] Voice capture with server transcription (Whisper container, record button, upload)
 - [x] Markdown export
 - [x] Markdown import
-- [ ] Biometric lock
+- [x] Biometric lock
 - [ ] Monthly mood calendar (the `mood_entries` table and the daily picker exist since Phase 4b)
 - [ ] Comfort collections and hard day mode
 - [ ] Resurfacing with daily limit
@@ -52,6 +52,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-24: voice capture ([voice capture](../domain/voice-capture.md)): "🎙 Record" under the capture text records with expo-audio (at most 2 minutes), sends the file to `POST /v1/transcriptions` (multipart, at most 10 MB, `PAYLOAD_TOO_LARGE` above), which forwards it to the `whisper` compose service (`onerahmet/openai-whisper-asr-webservice:v1.10.0`, faster-whisper, model `small` by default via `WHISPER_MODEL`). The text is appended to the note and read for dates like typed text. The audio is never kept (the question ADR 0033 left open): the server forgets it and the device deletes it. Without `TRANSCRIPTION_URL` the API answers `TRANSCRIPTION_UNAVAILABLE`; offline the button says so before recording.
 - 2026-11-24: Markdown export ([export and import](../domain/export-and-import.md)): no rule existed, so the format was chosen here: one file per note in its first collection's folder, YAML frontmatter, Obsidian links by path, images under `attachments/`, collections in `recto.json`. Built by `buildMarkdownExport` in `core`; the app zips it with fflate and shares it with expo-sharing, from Profile > Your data. Attachment file helpers moved to `shared/attachments` so features do not import each other. Events, moods and preferences are not exported yet.
 - 2026-11-24: Markdown import: `parseMarkdownImport` in `core` reads a rec.to export or a plain Obsidian vault (simple YAML, flow and dash lists); the round trip is tested in `markdown-import.test.ts`. The app picks a zip (expo-document-picker), unzips it with fflate and adds everything in one transaction: collections reused by folder path, every note new (importing twice makes copies, chosen so nothing existing is ever changed), links between imported files, images kept on the device as pending attachments. The `data-export` feature became `your-data`.
+- 2026-11-24: biometric lock ([lock](../domain/lock.md)) with expo-local-authentication (works in Expo Go): a toggle in the collection options confirms the owner, `LockedContentProvider` finds locked collections, their sub-collections (recursive query) and notes, `LockGate` covers the note, collection and person screens, and list rows show "🔒 Locked note". One unlock lasts until the app goes to the background. No passcode on the device means no lock; the web never unlocks. It is a privacy screen, not encryption.
 
 ## Review summary
 

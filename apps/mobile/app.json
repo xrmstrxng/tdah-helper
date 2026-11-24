@@ -45,6 +45,12 @@
       "expo-secure-store",
       "expo-image",
       [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "rec.to uses Face ID to open the collections you lock."
+        }
+      ],
+      [
         "expo-image-picker",
         {
           "photosPermission": "rec.to attaches the images you pick to your notes.",

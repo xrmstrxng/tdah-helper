@@ -526,5 +526,16 @@
     "importing": "Importing…",
     "imported": "Imported {{notes}} notes, {{collections}} new collections and {{images}} images.",
     "importFailed": "Couldn't read that file. Pick a zip with Markdown files."
+  },
+  "lock": {
+    "lockedNote": "🔒 Locked note",
+    "lockedTitle": "🔒 Locked",
+    "lockedHint": "This is in a locked collection.",
+    "unlock": "Unlock",
+    "prompt": "Unlock rec.to",
+    "failed": "Couldn't unlock. Locked collections open with Face ID, a fingerprint or the device passcode, and not on the web.",
+    "lockCollection": "Lock with Face ID",
+    "unlockCollection": "Remove the lock",
+    "unavailable": "Set a passcode or Face ID on this device to lock collections."
   }
 }

@@ -64,6 +64,20 @@ export async function setCollectionPinned(
   ]);
 }
 
+/** Lock rule 1: a locked collection hides itself, its sub-collections and their notes. */
+export async function setCollectionLocked(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  locked: boolean,
+  now: Date,
+): Promise<void> {
+  await db.execute('UPDATE collections SET locked = ?, updated_at = ? WHERE id = ?', [
+    locked ? 1 : 0,
+    now.toISOString(),
+    id,
+  ]);
+}
+
 /** "Keep images offline": the device downloads the images of its notes (attachments rule 9). */
 export async function setCollectionOfflineAttachments(
   db: CommonPowerSyncDatabase,

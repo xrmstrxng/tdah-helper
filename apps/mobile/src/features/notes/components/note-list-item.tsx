@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useAttachmentCount } from '../../../shared/attachments/attachment-counts';
+import { useIsNoteHidden } from '../../../shared/lock/locked-content';
 import { useRevealMotion } from '../../../shared/motion/use-reveal-motion';
 import { DateLine } from '../../../shared/time/date-line';
 import { getNotePreview } from '../note-preview';
@@ -32,9 +33,13 @@ export function NoteListItem({
   action,
 }: NoteListItemProps) {
   const { colors, density } = useTheme();
-  const { heading, body } = getNotePreview(note);
-  const reveal = useRevealMotion();
+  const isHidden = useIsNoteHidden(note.id);
+  const preview = getNotePreview(note);
   const { t } = useTranslation();
+  // Lock rule 4: a hidden note shows that it is locked, never its words.
+  const heading = isHidden ? t('lock.lockedNote') : preview.heading;
+  const body = isHidden ? null : preview.body;
+  const reveal = useRevealMotion();
   const attachmentCount = useAttachmentCount(note.id);
   return (
     <Animated.View

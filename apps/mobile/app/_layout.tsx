@@ -12,6 +12,8 @@ import { useAutoArchive } from '../src/features/notes/hooks/use-auto-archive';
 import { useNotificationScheduler } from '../src/features/scheduling/hooks/use-notification-scheduler';
 import { initI18n } from '../src/i18n/i18n';
 import { AttachmentCountsProvider } from '../src/shared/attachments/attachment-counts';
+import { LockedContentProvider } from '../src/shared/lock/locked-content';
+import { useRelockInBackground } from '../src/shared/lock/unlock-session';
 import { authSession } from '../src/shared/auth/auth-session-instance';
 import { useAuthState } from '../src/shared/auth/use-auth-state';
 import { PreferencesProvider } from '../src/shared/preferences/preferences-provider';
@@ -28,6 +30,7 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
   useNotificationScheduler(isSignedIn);
   useAttachmentUploads(isSignedIn);
   useOfflineAttachments(isSignedIn);
+  useRelockInBackground();
   return (
     <>
       <StatusBar style={appearance === 'dark' ? 'light' : 'dark'} />
@@ -95,7 +98,9 @@ export default function RootLayout() {
     <PowerSyncContext.Provider value={localDatabase}>
       <PreferencesProvider>
         <AttachmentCountsProvider>
-          <ThemedStack isSignedIn={auth.status === 'signed-in'} />
+          <LockedContentProvider>
+            <ThemedStack isSignedIn={auth.status === 'signed-in'} />
+          </LockedContentProvider>
         </AttachmentCountsProvider>
       </PreferencesProvider>
     </PowerSyncContext.Provider>

@@ -526,5 +526,16 @@
     "importing": "Importando…",
     "imported": "{{notes}} notas, {{collections}} coleções novas e {{images}} imagens importadas.",
     "importFailed": "Não deu para ler esse arquivo. Escolha um zip com arquivos Markdown."
+  },
+  "lock": {
+    "lockedNote": "🔒 Nota bloqueada",
+    "lockedTitle": "🔒 Bloqueado",
+    "lockedHint": "Isto está numa coleção bloqueada.",
+    "unlock": "Desbloquear",
+    "prompt": "Desbloquear o rec.to",
+    "failed": "Não deu para desbloquear. Coleções bloqueadas abrem com Face ID, digital ou o código do aparelho, e não abrem na web.",
+    "lockCollection": "Bloquear com Face ID",
+    "unlockCollection": "Tirar o bloqueio",
+    "unavailable": "Configure um código ou o Face ID neste aparelho para bloquear coleções."
   }
 }

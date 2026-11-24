@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
+import { useIsNoteHidden } from '../../../shared/lock/locked-content';
 import { tapSuccess } from '../../../shared/motion/haptics';
 import { useRevealMotion } from '../../../shared/motion/use-reveal-motion';
 import { DateLine } from '../../../shared/time/date-line';
@@ -32,6 +33,7 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: A
   const router = useRouter();
   const reveal = useRevealMotion();
   const isDone = item.status === 'done';
+  const isHidden = useIsNoteHidden(item.noteId);
   const parts = formatDateParts(item.startsAt, {
     locale: i18n.language,
     timeZone,
@@ -67,7 +69,7 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: A
           numberOfLines={2}
           tone={isDone ? 'muted' : 'text'}
         >
-          {item.title}
+          {isHidden ? t('lock.lockedNote') : item.title}
         </Text>
       </Pressable>
       {isDone || !onDone ? null : (
