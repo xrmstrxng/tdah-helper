@@ -1,0 +1,75 @@
+import { Injectable } from '@nestjs/common';
+import {
+  AppError,
+  ATTACHMENT_MAX_BYTES,
+  attachmentMimeTypeSchema,
+  attachmentRowSchema,
+  attachmentStorageKey,
+  type AttachmentPresignRequest,
+  type AttachmentPresignResponse,
+  type SyncOperation,
+} from '@recto/contracts';
+import { ObjectStorage } from '../../shared/storage/object-storage.js';
+import { applyRowOperation } from '../../shared/sync/apply-row-operation.js';
+import { NotesService } from '../notes/notes.service.js';
+import { AttachmentsRepository } from './attachments.repository.js';
+
+@Injectable()
+export class AttachmentsService {
+  constructor(
+    private readonly repository: AttachmentsRepository,
+    private readonly notes: NotesService,
+    private readonly storage: ObjectStorage,
+  ) {}
+
+  /** An attachment hangs off one of the caller's notes; its file key is always its own. */
+  applyAttachmentChange(userId: string, operation: SyncOperation, now: Date): Promise<void> {
+    return applyRowOperation(operation, {
+      userId,
+      now,
+      schema: attachmentRowSchema,
+      repository: this.repository.rows,
+      notFoundCode: 'ATTACHMENT_NOT_FOUND',
+      check: async ({ note_id: noteId, storage_key: storageKey }, id) => {
+        if (noteId) await this.notes.assertOwnsNote(userId, noteId);
+        // A device can only point at the file it uploaded with its own presigned URL.
+        if (storageKey && storageKey !== attachmentStorageKey(userId, id)) {
+          throw new AppError('FORBIDDEN');
+        }
+      },
+    });
+  }
+
+  /** A URL to upload one attachment's file (attachments rules 2 and 3). */
+  async presignUpload(
+    userId: string,
+    request: AttachmentPresignRequest,
+    now: Date,
+  ): Promise<AttachmentPresignResponse> {
+    const mimeType = attachmentMimeTypeSchema.safeParse(request.mime_type);
+    if (!mimeType.success) throw new AppError('UNSUPPORTED_MEDIA_TYPE');
+    if (request.size_bytes > ATTACHMENT_MAX_BYTES) throw new AppError('ATTACHMENT_TOO_LARGE');
+    // Someone else's attachment id looks exactly like a missing one.
+    const ownerId = await this.repository.rows.findOwnerId(request.attachment_id);
+    if (ownerId !== undefined && ownerId !== userId) throw new AppError('ATTACHMENT_NOT_FOUND');
+
+    const key = attachmentStorageKey(userId, request.attachment_id);
+    const upload = await this.storage.presignUpload(key, mimeType.data, request.size_bytes, now);
+    return {
+      upload_url: upload.url,
+      method: 'PUT',
+      headers: upload.headers,
+      storage_key: key,
+      expires_at: upload.expiresAt.toISOString(),
+    };
+  }
+
+  /** Removes purged attachments and their files; runs before the notes purge. */
+  async purgeTrashedBefore(cutoff: Date): Promise<number> {
+    const purgeable = await this.repository.findPurgeable(cutoff);
+    const keys = purgeable.flatMap(({ storageKey }) => (storageKey ? [storageKey] : []));
+    // Files first: a failure leaves the rows, so the next run tries again.
+    await this.storage.deleteObjects(keys);
+    return this.repository.deleteRows(purgeable.map(({ id }) => id));
+  }
+}

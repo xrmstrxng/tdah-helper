@@ -1,3 +1,4 @@
+export * from './attachments.js';
 export * from './collections.js';
 export * from './field-suggestions.js';
 export * from './mood.js';

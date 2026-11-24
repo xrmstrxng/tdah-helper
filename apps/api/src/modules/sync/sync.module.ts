@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { AttachmentsModule } from '../attachments/attachments.module.js';
+import { AttachmentsService } from '../attachments/attachments.service.js';
 import { AuthModule } from '../auth/auth.module.js';
 import { CollectionsModule } from '../collections/collections.module.js';
 import { CollectionsService } from '../collections/collections.service.js';
@@ -23,6 +25,7 @@ interface TableServices {
   scheduling: SchedulingService;
   mood: MoodService;
   preferences: PreferencesService;
+  attachments: AttachmentsService;
 }
 
 /** Which module's service applies uploads to each synced table. */
@@ -33,6 +36,7 @@ function buildTableHandlers({
   scheduling,
   mood,
   preferences,
+  attachments,
 }: TableServices): SyncTableHandlers {
   return {
     notes: (...args) => notes.applyNoteChange(...args),
@@ -48,6 +52,7 @@ function buildTableHandlers({
     mood_entries: (...args) => mood.applyEntryChange(...args),
     user_preferences: (...args) => preferences.applyPreferencesChange(...args),
     notification_settings: (...args) => preferences.applyNotificationSettingsChange(...args),
+    attachments: (...args) => attachments.applyAttachmentChange(...args),
   };
 }
 
@@ -60,6 +65,7 @@ function buildTableHandlers({
     SchedulingModule,
     MoodModule,
     PreferencesModule,
+    AttachmentsModule,
   ],
   controllers: [SyncController],
   providers: [
@@ -67,15 +73,25 @@ function buildTableHandlers({
       provide: SYNC_TABLE_HANDLERS,
       // Nest injects positionally, in the order of `inject`.
       useFactory: (
-        ...[notes, collections, tags, scheduling, mood, preferences]: [
+        ...[notes, collections, tags, scheduling, mood, preferences, attachments]: [
           NotesService,
           CollectionsService,
           TagsService,
           SchedulingService,
           MoodService,
           PreferencesService,
+          AttachmentsService,
         ]
-      ) => buildTableHandlers({ notes, collections, tags, scheduling, mood, preferences }),
+      ) =>
+        buildTableHandlers({
+          notes,
+          collections,
+          tags,
+          scheduling,
+          mood,
+          preferences,
+          attachments,
+        }),
       inject: [
         NotesService,
         CollectionsService,
@@ -83,6 +99,7 @@ function buildTableHandlers({
         SchedulingService,
         MoodService,
         PreferencesService,
+        AttachmentsService,
       ],
     },
     SyncService,

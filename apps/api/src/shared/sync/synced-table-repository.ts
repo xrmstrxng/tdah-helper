@@ -1,6 +1,7 @@
 import { and, eq, lt } from 'drizzle-orm';
 import type { Db } from '../db/database.js';
 import type {
+  attachments,
   collections,
   collectionTags,
   eventOccurrences,
@@ -30,7 +31,8 @@ type SyncedTable =
   | typeof reminders
   | typeof moodEntries
   | typeof userPreferences
-  | typeof notificationSettings;
+  | typeof notificationSettings
+  | typeof attachments;
 
 /** Owner of rows with no user_id (the app's default field suggestions): never a user. */
 const APP_OWNER = 'app';

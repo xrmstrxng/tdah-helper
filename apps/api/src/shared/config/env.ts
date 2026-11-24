@@ -34,6 +34,8 @@ export const envSchema = z
     TRUST_PROXY: booleanFlag.default(false),
     DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
     S3_ENDPOINT: z.url(),
+    /** Where devices reach the storage for presigned uploads and downloads. Defaults to S3_ENDPOINT. */
+    S3_PUBLIC_ENDPOINT: z.url().optional(),
     S3_REGION: z.string().min(1).default('us-east-1'),
     S3_BUCKET: z.string().min(1),
     S3_ACCESS_KEY_ID: z.string().min(1),

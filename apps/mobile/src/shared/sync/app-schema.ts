@@ -158,6 +158,21 @@ const notification_settings = new Table({
   ...syncedColumns,
 });
 
+/** An image on a note; the file is in object storage (docs/domain/attachments.md). */
+const attachments = new Table(
+  {
+    note_id: column.text,
+    storage_key: column.text,
+    mime_type: column.text,
+    size_bytes: column.integer,
+    width: column.integer,
+    height: column.integer,
+    status: column.text,
+    ...syncedColumns,
+  },
+  { indexes: { note: ['note_id'] } },
+);
+
 export const AppSchema = new Schema({
   collections,
   notes,
@@ -172,6 +187,7 @@ export const AppSchema = new Schema({
   mood_entries,
   user_preferences,
   notification_settings,
+  attachments,
   drafts,
 });
 

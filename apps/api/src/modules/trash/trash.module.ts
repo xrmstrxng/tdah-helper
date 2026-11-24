@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { AttachmentsModule } from '../attachments/attachments.module.js';
+import { AttachmentsService } from '../attachments/attachments.service.js';
 import { CollectionsModule } from '../collections/collections.module.js';
 import { CollectionsService } from '../collections/collections.service.js';
 import { MoodModule } from '../mood/mood.module.js';
@@ -15,15 +17,29 @@ import { TrashService } from './trash.service.js';
 
 /**
  * Trash spans several modules; this module only schedules and runs the purge. Rows that hang
- * off other rows go first (events before notes), though foreign keys cascade anyway.
+ * off other rows go first (attachments, whose files are removed too, and events before notes), though foreign keys cascade anyway.
  */
 @Module({
-  imports: [NotesModule, CollectionsModule, TagsModule, SchedulingModule, MoodModule],
+  imports: [
+    AttachmentsModule,
+    NotesModule,
+    CollectionsModule,
+    TagsModule,
+    SchedulingModule,
+    MoodModule,
+  ],
   providers: [
     {
       provide: TRASH_PURGERS,
       useFactory: (...purgers: TrashPurger[]) => purgers,
-      inject: [SchedulingService, NotesService, CollectionsService, TagsService, MoodService],
+      inject: [
+        AttachmentsService,
+        SchedulingService,
+        NotesService,
+        CollectionsService,
+        TagsService,
+        MoodService,
+      ],
     },
     TrashService,
     TrashPurgeJob,

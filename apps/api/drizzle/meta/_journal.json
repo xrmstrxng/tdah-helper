@@ -71,6 +71,13 @@
       "when": 1795459141951,
       "tag": "0009_add_contrast_and_font_preferences",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795536685558,
+      "tag": "0010_create_attachments",
+      "breakpoints": true
     }
   ]
 }

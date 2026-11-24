@@ -124,6 +124,9 @@
     "collectionCycle": "A collection cannot go inside itself.",
     "systemCollectionProtected": "This collection comes with the app. You can rename it, but not delete it.",
     "tagNameTaken": "You already have a tag with this name.",
+    "attachmentNotFound": "This image is no longer available.",
+    "attachmentTooLarge": "This image is too large. The limit is 10 MB.",
+    "unsupportedMediaType": "Only JPEG, PNG, WebP and HEIC images can be attached.",
     "invalidRecurrenceRule": "This repetition is not supported. Pick one of the options.",
     "occurrenceNotInSeries": "This event does not happen on that day."
   },

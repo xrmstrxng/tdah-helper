@@ -1,6 +1,7 @@
 import { OpenAPIRegistry, OpenApiGeneratorV31 } from '@asteasolutions/zod-to-openapi';
 import { problemDetailsSchema } from '@recto/contracts';
 import { ACCESS_TOKEN_SCHEME } from './security.js';
+import { registerAttachmentPaths } from '../modules/attachments/attachments.openapi.js';
 import { registerAuthPaths } from '../modules/auth/auth.openapi.js';
 import { registerMePaths } from '../modules/auth/me.openapi.js';
 import { registerHealthPaths } from '../modules/health/health.openapi.js';
@@ -24,6 +25,7 @@ export function buildOpenApiDocument() {
   registerAuthPaths(registry, problem);
   registerMePaths(registry, problem);
   registerSyncPaths(registry, problem);
+  registerAttachmentPaths(registry, problem);
 
   return new OpenApiGeneratorV31(registry.definitions).generateDocument({
     openapi: '3.1.0',

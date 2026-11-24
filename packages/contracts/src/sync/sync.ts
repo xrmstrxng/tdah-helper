@@ -15,6 +15,7 @@ export const syncedTables = [
   'mood_entries',
   'user_preferences',
   'notification_settings',
+  'attachments',
 ] as const;
 export const syncedTableSchema = z.enum(syncedTables);
 export type SyncedTable = z.infer<typeof syncedTableSchema>;

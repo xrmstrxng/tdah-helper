@@ -1,6 +1,6 @@
 # Auto-archive
 
-1. A note is **touched** when its title, content, fields, priority, collections, links, attachments or event change. Opening or reading a note does not touch it.
+1. A note is **touched** when its title, content, fields, priority, collections, links, attachments ([attachments](attachments.md) rule 6) or event change. Opening or reading a note does not touch it.
 2. Every touch sets `last_touched_at` to the time of the change.
 3. A note in the Inbox whose `last_touched_at` is older than `auto_archive_days` (preference, default **30**) is archived: `archived_at` is set.
 4. Archived notes leave the Inbox list only. They remain in search results, links and backlinks, people pages, automatic views and resurfacing.

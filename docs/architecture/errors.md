@@ -92,6 +92,14 @@ Decision: [ADR 0011](../adr/0011-error-catalog-rfc9457.md). Each error `type` UR
 | ----------------------------------------------------------- | ------ | --------- | ------------------------------------------------------------------------- |
 | <a id="sync-invalid-operation"></a>`SYNC_INVALID_OPERATION` | 422    | no        | An uploaded change targets an unknown table or cannot be applied as sent. |
 
+### Attachments
+
+| Code                                                        | Status | Retryable | Meaning                                                                                          |
+| ----------------------------------------------------------- | ------ | --------- | ------------------------------------------------------------------------------------------------ |
+| <a id="attachment-not-found"></a>`ATTACHMENT_NOT_FOUND`     | 404    | no        | The attachment does not exist, has no file yet, or belongs to someone else (attachments rule 5). |
+| <a id="attachment-too-large"></a>`ATTACHMENT_TOO_LARGE`     | 413    | no        | The file is larger than 10 MB after compression (attachments rule 3).                            |
+| <a id="unsupported-media-type"></a>`UNSUPPORTED_MEDIA_TYPE` | 415    | no        | Only JPEG, PNG, WebP and HEIC images can be attached (attachments rule 2).                       |
+
 ### Planned (added in the phase that needs them)
 
-`ATTACHMENT_NOT_FOUND` 404 · `ATTACHMENT_TOO_LARGE` 413 · `UNSUPPORTED_MEDIA_TYPE` 415 · `SYNC_SCHEMA_OUTDATED` 426
+`SYNC_SCHEMA_OUTDATED` 426
