@@ -7,9 +7,11 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAttachmentUploads } from '../src/features/attachments/hooks/use-attachment-uploads';
+import { useOfflineAttachments } from '../src/features/attachments/hooks/use-offline-attachments';
 import { useAutoArchive } from '../src/features/notes/hooks/use-auto-archive';
 import { useNotificationScheduler } from '../src/features/scheduling/hooks/use-notification-scheduler';
 import { initI18n } from '../src/i18n/i18n';
+import { AttachmentCountsProvider } from '../src/shared/attachments/attachment-counts';
 import { authSession } from '../src/shared/auth/auth-session-instance';
 import { useAuthState } from '../src/shared/auth/use-auth-state';
 import { PreferencesProvider } from '../src/shared/preferences/preferences-provider';
@@ -25,6 +27,7 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
   useAutoArchive(isSignedIn);
   useNotificationScheduler(isSignedIn);
   useAttachmentUploads(isSignedIn);
+  useOfflineAttachments(isSignedIn);
   return (
     <>
       <StatusBar style={appearance === 'dark' ? 'light' : 'dark'} />
@@ -91,7 +94,9 @@ export default function RootLayout() {
   return (
     <PowerSyncContext.Provider value={localDatabase}>
       <PreferencesProvider>
-        <ThemedStack isSignedIn={auth.status === 'signed-in'} />
+        <AttachmentCountsProvider>
+          <ThemedStack isSignedIn={auth.status === 'signed-in'} />
+        </AttachmentCountsProvider>
       </PreferencesProvider>
     </PowerSyncContext.Provider>
   );

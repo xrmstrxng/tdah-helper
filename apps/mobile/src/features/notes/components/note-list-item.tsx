@@ -1,6 +1,8 @@
 import { Button, Text, useTheme } from '@recto/ui';
-import { Pressable, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
+import { useAttachmentCount } from '../../../shared/attachments/attachment-counts';
 import { useRevealMotion } from '../../../shared/motion/use-reveal-motion';
 import { DateLine } from '../../../shared/time/date-line';
 import { getNotePreview } from '../note-preview';
@@ -32,6 +34,8 @@ export function NoteListItem({
   const { colors, density } = useTheme();
   const { heading, body } = getNotePreview(note);
   const reveal = useRevealMotion();
+  const { t } = useTranslation();
+  const attachmentCount = useAttachmentCount(note.id);
   return (
     <Animated.View
       {...reveal}
@@ -53,9 +57,20 @@ export function NoteListItem({
             {meta}
           </Text>
         ) : null}
-        <Text font="bodyStrong" numberOfLines={1}>
-          {heading}
-        </Text>
+        <View style={styles.heading}>
+          <Text font="bodyStrong" numberOfLines={1} style={styles.headingText}>
+            {heading}
+          </Text>
+          {attachmentCount > 0 ? (
+            <Text
+              tone="muted"
+              variant="caption"
+              accessibilityLabel={t('attachments.count', { count: attachmentCount })}
+            >
+              {`📎 ${String(attachmentCount)}`}
+            </Text>
+          ) : null}
+        </View>
         {body ? <NoteBody text={body} /> : null}
       </Pressable>
       {action ? <Button label={action.label} variant="quiet" onPress={action.onPress} /> : null}
@@ -72,4 +87,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   text: { flex: 1, gap: 4 },
+  heading: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  headingText: { flexShrink: 1 },
 });

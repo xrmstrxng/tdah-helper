@@ -12,7 +12,7 @@ interface CollectionOptionsProps {
   collection: ReturnType<typeof useCollection>;
 }
 
-/** Rename, pin, move and delete. System collections can do all but delete (rule 15). */
+/** Rename, pin, keep images offline, move and delete. System collections can do all but delete (rule 15). */
 export function CollectionOptions({ collection }: CollectionOptionsProps) {
   const { t } = useTranslation();
   const router = useRouter();
@@ -49,6 +49,17 @@ export function CollectionOptions({ collection }: CollectionOptionsProps) {
         label={collection.isPinned ? t('collections.unpin') : t('collections.pin')}
         variant="secondary"
         onPress={() => void run(collection.togglePinned)}
+      />
+      <Button
+        testID="collection-images-offline"
+        label={
+          collection.keepsImagesOffline
+            ? t('collections.stopImagesOffline')
+            : t('collections.keepImagesOffline')
+        }
+        variant="secondary"
+        accessibilityState={{ checked: collection.keepsImagesOffline }}
+        onPress={() => void run(collection.toggleImagesOffline)}
       />
       <DefaultPriorityPicker
         value={collection.defaultPriority}

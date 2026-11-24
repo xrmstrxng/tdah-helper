@@ -30,6 +30,13 @@ export async function uploadFile(
   return result.status;
 }
 
+/** Saves an uploaded file from a download URL, so the image shows offline (rule 9). */
+export async function downloadFile(attachmentId: string, url: string): Promise<void> {
+  const target = folder();
+  if (!target.exists) target.create({ intermediates: true });
+  await File.downloadFileAsync(url, fileFor(attachmentId), { idempotent: true });
+}
+
 export function removeLocalFile(attachmentId: string): void {
   const file = fileFor(attachmentId);
   if (file.exists) file.delete();

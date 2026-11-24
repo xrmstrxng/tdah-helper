@@ -88,7 +88,9 @@
     "topLevel": "Nível principal",
     "newNote": "Nova nota aqui",
     "options": "Opções",
-    "empty": "Ainda não há notas aqui."
+    "empty": "Ainda não há notas aqui.",
+    "keepImagesOffline": "Guardar imagens offline",
+    "stopImagesOffline": "Parar de guardar imagens offline"
   },
   "inbox": {
     "empty": "Nada aqui ainda. As notas que você captura sem coleção aparecem aqui.",
@@ -496,6 +498,9 @@
     "pending": "esperando para enviar",
     "uploaded": "salva",
     "failed": "não deu para enviar",
-    "remove": "Remover"
+    "remove": "Remover",
+    "availableOnline": "Disponível quando estiver online",
+    "count_one": "{{count}} imagem",
+    "count_other": "{{count}} imagens"
   }
 }

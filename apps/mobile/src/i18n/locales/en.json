@@ -88,7 +88,9 @@
     "topLevel": "Top level",
     "newNote": "New note here",
     "options": "Options",
-    "empty": "No notes here yet."
+    "empty": "No notes here yet.",
+    "keepImagesOffline": "Keep images offline",
+    "stopImagesOffline": "Stop keeping images offline"
   },
   "inbox": {
     "empty": "Nothing here yet. Notes you capture without a collection land here.",
@@ -496,6 +498,9 @@
     "pending": "waiting to upload",
     "uploaded": "saved",
     "failed": "couldn't upload",
-    "remove": "Remove"
+    "remove": "Remove",
+    "availableOnline": "Available when online",
+    "count_one": "{{count}} image",
+    "count_other": "{{count}} images"
   }
 }

@@ -10,6 +10,7 @@ import {
   moveCollectionToTrash,
   renameCollection,
   setCollectionDefaultPriority,
+  setCollectionOfflineAttachments,
   setCollectionPinned,
 } from '../repository';
 
@@ -64,6 +65,9 @@ export function useCollection(id: string) {
     moveTargets,
     rename: (name: string) => renameCollection(db, id, name, new Date()),
     togglePinned: () => setCollectionPinned(db, id, row?.pinned !== 1, new Date()),
+    keepsImagesOffline: row?.offline_attachments === 1,
+    toggleImagesOffline: () =>
+      setCollectionOfflineAttachments(db, id, row?.offline_attachments !== 1, new Date()),
     defaultPriority: prioritySchema
       .nullable()
       .catch(null)

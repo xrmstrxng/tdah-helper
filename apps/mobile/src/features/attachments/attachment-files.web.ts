@@ -23,6 +23,11 @@ export async function uploadFile(
   return response.status;
 }
 
+export async function downloadFile(attachmentId: string, url: string): Promise<void> {
+  const blob = await (await fetch(url)).blob();
+  files.set(attachmentId, { blob, url: URL.createObjectURL(blob) });
+}
+
 export function removeLocalFile(attachmentId: string): void {
   const kept = files.get(attachmentId);
   if (kept) URL.revokeObjectURL(kept.url);

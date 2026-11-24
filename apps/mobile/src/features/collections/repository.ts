@@ -64,6 +64,20 @@ export async function setCollectionPinned(
   ]);
 }
 
+/** "Keep images offline": the device downloads the images of its notes (attachments rule 9). */
+export async function setCollectionOfflineAttachments(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  offline: boolean,
+  now: Date,
+): Promise<void> {
+  await db.execute('UPDATE collections SET offline_attachments = ?, updated_at = ? WHERE id = ?', [
+    offline ? 1 : 0,
+    now.toISOString(),
+    id,
+  ]);
+}
+
 /** Moves a collection with its subtree. Throws COLLECTION_CYCLE or COLLECTION_DEPTH_EXCEEDED. */
 export async function moveCollection(
   db: CommonPowerSyncDatabase,
