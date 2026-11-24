@@ -9,6 +9,9 @@ import { useRevealMotion } from '../../../shared/motion/use-reveal-motion';
 import { DateLine } from '../../../shared/time/date-line';
 import { formatDateParts } from '../../../shared/time/format-date-parts';
 import type { TodayItem } from '../hooks/use-today';
+import type { PostponeOutcome } from '../postpone-occurrence';
+import type { When } from '../repository';
+import { PostponeControl } from './postpone-control';
 
 /** Priority rule 8: the strong card, a marked row, or plain text. */
 export type HighlightLevel = 'now' | 'attention' | 'calm';
@@ -19,15 +22,15 @@ interface AgendaRowProps {
   level?: HighlightLevel;
   /** Due items only (scheduling rule 26): something still ahead cannot be done yet. */
   onDone?: (() => void) | undefined;
-  /** Today's items only: brings it back tomorrow (scheduling rules 20 and 26). */
-  onLater?: (() => void) | undefined;
+  /** Today's items only: comes back at the picked moment (scheduling rules 20 and 26). */
+  onPostpone?: ((when: When) => Promise<PostponeOutcome>) | undefined;
 }
 
 /**
  * One echo: when, what, then Done and Later. Highlighted levels also say why in words (rule
  * 10: never color alone). Tapping opens the note or person.
  */
-export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: AgendaRowProps) {
+export function AgendaRow({ item, timeZone, level = 'calm', onDone, onPostpone }: AgendaRowProps) {
   const { t, i18n } = useTranslation();
   const { colors, density } = useTheme();
   const router = useRouter();
@@ -83,14 +86,7 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: A
               onDone();
             }}
           />
-          {onLater ? (
-            <Button
-              testID="agenda-later"
-              label={t('echo.later')}
-              variant="secondary"
-              onPress={onLater}
-            />
-          ) : null}
+          {onPostpone ? <PostponeControl testID="agenda-postpone" onPostpone={onPostpone} /> : null}
         </View>
       )}
     </Animated.View>
@@ -102,5 +98,5 @@ const styles = StyleSheet.create({
   now: { padding: 18, borderRadius: radius.card, borderBottomWidth: 0, marginBottom: 8 },
   attention: { borderLeftWidth: 3, paddingLeft: 12 },
   text: { gap: 4 },
-  actions: { flexDirection: 'row', gap: 8 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

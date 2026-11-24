@@ -3,7 +3,6 @@ import {
   buildHighlightBudget,
   buildTodayAgenda,
   calculateEffectivePriority,
-  calculateSnoozedUntil,
   type AgendaItem,
   type HighlightCandidate,
 } from '@recto/core';
@@ -13,11 +12,9 @@ import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';
 import { usePreferences } from '../../../shared/preferences/use-preferences';
 import { useNow } from '../../../shared/time/use-now';
 import { getEventTitle } from '../notification-texts';
-import {
-  markOccurrenceDone,
-  snoozeOccurrence,
-  type OccurrenceTarget,
-} from '../occurrence-repository';
+import { markOccurrenceDone, type OccurrenceTarget } from '../occurrence-repository';
+import { postponeOccurrence } from '../postpone-occurrence';
+import type { When } from '../repository';
 import {
   LIVE_OCCURRENCE_RECORDS_SQL,
   SCHEDULABLE_EVENTS_SQL,
@@ -94,17 +91,8 @@ export function useToday() {
     scheduled: upcoming.filter((item) => !item.isLater),
     later: upcoming.filter((item) => item.isLater),
     markDone: (item: AgendaItem) => markOccurrenceDone(db, toTarget(item), new Date()),
-    snooze: (item: AgendaItem) =>
-      snoozeOccurrence(
-        db,
-        toTarget(item),
-        calculateSnoozedUntil({
-          now: new Date(),
-          startsAt: item.startsAt,
-          allDay: item.allDay,
-          timeZone,
-        }),
-        new Date(),
-      ),
+    /** "Postpone" to a picked moment, never before now (scheduling rule 20). */
+    postpone: (item: AgendaItem, when: When) =>
+      postponeOccurrence(db, { target: toTarget(item), item, pick: when, timeZone }),
   };
 }

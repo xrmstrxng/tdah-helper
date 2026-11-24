@@ -61,6 +61,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-24: asked in review: "Take photo" next to "Add image" opens the camera (permission asked first; a refusal is explained, not an error).
 - 2026-11-24: asked in review: the images and their buttons moved out of the note settings to right under the text; each image carries a quiet Remove and a word only while it waits or failed.
 - 2026-11-24: review round on the phone: (1) "Later" left the item in today's list, still marked overdue: a snoozed occurrence is now listed on the day and time it comes back (`showsOn` in the agenda); (2) the filled "Done" button read as already done: Done and Later now carry the same weight; (3) Geist Mono dropped from date lines, labels and meta: the maintainer found it heavy; (4) "Take photo" and "Add image" on the capture sheet too, attached once the note is saved.
+- 2026-11-24: asked in review: "Later" became **Postpone** (scheduling rule 20 changed): a picker with the capture's date chips opens in place, in Recaps and on the note page; a pick before now is refused with a message; a day alone keeps the item's own time (`calculatePostponedUntil` in `core`). The notification button keeps "Snooze 1 day".
 
 ## Review summary
 

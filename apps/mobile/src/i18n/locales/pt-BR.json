@@ -310,7 +310,10 @@
     "done": "Já fiz",
     "snooze": "Adiar 1 dia",
     "skip": "Pular esta",
-    "allDone": "Nada pendente aqui."
+    "allDone": "Nada pendente aqui.",
+    "postpone": "Adiar",
+    "postponeTo": "Adiar para",
+    "postponePast": "Escolha um horário a partir de agora."
   },
   "reminders": {
     "location": "Onde (opcional)",

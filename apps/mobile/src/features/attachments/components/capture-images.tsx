@@ -40,7 +40,7 @@ export function CaptureImages({ images }: { images: ReturnType<typeof useCapture
         </View>
       ) : null}
       {images.message ? (
-        <Text tone="late" variant="caption" accessibilityRole="alert">
+        <Text tone="accent" variant="caption" accessibilityRole="alert">
           {t(images.message)}
         </Text>
       ) : null}

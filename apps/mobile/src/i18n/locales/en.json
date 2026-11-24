@@ -310,7 +310,10 @@
     "done": "I did it",
     "snooze": "Snooze 1 day",
     "skip": "Skip this one",
-    "allDone": "Nothing left to do here."
+    "allDone": "Nothing left to do here.",
+    "postpone": "Postpone",
+    "postponeTo": "Postpone to",
+    "postponePast": "Pick a moment from now on."
   },
   "reminders": {
     "location": "Where (optional)",

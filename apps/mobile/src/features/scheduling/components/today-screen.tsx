@@ -31,7 +31,7 @@ export function TodayScreen({ search, results }: TodayScreenProps) {
       level={level}
       timeZone={today.timeZone}
       onDone={() => void today.markDone(item)}
-      onLater={() => void today.snooze(item)}
+      onPostpone={(when) => today.postpone(item, when)}
     />
   );
   // Still ahead: just the date and the note, no actions (scheduling rule 26).

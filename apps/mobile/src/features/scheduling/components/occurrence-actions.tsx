@@ -5,9 +5,10 @@ import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';
 import { formatWhen } from '../format-when';
 import { useCurrentOccurrence } from '../hooks/use-current-occurrence';
 import type { EventRow } from '../queries';
+import { PostponeControl } from './postpone-control';
 
 /**
- * The occurrence that needs attention. Done, Snooze 1 day and, when repeating, Skip show only
+ * The occurrence that needs attention. Done, Postpone and, when repeating, Skip show only
  * once it is due today or overdue (scheduling rule 27): a future one just shows its date.
  */
 export function OccurrenceActions({ event }: { event: EventRow }) {
@@ -39,11 +40,7 @@ export function OccurrenceActions({ event }: { event: EventRow }) {
             label={t('occurrence.done')}
             onPress={() => void occurrence.markDone()}
           />
-          <Button
-            label={t('occurrence.snooze')}
-            variant="secondary"
-            onPress={() => void occurrence.snooze()}
-          />
+          <PostponeControl testID="occurrence-postpone" onPostpone={occurrence.postpone} />
           {occurrence.isRepeating ? (
             <Button
               testID="occurrence-skip"

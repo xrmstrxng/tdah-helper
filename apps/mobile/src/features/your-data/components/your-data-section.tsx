@@ -35,7 +35,7 @@ export function YourDataSection() {
           </Text>
         ) : null}
         {exporter.error ? (
-          <Text tone="late" variant="caption" accessibilityRole="alert">
+          <Text tone="accent" variant="caption" accessibilityRole="alert">
             {t(exporter.error)}
           </Text>
         ) : null}
@@ -60,7 +60,7 @@ export function YourDataSection() {
           </Text>
         ) : null}
         {importer.failed ? (
-          <Text tone="late" variant="caption" accessibilityRole="alert">
+          <Text tone="accent" variant="caption" accessibilityRole="alert">
             {t('dataExport.importFailed')}
           </Text>
         ) : null}

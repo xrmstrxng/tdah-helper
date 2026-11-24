@@ -41,7 +41,7 @@ export function NoteAttachmentImages({ noteId }: { noteId: string }) {
         );
       })}
       {attachments.error ? (
-        <Text tone="late" variant="caption" accessibilityRole="alert">
+        <Text tone="accent" variant="caption" accessibilityRole="alert">
           {t(attachments.error)}
         </Text>
       ) : null}

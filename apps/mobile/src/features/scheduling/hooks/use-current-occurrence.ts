@@ -1,6 +1,5 @@
 import {
   addDays,
-  calculateSnoozedUntil,
   describeOccurrences,
   findCurrentOccurrence,
   formatLocalDate,
@@ -12,9 +11,10 @@ import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';
 import {
   markOccurrenceDone,
   skipOccurrence,
-  snoozeOccurrence,
   type OccurrenceTarget,
 } from '../occurrence-repository';
+import { postponeOccurrence, type PostponeOutcome } from '../postpone-occurrence';
+import type { When } from '../repository';
 import { OCCURRENCE_RECORDS_SQL, type EventRow, type OccurrenceRecordRow } from '../queries';
 
 /** How far back an unpaid occurrence still shows as overdue, and how far ahead to look. */
@@ -60,15 +60,11 @@ export function useCurrentOccurrence(event: EventRow) {
     markDone: async () => {
       if (target) await markOccurrenceDone(db, target, new Date());
     },
-    snooze: async () => {
-      if (!target || !current) return;
-      const snoozedUntil = calculateSnoozedUntil({
-        now: new Date(),
-        startsAt: current.startsAt,
-        allDay: event.all_day === 1,
-        timeZone,
-      });
-      await snoozeOccurrence(db, target, snoozedUntil, new Date());
+    /** "Postpone" to a picked moment, never before now (scheduling rule 20). */
+    postpone: async (when: When): Promise<PostponeOutcome> => {
+      if (!target || !current) return 'postponed';
+      const item = { startsAt: current.startsAt, allDay: event.all_day === 1 };
+      return postponeOccurrence(db, { target, item, pick: when, timeZone });
     },
     skip: async () => {
       if (target) await skipOccurrence(db, target, new Date());

@@ -28,6 +28,7 @@ export * from './scheduling/local-time.js';
 export * from './scheduling/later.js';
 export * from './scheduling/occurrence-status.js';
 export * from './scheduling/occurrences.js';
+export * from './scheduling/postpone.js';
 export * from './scheduling/recurrence-rule.js';
 export * from './reminders/reminder-times.js';
 export * from './reminders/notification-plan.js';

@@ -30,7 +30,7 @@ export function TodayRail() {
           item={item}
           timeZone={today.timeZone}
           onDone={() => void today.markDone(item)}
-          onLater={() => void today.snooze(item)}
+          onPostpone={(when) => today.postpone(item, when)}
         />
       ))}
     </ScrollView>
