@@ -14,6 +14,17 @@ export async function keepFile(attachmentId: string, sourceUri: string): Promise
   return file.size;
 }
 
+/** Keeps image bytes as an attachment's file (an import). Returns its size in bytes. */
+export function keepBytes(attachmentId: string, bytes: Uint8Array): number {
+  const target = folder();
+  if (!target.exists) target.create({ intermediates: true });
+  const file = fileFor(attachmentId);
+  if (file.exists) file.delete();
+  file.create();
+  file.write(bytes);
+  return file.size;
+}
+
 /** The kept file's URI, or null when this device never had it. */
 export function findLocalFile(attachmentId: string): string | null {
   const file = fileFor(attachmentId);

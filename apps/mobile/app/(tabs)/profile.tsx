@@ -1,5 +1,5 @@
 import { AccountSummary } from '../../src/features/auth/components/account-summary';
-import { ExportSection } from '../../src/features/data-export/components/export-section';
+import { YourDataSection } from '../../src/features/your-data/components/your-data-section';
 import { NotificationSettingsSection } from '../../src/features/preferences/components/notification-settings-section';
 import { PreferencesScreen } from '../../src/features/preferences/components/preferences-screen';
 import { TabScreen } from '../../src/shared/layout/tab-screen';
@@ -13,7 +13,7 @@ export default function ProfileTab() {
         extra={
           <>
             <NotificationSettingsSection />
-            <ExportSection />
+            <YourDataSection />
           </>
         }
       />

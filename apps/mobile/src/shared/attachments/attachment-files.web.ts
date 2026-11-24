@@ -8,6 +8,12 @@ export async function keepFile(attachmentId: string, sourceUri: string): Promise
   return blob.size;
 }
 
+export function keepBytes(attachmentId: string, bytes: Uint8Array): number {
+  const blob = new Blob([bytes as BlobPart], { type: 'image/jpeg' });
+  files.set(attachmentId, { blob, url: URL.createObjectURL(blob) });
+  return blob.size;
+}
+
 export function findLocalFile(attachmentId: string): string | null {
   return files.get(attachmentId)?.url ?? null;
 }

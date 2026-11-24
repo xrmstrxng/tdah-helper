@@ -10,6 +10,7 @@ export * from './collections/system-collections.js';
 export * from './collections/tree.js';
 export * from './export/markdown-export.js';
 export * from './export/markdown-format.js';
+export * from './export/markdown-import.js';
 export * from './mood/mood.js';
 export * from './priority/creation-priority.js';
 export * from './priority/escalation.js';

@@ -520,6 +520,11 @@
     "exporting": "Exportando…",
     "done": "{{notes}} notas e {{images}} imagens exportadas.",
     "missingImages_one": "{{count}} imagem ficou de fora: não está neste aparelho e não há internet.",
-    "missingImages_other": "{{count}} imagens ficaram de fora: não estão neste aparelho e não há internet."
+    "missingImages_other": "{{count}} imagens ficaram de fora: não estão neste aparelho e não há internet.",
+    "importHint": "Traga notas de uma exportação do rec.to ou de um cofre do Obsidian zipado. Elas entram como notas novas; as pastas viram coleções.",
+    "import": "Importar Markdown",
+    "importing": "Importando…",
+    "imported": "{{notes}} notas, {{collections}} coleções novas e {{images}} imagens importadas.",
+    "importFailed": "Não deu para ler esse arquivo. Escolha um zip com arquivos Markdown."
   }
 }

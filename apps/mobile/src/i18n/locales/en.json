@@ -520,6 +520,11 @@
     "exporting": "Exporting…",
     "done": "Exported {{notes}} notes and {{images}} images.",
     "missingImages_one": "{{count}} image was left out: it is not on this device and there is no connection.",
-    "missingImages_other": "{{count}} images were left out: they are not on this device and there is no connection."
+    "missingImages_other": "{{count}} images were left out: they are not on this device and there is no connection.",
+    "importHint": "Bring notes in from a rec.to export or a zipped Obsidian vault. They are added as new notes; folders become collections.",
+    "import": "Import Markdown",
+    "importing": "Importing…",
+    "imported": "Imported {{notes}} notes, {{collections}} new collections and {{images}} images.",
+    "importFailed": "Couldn't read that file. Pick a zip with Markdown files."
   }
 }
