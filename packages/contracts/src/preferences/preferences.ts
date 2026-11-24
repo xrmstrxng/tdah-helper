@@ -58,8 +58,8 @@ export const userPreferencesRowSchema = z.object({
 });
 export type UserPreferencesRow = z.output<typeof userPreferencesRowSchema>;
 
-/** Resurfacing joins this list with Phase 7. */
-export const notificationTypes = ['commitment', 'bill', 'birthday'] as const;
+/** `resurfacing` is "remember this?" (reminders rule 16); its daily limit is a preference. */
+export const notificationTypes = ['commitment', 'bill', 'birthday', 'resurfacing'] as const;
 export const notificationTypeSchema = z.enum(notificationTypes);
 export type NotificationType = z.infer<typeof notificationTypeSchema>;
 

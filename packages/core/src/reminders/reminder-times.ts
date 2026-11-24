@@ -12,6 +12,8 @@ export const DEFAULT_REMINDER_OFFSETS: Readonly<Record<NotificationType, readonl
   commitment: [60],
   bill: [24 * 60],
   birthday: [0],
+  // Resurfacing has no "before": it fires at its time of day (reminders rule 16).
+  resurfacing: [0],
 };
 
 /** An all-day event has no time, so its reminders count back from this hour on its day. */

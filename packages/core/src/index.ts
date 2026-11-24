@@ -32,4 +32,5 @@ export * from './scheduling/recurrence-rule.js';
 export * from './reminders/reminder-times.js';
 export * from './reminders/notification-plan.js';
 export * from './reminders/quiet-hours.js';
+export * from './reminders/resurfacing.js';
 export * from './views/today.js';
