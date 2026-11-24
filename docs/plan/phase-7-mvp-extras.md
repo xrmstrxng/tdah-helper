@@ -59,6 +59,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-24: docs audit: both READMEs, roadmap, architecture overview, security, user flows, offline behavior, the guides, [ADR 0035](../adr/0035-markdown-export-as-an-obsidian-vault.md) (export layout) and [ADR 0036](../adr/0036-voice-recordings-are-not-kept.md) (audio not kept).
 - 2026-11-24: fix found in review: after saving a note the capture draft kept the note's text in memory, so a later autosave (the app going to the background, the screen closing) wrote it back and the next capture opened with it. `take()` now empties the draft when the note is saved, and saving an empty draft removes the row.
 - 2026-11-24: asked in review: "Take photo" next to "Add image" opens the camera (permission asked first; a refusal is explained, not an error).
+- 2026-11-24: asked in review: the images and their buttons moved out of the note settings to right under the text; each image carries a quiet Remove and a word only while it waits or failed.
 
 ## Review summary
 

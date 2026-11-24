@@ -20,12 +20,7 @@ export default function NoteRoute() {
             <NoteAttachmentImages noteId={id} />
           </>
         }
-        extra={
-          <>
-            <NoteEventSection noteId={id} />
-            <NoteAttachmentsSection noteId={id} />
-          </>
-        }
+        extra={<NoteEventSection noteId={id} />}
       />
     </LockGate>
   );
