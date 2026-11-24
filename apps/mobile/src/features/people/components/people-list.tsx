@@ -55,7 +55,7 @@ export function PeopleList({ tagId, model = 'person' }: PeopleListProps) {
           <Text font="bodyStrong" numberOfLines={1} style={styles.name}>
             {person.name}
           </Text>
-          <Text variant="label" tone="muted" font="mono">
+          <Text variant="label" tone="muted">
             {t('spaces.notes', { count: person.note_count })}
           </Text>
         </Pressable>

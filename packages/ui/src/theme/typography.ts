@@ -32,7 +32,7 @@ export const typeScale = {
   /** The capture text field. */
   composer: { fontSize: 20, lineHeight: 28, letterSpacing: 0 },
   caption: { fontSize: 13, lineHeight: 18, letterSpacing: 0 },
-  /** Mono, uppercase: section labels and meta lines. */
+  /** Uppercase, letter-spaced: section labels and meta lines. */
   label: { fontSize: 11, lineHeight: 14, letterSpacing: 0.9 },
 } as const;
 

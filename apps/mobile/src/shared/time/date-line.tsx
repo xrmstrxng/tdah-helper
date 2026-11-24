@@ -15,12 +15,12 @@ interface DateLineProps extends Pick<TextProps, 'testID'> {
 export function DateLine({ prefix, lead, parts, tone = 'muted', testID }: DateLineProps) {
   const pieces = prefix ? [prefix, ...parts] : parts;
   return (
-    <Text testID={testID} variant="caption" font="mono" tone={tone}>
+    <Text testID={testID} variant="caption" tone={tone}>
       {lead ? `${lead} ` : null}
       {pieces.map((piece, index) => (
         <Fragment key={`${String(index)}:${piece}`}>
           {index > 0 ? (
-            <Text variant="caption" font="mono" tone="accent">
+            <Text variant="caption" tone="accent">
               {' • '}
             </Text>
           ) : null}

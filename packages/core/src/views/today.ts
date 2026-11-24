@@ -16,6 +16,8 @@ export interface AgendaItem {
   noteId: string | null;
   collectionId: string | null;
   occursOn: string;
+  /** The local day it is listed under: `occursOn`, or the day a snooze brings it back. */
+  showsOn: string;
   startsAt: Date;
   allDay: boolean;
   isRepeating: boolean;
@@ -48,17 +50,22 @@ function toItems(event: SchedulableEvent, now: Date, timeZone: string) {
     now,
     eventDoneAt: event.doneAt,
     isRepeating,
-  }).map((state): AgendaItem => ({
-    eventId: event.id,
-    noteId: event.noteId,
-    collectionId: event.collectionId,
-    occursOn: state.occursOn,
-    startsAt: state.startsAt,
-    allDay: event.schedule.allDay,
-    isRepeating,
-    status: state.status,
-    leaveAt: calculateLeaveTime(state.startsAt, event.travelMinutes),
-  }));
+  }).map((state): AgendaItem => {
+    // Scheduling rule 20: a snoozed occurrence belongs to the day and time it comes back.
+    const startsAt = state.snoozedUntil ?? state.startsAt;
+    return {
+      eventId: event.id,
+      noteId: event.noteId,
+      collectionId: event.collectionId,
+      occursOn: state.occursOn,
+      showsOn: formatLocalDate(toLocalDateTime(startsAt, timeZone)),
+      startsAt,
+      allDay: event.schedule.allDay,
+      isRepeating,
+      status: state.status,
+      leaveAt: calculateLeaveTime(startsAt, event.travelMinutes),
+    };
+  });
 }
 
 const byStart = (a: AgendaItem, b: AgendaItem) =>
@@ -71,16 +78,17 @@ export function buildTodayAgenda(
   const { now, timeZone } = options;
   const todayKey = formatLocalDate(toLocalDateTime(now, timeZone));
   const items = events.flatMap((event) => toItems(event, now, timeZone));
-  const isOpen = (item: AgendaItem) => item.status === 'pending';
+  // Still to do: pending, or waiting to come back from a snooze.
+  const isOpen = (item: AgendaItem) => item.status === 'pending' || item.status === 'snoozed';
   const later = items
-    .filter((item) => item.occursOn > todayKey && isOpen(item))
+    .filter((item) => item.showsOn > todayKey && isOpen(item))
     .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
   return {
     overdue: items
-      .filter((item) => item.occursOn < todayKey && isOpen(item))
+      .filter((item) => item.showsOn < todayKey && isOpen(item))
       .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime()),
     today: items
-      .filter((item) => item.occursOn === todayKey && item.status !== 'skipped')
+      .filter((item) => item.showsOn === todayKey && item.status !== 'skipped')
       .sort(byStart),
     next: items
       .filter((item) => !item.allDay && isOpen(item) && item.leaveAt > now)

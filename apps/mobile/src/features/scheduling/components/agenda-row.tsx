@@ -77,6 +77,7 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onLater }: A
           <Button
             testID="agenda-done"
             label={t('occurrence.done')}
+            variant="secondary"
             onPress={() => {
               tapSuccess();
               onDone();

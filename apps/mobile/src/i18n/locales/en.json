@@ -513,7 +513,8 @@
     "count_one": "{{count}} image",
     "count_other": "{{count}} images",
     "takePhoto": "Take photo",
-    "cameraDenied": "rec.to needs the camera to take a photo. You can allow it in Settings."
+    "cameraDenied": "rec.to needs the camera to take a photo. You can allow it in Settings.",
+    "removeNumbered": "Remove image {{number}}"
   },
   "voice": {
     "record": "🎙 Record",

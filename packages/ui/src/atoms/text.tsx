@@ -19,7 +19,7 @@ const defaultFontByVariant: Record<TypeVariant, keyof FontTokens> = {
   body: 'body',
   composer: 'body',
   caption: 'body',
-  label: 'monoStrong',
+  label: 'bodyStrong',
 };
 
 /** The text size preference scales size and line height together, so lines never overlap. */

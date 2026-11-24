@@ -24,7 +24,7 @@ export function NoteBody({ text }: { text: string }) {
         }
         return (
           <View key={`${String(index)}:${line}`} style={styles.item}>
-            <Text tone="accent" font="mono" style={styles.marker}>
+            <Text tone="accent" style={styles.marker}>
               {item.marker}
             </Text>
             <Text tone="muted" numberOfLines={1} style={styles.itemText}>

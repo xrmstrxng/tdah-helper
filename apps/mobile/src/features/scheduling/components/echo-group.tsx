@@ -9,7 +9,7 @@ interface EchoGroupProps {
   renderRow: (item: TodayItem) => ReactNode;
 }
 
-/** A mono label with its count, then the rows. Empty groups are not shown. */
+/** A label with its count, then the rows. Empty groups are not shown. */
 export function EchoGroup({ label, items, renderRow }: EchoGroupProps) {
   if (items.length === 0) return null;
   return (

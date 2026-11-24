@@ -513,7 +513,8 @@
     "count_one": "{{count}} imagem",
     "count_other": "{{count}} imagens",
     "takePhoto": "Tirar foto",
-    "cameraDenied": "O rec.to precisa da câmera para tirar a foto. Você pode liberar nos Ajustes."
+    "cameraDenied": "O rec.to precisa da câmera para tirar a foto. Você pode liberar nos Ajustes.",
+    "removeNumbered": "Remover imagem {{number}}"
   },
   "voice": {
     "record": "🎙 Gravar",

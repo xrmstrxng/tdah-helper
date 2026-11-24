@@ -69,6 +69,25 @@ describe('buildTodayAgenda', () => {
     };
     expect(ids(buildTodayAgenda([paid], { now: NOW, timeZone: TZ }).overdue)).toEqual([]);
   });
+
+  it('lists a snoozed occurrence under the day it comes back (scheduling rule 20)', () => {
+    const snoozed = {
+      ...gym,
+      records: [
+        {
+          occursOn: '2027-10-14',
+          doneAt: null,
+          snoozedUntil: '2027-10-15T11:00:00.000Z',
+          skipped: false,
+        },
+      ],
+    };
+    const agenda = buildTodayAgenda([snoozed], { now: NOW, timeZone: TZ });
+    expect(ids(agenda.today)).toEqual([]);
+    expect(ids(agenda.overdue)).toEqual([]);
+    expect(agenda.upcoming[0]?.startsAt.toISOString()).toBe('2027-10-15T11:00:00.000Z');
+    expect(agenda.upcoming[0]?.status).toBe('snoozed');
+  });
 });
 
 describe('calculateCountdown', () => {

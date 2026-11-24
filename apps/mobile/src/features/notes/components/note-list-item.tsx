@@ -58,7 +58,7 @@ export function NoteListItem({
         {dateParts ? (
           <DateLine parts={dateParts} lead={dateLead} tone="text" />
         ) : meta ? (
-          <Text variant="label" tone="muted" font="mono">
+          <Text variant="label" tone="muted">
             {meta}
           </Text>
         ) : null}

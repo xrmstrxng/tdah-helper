@@ -21,6 +21,8 @@ interface CaptureScreenProps {
   cleanContent?: (content: string) => string;
   /** Right under the text, such as voice capture; `addText` appends to the note. */
   voice?: (addText: (text: string) => void) => ReactNode;
+  /** Under the voice button: images picked before the note exists. */
+  images?: ReactNode;
 }
 
 /**
@@ -34,6 +36,7 @@ export function CaptureScreen({
   onSaved,
   cleanContent,
   voice,
+  images,
 }: CaptureScreenProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -93,6 +96,7 @@ export function CaptureScreen({
         <ScrollView contentContainerStyle={styles.fields} keyboardShouldPersistTaps="handled">
           <CaptureComposer value={capture.content} onChangeText={capture.setContent} />
           {voice?.(addText)}
+          {images}
           <CaptureCollectionChips
             selectedIds={capture.collectionIds}
             onChange={capture.setCollectionIds}

@@ -5,7 +5,7 @@ rec.to has one theme in light and dark. Decision: [ADR 0031](../adr/0031-single-
 Source of truth for values: [`packages/ui/src/theme/palettes.ts`](../../packages/ui/src/theme/palettes.ts). The table below mirrors it; when a value changes, change both in the same commit.
 
 - Feel: minimal, editorial. Black, white, light greys and one dark wine accent.
-- Fonts: **Instrument Serif** (screen titles and big counts only), **Geist** (UI and body), **Geist Mono** (dates, counters, times, section labels in uppercase).
+- Fonts: **Instrument Serif** (screen titles and big counts only), **Geist** (UI, body, dates and section labels). Geist Mono is loaded but no UI text uses it since the Phase 7 review: the maintainer found it heavy on date lines.
 - The wine accent is rare on purpose: the record button, the echo dot, the logo dot and the primary Save. Everything else is black, white and grey.
 - No textures. Save echo: the accent dot pulses once.
 
@@ -63,15 +63,15 @@ In dark, accent and late text are white on a wine tint: a red light enough for 7
 
 ## Typography
 
-| Variant       | Font              | Size / line | Use                                          |
-| ------------- | ----------------- | ----------- | -------------------------------------------- |
-| `display`     | Instrument Serif  | 46 / 48     | Phone screen titles                          |
-| `displayWide` | Instrument Serif  | 54 / 56     | Wide web screen titles                       |
-| `title`       | Geist SemiBold    | 18 / 24     | Section and row titles                       |
-| `body`        | Geist             | 16 / 22     | Body text                                    |
-| `composer`    | Geist             | 20 / 28     | The capture text field                       |
-| `caption`     | Geist             | 13 / 18     | Small text, tab labels                       |
-| `label`       | Geist Mono Medium | 11 / 14     | Uppercase section labels and note meta lines |
+| Variant       | Font             | Size / line | Use                                          |
+| ------------- | ---------------- | ----------- | -------------------------------------------- |
+| `display`     | Instrument Serif | 46 / 48     | Phone screen titles                          |
+| `displayWide` | Instrument Serif | 54 / 56     | Wide web screen titles                       |
+| `title`       | Geist SemiBold   | 18 / 24     | Section and row titles                       |
+| `body`        | Geist            | 16 / 22     | Body text                                    |
+| `composer`    | Geist            | 20 / 28     | The capture text field                       |
+| `caption`     | Geist            | 13 / 18     | Small text, tab labels                       |
+| `label`       | Geist SemiBold   | 11 / 14     | Uppercase section labels and note meta lines |
 
 With the readable font preference, Atkinson Hyperlegible replaces Instrument Serif and Geist (Bold for display, titles and strong text, Regular for body). Mono text keeps Geist Mono.
 

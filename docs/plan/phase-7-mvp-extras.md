@@ -60,6 +60,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-24: fix found in review: after saving a note the capture draft kept the note's text in memory, so a later autosave (the app going to the background, the screen closing) wrote it back and the next capture opened with it. `take()` now empties the draft when the note is saved, and saving an empty draft removes the row.
 - 2026-11-24: asked in review: "Take photo" next to "Add image" opens the camera (permission asked first; a refusal is explained, not an error).
 - 2026-11-24: asked in review: the images and their buttons moved out of the note settings to right under the text; each image carries a quiet Remove and a word only while it waits or failed.
+- 2026-11-24: review round on the phone: (1) "Later" left the item in today's list, still marked overdue: a snoozed occurrence is now listed on the day and time it comes back (`showsOn` in the agenda); (2) the filled "Done" button read as already done: Done and Later now carry the same weight; (3) Geist Mono dropped from date lines, labels and meta: the maintainer found it heavy; (4) "Take photo" and "Add image" on the capture sheet too, attached once the note is saved.
 
 ## Review summary
 
