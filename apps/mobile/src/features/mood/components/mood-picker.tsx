@@ -1,5 +1,6 @@
 import { moodValues } from '@recto/contracts';
-import { Text, useTheme } from '@recto/ui';
+import { Button, Text, useTheme } from '@recto/ui';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTodayMood } from '../hooks/use-today-mood';
@@ -10,6 +11,7 @@ export function MoodPicker() {
   const { t } = useTranslation();
   const { colors, moodScale, appearance } = useTheme();
   const today = useTodayMood();
+  const router = useRouter();
   // On a light fill (dark mode) the features are drawn dark; on a dark fill, white.
   const features = appearance === 'dark' ? colors.bg : colors.onNow;
   return (
@@ -42,11 +44,21 @@ export function MoodPicker() {
           );
         })}
       </View>
+      <Button
+        testID="mood-calendar"
+        label={t('calendar.open')}
+        variant="quiet"
+        style={styles.calendarLink}
+        onPress={() => {
+          router.push('/calendar');
+        }}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  calendarLink: { alignSelf: 'flex-start' },
   section: { gap: 6 },
   row: { flexDirection: 'row', gap: 4 },
   face: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },

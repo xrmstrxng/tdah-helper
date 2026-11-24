@@ -537,5 +537,13 @@
     "lockCollection": "Bloquear com Face ID",
     "unlockCollection": "Tirar o bloqueio",
     "unavailable": "Configure um código ou o Face ID neste aparelho para bloquear coleções."
+  },
+  "calendar": {
+    "title": "Calendário",
+    "open": "Ver o mês",
+    "previous": "Mês anterior",
+    "next": "Próximo mês",
+    "hasNotes": "tem notas",
+    "noNotes": "Nenhuma nota escrita neste dia."
   }
 }

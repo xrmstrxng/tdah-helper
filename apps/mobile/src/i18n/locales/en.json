@@ -537,5 +537,13 @@
     "lockCollection": "Lock with Face ID",
     "unlockCollection": "Remove the lock",
     "unavailable": "Set a passcode or Face ID on this device to lock collections."
+  },
+  "calendar": {
+    "title": "Calendar",
+    "open": "See the month",
+    "previous": "Previous month",
+    "next": "Next month",
+    "hasNotes": "has notes",
+    "noNotes": "No notes written on this day."
   }
 }
