@@ -67,7 +67,7 @@ The MVP is complete after [Phase 7](../plan/phase-7-mvp-extras.md). Rules for ea
 
 ### Personalization
 
-- 4 themes in light, dark or auto ([themes](../design/themes.md)), accent override, text size, density, reduce motion, high contrast toggle, readable font toggle (Atkinson Hyperlegible).
+- One rec.to theme in light, dark or auto ([themes](../design/themes.md), [ADR 0031](../adr/0031-single-recto-theme.md)), text size (small, default, large), density, reduce motion, high contrast toggle, readable font toggle (Atkinson Hyperlegible).
 - Manual ordering of items.
 
 ### Platform

@@ -23,7 +23,7 @@ Other themes, textures, collection color blocks (retired with the four themes), 
 - [x] Blur headers and haptics
 - [x] Save echo (the dot pulses once)
 - [x] Reduce motion
-- [ ] Docs audit and review summary
+- [x] Docs audit and review summary
 
 ## Acceptance criteria
 
@@ -41,7 +41,44 @@ Other themes, textures, collection color blocks (retired with the four themes), 
 - 2026-11-23: reveals are Reanimated layout animations: note rows, Recaps rows and Profile sections fade in and out and slide into place. Moti was not added.
 - 2026-11-23: the phone tab bar floats over the tabs with an expo-blur background; tabs leave room for it at the end of their scroll views. High contrast keeps the bar solid. Stack headers stay solid: a transparent header would need every screen to inset its content, which cannot be checked without a device. Haptics: a light tap on the record button, a success tap on "Já fiz"; none on web.
 - 2026-11-23: the save echo is the record button's dot: it grows and comes back once after each saved note, never looping, and not at all with reduce motion.
+- 2026-11-24: docs audit: motion doc, user flows (Profile tab, search in Recaps), MVP scope, roadmap, README, architecture overview and [ADR 0034](../adr/0034-motion-with-reanimated-and-a-high-contrast-palette.md).
 
 ## Review summary
 
-_Filled at the end of the phase._
+### What was built
+
+- **High contrast** (Profile, Appearance): a second palette, light and dark, where every text pair reaches 7:1. The tab bar stays solid.
+- **Readable font** (Profile, Appearance): Atkinson Hyperlegible for display, titles and body; dates keep Geist Mono.
+- **Reveals:** note rows, Recaps rows and Profile sections fade in and out and slide into place (Reanimated layout animations).
+- **Floating tab bar** on phones with a blurred background; every tab leaves room for it.
+- **Haptics:** a light tap on the record button, a success tap on "Done"; none on web.
+- **Save echo:** the record button's dot grows and comes back once after each save.
+- **Reduce motion:** the preference or the system setting turns off every animation above and stack slides.
+- Also in this phase, asked during review of Phase 5: a deeper dark red, search moved into Recaps, the Search tab replaced by Profile (account and preferences in collapsible sections), "For" and "Written" dates on Home, text sizes Small, Default and Large.
+
+### How to try it
+
+Profile > Appearance: turn on High contrast and Readable font, in light and dark. Save a note and watch the record button's dot. Turn on Reduce motion (or the iPhone's Settings > Accessibility > Motion) and check that rows appear without fading and screens without sliding.
+
+### Checks
+
+Following the maintainer's decision of 2026-11-23, checks were **not run** on this branch: lint (beyond the commit hook on staged files), typecheck, unit tests (including the new high contrast case in `contrast.test.ts`) and `pnpm e2e:web` (search steps moved to `/today`). Migration 0009 was applied to the local database and the columns were checked.
+
+### Acceptance criteria
+
+| Criterion                                                             | Result                                                                    |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| The contrast test passes for light and dark, high contrast on and off | Written, not run (`contrast.test.ts`, 4.5:1 normal and 7:1 high contrast) |
+| With reduce motion on, no animation runs and everything works         | Built, not checked on a device                                            |
+| The save echo runs once per save and never loops                      | Built (`withSequence` out and back, no repeat), not checked on a device   |
+
+### Deviations
+
+- **Moti** was not added; Reanimated covers it ([ADR 0034](../adr/0034-motion-with-reanimated-and-a-high-contrast-palette.md)).
+- **Stack headers** are solid; only the tab bar is blurred.
+- In **high contrast dark**, accent and late text are white on a wine tint instead of red text.
+
+### Open questions for the maintainer
+
+1. Should the checks (`pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm e2e:web`) run now on this branch before you review?
+2. The monthly mood calendar is planned for Phase 7. Keep it there, or bring it forward?

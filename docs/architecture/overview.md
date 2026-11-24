@@ -89,7 +89,7 @@ apps/mobile/
   src/i18n/            i18next setup and locale files
 ```
 
-- Features today: `auth`, `home`, `browse`, `notes` (capture, note screen, lists, search, views, review), `collections`, `people`, `tags`, `scheduling` (date chips, repetition, occurrences, reminders, Today, the notification scheduler). A page that needs two features is composed in its route (a person page is a collection header, person fields, tags and notes).
+- Features today: `auth`, `home`, `browse`, `notes` (capture, note screen, lists, search, views, review), `collections`, `people`, `tags`, `scheduling` (date chips, repetition, occurrences, reminders, Today, the notification scheduler), `preferences` (the Profile screen). `src/shared/motion` holds reduce motion, reveals, haptics and the save echo. A page that needs two features is composed in its route (a person page is a collection header, person fields, tags and notes).
 - **Hooks are the view model.** Components render; hooks load data (live queries), call `core`, expose actions.
 - Screens never touch the database directly.
 - Rule for `packages/ui`: does it know any rec.to rule? No: `packages/ui`. Yes: the feature.

@@ -18,11 +18,11 @@ flowchart TD
   Home -->|"Browse, Sign out"| SignIn
 ```
 
-Sign-out lives at the bottom of Browse until a settings screen exists.
+The account, sign-out and every preference live in the Profile tab.
 
 ## Home
 
-Home is a calm stream ([ADR 0032](../adr/0032-product-name-recto-and-home.md)), in this order: the date, the mood of the day, a greeting, the dump bar (one tap to capture), how many recaps come back today (hidden when none) and the recent notes. The tabs below are Home, Recaps, the record button, Spaces and Search, so capture is one tap from every tab. On wide web the tabs become a sidebar and a right rail lists what comes back today.
+Home is a calm stream ([ADR 0032](../adr/0032-product-name-recto-and-home.md)), in this order: the date, the mood of the day, a greeting, the dump bar (one tap to capture), how many recaps come back today (hidden when none) and the recent notes. The tabs below are Home, Recaps (with search at the top), the record button, Spaces and Profile, so capture is one tap from every tab. Under each note, Home shows when it is for ("For") and when it was written ("Written"). On wide web the tabs become a sidebar and a right rail lists what comes back today.
 
 ```mermaid
 flowchart TD
@@ -33,7 +33,7 @@ flowchart TD
   Home -->|Spaces tab| Spaces[Spaces]
 ```
 
-The capture sheet has Text and Link modes, list buttons, "About" (a person, pet or place), Spaces chips and "Recap" (scheduling rule 25). Spaces lists People, Pets, Places and the top-level collections, then "More" (Random stuff, all collections, Trash, automatic views) and the account with sign-out.
+The capture sheet has Text and Link modes, list buttons, "About" (a person, pet or place), Spaces chips and "Recap" (scheduling rule 25). Spaces lists People, Pets, Places and the top-level collections, then "More" (Random stuff, all collections, Trash, automatic views). Profile holds the account and the collapsible Appearance, Behavior and Notifications sections.
 
 ## Create note
 
@@ -65,7 +65,6 @@ flowchart TD
   Browse --> Collections[Collections and sub-collections]
   Browse --> People[People, filtered by tags]
   Browse --> Views[Automatic views: This week, With date,<br/>About people, Lists, Links]
-  Browse --> Search[Fuzzy search, offline]
   People --> Person[Person page: filled fields, sections,<br/>notes that mention them]
 ```
 
