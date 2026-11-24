@@ -4,6 +4,7 @@ import { generalErrors } from './general.js';
 import { notesErrors } from './notes.js';
 import { schedulingErrors } from './scheduling.js';
 import { syncErrors } from './sync.js';
+import { transcriptionErrors } from './transcription.js';
 
 export const errorCatalog = {
   ...generalErrors,
@@ -12,6 +13,7 @@ export const errorCatalog = {
   ...schedulingErrors,
   ...syncErrors,
   ...attachmentsErrors,
+  ...transcriptionErrors,
 } as const;
 
 export type ErrorCode = keyof typeof errorCatalog;

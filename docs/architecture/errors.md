@@ -48,14 +48,15 @@ Decision: [ADR 0011](../adr/0011-error-catalog-rfc9457.md). Each error `type` UR
 
 ### General
 
-| Code                                                  | Status | Retryable | Meaning                                                                   |
-| ----------------------------------------------------- | ------ | --------- | ------------------------------------------------------------------------- |
-| <a id="internal-error"></a>`INTERNAL_ERROR`           | 500    | yes       | Unexpected failure. Details are logged under the traceId, never returned. |
-| <a id="malformed-request"></a>`MALFORMED_REQUEST`     | 400    | no        | The body or parameters could not be parsed.                               |
-| <a id="validation-failed"></a>`VALIDATION_FAILED`     | 422    | no        | Parsed but invalid. See `errors[]`.                                       |
-| <a id="resource-not-found"></a>`RESOURCE_NOT_FOUND`   | 404    | no        | The route or resource does not exist.                                     |
-| <a id="rate-limited"></a>`RATE_LIMITED`               | 429    | yes       | Too many requests. Wait for `Retry-After`.                                |
-| <a id="service-unavailable"></a>`SERVICE_UNAVAILABLE` | 503    | yes       | A dependency (database, storage) is unavailable.                          |
+| Code                                                  | Status | Retryable | Meaning                                                                             |
+| ----------------------------------------------------- | ------ | --------- | ----------------------------------------------------------------------------------- |
+| <a id="internal-error"></a>`INTERNAL_ERROR`           | 500    | yes       | Unexpected failure. Details are logged under the traceId, never returned.           |
+| <a id="malformed-request"></a>`MALFORMED_REQUEST`     | 400    | no        | The body or parameters could not be parsed.                                         |
+| <a id="validation-failed"></a>`VALIDATION_FAILED`     | 422    | no        | Parsed but invalid. See `errors[]`.                                                 |
+| <a id="payload-too-large"></a>`PAYLOAD_TOO_LARGE`     | 413    | no        | The body or uploaded file is larger than the route allows (a recording over 10 MB). |
+| <a id="resource-not-found"></a>`RESOURCE_NOT_FOUND`   | 404    | no        | The route or resource does not exist.                                               |
+| <a id="rate-limited"></a>`RATE_LIMITED`               | 429    | yes       | Too many requests. Wait for `Retry-After`.                                          |
+| <a id="service-unavailable"></a>`SERVICE_UNAVAILABLE` | 503    | yes       | A dependency (database, storage) is unavailable.                                    |
 
 ### Auth
 
@@ -99,6 +100,12 @@ Decision: [ADR 0011](../adr/0011-error-catalog-rfc9457.md). Each error `type` UR
 | <a id="attachment-not-found"></a>`ATTACHMENT_NOT_FOUND`     | 404    | no        | The attachment does not exist, has no file yet, or belongs to someone else (attachments rule 5). |
 | <a id="attachment-too-large"></a>`ATTACHMENT_TOO_LARGE`     | 413    | no        | The file is larger than 10 MB after compression (attachments rule 3).                            |
 | <a id="unsupported-media-type"></a>`UNSUPPORTED_MEDIA_TYPE` | 415    | no        | Only JPEG, PNG, WebP and HEIC images can be attached (attachments rule 2).                       |
+
+### Transcription
+
+| Code                                                              | Status | Retryable | Meaning                                                                              |
+| ----------------------------------------------------------------- | ------ | --------- | ------------------------------------------------------------------------------------ |
+| <a id="transcription-unavailable"></a>`TRANSCRIPTION_UNAVAILABLE` | 503    | yes       | The Whisper service is not configured, unreachable or failed (voice capture rule 4). |
 
 ### Planned (added in the phase that needs them)
 

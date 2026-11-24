@@ -11,3 +11,4 @@ export * from './scheduling/scheduling.js';
 export * from './sync/columns.js';
 export * from './sync/sync.js';
 export * from './tags/tags.js';
+export * from './transcription/transcription.js';

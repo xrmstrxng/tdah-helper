@@ -15,26 +15,27 @@ The compose file is tuned for local use (default passwords, docs enabled). For a
 
 Validated at boot ([`env.ts`](../../apps/api/src/shared/config/env.ts)); the process exits with a clear message when one is missing or invalid.
 
-| Variable                     | Required | Default                                  | Notes                                                                                                                      |
-| ---------------------------- | -------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `NODE_ENV`                   | no       | `development`                            | `development`, `test` or `production`                                                                                      |
-| `PORT`                       | no       | `3000`                                   |                                                                                                                            |
-| `LOG_LEVEL`                  | no       | `info`                                   | `fatal`, `error`, `warn`, `info`, `debug`, `trace`, `silent`                                                               |
-| `CORS_ORIGINS`               | no       | empty (no browser origin allowed)        | Comma separated, for example the web app origin                                                                            |
-| `API_DOCS_ENABLED`           | no       | `true` in development, `false` otherwise | Serves `/docs` and `/openapi.json`                                                                                         |
-| `API_PUBLIC_URL`             | no       | `http://localhost:3000`                  | Public base URL of the API; issuer and audience of access tokens                                                           |
-| `BETTER_AUTH_SECRET`         | yes      |                                          | At least 32 random characters (`openssl rand -base64 32`). Changing it invalidates sessions and signing keys               |
-| `POWERSYNC_URL`              | no       | `http://localhost:8080`                  | Where devices reach the PowerSync service                                                                                  |
-| `AUTH_RATE_LIMIT_PER_MINUTE` | no       | `10`                                     | Requests per minute per client IP on sign-in and on sign-up                                                                |
-| `TRUST_PROXY`                | no       | `false`                                  | Set `true` behind a reverse proxy so rate limits see the client IP                                                         |
-| `DATABASE_URL`               | yes      |                                          | `postgres://user:password@host:5432/db`                                                                                    |
-| `S3_ENDPOINT`                | yes      |                                          | For example `https://<account>.r2.cloudflarestorage.com`                                                                   |
-| `S3_PUBLIC_ENDPOINT`         | no       | `S3_ENDPOINT`                            | Where devices upload and download attachments, when they reach the storage at another address (Docker, a phone on the LAN) |
-| `S3_REGION`                  | no       | `us-east-1`                              | `auto` for R2                                                                                                              |
-| `S3_BUCKET`                  | yes      |                                          | Must exist; `/health/ready` checks it                                                                                      |
-| `S3_ACCESS_KEY_ID`           | yes      |                                          |                                                                                                                            |
-| `S3_SECRET_ACCESS_KEY`       | yes      |                                          |                                                                                                                            |
-| `S3_FORCE_PATH_STYLE`        | no       | `true`                                   | `true` for SeaweedFS and most self-hosted stores, `false` for AWS S3                                                       |
+| Variable                     | Required | Default                                  | Notes                                                                                                                                        |
+| ---------------------------- | -------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NODE_ENV`                   | no       | `development`                            | `development`, `test` or `production`                                                                                                        |
+| `PORT`                       | no       | `3000`                                   |                                                                                                                                              |
+| `LOG_LEVEL`                  | no       | `info`                                   | `fatal`, `error`, `warn`, `info`, `debug`, `trace`, `silent`                                                                                 |
+| `CORS_ORIGINS`               | no       | empty (no browser origin allowed)        | Comma separated, for example the web app origin                                                                                              |
+| `API_DOCS_ENABLED`           | no       | `true` in development, `false` otherwise | Serves `/docs` and `/openapi.json`                                                                                                           |
+| `API_PUBLIC_URL`             | no       | `http://localhost:3000`                  | Public base URL of the API; issuer and audience of access tokens                                                                             |
+| `BETTER_AUTH_SECRET`         | yes      |                                          | At least 32 random characters (`openssl rand -base64 32`). Changing it invalidates sessions and signing keys                                 |
+| `POWERSYNC_URL`              | no       | `http://localhost:8080`                  | Where devices reach the PowerSync service                                                                                                    |
+| `AUTH_RATE_LIMIT_PER_MINUTE` | no       | `10`                                     | Requests per minute per client IP on sign-in and on sign-up                                                                                  |
+| `TRUST_PROXY`                | no       | `false`                                  | Set `true` behind a reverse proxy so rate limits see the client IP                                                                           |
+| `DATABASE_URL`               | yes      |                                          | `postgres://user:password@host:5432/db`                                                                                                      |
+| `S3_ENDPOINT`                | yes      |                                          | For example `https://<account>.r2.cloudflarestorage.com`                                                                                     |
+| `S3_PUBLIC_ENDPOINT`         | no       | `S3_ENDPOINT`                            | Where devices upload and download attachments, when they reach the storage at another address (Docker, a phone on the LAN)                   |
+| `TRANSCRIPTION_URL`          | no       | unset                                    | The Whisper ASR webservice for voice capture (`http://whisper:9000` in compose). Unset: the record button explains that voice capture is off |
+| `S3_REGION`                  | no       | `us-east-1`                              | `auto` for R2                                                                                                                                |
+| `S3_BUCKET`                  | yes      |                                          | Must exist; `/health/ready` checks it                                                                                                        |
+| `S3_ACCESS_KEY_ID`           | yes      |                                          |                                                                                                                                              |
+| `S3_SECRET_ACCESS_KEY`       | yes      |                                          |                                                                                                                                              |
+| `S3_FORCE_PATH_STYLE`        | no       | `true`                                   | `true` for SeaweedFS and most self-hosted stores, `false` for AWS S3                                                                         |
 
 ## Production checklist
 

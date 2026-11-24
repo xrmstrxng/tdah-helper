@@ -31,6 +31,12 @@ export const generalErrors = {
     i18nKey: 'rateLimited',
     retryable: true,
   },
+  PAYLOAD_TOO_LARGE: {
+    status: 413,
+    description: 'The request body or uploaded file is larger than the route allows.',
+    i18nKey: 'payloadTooLarge',
+    retryable: false,
+  },
   SERVICE_UNAVAILABLE: {
     status: 503,
     description: 'A dependency (database, storage) is unavailable. Try again later.',

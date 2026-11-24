@@ -41,6 +41,8 @@ export const envSchema = z
     S3_ACCESS_KEY_ID: z.string().min(1),
     S3_SECRET_ACCESS_KEY: z.string().min(1),
     S3_FORCE_PATH_STYLE: booleanFlag.default(true),
+    /** Base URL of the Whisper ASR service. Unset: voice capture answers TRANSCRIPTION_UNAVAILABLE. */
+    TRANSCRIPTION_URL: z.url().optional(),
   })
   .transform(({ API_DOCS_ENABLED, ...env }) => ({
     ...env,
