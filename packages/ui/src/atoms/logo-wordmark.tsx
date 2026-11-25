@@ -79,7 +79,7 @@ export function LogoWordmark({ fontSize }: { fontSize: number }) {
       <Path d={R_PATH} fill={colors.text} />
       {letter('e', E_X)}
       {letter('c', C_X)}
-      <Circle cx={DOT_CX} cy={-X_HEIGHT / 2} r={DOT.diameter / 2} fill={colors.now} />
+      <Circle cx={DOT_CX} cy={-X_HEIGHT / 2} r={DOT.diameter / 2} fill={colors.record} />
       {letter('t', T_X)}
       {letter('o', O_X)}
     </Svg>

@@ -6,7 +6,7 @@ Source of truth for values: [`packages/ui/src/theme/palettes.ts`](../../packages
 
 - Feel: minimal, editorial. Black, white, light greys and one navy accent. Wine is kept for what is late ([ADR 0037](../adr/0037-home-without-greeting-and-a-navy-accent.md)): the maintainer found a red accent read as a warning.
 - Fonts: **Instrument Serif** (screen titles and big counts only), **Geist** (UI, body, dates and section labels). Geist Mono is loaded but no UI text uses it since the Phase 7 review: the maintainer found it heavy on date lines.
-- The navy accent is rare on purpose: the echo dot, the logo dot and the primary Save. The record button alone keeps the wine (`record`): it is the app's mark (maintainer, 2026-11-25). Everything else is black, white and grey.
+- The navy accent is rare on purpose: the echo dot, the primary Save and selected options. The record button and the logo dot keep the wine (`record`): the app's mark, like a camera's recording light (maintainer, 2026-11-25, [ADR 0039](../adr/0039-home-header-with-search-and-todays-recaps.md)). Everything else is black, white and grey.
 - No textures. Save echo: the accent dot pulses once.
 
 ## Token roles
@@ -84,7 +84,7 @@ With the readable font preference, Atkinson Hyperlegible replaces Instrument Ser
 
 ## Logo
 
-The symbol is a straight, right-angled "r" (a 20 by 70 stem and a 46 by 20 arm on a 100 grid) plus a round dot (radius 13, centered at 78, 72) in `now` (navy since ADR 0037; the app icon assets still carry the wine dot until they are regenerated). The wordmark is "rec.to" in lowercase Geist Bold with the logo's straight r in place of the font's r: scaled to the x-height without stretching and set with the font r's side bearings. The dot is the logo's dot (the same share of the r's height), in `now`, centered on the x-height, with about the same space on both sides ("rec · to"). In the lockup the wordmark stands on the same line as the symbol's r. Letters are placed from the font's own metrics with -0.05em tracking ([`logo-wordmark.tsx`](../../packages/ui/src/atoms/logo-wordmark.tsx)). Decided by the maintainer on 2026-11-23, replacing the handoff's SemiBold wordmark with a baseline dot. In the lockup the wordmark is 0.8 times the symbol height, with a gap of 0.24 times. Mono versions are all black or all white, dot included. Never rotate, stretch, recolor the r, or put the dot in another color.
+The symbol is a straight, right-angled "r" (a 20 by 70 stem and a 46 by 20 arm on a 100 grid) plus a round dot (radius 13, centered at 78, 72) in `record` (wine; it was navy for one review round under ADR 0037). The wordmark is "rec.to" in lowercase Geist Bold with the logo's straight r in place of the font's r: scaled to the x-height without stretching and set with the font r's side bearings. The dot is the logo's dot (the same share of the r's height), in `now`, centered on the x-height, with about the same space on both sides ("rec · to"). In the lockup the wordmark stands on the same line as the symbol's r. Letters are placed from the font's own metrics with -0.05em tracking ([`logo-wordmark.tsx`](../../packages/ui/src/atoms/logo-wordmark.tsx)). Decided by the maintainer on 2026-11-23, replacing the handoff's SemiBold wordmark with a baseline dot. In the lockup the wordmark is 0.8 times the symbol height, with a gap of 0.24 times. Mono versions are all black or all white, dot included. Never rotate, stretch, recolor the r, or put the dot in another color.
 
 ## Mood scale
 

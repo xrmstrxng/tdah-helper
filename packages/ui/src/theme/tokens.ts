@@ -12,16 +12,15 @@ export interface ColorTokens {
   muted: string;
   border: string;
   /**
-   * Navy accent (ADR 0037), used as a fill only: record button, echo dot, logo dot, primary
-   * Save. Text on it uses `onNow`. Accent text on `bg` uses `att`, because dark `now` is too
-   * dim for text.
+   * Navy accent (ADR 0037), used as a fill only: echo dot, primary Save, selected options. Text
+   * on it uses `onNow`. Accent text on `bg` uses `att`, because dark `now` is too dim for text.
    */
   now: string;
   onNow: string;
   /**
-   * The record button's wine fill, the one red that is not "late" (maintainer, 2026-11-25): it
-   * is the app's mark and stays wine while everything else turned navy. The dot on it uses
-   * `onNow`.
+   * The wine of the record button and the logo dot, the one red that is not "late"
+   * (maintainer, 2026-11-25, ADR 0039): the app's mark, like a camera's recording light, while
+   * everything else turned navy. The dot on the button uses `onNow`.
    */
   record: string;
   /** Soft navy: selected echo options, the birthday card. Text on it and accent text use `att`. */

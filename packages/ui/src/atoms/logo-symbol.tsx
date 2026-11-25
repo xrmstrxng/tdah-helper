@@ -17,7 +17,7 @@ export function LogoSymbol({ size }: { size: number }) {
       <View style={[box(9, 15, 20, 70), { backgroundColor: colors.text }]} />
       <View style={[box(9, 15, 46, 20), { backgroundColor: colors.text }]} />
       <View
-        style={[box(65, 59, 26, 26), { backgroundColor: colors.now, borderRadius: 13 * unit }]}
+        style={[box(65, 59, 26, 26), { backgroundColor: colors.record, borderRadius: 13 * unit }]}
       />
     </View>
   );
