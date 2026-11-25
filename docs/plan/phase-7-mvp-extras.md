@@ -69,6 +69,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-25: asked in review: the header moved to the tabs layout, above every tab, with the search pane opening over whatever tab is showing (`SearchPane`, the tabs stay mounted behind it); each tab starts with its title. `TabScreen` no longer clears the status bar: the layout does.
 - 2026-11-25: asked in review: the strong agenda card is a neutral surface (on the wine tint the wine text read as a darker red); more room under the group labels and in the capture sheet header, which sat against the edges.
 - 2026-11-25: asked in review (notes and collections rule 43): the Recaps tab got its search box back, now with filter chips: person, place, tag, days and status, picked in a sheet. `matchesFilters` in `core` (tested); `FILTERABLE_NOTES_SQL` brings each note's collections, their tags and its first event. A filter alone lists notes; words rank them.
+- 2026-11-25: fix found on the phone: the sheet did not move for the keyboard, so a typed postpone date was hidden; the card now rises with it and scrolls when taller than the room left.
 
 ## Review summary
 
