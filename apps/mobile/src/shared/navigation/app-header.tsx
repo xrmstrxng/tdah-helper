@@ -3,17 +3,18 @@ import { Logo, Text, useTheme } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-interface HomeHeaderProps {
+interface AppHeaderProps {
   isSearching: boolean;
   onToggleSearch: () => void;
 }
 
 /**
- * Home's header (ADR 0039): the logo symbol at the left (the r alone; the wordmark was too much
- * for the maintainer), the motto in the middle with its "rec" in wine, and a magnifier at the
- * right that opens the search bar under it. A hairline separates it from the stream.
+ * The header above every tab on a phone (ADR 0039, amended the same day to cover every tab):
+ * the logo symbol at the left (the r alone; the wordmark was too much for the maintainer),
+ * the motto in the middle with its "rec" in wine, and a magnifier at the right that opens the
+ * search pane under it. A hairline separates it from the tab's content.
  */
-export function HomeHeader({ isSearching, onToggleSearch }: HomeHeaderProps) {
+export function AppHeader({ isSearching, onToggleSearch }: AppHeaderProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   // The motto is brand copy, the same in every language; "rec" is the product's syllable.

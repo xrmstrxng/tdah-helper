@@ -1,16 +1,14 @@
 import { useTheme } from '@recto/ui';
 import type { ReactNode } from 'react';
-import { StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, View } from 'react-native';
 
-/** Frame of a tab: tabs have no navigation header, so the screen clears the status bar itself. */
+/**
+ * Frame of a tab. The status bar is cleared by the tabs layout (the phone header sits under
+ * it), so the screen itself starts right below the header, with its title first.
+ */
 export function TabScreen({ children }: { children: ReactNode }) {
   const { colors } = useTheme();
-  return (
-    <SafeAreaView edges={['top']} style={[styles.screen, { backgroundColor: colors.bg }]}>
-      {children}
-    </SafeAreaView>
-  );
+  return <View style={[styles.screen, { backgroundColor: colors.bg }]}>{children}</View>;
 }
 
 const styles = StyleSheet.create({

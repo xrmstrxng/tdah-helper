@@ -5,10 +5,12 @@ import { useTranslation } from 'react-i18next';
 interface SearchFieldProps {
   query: string;
   onChangeQuery: (query: string) => void;
+  /** Focused as soon as it shows, when the magnifier opened it. */
+  autoFocus?: boolean;
 }
 
-/** The search box under Home's header: typing swaps the stream for the matching notes. */
-export function SearchField({ query, onChangeQuery }: SearchFieldProps) {
+/** The search box under the header: typing swaps the tab for the matching notes. */
+export function SearchField({ query, onChangeQuery, autoFocus = false }: SearchFieldProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   return (
@@ -21,6 +23,7 @@ export function SearchField({ query, onChangeQuery }: SearchFieldProps) {
       value={query}
       onChangeText={onChangeQuery}
       autoCorrect={false}
+      autoFocus={autoFocus}
       returnKeyType="search"
     />
   );

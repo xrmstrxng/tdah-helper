@@ -8,16 +8,13 @@ import { StreamScreen } from './stream-screen';
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }));
 
-async function renderStream(results?: React.ReactNode) {
+async function renderStream() {
   return render(
     <ThemeProvider appearance="light">
       <StreamScreen
-        heading={<Text>heading</Text>}
-        search={<Text>search box</Text>}
-        results={results}
         mood={<Text>mood faces</Text>}
         highlight={<Text>remember this</Text>}
-        recent={<Text>recent notes</Text>}
+        recent={<Text>next recaps</Text>}
       />
     </ThemeProvider>,
   );
@@ -32,19 +29,10 @@ describe('StreamScreen', () => {
     await i18next.changeLanguage('en');
     await renderStream();
     expect(screen.getAllByRole('button')).toHaveLength(1);
-    expect(screen.getByText('heading')).toBeOnTheScreen();
-    expect(screen.getByText('search box')).toBeOnTheScreen();
+    expect(screen.queryByRole('header')).toBeNull();
     expect(screen.getByText('mood faces')).toBeOnTheScreen();
     expect(screen.getByText('remember this')).toBeOnTheScreen();
-    expect(screen.getByText('recent notes')).toBeOnTheScreen();
-  });
-
-  it('shows the search results instead of the stream while searching', async () => {
-    await i18next.changeLanguage('en');
-    await renderStream(<Text>results</Text>);
-    expect(screen.getByText('results')).toBeOnTheScreen();
-    expect(screen.queryByText('recent notes')).toBeNull();
-    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.getByText('next recaps')).toBeOnTheScreen();
   });
 
   it('opens capture from the dump bar', async () => {

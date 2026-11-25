@@ -10,13 +10,14 @@ ADR 0038 swapped the two tabs whole. Seeing it, the maintainer wanted something 
 
 ## Decision
 
-- **Home** (`/`): the header (logo lockup, the motto "Record now, recap later" with each "rec" in the `late` wine, the magnifier; a hairline under it), then the search bar when the magnifier is open (typing shows matching notes instead of the stream), the mood faces centered, the "Remember this?" card, the optional summary, the dump bar, and **today's recaps**: what slipped and what is due today, with Done and Postpone (`DueToday`). Nothing coming back later.
-- **Recaps** (`/today`): every recap (the countdown, Today, Scheduled, "Later, picked for you"; scheduling rule 26), then the recent notes with their due flags (rule 29). No search box: search lives in Home's header.
+- **The header** (amended the same day: on every tab, not only Home): the logo symbol, the motto "Record now, recap later" with each "rec" in the `late` wine, and the magnifier; a hairline under it. The magnifier opens the search pane over the current tab (the box focused, then the matching notes); closing it brings the tab back as it was. Each tab's title comes right under the header.
+- **Home** (`/`): the mood faces centered, the "Remember this?" card, the optional summary, the dump bar, and **today's recaps**: what slipped and what is due today, with Done and Postpone (`DueToday`). Nothing coming back later.
+- **Recaps** (`/today`): every recap (the countdown, Today, Scheduled, "Later, picked for you"; scheduling rule 26), then the recent notes with their due flags (rule 29). No search box of its own.
 - The logo dot uses the `record` token again (wine), like the record button. The navy accent keeps the recap dots, selected options, the primary Save and accent text.
 - The motto in the header is brand copy, the same in both languages and not the translated tagline. The product tagline in the README and vision stays "Record now. Recover later." until the maintainer decides to change it.
 
 ## Consequences
 
 - "N recaps today" on the stream is gone: Home lists those items itself.
-- The browser end-to-end tests search from Home, through the magnifier.
+- The browser end-to-end tests search through the header's magnifier.
 - Scheduling rule 26, the glossary, the user flows, `AGENTS.md` and `docs/design/themes.md` (the logo dot) change in the same commit.

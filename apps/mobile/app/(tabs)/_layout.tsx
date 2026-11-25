@@ -6,8 +6,10 @@ import { TabList, TabSlot, TabTrigger, Tabs } from 'expo-router/ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SearchPane } from '../../src/features/notes/components/search-pane';
 import { TodayRail } from '../../src/features/scheduling/components/today-rail';
 import { useIsWide } from '../../src/shared/layout/use-is-wide';
+import { AppHeader } from '../../src/shared/navigation/app-header';
 import { RecordButton } from '../../src/shared/navigation/record-button';
 import { TabBarInsetContext } from '../../src/shared/navigation/tab-bar-inset';
 import { TabButton } from '../../src/shared/navigation/tab-button';
@@ -20,14 +22,15 @@ const tabs = [
 ] as const;
 
 /**
- * Home (the agenda), Recaps (the stream, with search), Spaces, Profile. On a phone: a text-only
- * bottom bar around the record button.
+ * Home, Recaps, Spaces, Profile. On a phone: the brand header with the search above every tab
+ * (ADR 0039), and a text-only bottom bar around the record button.
  * On wide web: the same tabs as a sidebar, and a right rail with what comes back today.
  */
 export default function TabsLayout() {
   const { t } = useTranslation();
   const { colors, appearance, highContrast } = useTheme();
   const [barHeight, setBarHeight] = useState(0);
+  const [isSearching, setIsSearching] = useState(false);
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const isWide = useIsWide();
@@ -65,7 +68,17 @@ export default function TabsLayout() {
   return (
     <Tabs style={[styles.fill, { backgroundColor: colors.bg }]}>
       <TabBarInsetContext value={barHeight}>
-        <TabSlot style={styles.fill} />
+        <View style={[styles.fill, { paddingTop: insets.top }]}>
+          <AppHeader
+            isSearching={isSearching}
+            onToggleSearch={() => {
+              setIsSearching(!isSearching);
+            }}
+          />
+          {isSearching ? <SearchPane /> : null}
+          {/* The tabs stay mounted behind the search pane, so nothing is lost on close. */}
+          <TabSlot style={[styles.fill, isSearching && styles.hidden]} />
+        </View>
       </TabBarInsetContext>
       <TabList
         onLayout={(event) => {
@@ -100,6 +113,7 @@ export default function TabsLayout() {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  hidden: { display: 'none' },
   row: { flexDirection: 'row' },
   bar: {
     position: 'absolute',

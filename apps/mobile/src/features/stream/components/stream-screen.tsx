@@ -5,30 +5,21 @@ import { useTabBarInset } from '../../../shared/navigation/tab-bar-inset';
 import { DumpBar } from './dump-bar';
 
 interface StreamScreenProps {
-  /** The screen title, composed by the route. */
-  heading?: ReactNode;
-  /** The search box under the title, composed by the route. */
-  search?: ReactNode;
-  /** While searching: the matching notes, shown instead of the stream. */
-  results?: ReactNode;
   /** Today's mood picker, centered. */
   mood?: ReactNode;
   /** The one card above the dump bar ("Remember this?"), when there is something to show. */
   highlight?: ReactNode;
   /** The optional summary of what matters today (off by default). */
   summary?: ReactNode;
-  /** How many recaps come back today, linking to Home. */
-  echoes?: ReactNode;
-  /** The newest notes. */
+  /** Under the dump bar: today's recaps, composed by the route. */
   recent?: ReactNode;
 }
 
 /**
- * The calm stream, on the Recaps tab since ADR 0038 (it was Home): heading, search, mood, the
- * highlight card, the optional summary, dump bar, recaps today, recent notes.
+ * Home's calm stream (ADR 0039): mood, the highlight card, the optional summary, dump bar,
+ * today's recaps. The header and the search live in the tabs layout.
  */
-export function StreamScreen(props: StreamScreenProps) {
-  const { heading, search, results, mood, highlight, summary, echoes, recent } = props;
+export function StreamScreen({ mood, highlight, summary, recent }: StreamScreenProps) {
   const tabBarInset = useTabBarInset();
   const router = useRouter();
 
@@ -38,22 +29,15 @@ export function StreamScreen(props: StreamScreenProps) {
       contentContainerStyle={[styles.content, { paddingBottom: 32 + tabBarInset }]}
       keyboardShouldPersistTaps="handled"
     >
-      {heading}
-      {search}
-      {results ?? (
-        <>
-          {mood ? <View style={styles.mood}>{mood}</View> : null}
-          {highlight}
-          {summary}
-          <DumpBar
-            onPress={() => {
-              router.push('/notes/new');
-            }}
-          />
-          {echoes}
-          {recent ? <View style={styles.recent}>{recent}</View> : null}
-        </>
-      )}
+      {mood ? <View style={styles.mood}>{mood}</View> : null}
+      {highlight}
+      {summary}
+      <DumpBar
+        onPress={() => {
+          router.push('/notes/new');
+        }}
+      />
+      {recent ? <View style={styles.recent}>{recent}</View> : null}
     </ScrollView>
   );
 }
@@ -61,7 +45,7 @@ export function StreamScreen(props: StreamScreenProps) {
 const styles = StyleSheet.create({
   content: {
     paddingHorizontal: 20,
-    paddingTop: 16,
+    paddingTop: 20,
     paddingBottom: 32,
     gap: 18,
     maxWidth: 700,
