@@ -7,6 +7,7 @@ const options = { now: new Date('2026-11-25T15:00:00Z'), timeZone: 'America/Sao_
 const note = (overrides: Partial<FilterableNote>): FilterableNote => ({
   id: 'n',
   collectionIds: [],
+  collectionModels: [],
   tagIds: [],
   startsAt: null,
   doneAt: null,
@@ -51,6 +52,13 @@ describe('matchesFilters (notes and collections rule 43)', () => {
     expect(matchesFilters(done, { status: 'done' }, options)).toBe(true);
     expect(matchesFilters(done, { status: 'overdue' }, options)).toBe(false);
     expect(matchesFilters(note({}), { status: 'pending' }, options)).toBe(false);
+  });
+
+  it('a profile model matches notes on any page of that model', () => {
+    const onAna = note({ collectionIds: ['ana'], collectionModels: ['person'] });
+    expect(hasAnyFilter({ profileModel: 'person' })).toBe(true);
+    expect(matchesFilters(onAna, { profileModel: 'person' }, options)).toBe(true);
+    expect(matchesFilters(onAna, { profileModel: 'place' }, options)).toBe(false);
   });
 
   it('combines filters with and', () => {

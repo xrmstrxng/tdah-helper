@@ -10,6 +10,8 @@ export const statusFilters = ['overdue', 'pending', 'done'] as const;
 export type StatusFilter = (typeof statusFilters)[number];
 
 export interface NoteFilters {
+  /** The note is on the page of some profile of this model: "People", "Places" (rule 43). */
+  profileModel?: string | undefined;
   /** Every one of these collections holds the note (a person and a place, for example). */
   collectionIds?: readonly string[];
   /** One of the note's collections carries this tag (tags are on collections, not notes). */
@@ -23,6 +25,8 @@ export interface NoteFilters {
 export interface FilterableNote {
   id: string;
   collectionIds: readonly string[];
+  /** The models of those collections (`person`, `place`, `notes`...). */
+  collectionModels: readonly string[];
   tagIds: readonly string[];
   /** The note's first live event, if any. */
   startsAt: Date | null;
@@ -32,6 +36,7 @@ export interface FilterableNote {
 export function hasAnyFilter(filters: NoteFilters): boolean {
   return Boolean(
     (filters.collectionIds && filters.collectionIds.length > 0) ||
+    filters.profileModel ||
     filters.tagId ||
     filters.day ||
     filters.status,
@@ -61,7 +66,8 @@ export function matchesFilters(
   filters: NoteFilters,
   options: { now: Date; timeZone: string },
 ): boolean {
-  const { collectionIds = [], tagId, day, status } = filters;
+  const { profileModel, collectionIds = [], tagId, day, status } = filters;
+  if (profileModel !== undefined && !note.collectionModels.includes(profileModel)) return false;
   if (!collectionIds.every((id) => note.collectionIds.includes(id))) return false;
   if (tagId !== undefined && !note.tagIds.includes(tagId)) return false;
   if (day !== undefined && !matchesDay(note, day, options.now, options.timeZone)) return false;
