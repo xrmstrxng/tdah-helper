@@ -20,6 +20,7 @@ export * from './priority/highlight-budget.js';
 export * from './people/date-field.js';
 export * from './people/field-events.js';
 export * from './people/field-suggestions.js';
+export * from './search/filters.js';
 export * from './search/fuzzy.js';
 export * from './shared/text.js';
 export * from './trash/purge.js';
