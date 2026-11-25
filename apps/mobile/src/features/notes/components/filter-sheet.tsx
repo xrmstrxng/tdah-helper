@@ -110,15 +110,13 @@ function SingleChoice({ title, options, picked, onPick }: SingleChoiceProps) {
 }
 
 interface AllOptionsProps {
-  title: string;
   options: readonly RankedOption[];
   selectedIds: readonly string[];
   onToggle: (id: string) => void;
-  onBack: () => void;
 }
 
 /** The whole list of a group, with a search by name (typo tolerant, like the notes search). */
-function AllOptions({ title, options, selectedIds, onToggle, onBack }: AllOptionsProps) {
+function AllOptions({ options, selectedIds, onToggle }: AllOptionsProps) {
   const { t } = useTranslation();
   const [typed, setTyped] = useState('');
   const byId = new Map(options.map((option) => [option.id, option]));
@@ -131,9 +129,6 @@ function AllOptions({ title, options, selectedIds, onToggle, onBack }: AllOption
         ).flatMap((result) => byId.get(result.id) ?? []);
   return (
     <>
-      <Text variant="label" tone="muted" accessibilityRole="header">
-        {title}
-      </Text>
       <TextField
         testID="filter-name-search"
         label={t('search.filters.searchName')}
@@ -162,12 +157,6 @@ function AllOptions({ title, options, selectedIds, onToggle, onBack }: AllOption
           </Text>
         ) : null}
       </View>
-      <Button
-        testID="filters-back"
-        label={t('search.filters.back')}
-        variant="quiet"
-        onPress={onBack}
-      />
     </>
   );
 }
@@ -230,19 +219,34 @@ export function FilterSheet({ visible, search, onClose }: FilterSheetProps) {
   return (
     <ActionSheet
       visible={visible}
-      title={listing ? undefined : t('search.filters.title')}
+      title={listing ? t(`search.filters.${listing}`) : t('search.filters.title')}
+      action={
+        listing ? (
+          <Button
+            testID="filters-back"
+            label={t('search.filters.back')}
+            variant="quiet"
+            onPress={() => {
+              setListing(undefined);
+            }}
+          />
+        ) : (
+          <Button
+            testID="filters-done"
+            label={t('search.filters.done')}
+            variant="quiet"
+            onPress={close}
+          />
+        )
+      }
       onClose={close}
       testID="filter-sheet"
     >
       {listing ? (
         <AllOptions
-          title={t(`search.filters.${listing}`)}
           options={profileOptions(listing)}
           selectedIds={filters.collectionIds}
           onToggle={search.toggleCollection}
-          onBack={() => {
-            setListing(undefined);
-          }}
         />
       ) : (
         <>
@@ -278,17 +282,15 @@ export function FilterSheet({ visible, search, onClose }: FilterSheetProps) {
               search.setStatus(value as StatusFilter | undefined);
             }}
           />
-          <View style={styles.actions}>
-            <Button testID="filters-done" label={t('search.filters.done')} onPress={close} />
-            {search.filterCount > 0 ? (
-              <Button
-                testID="filters-clear"
-                label={t('search.filters.clearAll')}
-                variant="quiet"
-                onPress={search.clearFilters}
-              />
-            ) : null}
-          </View>
+          {search.filterCount > 0 ? (
+            <Button
+              testID="filters-clear"
+              label={t('search.filters.clearAll')}
+              variant="quiet"
+              style={styles.clear}
+              onPress={search.clearFilters}
+            />
+          ) : null}
         </>
       )}
     </ActionSheet>
@@ -298,5 +300,5 @@ export function FilterSheet({ visible, search, onClose }: FilterSheetProps) {
 const styles = StyleSheet.create({
   group: { gap: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  clear: { alignSelf: 'flex-start' },
 });

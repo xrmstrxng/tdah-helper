@@ -16,6 +16,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 interface ActionSheetProps {
   visible: boolean;
   title?: string | undefined;
+  /** At the right of the title: the one action that closes the sheet ("Done", "Back"). */
+  action?: ReactNode;
   onClose: () => void;
   children: ReactNode;
   testID?: string | undefined;
@@ -27,7 +29,8 @@ interface ActionSheetProps {
  * card rises with the keyboard and scrolls when it is taller than the room left, so a typed
  * date stays in view.
  */
-export function ActionSheet({ visible, title, onClose, children, testID }: ActionSheetProps) {
+export function ActionSheet(props: ActionSheetProps) {
+  const { visible, title, action, onClose, children, testID } = props;
   const { t } = useTranslation();
   const { colors, appearance, highContrast, reduceMotion } = useTheme();
   const insets = useSafeAreaInsets();
@@ -61,10 +64,20 @@ export function ActionSheet({ visible, title, onClose, children, testID }: Actio
             keyboardShouldPersistTaps="handled"
             bounces={false}
           >
-            {title ? (
-              <Text variant="title" accessibilityRole="header" numberOfLines={2}>
-                {title}
-              </Text>
+            {title || action ? (
+              <View style={styles.titleRow}>
+                {title ? (
+                  <Text
+                    variant="title"
+                    accessibilityRole="header"
+                    numberOfLines={2}
+                    style={styles.title}
+                  >
+                    {title}
+                  </Text>
+                ) : null}
+                {action}
+              </View>
             ) : null}
             {children}
           </ScrollView>
@@ -87,4 +100,11 @@ const styles = StyleSheet.create({
     borderTopRightRadius: radius.sheet,
   },
   content: { paddingHorizontal: 20, paddingTop: 20, gap: 16 },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  title: { flex: 1 },
 });
