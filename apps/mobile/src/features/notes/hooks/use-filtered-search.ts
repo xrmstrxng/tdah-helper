@@ -28,6 +28,8 @@ import { toSearchDocument } from '../search-documents';
 const MAX_RESULTS = 100;
 
 export interface SearchFilterState {
+  /** "People" or "Places": notes on any page of that kind. */
+  about?: 'person' | 'place' | undefined;
   personId?: string | undefined;
   placeId?: string | undefined;
   tagId?: string | undefined;
@@ -41,6 +43,7 @@ function toFilterable(row: FilterableNoteRow): FilterableNote & SortableNote {
   return {
     id: row.id,
     collectionIds: splitIds(row.collection_ids),
+    collectionModels: splitIds(row.collection_models),
     tagIds: splitIds(row.tag_ids),
     startsAt: row.starts_at ? new Date(row.starts_at) : null,
     doneAt: row.done_at ? new Date(row.done_at) : null,
@@ -63,6 +66,7 @@ export function useFilteredSearch() {
   const [filters, setFilters] = useState<SearchFilterState>({});
   const [order, setOrder] = useState<NoteOrder>('recent');
   const noteFilters: NoteFilters = {
+    profileModel: filters.about,
     collectionIds: [filters.personId, filters.placeId].filter((id) => id !== undefined),
     tagId: filters.tagId,
     day: filters.day,

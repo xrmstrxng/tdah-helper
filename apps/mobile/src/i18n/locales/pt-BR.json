@@ -250,7 +250,12 @@
       "upcoming": "Próximos",
       "priority": "Prioridade"
     },
-    "empty": "Nada aqui ainda. O que está na sua cabeça?"
+    "empty": "Nada aqui ainda. O que está na sua cabeça?",
+    "about": {
+      "person": "Pessoas",
+      "place": "Lugares"
+    },
+    "advanced": "Filtros avançados"
   },
   "views": {
     "title": "Visões",

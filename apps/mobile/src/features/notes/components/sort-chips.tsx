@@ -1,5 +1,5 @@
 import { noteOrders, type NoteOrder } from '@recto/core';
-import { Chip, Text } from '@recto/ui';
+import { Chip } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -13,9 +13,6 @@ export function SortChips({ order, onChange }: SortChipsProps) {
   const { t } = useTranslation();
   return (
     <View style={styles.row} accessibilityRole="radiogroup">
-      <Text variant="caption" tone="muted">
-        {t('search.orderBy')}
-      </Text>
       {noteOrders.map((value) => (
         <Chip
           key={value}

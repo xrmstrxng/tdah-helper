@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { Button, Text, radius, useTheme } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -16,14 +17,12 @@ import { PostponeControl } from './postpone-control';
 /** Priority rule 8: the strong card, a marked row, or plain text. */
 export type HighlightLevel = 'now' | 'attention' | 'calm';
 
-type Translate = (key: string) => string;
-
 /**
  * The date line's words and color. Overdue is wine, said in words as well (priority rule 10:
  * never color alone); a highlighted row that is not late is navy with its reason; a calm one
  * is grey, saying only "Done" when it is.
  */
-function describeDateLine(item: TodayItem, level: HighlightLevel, t: Translate) {
+function describeDateLine(item: TodayItem, level: HighlightLevel, t: TFunction) {
   const isDone = item.status === 'done';
   const isLate = item.isOverdue && !isDone;
   if (isLate) return { isLate, tone: 'late' as const, prefix: t('priority.overdue') };

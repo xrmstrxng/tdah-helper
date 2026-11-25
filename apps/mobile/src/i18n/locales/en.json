@@ -250,7 +250,12 @@
       "upcoming": "Upcoming",
       "priority": "Priority"
     },
-    "empty": "Nothing here yet. What is on your mind?"
+    "empty": "Nothing here yet. What is on your mind?",
+    "about": {
+      "person": "People",
+      "place": "Places"
+    },
+    "advanced": "Advanced filters"
   },
   "views": {
     "title": "Views",

@@ -143,6 +143,8 @@ export const LIVE_NOTES_SQL = `
 export interface FilterableNoteRow extends SearchableNoteRow {
   /** Comma separated ids of the live collections holding the note. */
   collection_ids: string | null;
+  /** Comma separated models of those collections, in the same order. */
+  collection_models: string | null;
   /** Comma separated ids of the tags on those collections. */
   tag_ids: string | null;
   starts_at: string | null;
@@ -161,6 +163,9 @@ export const FILTERABLE_NOTES_SQL = `
     (SELECT group_concat(nc.collection_id) FROM note_collections nc
      JOIN collections c ON c.id = nc.collection_id AND c.deleted_at IS NULL
      WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS collection_ids,
+    (SELECT group_concat(c.model) FROM note_collections nc
+     JOIN collections c ON c.id = nc.collection_id AND c.deleted_at IS NULL
+     WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS collection_models,
     (SELECT group_concat(ct.tag_id) FROM note_collections nc
      JOIN collection_tags ct ON ct.collection_id = nc.collection_id AND ct.deleted_at IS NULL
      WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS tag_ids,

@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { dayFilters, statusFilters } from '@recto/core';
 import { Button, Chip, Text } from '@recto/ui';
 import { useState } from 'react';
@@ -22,10 +23,8 @@ interface SearchFiltersProps {
   onChange: (patch: SearchFilterState) => void;
 }
 
-type Translate = (key: string) => string;
-
 /** The options a kind offers: the user's profiles and tags, or the fixed days and statuses. */
-function optionsFor(kind: FilterKind, props: SearchFiltersProps, t: Translate): Option[] {
+function optionsFor(kind: FilterKind, props: SearchFiltersProps, t: TFunction): Option[] {
   if (kind === 'person') return [...props.people];
   if (kind === 'place') return [...props.places];
   if (kind === 'tag') return [...props.tags];
