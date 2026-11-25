@@ -361,7 +361,8 @@
     "scheduled": "Agendados",
     "later": "Mais tarde, escolhido pra você",
     "comingBackTitle": "Recaps de hoje",
-    "emptyToday": "Nada voltando hoje."
+    "emptyToday": "Nada voltando hoje.",
+    "nextRecaps": "Próximos recaps"
   },
   "tabs": {
     "home": "Início",

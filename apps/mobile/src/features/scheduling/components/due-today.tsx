@@ -29,5 +29,12 @@ export function DueToday() {
       onPostpone={(when) => today.postpone(item, when)}
     />
   );
-  return <TodayGroup budget={today.budget} doneToday={today.doneToday} renderRow={row} />;
+  return (
+    <TodayGroup
+      label={t('today.nextRecaps')}
+      budget={today.budget}
+      doneToday={today.doneToday}
+      renderRow={row}
+    />
+  );
 }

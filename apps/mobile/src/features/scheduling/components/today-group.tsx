@@ -10,6 +10,8 @@ interface TodayGroupProps {
   budget: HighlightBudget<TodayItem>;
   doneToday: readonly TodayItem[];
   renderRow: (item: TodayItem, level: HighlightLevel) => ReactNode;
+  /** "Today" on Recaps; Home says "Next recaps" (maintainer, 2026-11-25). */
+  label?: string | undefined;
 }
 
 /**
@@ -17,7 +19,7 @@ interface TodayGroupProps {
  * item, up to three marked ones, "+N more" for the rest that would be marked, then calm rows
  * and what is already done.
  */
-export function TodayGroup({ budget, doneToday, renderRow }: TodayGroupProps) {
+export function TodayGroup({ budget, doneToday, renderRow, label }: TodayGroupProps) {
   const { t } = useTranslation();
   const count =
     (budget.now ? 1 : 0) + budget.attention.length + budget.calm.length + doneToday.length;
@@ -25,7 +27,7 @@ export function TodayGroup({ budget, doneToday, renderRow }: TodayGroupProps) {
   return (
     <View style={styles.group}>
       <Text variant="label" tone="muted" accessibilityRole="header">
-        {`${t('today.today')} · ${String(count)}`}
+        {`${label ?? t('today.today')} · ${String(count)}`}
       </Text>
       {budget.now ? renderRow(budget.now, 'now') : null}
       {budget.attention.map((item) => renderRow(item, 'attention'))}

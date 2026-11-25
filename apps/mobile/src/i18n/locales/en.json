@@ -361,7 +361,8 @@
     "scheduled": "Scheduled",
     "later": "Later, picked for you",
     "comingBackTitle": "Recaps today",
-    "emptyToday": "Nothing coming back today."
+    "emptyToday": "Nothing coming back today.",
+    "nextRecaps": "Next recaps"
   },
   "tabs": {
     "home": "Home",
