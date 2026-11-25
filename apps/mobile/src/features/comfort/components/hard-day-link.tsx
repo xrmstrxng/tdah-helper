@@ -15,6 +15,7 @@ export function HardDayLink() {
       testID="hard-day"
       label={t('comfort.hardDay')}
       variant="quiet"
+      size="small"
       style={styles.link}
       onPress={() => {
         router.push('/comfort');

@@ -51,6 +51,7 @@ export function MoodPicker() {
         testID="mood-calendar"
         label={t('calendar.open')}
         variant="quiet"
+        size="small"
         style={styles.calendarLink}
         onPress={() => {
           router.push('/calendar');

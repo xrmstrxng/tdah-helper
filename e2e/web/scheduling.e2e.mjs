@@ -35,7 +35,7 @@ async function captureWithDate(text) {
 await captureWithDate('Dentista sexta 15h');
 await shot('1-prefilled');
 await page.getByTestId('capture-done').click();
-await page.getByTestId('home-dump').waitFor();
+await page.getByTestId('tab-record').waitFor();
 await waitUntil(
   () =>
     sql(
@@ -56,7 +56,7 @@ step('"sexta 15h" became Friday 15:00 with the default reminder');
 await captureWithDate('Ligar para a Ana sexta');
 await page.getByTestId('date-clear').click();
 await page.getByTestId('capture-done').click();
-await page.getByTestId('home-dump').waitFor();
+await page.getByTestId('tab-record').waitFor();
 await waitUntil(
   () => sql(`select count(*) from notes where id = ${noteWith('Ligar para a Ana sexta')}`) === '1',
   'note saved',
@@ -122,7 +122,7 @@ step("changing Bia's birthday moved her yearly event");
 for (const text of ['Pagar luz hoje', 'Reunião amanhã 9h']) {
   await captureWithDate(text);
   await page.getByTestId('capture-done').click();
-  await page.getByTestId('home-dump').waitFor();
+  await page.getByTestId('tab-record').waitFor();
 }
 await page.goto(baseUrl + '/today');
 await page.getByText('Pagar luz hoje').filter({ visible: true }).waitFor({ timeout: 30000 });

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useToday } from '../hooks/use-today';
 
-/** "● 3 coming back today", hidden when nothing is open today or overdue. */
+/** "● 3 coming back today", linking to Home (the agenda); hidden when nothing is due. */
 export function EchoesTodayLink() {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -19,7 +19,7 @@ export function EchoesTodayLink() {
       testID="home-echoes-today"
       accessibilityRole="link"
       onPress={() => {
-        router.navigate('/today');
+        router.navigate('/');
       }}
       style={styles.link}
     >

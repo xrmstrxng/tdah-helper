@@ -95,7 +95,7 @@ step('a second device signed in to the same account received both notes');
 // 6. Killing the app mid-typing keeps the draft (saved 300 ms after typing stops).
 await other.goBack();
 await other.goBack();
-await other.getByTestId('home-dump').click();
+await other.getByTestId('tab-record').click();
 await other
   .getByLabel('O que está na sua cabeça?')
   .pressSequentially('pensamento pela metade', { delay: 20 });

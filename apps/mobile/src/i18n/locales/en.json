@@ -356,7 +356,6 @@
     "inMinutes_other": "{{count}} min",
     "comingBack_one": "{{count}} recap today",
     "comingBack_other": "{{count}} recaps today",
-    "subtitle": "What is coming back, and when.",
     "today": "Today",
     "scheduled": "Scheduled",
     "later": "Later, picked for you",

@@ -22,7 +22,7 @@ const userId = await signUp(page, `redesign.${Date.now()}@example.com`);
 const sql = (query) => psql(query.replaceAll(':user', `'${userId}'`).replace(/\s+/g, ' '));
 
 // 1. Typing "- " starts a bullet; Enter continues it; Enter on an empty item ends it.
-await page.getByTestId('home-dump').click();
+await page.getByTestId('tab-record').click();
 const field = page.getByTestId('capture-content');
 await field.click();
 await page.keyboard.type('Mercado');
@@ -41,7 +41,7 @@ step('"- " became a bullet, Enter continued the list and an empty item ended it'
 // 2. "Later" brings the note back on a day the app picks: three local days ahead.
 await page.getByTestId('echo-later').click();
 await page.getByTestId('capture-done').click();
-await page.getByTestId('home-dump').waitFor();
+await page.getByTestId('tab-record').waitFor();
 await waitUntil(
   () =>
     sql(

@@ -30,7 +30,7 @@ export function HomeSummary() {
           key={item.id}
           accessibilityRole="link"
           onPress={() => {
-            router.navigate('/today');
+            router.navigate('/');
           }}
           style={styles.row}
         >

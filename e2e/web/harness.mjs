@@ -61,14 +61,14 @@ export async function signUp(page, email) {
   await page.getByLabel('Senha', { exact: true }).fill('correct horse');
   await page.getByLabel('Confirmar senha').fill('correct horse');
   await page.getByRole('button', { name: 'Criar conta' }).click();
-  await page.getByTestId('home-dump').waitFor();
+  await page.getByTestId('tab-record').waitFor();
   return psql(`select id from users where email = '${email}'`);
 }
 
-/** Captures a note from Home and waits to be back on Home. */
+/** Captures a note through the record button and waits for the tab bar to be back. */
 export async function capture(page, text) {
-  await page.getByTestId('home-dump').click();
+  await page.getByTestId('tab-record').click();
   await page.getByLabel('O que está na sua cabeça?').fill(text);
   await page.getByTestId('capture-done').click();
-  await page.getByTestId('home-dump').waitFor();
+  await page.getByTestId('tab-record').waitFor();
 }

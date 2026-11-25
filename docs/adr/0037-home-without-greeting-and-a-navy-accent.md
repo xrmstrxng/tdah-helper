@@ -1,6 +1,6 @@
 # 0037. Home without a greeting, and a navy accent
 
-- Status: Accepted
+- Status: Accepted; the Home order is superseded by [0038](0038-home-is-the-agenda-recaps-the-stream.md)
 - Date: 2026-11-25
 - Supersedes in part: [0032](0032-product-name-recto-and-home.md) (the Home order) and [0031](0031-single-recto-theme.md) (the accent color)
 

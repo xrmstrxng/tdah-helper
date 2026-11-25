@@ -30,7 +30,7 @@ const membershipsOf = (text) =>
   );
 const goHome = async () => {
   await page.goto(baseUrl + '/');
-  await page.getByTestId('home-dump').waitFor({ timeout: 60000 });
+  await page.getByTestId('tab-record').waitFor({ timeout: 60000 });
 };
 
 // 1. A new collection, and a note created inside it.
@@ -88,7 +88,7 @@ step('created Bia and saved her birthday from the invite card');
 
 // 5. Mentioning a known person offers a one-tap link; nothing happens without the tap.
 await goHome();
-await page.getByTestId('home-dump').click();
+await page.getByTestId('tab-record').click();
 await page.getByLabel('O que está na sua cabeça?').fill('Almoço com Bia na sexta');
 await page.getByTestId('capture-done').click();
 const offer = page.getByRole('button', { name: 'Colocar na página de Bia' });

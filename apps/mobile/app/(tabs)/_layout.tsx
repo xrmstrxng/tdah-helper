@@ -20,7 +20,8 @@ const tabs = [
 ] as const;
 
 /**
- * Home, Recaps, Spaces, Profile. Search lives on Recaps. On a phone: a text-only bottom bar around the record button.
+ * Home (the agenda), Recaps (the stream, with search), Spaces, Profile. On a phone: a text-only
+ * bottom bar around the record button.
  * On wide web: the same tabs as a sidebar, and a right rail with what comes back today.
  */
 export default function TabsLayout() {

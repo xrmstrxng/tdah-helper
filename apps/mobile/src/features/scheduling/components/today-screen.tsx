@@ -1,7 +1,7 @@
 import { Text, useTheme } from '@recto/ui';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { useTabBarInset } from '../../../shared/navigation/tab-bar-inset';
 import { SyncStatus } from '../../../shared/sync/sync-status';
 import { useToday, type TodayItem } from '../hooks/use-today';
@@ -11,14 +11,15 @@ import { EchoGroup } from './echo-group';
 import { TodayGroup } from './today-group';
 
 interface TodayScreenProps {
-  /** The search box under the title, composed by the route. */
-  search?: ReactNode;
-  /** While searching: the matching notes, shown instead of the recaps. */
-  results?: ReactNode;
+  /** What stands at the top: on Home, the brand header composed by the route. */
+  heading?: ReactNode;
 }
 
-/** Recaps: what comes back today, what slipped, and what comes back later (rule 26). */
-export function TodayScreen({ search, results }: TodayScreenProps) {
+/**
+ * The agenda, Home since ADR 0038 (the Recaps tab before): what comes back today, what
+ * slipped, and what comes back later (rule 26).
+ */
+export function TodayScreen({ heading }: TodayScreenProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const tabBarInset = useTabBarInset();
@@ -43,27 +44,18 @@ export function TodayScreen({ search, results }: TodayScreenProps) {
 
   return (
     <ScrollView
+      testID="home-agenda"
       style={{ backgroundColor: colors.bg }}
       contentContainerStyle={[styles.content, { paddingBottom: 32 + tabBarInset }]}
       keyboardShouldPersistTaps="handled"
     >
       <SyncStatus />
-      <View style={styles.heading}>
-        <Text variant="display" accessibilityRole="header">
-          {t('today.title')}
-        </Text>
-        <Text tone="muted">{t('today.subtitle')}</Text>
-      </View>
-      {search}
-      {results ?? (
-        <>
-          {today.next ? <CountdownCard item={today.next} now={today.now} /> : null}
-          {isEmpty && !today.isLoading ? <Text tone="muted">{t('today.empty')}</Text> : null}
-          <TodayGroup budget={today.budget} doneToday={today.doneToday} renderRow={todayRow} />
-          <EchoGroup label={t('today.scheduled')} items={today.scheduled} renderRow={aheadRow} />
-          <EchoGroup label={t('today.later')} items={today.later} renderRow={aheadRow} />
-        </>
-      )}
+      {heading}
+      {today.next ? <CountdownCard item={today.next} now={today.now} /> : null}
+      {isEmpty && !today.isLoading ? <Text tone="muted">{t('today.empty')}</Text> : null}
+      <TodayGroup budget={today.budget} doneToday={today.doneToday} renderRow={todayRow} />
+      <EchoGroup label={t('today.scheduled')} items={today.scheduled} renderRow={aheadRow} />
+      <EchoGroup label={t('today.later')} items={today.later} renderRow={aheadRow} />
     </ScrollView>
   );
 }
@@ -78,5 +70,4 @@ const styles = StyleSheet.create({
     width: '100%',
     alignSelf: 'center',
   },
-  heading: { gap: 6 },
 });
