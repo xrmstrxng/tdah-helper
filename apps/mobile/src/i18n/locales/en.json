@@ -1,10 +1,5 @@
 {
   "home": {
-    "greeting": {
-      "morning": "Good morning.",
-      "afternoon": "Good afternoon.",
-      "evening": "Good evening."
-    },
     "dump": "Dump a thought…",
     "recent": "Recent",
     "recentEmpty": "Nothing here yet. What is on your mind?",
@@ -458,7 +453,7 @@
     "languageEn": "English",
     "languagePt": "Português (Brasil)",
     "homeSummary": "Summary on Home",
-    "homeSummaryHint": "Up to three important things for today, under the greeting.",
+    "homeSummaryHint": "Up to three important things for today, above the dump bar.",
     "autoEscalate": "Raise priority as dates get close",
     "autoEscalateHint": "Can wait counts as Normal 3 days before, anything as Important the day before.",
     "autoArchive": "Archive untouched notes in Random stuff after",

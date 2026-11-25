@@ -1,10 +1,5 @@
 {
   "home": {
-    "greeting": {
-      "morning": "Bom dia.",
-      "afternoon": "Boa tarde.",
-      "evening": "Boa noite."
-    },
     "dump": "Despeje um pensamento…",
     "recent": "Recentes",
     "recentEmpty": "Nada aqui ainda. O que está na sua cabeça?",
@@ -458,7 +453,7 @@
     "languageEn": "English",
     "languagePt": "Português (Brasil)",
     "homeSummary": "Resumo no Início",
-    "homeSummaryHint": "Até três coisas importantes de hoje, embaixo da saudação.",
+    "homeSummaryHint": "Até três coisas importantes de hoje, acima da nota rápida.",
     "autoEscalate": "Subir a prioridade quando a data chega perto",
     "autoEscalateHint": "Pode esperar vira Normal 3 dias antes, e tudo vira Importante na véspera.",
     "autoArchive": "Arquivar notas paradas em Coisas aleatórias depois de",

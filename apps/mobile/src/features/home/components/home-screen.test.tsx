@@ -11,7 +11,11 @@ jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }));
 async function renderHome() {
   return render(
     <ThemeProvider appearance="light">
-      <HomeScreen recent={<Text>recent notes</Text>} />
+      <HomeScreen
+        mood={<Text>mood faces</Text>}
+        highlight={<Text>remember this</Text>}
+        recent={<Text>recent notes</Text>}
+      />
     </ThemeProvider>,
   );
 }
@@ -21,13 +25,13 @@ describe('HomeScreen', () => {
     initI18n();
   });
 
-  it('greets, offers one button to dump a thought, and shows the sections it is given', async () => {
+  it('offers one button to dump a thought and shows the sections it is given, nothing else', async () => {
     await i18next.changeLanguage('en');
     await renderHome();
-    expect(
-      screen.getByRole('header', { name: /^Good (morning|afternoon|evening)\.$/ }),
-    ).toBeOnTheScreen();
     expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.queryByRole('header')).toBeNull();
+    expect(screen.getByText('mood faces')).toBeOnTheScreen();
+    expect(screen.getByText('remember this')).toBeOnTheScreen();
     expect(screen.getByText('recent notes')).toBeOnTheScreen();
   });
 

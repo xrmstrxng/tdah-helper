@@ -22,7 +22,7 @@ The account, sign-out and every preference live in the Profile tab.
 
 ## Home
 
-Home is a calm stream ([ADR 0032](../adr/0032-product-name-recto-and-home.md)), in this order: the date, the mood of the day, a greeting, the dump bar (one tap to capture), how many recaps come back today (hidden when none), "Remember this?" (today's resurfaced notes, only when a collection brings notes back) and the recent notes. Under the mood faces, "See the month" opens the calendar of moods and notes and, with hard day mode on, "Hard day?" opens the comfort cards. The tabs below are Home, Recaps (with search at the top), the record button, Spaces and Profile, so capture is one tap from every tab. Under each note, Home shows when it is for ("For") and when it was written ("Written"). On wide web the tabs become a sidebar and a right rail lists what comes back today.
+Home is a calm stream ([ADR 0037](../adr/0037-home-without-greeting-and-a-navy-accent.md)), in this order: the mood of the day, centered; one main card, "Remember this?" (today's resurfaced notes, only when a collection brings notes back); the dump bar (one tap to capture); how many recaps come back today (hidden when none); the recent notes. There is no date line and no greeting. Under the mood faces, "See the month" opens the calendar of moods and notes and, with hard day mode on, "Hard day?" opens the comfort cards. The tabs below are Home, Recaps (with search at the top), the record button, Spaces and Profile, so capture is one tap from every tab. Under each note, Home shows when it is for ("For") and when it was written ("Written"). On wide web the tabs become a sidebar and a right rail lists what comes back today.
 
 ```mermaid
 flowchart TD

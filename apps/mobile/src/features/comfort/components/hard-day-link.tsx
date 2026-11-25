@@ -24,5 +24,6 @@ export function HardDayLink() {
 }
 
 const styles = StyleSheet.create({
-  link: { alignSelf: 'flex-start' },
+  // Centered under the mood faces, like the calendar link.
+  link: { alignSelf: 'center' },
 });

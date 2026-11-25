@@ -6,7 +6,10 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useTodayMood } from '../hooks/use-today-mood';
 import { MoodFace } from './mood-face';
 
-/** Five faces; one tap saves today's mood, tapping it again clears it (mood rule 2). */
+/**
+ * Five faces, centered; one tap saves today's mood, tapping it again clears it (mood rule 2).
+ * Centered on Home since the Phase 7 review: the faces are the first thing on the screen.
+ */
 export function MoodPicker() {
   const { t } = useTranslation();
   const { colors, moodScale, appearance } = useTheme();
@@ -16,7 +19,7 @@ export function MoodPicker() {
   const features = appearance === 'dark' ? colors.bg : colors.onNow;
   return (
     <View style={styles.section}>
-      <Text variant="caption" tone="muted" accessibilityRole="header">
+      <Text variant="caption" tone="muted" accessibilityRole="header" style={styles.centered}>
         {today.mood ? t('mood.feeling', { mood: t(`mood.value.${today.mood}`) }) : t('mood.ask')}
       </Text>
       <View style={styles.row} accessibilityRole="radiogroup">
@@ -58,8 +61,9 @@ export function MoodPicker() {
 }
 
 const styles = StyleSheet.create({
-  calendarLink: { alignSelf: 'flex-start' },
-  section: { gap: 6 },
-  row: { flexDirection: 'row', gap: 4 },
+  calendarLink: { alignSelf: 'center' },
+  centered: { textAlign: 'center' },
+  section: { gap: 6, alignItems: 'center' },
+  row: { flexDirection: 'row', justifyContent: 'center', gap: 4 },
   face: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
 });

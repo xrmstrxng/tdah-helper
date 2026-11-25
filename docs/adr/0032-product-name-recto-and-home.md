@@ -1,6 +1,6 @@
 # 0032. Product name rec.to and a fuller Home
 
-- Status: Accepted
+- Status: Accepted; the Home order is superseded by [0037](0037-home-without-greeting-and-a-navy-accent.md)
 - Date: 2026-11-20
 - Supersedes in part: [0023](0023-project-urls-before-a-domain.md) (working name only)
 

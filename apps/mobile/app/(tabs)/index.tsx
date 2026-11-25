@@ -15,14 +15,10 @@ export default function HomeTab() {
           <HardDayLink />
         </>
       }
+      highlight={<RememberThis />}
       summary={<HomeSummary />}
       echoes={<EchoesTodayLink />}
-      recent={
-        <>
-          <RememberThis />
-          <RecentNotes />
-        </>
-      }
+      recent={<RecentNotes />}
     />
   );
 }
