@@ -12,17 +12,18 @@ export interface ColorTokens {
   muted: string;
   border: string;
   /**
-   * Wine accent, used as a fill only: record button, echo dot, logo dot, primary Save. Text on
-   * it uses `onNow`. Accent text on `bg` uses `att`, because dark `now` is too dim for text.
+   * Navy accent (ADR 0037), used as a fill only: record button, echo dot, logo dot, primary
+   * Save. Text on it uses `onNow`. Accent text on `bg` uses `att`, because dark `now` is too
+   * dim for text.
    */
   now: string;
   onNow: string;
-  /** Soft wine: selected echo options, the birthday card. Text on it and accent text use `att`. */
+  /** Soft navy: selected echo options, the birthday card. Text on it and accent text use `att`. */
   attBg: string;
   att: string;
   /**
-   * Overdue and errors: text `late` on background `lateBg`, always paired with an icon or
-   * text.
+   * Overdue and errors, the only wine left: text `late` on background `lateBg`, always
+   * paired with an icon or text.
    */
   lateBg: string;
   late: string;

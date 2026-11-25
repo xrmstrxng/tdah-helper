@@ -40,3 +40,4 @@ Format: Context, Options considered, Decision, Consequences ([template](0000-tem
 | [0034](0034-motion-with-reanimated-and-a-high-contrast-palette.md) | Motion with Reanimated alone and high contrast as a second palette                          |
 | [0035](0035-markdown-export-as-an-obsidian-vault.md)               | Markdown export laid out as an Obsidian vault                                               |
 | [0036](0036-voice-recordings-are-not-kept.md)                      | Voice recordings are transcribed and not kept                                               |
+| [0037](0037-home-without-greeting-and-a-navy-accent.md)            | Home without a greeting, and a navy accent instead of wine                                  |

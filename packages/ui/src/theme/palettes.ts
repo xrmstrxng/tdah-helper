@@ -2,6 +2,9 @@ import type { Appearance, ColorTokens, ThemeName } from './tokens';
 
 // Values come from docs/design/themes.md. The contrast test (contrast.test.ts) must pass for
 // every appearance; when it fails, adjust the value minimally and update the doc.
+//
+// The accent is navy since the Phase 7 review (ADR 0037): the maintainer found that a red accent
+// read as a warning or something overdue. Wine stays for `late` only, so red now means late.
 export const palettes: Record<ThemeName, Record<Appearance, ColorTokens>> = {
   recto: {
     light: {
@@ -10,10 +13,10 @@ export const palettes: Record<ThemeName, Record<Appearance, ColorTokens>> = {
       text: '#0B0B0B',
       muted: '#6B6A66',
       border: '#E6E5E2',
-      now: '#9C2440',
+      now: '#1B2F6E',
       onNow: '#FFFFFF',
-      attBg: '#F6EAED',
-      att: '#9C2440',
+      attBg: '#E9EDF7',
+      att: '#1B2F6E',
       lateBg: '#F6EAED',
       late: '#7E1A30',
       done: '#5F5E5B',
@@ -26,11 +29,12 @@ export const palettes: Record<ThemeName, Record<Appearance, ColorTokens>> = {
       text: '#F4F3F0',
       muted: '#9A9995',
       border: '#262624',
-      // The same wine as light: the maintainer wanted one wine, not a brighter red at night.
-      now: '#9C2440',
+      // A step lighter than the light navy: the light one all but disappears on black (1.6:1);
+      // this one shows as much as the old wine did (2.6:1) and still carries white text.
+      now: '#2E4FA3',
       onNow: '#FFFFFF',
-      attBg: '#1F0D11',
-      att: '#E35560',
+      attBg: '#121A33',
+      att: '#8FA6E8',
       lateBg: '#1F0D11',
       late: '#E35560',
       done: '#8A8985',
@@ -42,8 +46,9 @@ export const palettes: Record<ThemeName, Record<Appearance, ColorTokens>> = {
 
 /**
  * High contrast (Phase 6): every text pair reaches WCAG AAA (7:1). Pure black and white, darker
- * muted text, visible hairlines. In dark, accent and late text are white on a wine tint: a red
- * light enough for 7:1 on black reads as pink, which the maintainer rejected.
+ * muted text, visible hairlines. In dark, accent and late text are white on a tint: a color
+ * light enough for 7:1 on black loses its hue (the maintainer rejected the pink this made of
+ * the wine).
  */
 export const highContrastPalettes: Record<Appearance, ColorTokens> = {
   light: {
@@ -52,10 +57,10 @@ export const highContrastPalettes: Record<Appearance, ColorTokens> = {
     text: '#000000',
     muted: '#3A3936',
     border: '#6B6A66',
-    now: '#7E1A30',
+    now: '#15255A',
     onNow: '#FFFFFF',
-    attBg: '#F6EAED',
-    att: '#6A1226',
+    attBg: '#E9EDF7',
+    att: '#15255A',
     lateBg: '#F6EAED',
     late: '#6A1226',
     done: '#3A3936',
@@ -68,9 +73,9 @@ export const highContrastPalettes: Record<Appearance, ColorTokens> = {
     text: '#FFFFFF',
     muted: '#CFCECA',
     border: '#8A8985',
-    now: '#9C2440',
+    now: '#2E4FA3',
     onNow: '#FFFFFF',
-    attBg: '#24090F',
+    attBg: '#0D1430',
     att: '#FFFFFF',
     lateBg: '#24090F',
     late: '#FFFFFF',

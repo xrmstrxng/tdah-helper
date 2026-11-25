@@ -1,6 +1,6 @@
 # 0031. One theme for rec.to, light and dark
 
-- Status: Accepted
+- Status: Accepted; the accent color is superseded by [0037](0037-home-without-greeting-and-a-navy-accent.md)
 - Date: 2026-11-20
 - Supersedes: [0015](0015-themes-typography-motion.md)
 
