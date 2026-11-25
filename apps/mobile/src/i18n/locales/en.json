@@ -238,7 +238,11 @@
       "none": "Nothing to pick yet.",
       "done": "Done",
       "clearAll": "Clear all",
-      "remove": "Remove the filter {{name}}"
+      "remove": "Remove the filter {{name}}",
+      "more": "+{{count}}",
+      "seeAll": "See all",
+      "searchName": "Search by name",
+      "back": "Back"
     },
     "day": {
       "today": "Today",

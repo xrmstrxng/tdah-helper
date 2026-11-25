@@ -194,6 +194,8 @@ export interface FilterCollectionRow {
   id: string;
   label: string;
   model: string;
+  /** Live notes on the page or in its sections: ranks the busiest people and places. */
+  noteCount: number;
 }
 
 /**
@@ -201,7 +203,11 @@ export interface FilterCollectionRow {
  * Inbox, not profile sections (they count for their profile).
  */
 export const FILTER_COLLECTIONS_SQL = `
-  SELECT c.id, c.name AS label, c.model
+  SELECT c.id, c.name AS label, c.model,
+    (SELECT count(*) FROM note_collections nc
+     JOIN notes n ON n.id = nc.note_id AND n.deleted_at IS NULL
+     LEFT JOIN collections s ON s.id = nc.collection_id
+     WHERE nc.deleted_at IS NULL AND (nc.collection_id = c.id OR s.parent_id = c.id)) AS noteCount
   FROM collections c
   LEFT JOIN collections p ON p.id = c.parent_id
   WHERE c.deleted_at IS NULL

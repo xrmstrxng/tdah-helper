@@ -238,7 +238,11 @@
       "none": "Nada para escolher ainda.",
       "done": "Pronto",
       "clearAll": "Limpar tudo",
-      "remove": "Tirar o filtro {{name}}"
+      "remove": "Tirar o filtro {{name}}",
+      "more": "+{{count}}",
+      "seeAll": "Ver todas",
+      "searchName": "Buscar pelo nome",
+      "back": "Voltar"
     },
     "day": {
       "today": "Hoje",
