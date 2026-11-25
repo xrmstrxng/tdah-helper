@@ -68,6 +68,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-25: asked in review ([ADR 0039](../adr/0039-home-header-with-search-and-todays-recaps.md)), after seeing the swap: the stream stays on Home, but its bottom lists only today's recaps (`DueToday`); the Recaps tab lists every recap and then the recent notes. Home gained a header: logo at the left (its dot wine again, `record`), the motto "Record now, recap later" with "rec" in wine, a magnifier that opens the search bar in place, and a hairline under it. "N recaps today" is gone. Home's group is labelled "Next recaps" instead of "Today". The header shows the symbol alone, without the wordmark.
 - 2026-11-25: asked in review: the header moved to the tabs layout, above every tab, with the search pane opening over whatever tab is showing (`SearchPane`, the tabs stay mounted behind it); each tab starts with its title. `TabScreen` no longer clears the status bar: the layout does.
 - 2026-11-25: asked in review: the strong agenda card is a neutral surface (on the wine tint the wine text read as a darker red); more room under the group labels and in the capture sheet header, which sat against the edges.
+- 2026-11-25: asked in review (notes and collections rule 43): the Recaps tab got its search box back, now with filter chips: person, place, tag, days and status, picked in a sheet. `matchesFilters` in `core` (tested); `FILTERABLE_NOTES_SQL` brings each note's collections, their tags and its first event. A filter alone lists notes; words rank them.
 
 ## Review summary
 

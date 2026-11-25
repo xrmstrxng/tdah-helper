@@ -30,7 +30,7 @@ Default person suggestions: birthday, favorite color, pets, address, clothing si
 15. Tag names are unique per user among non-deleted tags (`TAG_NAME_TAKEN`). Comparison ignores case and accents.
 16. A person or collection can have many tags, and a tag can be on many people and collections (`collection_tags`).
 17. Tags can be created inline while tagging.
-18. Tags are filters in Browse, People. They do not apply to notes in the MVP.
+18. Tags are filters in Browse, People. They do not apply to notes in the MVP; the search filter by tag (notes and collections rule 43) finds notes through their tagged collections.
 
 ## Added in Phase 3
 

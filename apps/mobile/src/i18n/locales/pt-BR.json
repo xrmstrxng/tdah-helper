@@ -225,7 +225,27 @@
   "search": {
     "title": "Buscar",
     "label": "Buscar nas suas notas",
-    "noResults": "Nada encontrado. Tente menos palavras."
+    "noResults": "Nada encontrado. Tente menos palavras.",
+    "filters": {
+      "person": "Pessoa",
+      "place": "Lugar",
+      "tag": "Tag",
+      "day": "Dias",
+      "status": "Status",
+      "clear": "Limpar filtro",
+      "none": "Nada para escolher ainda."
+    },
+    "day": {
+      "today": "Hoje",
+      "tomorrow": "Amanhã",
+      "week": "Próximos 7 dias",
+      "undated": "Sem data"
+    },
+    "status": {
+      "overdue": "Atrasado",
+      "pending": "Pendente",
+      "done": "Feito"
+    }
   },
   "views": {
     "title": "Visões",

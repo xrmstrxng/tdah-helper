@@ -77,6 +77,7 @@ Numbered after the rules above so existing references stay valid.
 ### Search
 
 41. Search works offline over the title, content and field values of every live note, archived ones included. It ignores case and accents and tolerates typos: none in words up to 3 letters, 1 up to 7 letters, 2 in longer words. Every word typed must match. See [ADR 0028](../adr/0028-offline-search-in-core-instead-of-fts5.md).
+42. **Filters** (Recaps, under the search box; maintainer, 2026-11-25): a person, a place, a tag, days (Today, Tomorrow, Next 7 days, No date) and status (Overdue, Pending, Done), one pick each, combined with "and". A tag filter means the note is in a collection carrying that tag (tags are on collections, people and tags rule 18). Days and status read the note's first live event in the user's time zone: done is `done_at` set, overdue is a past date not done, pending a future one; undated notes have no status. A filter alone lists the matching notes, newest touched first; typed words rank them (rule 41). `matchesFilters` in `core`.
 
 ## Added in Phase 4b
 

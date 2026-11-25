@@ -140,6 +140,55 @@ export const LIVE_NOTES_SQL = `
   WHERE n.deleted_at IS NULL
   ORDER BY n.last_touched_at DESC`;
 
+export interface FilterableNoteRow extends SearchableNoteRow {
+  /** Comma separated ids of the live collections holding the note. */
+  collection_ids: string | null;
+  /** Comma separated ids of the tags on those collections. */
+  tag_ids: string | null;
+  starts_at: string | null;
+  done_at: string | null;
+}
+
+/**
+ * Every live note with what the search filters read (notes and collections rule 43): its
+ * collections, their tags, and its first live event.
+ */
+export const FILTERABLE_NOTES_SQL = `
+  SELECT ${SEARCHABLE_COLUMNS},
+    (SELECT group_concat(nc.collection_id) FROM note_collections nc
+     JOIN collections c ON c.id = nc.collection_id AND c.deleted_at IS NULL
+     WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS collection_ids,
+    (SELECT group_concat(ct.tag_id) FROM note_collections nc
+     JOIN collection_tags ct ON ct.collection_id = nc.collection_id AND ct.deleted_at IS NULL
+     WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS tag_ids,
+    e.starts_at, e.done_at
+  FROM notes n
+  LEFT JOIN events e ON e.id = (
+    SELECT id FROM events WHERE note_id = n.id AND deleted_at IS NULL ORDER BY starts_at LIMIT 1
+  )
+  WHERE n.deleted_at IS NULL
+  ORDER BY n.last_touched_at DESC`;
+
+export interface FilterProfileRow {
+  id: string;
+  label: string;
+  model: string;
+}
+
+/** People and places to filter by, by name (people and tags rule 24). */
+export const FILTER_PROFILES_SQL = `
+  SELECT id, name AS label, model FROM collections
+  WHERE deleted_at IS NULL AND model IN ('person', 'place')
+  ORDER BY name COLLATE NOCASE`;
+
+export interface FilterTagRow {
+  id: string;
+  label: string;
+}
+
+export const FILTER_TAGS_SQL = `
+  SELECT id, name AS label FROM tags WHERE deleted_at IS NULL ORDER BY name COLLATE NOCASE`;
+
 /** This week: notes touched since the given time. */
 export const TOUCHED_SINCE_SQL = `
   SELECT ${SEARCHABLE_COLUMNS} FROM notes n

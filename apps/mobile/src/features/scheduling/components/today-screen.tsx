@@ -13,6 +13,10 @@ import { TodayGroup } from './today-group';
 interface TodayScreenProps {
   /** The title, composed by the route. */
   heading?: ReactNode;
+  /** The search box and its filters under the title, composed by the route. */
+  search?: ReactNode;
+  /** While searching: the matching notes, shown instead of the recaps. */
+  results?: ReactNode;
   /** After the agenda: the recent notes, composed by the route (ADR 0039). */
   footer?: ReactNode;
 }
@@ -21,7 +25,7 @@ interface TodayScreenProps {
  * Recaps, all of them (rule 26): what comes back today, what slipped, and what comes back
  * later. Home shows only today's share (`DueToday`).
  */
-export function TodayScreen({ heading, footer }: TodayScreenProps) {
+export function TodayScreen({ heading, search, results, footer }: TodayScreenProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const tabBarInset = useTabBarInset();
@@ -53,12 +57,17 @@ export function TodayScreen({ heading, footer }: TodayScreenProps) {
     >
       <SyncStatus />
       {heading}
-      {today.next ? <CountdownCard item={today.next} now={today.now} /> : null}
-      {isEmpty && !today.isLoading ? <Text tone="muted">{t('today.empty')}</Text> : null}
-      <TodayGroup budget={today.budget} doneToday={today.doneToday} renderRow={todayRow} />
-      <EchoGroup label={t('today.scheduled')} items={today.scheduled} renderRow={aheadRow} />
-      <EchoGroup label={t('today.later')} items={today.later} renderRow={aheadRow} />
-      {footer}
+      {search}
+      {results ?? (
+        <>
+          {today.next ? <CountdownCard item={today.next} now={today.now} /> : null}
+          {isEmpty && !today.isLoading ? <Text tone="muted">{t('today.empty')}</Text> : null}
+          <TodayGroup budget={today.budget} doneToday={today.doneToday} renderRow={todayRow} />
+          <EchoGroup label={t('today.scheduled')} items={today.scheduled} renderRow={aheadRow} />
+          <EchoGroup label={t('today.later')} items={today.later} renderRow={aheadRow} />
+          {footer}
+        </>
+      )}
     </ScrollView>
   );
 }

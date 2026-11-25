@@ -225,7 +225,27 @@
   "search": {
     "title": "Search",
     "label": "Search your notes",
-    "noResults": "Nothing found. Try fewer words."
+    "noResults": "Nothing found. Try fewer words.",
+    "filters": {
+      "person": "Person",
+      "place": "Place",
+      "tag": "Tag",
+      "day": "Days",
+      "status": "Status",
+      "clear": "Clear filter",
+      "none": "Nothing to pick yet."
+    },
+    "day": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "week": "Next 7 days",
+      "undated": "No date"
+    },
+    "status": {
+      "overdue": "Overdue",
+      "pending": "Pending",
+      "done": "Done"
+    }
   },
   "views": {
     "title": "Views",
