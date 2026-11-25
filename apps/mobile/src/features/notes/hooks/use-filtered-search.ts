@@ -1,10 +1,14 @@
+import { prioritySchema } from '@recto/contracts';
 import {
+  compareNotes,
   hasAnyFilter,
   matchesFilters,
   searchDocuments,
   type DayFilter,
   type FilterableNote,
   type NoteFilters,
+  type NoteOrder,
+  type SortableNote,
   type StatusFilter,
 } from '@recto/core';
 import { useQuery } from '@powersync/react';
@@ -21,7 +25,7 @@ import {
 import { toSearchDocument } from '../search-documents';
 
 /** Enough to scan; a longer list means the query should be more precise. */
-const MAX_RESULTS = 50;
+const MAX_RESULTS = 100;
 
 export interface SearchFilterState {
   personId?: string | undefined;
@@ -33,20 +37,22 @@ export interface SearchFilterState {
 
 const splitIds = (ids: string | null) => (ids ? ids.split(',') : []);
 
-function toFilterable(row: FilterableNoteRow): FilterableNote {
+function toFilterable(row: FilterableNoteRow): FilterableNote & SortableNote {
   return {
     id: row.id,
     collectionIds: splitIds(row.collection_ids),
     tagIds: splitIds(row.tag_ids),
     startsAt: row.starts_at ? new Date(row.starts_at) : null,
     doneAt: row.done_at ? new Date(row.done_at) : null,
+    lastTouchedAt: new Date(row.last_touched_at),
+    priority: prioritySchema.catch('normal').parse(row.priority),
   };
 }
 
 /**
- * The search on Recaps (notes and collections rules 41 and 43): typed words, narrowed by a
- * person, a place, a tag, days and status. Filters alone list the matching notes, newest
- * touched first; words rank them.
+ * The inbox on Recaps (notes and collections rules 41, 43 and 44): every live note, narrowed
+ * by typed words and by a person, a place, a tag, days and status, in the picked order. Typed
+ * words rank the notes while the order is "recent"; any other order wins over relevance.
  */
 export function useFilteredSearch() {
   const timeZone = useUserTimeZone();
@@ -55,6 +61,7 @@ export function useFilteredSearch() {
   const tags = useQuery<FilterTagRow>(FILTER_TAGS_SQL);
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState<SearchFilterState>({});
+  const [order, setOrder] = useState<NoteOrder>('recent');
   const noteFilters: NoteFilters = {
     collectionIds: [filters.personId, filters.placeId].filter((id) => id !== undefined),
     tagId: filters.tagId,
@@ -63,15 +70,20 @@ export function useFilteredSearch() {
   };
   const hasText = query.trim() !== '';
   const now = new Date();
-  const matching = notes.data.filter((row) =>
-    matchesFilters(toFilterable(row), noteFilters, { now, timeZone }),
-  );
-  const byId = new Map(matching.map((row) => [row.id, row]));
-  const results = hasText
-    ? searchDocuments(query, matching.map(toSearchDocument))
-        .slice(0, MAX_RESULTS)
-        .flatMap((result) => byId.get(result.id) ?? [])
-    : matching.slice(0, MAX_RESULTS);
+  const matching = notes.data
+    .map((row) => ({ row, note: toFilterable(row) }))
+    .filter(({ note }) => matchesFilters(note, noteFilters, { now, timeZone }));
+  const byId = new Map(matching.map((entry) => [entry.row.id, entry]));
+  const ranked = hasText
+    ? searchDocuments(
+        query,
+        matching.map(({ row }) => toSearchDocument(row)),
+      ).flatMap((result) => byId.get(result.id) ?? [])
+    : matching;
+  const ordered =
+    hasText && order === 'recent'
+      ? ranked
+      : [...ranked].sort((a, b) => compareNotes(order)(a.note, b.note));
   return {
     query,
     setQuery,
@@ -79,8 +91,11 @@ export function useFilteredSearch() {
     setFilter: (patch: SearchFilterState) => {
       setFilters({ ...filters, ...patch });
     },
-    results,
-    /** Words or a filter: the results take the place of the recaps. */
+    order,
+    setOrder,
+    isLoading: notes.isLoading,
+    results: ordered.slice(0, MAX_RESULTS).map((entry) => entry.row),
+    /** Words or a filter are narrowing the list. */
     isActive: hasText || hasAnyFilter(noteFilters),
     people: profiles.data.filter((profile) => profile.model === 'person'),
     places: profiles.data.filter((profile) => profile.model === 'place'),

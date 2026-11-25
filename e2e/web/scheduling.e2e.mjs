@@ -118,13 +118,13 @@ if (
 }
 step("changing Bia's birthday moved her yearly event");
 
-// 5. Today lists what is due, with Done, and counts down to the next commitment.
+// 5. Home lists what is due today, with Done, and counts down to the next commitment.
 for (const text of ['Pagar luz hoje', 'Reunião amanhã 9h']) {
   await captureWithDate(text);
   await page.getByTestId('capture-done').click();
   await page.getByTestId('tab-record').waitFor();
 }
-await page.goto(baseUrl + '/today');
+await page.goto(baseUrl + '/');
 await page.getByText('Pagar luz hoje').filter({ visible: true }).waitFor({ timeout: 30000 });
 await page.getByTestId('countdown').waitFor();
 await shot('3-today');
@@ -134,7 +134,7 @@ await waitUntil(
     sql(`select done_at is not null from events where id = ${eventOf('Pagar luz hoje')}`) === 't',
   'done from Today',
 );
-step('Today showed the bill and the countdown, and Done marked it');
+step('Home showed the bill and the countdown, and Done marked it');
 
 console.log('page errors:', errors.length ? errors : 'none');
 await browser.close();

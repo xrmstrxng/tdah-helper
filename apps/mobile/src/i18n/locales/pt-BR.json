@@ -1,8 +1,6 @@
 {
   "home": {
     "dump": "Despeje um pensamento…",
-    "recent": "Recentes",
-    "recentEmpty": "Nada aqui ainda. O que está na sua cabeça?",
     "writtenAt": "Escrita {{when}}",
     "dueOn": "Para",
     "rememberThis": "Lembra disso?",
@@ -245,7 +243,14 @@
       "overdue": "Atrasado",
       "pending": "Pendente",
       "done": "Feito"
-    }
+    },
+    "orderBy": "Ordenar",
+    "order": {
+      "recent": "Recentes",
+      "upcoming": "Próximos",
+      "priority": "Prioridade"
+    },
+    "empty": "Nada aqui ainda. O que está na sua cabeça?"
   },
   "views": {
     "title": "Visões",
@@ -369,7 +374,6 @@
   "today": {
     "title": "Recaps",
     "overdue": "Ainda pendente",
-    "empty": "Nada voltando por enquanto.",
     "doneAt": "Feito · {{when}}",
     "snoozeShort": "Amanhã",
     "leaveIn": "Sair em",
@@ -378,8 +382,6 @@
     "inMinutes_one": "{{count}} min",
     "inMinutes_other": "{{count}} min",
     "today": "Hoje",
-    "scheduled": "Agendados",
-    "later": "Mais tarde, escolhido pra você",
     "comingBackTitle": "Recaps de hoje",
     "emptyToday": "Nada voltando hoje.",
     "nextRecaps": "Próximos recaps"

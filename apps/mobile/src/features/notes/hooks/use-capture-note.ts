@@ -1,3 +1,4 @@
+import type { Priority } from '@recto/contracts';
 import { usePowerSync } from '@powersync/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -29,6 +30,8 @@ export function useCaptureNote(collectionId?: string, now: () => Date = currentT
   const [collectionIds, setCollectionIds] = useState<readonly string[]>(
     collectionId ? [collectionId] : [],
   );
+  // Priority rule 13: nothing picked means the collection default decides.
+  const [priority, setPriority] = useState<Priority | undefined>(undefined);
 
   /**
    * Saves the note, applies its shortcuts and clears the draft. `cleanContent` can take words
@@ -45,7 +48,12 @@ export function useCaptureNote(collectionId?: string, now: () => Date = currentT
       await clearDraft(db);
       return undefined;
     }
-    const noteId = await createNoteInCollections(db, { title, content }, now(), collectionIds);
+    const noteId = await createNoteInCollections(
+      db,
+      { title, content, priority },
+      now(),
+      collectionIds,
+    );
     await clearDraft(db);
     const targets = await loadShortcutTargets(db, noteId, t);
     const plan = planCaptureShortcuts(`${title}\n${content}`, targets);
@@ -60,6 +68,8 @@ export function useCaptureNote(collectionId?: string, now: () => Date = currentT
     isRestored: draft.isRestored,
     collectionIds,
     setCollectionIds,
+    priority,
+    setPriority,
     setTitle: (title: string) => {
       draft.update({ title });
     },

@@ -111,15 +111,18 @@ async function insertNote(tx: LockContext, id: string, row: NoteRow) {
 }
 
 /** Soft delete: the note goes to Trash for 30 days (notes and collections rule 24). */
-/** A new note in several collections at once: the first decides its kind (rule 3). */
+/**
+ * A new note in several collections at once: the first decides its kind (rule 3). A priority
+ * picked at capture wins over the collection defaults (priority rule 13).
+ */
 export async function createNoteInCollections(
   db: CommonPowerSyncDatabase,
-  input: NoteInput,
+  input: NoteInput & { priority?: Priority | undefined },
   now: Date,
   collectionIds: readonly string[],
 ): Promise<string> {
   const [first, ...others] = collectionIds;
-  const priority = await loadCreationPriority(db, collectionIds);
+  const priority = input.priority ?? (await loadCreationPriority(db, collectionIds));
   const id = await createNote(db, { ...input, priority }, now, first);
   for (const other of others) await addNoteToCollection(db, id, other, now);
   return id;

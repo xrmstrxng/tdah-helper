@@ -146,11 +146,14 @@ export interface FilterableNoteRow extends SearchableNoteRow {
   /** Comma separated ids of the tags on those collections. */
   tag_ids: string | null;
   starts_at: string | null;
+  all_day: number | null;
   done_at: string | null;
+  last_touched_at: string;
+  priority: string;
 }
 
 /**
- * Every live note with what the search filters read (notes and collections rule 43): its
+ * Every live note with what the search filters and the order read (notes and collections rule 43): its
  * collections, their tags, and its first live event.
  */
 export const FILTERABLE_NOTES_SQL = `
@@ -161,7 +164,7 @@ export const FILTERABLE_NOTES_SQL = `
     (SELECT group_concat(ct.tag_id) FROM note_collections nc
      JOIN collection_tags ct ON ct.collection_id = nc.collection_id AND ct.deleted_at IS NULL
      WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS tag_ids,
-    e.starts_at, e.done_at
+    e.starts_at, e.all_day, e.done_at, n.last_touched_at, n.priority
   FROM notes n
   LEFT JOIN events e ON e.id = (
     SELECT id FROM events WHERE note_id = n.id AND deleted_at IS NULL ORDER BY starts_at LIMIT 1
@@ -232,24 +235,6 @@ export const INBOX_CANDIDATES_SQL = `
     AND n.archived_at IS NULL
     AND ${IS_IN_INBOX}
   ORDER BY n.last_touched_at ASC`;
-
-export interface RecentNoteRow extends NoteListRow {
-  last_touched_at: string;
-  /** The note's date, when it has one (scheduling rule 28: shown apart from the text). */
-  starts_at: string | null;
-  all_day: number | null;
-}
-
-/** Home's recent list: live, unarchived notes in any collection, newest touched first. */
-export const RECENT_NOTES_SQL = `
-  SELECT n.id, n.title, n.content, n.last_touched_at, e.starts_at, e.all_day
-  FROM notes n
-  LEFT JOIN events e ON e.id = (
-    SELECT id FROM events WHERE note_id = n.id AND deleted_at IS NULL ORDER BY starts_at LIMIT 1
-  )
-  WHERE n.deleted_at IS NULL AND n.archived_at IS NULL
-  ORDER BY n.last_touched_at DESC
-  LIMIT 20`;
 
 export interface CaptureCollectionRow extends CollectionOptionRow {
   model: string;

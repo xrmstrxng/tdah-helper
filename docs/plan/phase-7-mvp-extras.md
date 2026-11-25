@@ -70,6 +70,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-25: asked in review: the strong agenda card is a neutral surface (on the wine tint the wine text read as a darker red); more room under the group labels and in the capture sheet header, which sat against the edges.
 - 2026-11-25: asked in review (notes and collections rule 43): the Recaps tab got its search box back, now with filter chips: person, place, tag, days and status, picked in a sheet. `matchesFilters` in `core` (tested); `FILTERABLE_NOTES_SQL` brings each note's collections, their tags and its first event. A filter alone lists notes; words rank them.
 - 2026-11-25: fix found on the phone: the sheet did not move for the keyboard, so a typed postpone date was hidden; the card now rises with it and scrolls when taller than the room left.
+- 2026-11-25: asked in review ([ADR 0040](../adr/0040-recaps-is-the-inbox-of-every-note.md)): Recaps repeated Home's overdue items, so it became the inbox of every note: search, filters, an order (Recent, Upcoming, Priority; `compareNotes` in `core`, tested) and the due flags as the only alerts. The agenda groups and the countdown left it; the countdown sits on Home above "Next recaps". Priority can be picked while writing (priority rule 13), so a note is Important without a date. `TodayScreen`, `EchoGroup` and the Recent list were removed.
 
 ## Review summary
 

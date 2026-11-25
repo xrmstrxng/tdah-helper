@@ -1,8 +1,6 @@
 {
   "home": {
     "dump": "Dump a thought…",
-    "recent": "Recent",
-    "recentEmpty": "Nothing here yet. What is on your mind?",
     "writtenAt": "Written {{when}}",
     "dueOn": "For",
     "rememberThis": "Remember this?",
@@ -245,7 +243,14 @@
       "overdue": "Overdue",
       "pending": "Pending",
       "done": "Done"
-    }
+    },
+    "orderBy": "Order",
+    "order": {
+      "recent": "Recent",
+      "upcoming": "Upcoming",
+      "priority": "Priority"
+    },
+    "empty": "Nothing here yet. What is on your mind?"
   },
   "views": {
     "title": "Views",
@@ -369,7 +374,6 @@
   "today": {
     "title": "Recaps",
     "overdue": "Still open",
-    "empty": "Nothing coming back yet.",
     "doneAt": "Done · {{when}}",
     "snoozeShort": "Tomorrow",
     "leaveIn": "Leave in",
@@ -378,8 +382,6 @@
     "inMinutes_one": "{{count}} min",
     "inMinutes_other": "{{count}} min",
     "today": "Today",
-    "scheduled": "Scheduled",
-    "later": "Later, picked for you",
     "comingBackTitle": "Recaps today",
     "emptyToday": "Nothing coming back today.",
     "nextRecaps": "Next recaps"

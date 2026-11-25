@@ -26,3 +26,7 @@
 ## Added in Phase 5
 
 12. Only items whose effective priority is Important, or that are overdue, are highlighted. When there are fewer than four, the remaining slots stay empty: a Normal or Can wait item is never highlighted to fill the budget.
+
+## Added in the Phase 7 review
+
+13. The capture sheet shows the three levels under its options, none picked until a tap, so a note can be Important with no date (maintainer, 2026-11-25). A pick wins over the collection defaults of rules 3 and 4; without one they apply as before. Tapping the picked level again gives the choice back to the default.

@@ -1,6 +1,6 @@
 # 0039. A Home header with search, today's recaps on Home, all recaps on the Recaps tab
 
-- Status: Accepted
+- Status: Accepted; what the Recaps tab shows is superseded by [0040](0040-recaps-is-the-inbox-of-every-note.md)
 - Date: 2026-11-25
 - Supersedes in part: [0038](0038-home-is-the-agenda-recaps-the-stream.md) (what each tab shows), [0037](0037-home-without-greeting-and-a-navy-accent.md) (the logo dot)
 

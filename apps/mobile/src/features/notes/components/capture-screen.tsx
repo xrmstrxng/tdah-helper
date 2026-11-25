@@ -7,6 +7,7 @@ import { SyncStatus } from '../../../shared/sync/sync-status';
 import { useCaptureNote, type CaptureResult } from '../hooks/use-capture-note';
 import { CaptureCollectionChips } from './capture-collection-chips';
 import { CaptureComposer } from './capture-composer';
+import { CapturePriority } from './capture-priority';
 import { CaptureSuggestions } from './capture-suggestions';
 
 interface CaptureScreenProps {
@@ -102,6 +103,7 @@ export function CaptureScreen({
             onChange={capture.setCollectionIds}
           />
           {extra}
+          <CapturePriority value={capture.priority} onChange={capture.setPriority} />
         </ScrollView>
       ) : null}
     </KeyboardAvoidingView>
