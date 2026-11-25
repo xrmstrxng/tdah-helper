@@ -9,13 +9,15 @@ export type DayFilter = (typeof dayFilters)[number];
 export const statusFilters = ['overdue', 'pending', 'done'] as const;
 export type StatusFilter = (typeof statusFilters)[number];
 
+/**
+ * Where the note is: any of these collections, or any page of these profile models ("all
+ * people"). The two lists are one "or" ("Léo or Lisboa"); the other filters are "and".
+ */
 export interface NoteFilters {
-  /** The note is on the page of some profile of this model: "People", "Places" (rule 43). */
-  profileModel?: string | undefined;
-  /** Every one of these collections holds the note (a person and a place, for example). */
   collectionIds?: readonly string[];
-  /** One of the note's collections carries this tag (tags are on collections, not notes). */
-  tagId?: string | undefined;
+  profileModels?: readonly string[];
+  /** One of the note's collections carries any of these tags (tags are on collections). */
+  tagIds?: readonly string[];
   /** The note's date, in the user's local days. */
   day?: DayFilter | undefined;
   /** Whether the note's date is done, still ahead or already past. Undated notes match none. */
@@ -24,6 +26,7 @@ export interface NoteFilters {
 
 export interface FilterableNote {
   id: string;
+  /** The collections holding the note, and their parents (a section counts for its profile). */
   collectionIds: readonly string[];
   /** The models of those collections (`person`, `place`, `notes`...). */
   collectionModels: readonly string[];
@@ -33,13 +36,24 @@ export interface FilterableNote {
   doneAt: Date | null;
 }
 
+const some = (list: readonly string[] | undefined) => list !== undefined && list.length > 0;
+
 export function hasAnyFilter(filters: NoteFilters): boolean {
   return Boolean(
-    (filters.collectionIds && filters.collectionIds.length > 0) ||
-    filters.profileModel ||
-    filters.tagId ||
+    some(filters.collectionIds) ||
+    some(filters.profileModels) ||
+    some(filters.tagIds) ||
     filters.day ||
     filters.status,
+  );
+}
+
+function matchesWhere(note: FilterableNote, filters: NoteFilters): boolean {
+  const { collectionIds = [], profileModels = [] } = filters;
+  if (collectionIds.length === 0 && profileModels.length === 0) return true;
+  return (
+    collectionIds.some((id) => note.collectionIds.includes(id)) ||
+    profileModels.some((model) => note.collectionModels.includes(model))
   );
 }
 
@@ -60,16 +74,15 @@ function matchesStatus(note: FilterableNote, status: StatusFilter, now: Date): b
   return status === 'overdue' ? note.startsAt < now : note.startsAt >= now;
 }
 
-/** Every filter set must hold; an empty filter set matches every note. */
+/** Every dimension set must hold; an empty filter set matches every note. */
 export function matchesFilters(
   note: FilterableNote,
   filters: NoteFilters,
   options: { now: Date; timeZone: string },
 ): boolean {
-  const { profileModel, collectionIds = [], tagId, day, status } = filters;
-  if (profileModel !== undefined && !note.collectionModels.includes(profileModel)) return false;
-  if (!collectionIds.every((id) => note.collectionIds.includes(id))) return false;
-  if (tagId !== undefined && !note.tagIds.includes(tagId)) return false;
+  const { tagIds = [], day, status } = filters;
+  if (!matchesWhere(note, filters)) return false;
+  if (tagIds.length > 0 && !tagIds.some((id) => note.tagIds.includes(id))) return false;
   if (day !== undefined && !matchesDay(note, day, options.now, options.timeZone)) return false;
   if (status !== undefined && !matchesStatus(note, status, options.now)) return false;
   return true;
