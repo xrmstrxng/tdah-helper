@@ -19,6 +19,8 @@ export function SearchPane() {
       style={[styles.pane, { backgroundColor: colors.bg }]}
       contentContainerStyle={[styles.content, { paddingBottom: 32 + tabBarInset }]}
       keyboardShouldPersistTaps="handled"
+      // iOS: the list makes room for the keyboard, so a typed date stays in view.
+      automaticallyAdjustKeyboardInsets
     >
       <SearchField query={search.query} onChangeQuery={search.setQuery} autoFocus />
       {search.hasQuery ? <SearchResults results={search.results} /> : null}

@@ -75,6 +75,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-25: asked in review, third pass on the filters: two buttons, Filters and Order. Filters opens a sheet with People, Places (each with "All" or one by one), the user's collections, Tags, Days and Status; any number of picks, "or" within where and tags, "and" across; the picks on sit under the buttons as removable chips. A section counts for its profile (parents joined in `FILTERABLE_NOTES_SQL`).
 - 2026-11-25: asked in review: People and Places in the sheet show only their three busiest pages (`pickFeatured`, tested) and "+N", which swaps the sheet for the whole list with a search by name; an empty kind says so instead of offering "All". "Done" moved to the top right of the sheet, next to the title: under Status it read as one more status.
 - 2026-11-25: fix found on the phone: Postpone on a one-off event changed nothing, because the write kept only `events.done_at` for non-repeating events and dropped `snoozed_until`. Every occurrence state now goes to the day's `event_occurrences` row; a one-off event also keeps done on itself (scheduling rule 12 reworded).
+- 2026-11-25: fix found on the phone: the keyboard covered the typed postpone date on Home; the Home, Recaps and search lists now make room for the keyboard (iOS inset adjustment).
 
 ## Review summary
 

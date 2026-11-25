@@ -23,6 +23,8 @@ export function InboxScreen({ heading, controls, list }: InboxScreenProps) {
       style={{ backgroundColor: colors.bg }}
       contentContainerStyle={[styles.content, { paddingBottom: 32 + tabBarInset }]}
       keyboardShouldPersistTaps="handled"
+      // iOS: the list makes room for the keyboard, so a typed date stays in view.
+      automaticallyAdjustKeyboardInsets
     >
       <SyncStatus />
       {heading}

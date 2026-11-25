@@ -28,6 +28,8 @@ export function StreamScreen({ mood, highlight, summary, recent }: StreamScreenP
       testID="stream-screen"
       contentContainerStyle={[styles.content, { paddingBottom: 32 + tabBarInset }]}
       keyboardShouldPersistTaps="handled"
+      // iOS: the list makes room for the keyboard, so a typed date stays in view.
+      automaticallyAdjustKeyboardInsets
     >
       {mood ? <View style={styles.mood}>{mood}</View> : null}
       {highlight}
