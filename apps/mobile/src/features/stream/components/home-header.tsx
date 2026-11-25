@@ -9,9 +9,9 @@ interface HomeHeaderProps {
 }
 
 /**
- * Home's header (ADR 0039): the logo at the left, the motto in the middle with its "rec" in
- * wine, and a magnifier at the right that opens the search bar under it. A hairline separates
- * it from the stream.
+ * Home's header (ADR 0039): the logo symbol at the left (the r alone; the wordmark was too much
+ * for the maintainer), the motto in the middle with its "rec" in wine, and a magnifier at the
+ * right that opens the search bar under it. A hairline separates it from the stream.
  */
 export function HomeHeader({ isSearching, onToggleSearch }: HomeHeaderProps) {
   const { t } = useTranslation();
@@ -20,7 +20,7 @@ export function HomeHeader({ isSearching, onToggleSearch }: HomeHeaderProps) {
   const pieces = t('home.tagline').split(/(rec)/i);
   return (
     <View testID="home-header" style={[styles.header, { borderBottomColor: colors.border }]}>
-      <Logo size={24} />
+      <Logo size={26} variant="symbol" />
       <Text variant="caption" tone="muted" numberOfLines={1} style={styles.tagline}>
         {pieces.map((piece, index) =>
           index % 2 === 1 ? (
