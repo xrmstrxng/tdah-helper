@@ -3,8 +3,8 @@ import { useTheme } from '../theme/theme-provider';
 import type { FontTokens } from '../theme/tokens';
 import { typeScale, type TypeVariant } from '../theme/typography';
 
-/** `accent` is the wine color that stays readable as text in both appearances. */
-type TextTone = 'text' | 'muted' | 'accent';
+/** `accent` is the navy that stays readable as text; `late` the wine for what is overdue. */
+type TextTone = 'text' | 'muted' | 'accent' | 'late';
 
 export interface TextProps extends NativeTextProps {
   variant?: TypeVariant;

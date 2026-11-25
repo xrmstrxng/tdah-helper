@@ -21,7 +21,7 @@ Source of truth for values: [`packages/ui/src/theme/palettes.ts`](../../packages
 | `now` / `onNow`   | Navy fill and the text on it; a step lighter in dark, where the light navy disappears. Never text: on the dark `bg` it reaches only 2.59:1 |
 | `record`          | The record button's wine fill; its dot uses `onNow`. The only red that does not mean late                                                  |
 | `attBg` / `att`   | Soft navy background (selected echo option, birthday card) and its text; `att` is also the accent text                                     |
-| `lateBg` / `late` | Overdue and error background and its text (always with an icon or text); the only wine left                                                |
+| `lateBg` / `late` | Overdue and error background and its text (always with an icon or text): the `late` text tone, overdue agenda rows and the due flag        |
 | `done`            | Completed state text and icons                                                                                                             |
 | `chip`            | Chip and tag background                                                                                                                    |
 | `scrim`           | Behind bottom sheets; translucent, never text                                                                                              |
