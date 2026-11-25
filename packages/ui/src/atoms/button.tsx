@@ -15,8 +15,11 @@ import { Text } from './text';
  * outlined. `quiet`: underlined text.
  */
 type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'quiet';
-/** `large`: full-width actions. `regular`: pills in forms and toolbars. */
-type ButtonSize = 'large' | 'regular';
+/**
+ * `large`: full-width actions. `regular`: pills in forms and toolbars. `small`: a caption-sized
+ * link in grey, without the underline ("See the month" under the mood faces).
+ */
+type ButtonSize = 'large' | 'regular' | 'small';
 
 export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   label: string;
@@ -52,6 +55,7 @@ export function Button({
 }: ButtonProps) {
   const { colors } = useTheme();
   const variantColors = getVariantColors(variant, colors);
+  const isSmallLink = variant === 'quiet' && size === 'small';
   return (
     <Pressable
       accessibilityRole="button"
@@ -70,14 +74,14 @@ export function Button({
       {...props}
     >
       <Text
-        variant={size === 'large' ? 'title' : 'body'}
-        font="bodyStrong"
+        variant={size === 'large' ? 'title' : size === 'small' ? 'caption' : 'body'}
+        font={size === 'small' ? 'body' : 'bodyStrong'}
         numberOfLines={1}
         adjustsFontSizeToFit
         style={[
           styles.label,
-          { color: variantColors.text },
-          variant === 'quiet' && styles.quietText,
+          { color: isSmallLink ? colors.muted : variantColors.text },
+          variant === 'quiet' && !isSmallLink && styles.quietText,
         ]}
       >
         {label}
@@ -91,6 +95,7 @@ const styles = StyleSheet.create({
   large: { minHeight: 56, paddingHorizontal: 24, borderRadius: radius.card },
   // 44 is the minimum comfortable touch target.
   regular: { minHeight: 44, paddingHorizontal: 18, borderRadius: radius.pill },
+  small: { minHeight: 32, paddingHorizontal: 12, borderRadius: radius.pill },
   quiet: { minHeight: 44, paddingHorizontal: 0, alignSelf: 'center' },
   label: { textAlign: 'center' },
   quietText: { textDecorationLine: 'underline' },
