@@ -17,9 +17,10 @@ interface OccurrenceState {
 }
 
 /**
- * Writes one occurrence's state and nothing else (scheduling rule 9). A repeating event keeps
- * it in its own `event_occurrences` row, reused if the day was marked before (rule 10); a
- * one-off event in `events.done_at` (rule 12).
+ * Writes one occurrence's state and nothing else (scheduling rule 9), in the day's
+ * `event_occurrences` row, reused if the day was marked before (rule 10). A one-off event
+ * also keeps done on itself (rule 12); its snooze lives in the row like any other, which
+ * this did not do until 2026-11-25, so Postpone on a one-off changed nothing.
  */
 async function writeOccurrence(
   db: CommonPowerSyncDatabase,
@@ -29,21 +30,20 @@ async function writeOccurrence(
 ): Promise<void> {
   const at = now.toISOString();
   await db.writeTransaction(async (tx: LockContext) => {
-    if (target.isRepeating) {
-      await attachPair(tx, 'event_occurrences', [target.eventId, target.occursOn], now);
-      await tx.execute(
-        `UPDATE event_occurrences SET done_at = ?, snoozed_until = ?, skipped = ?, updated_at = ?
-         WHERE event_id = ? AND occurs_on = ?`,
-        [
-          state.doneAt,
-          state.snoozedUntil,
-          state.skipped ? 1 : 0,
-          at,
-          target.eventId,
-          target.occursOn,
-        ],
-      );
-    } else {
+    await attachPair(tx, 'event_occurrences', [target.eventId, target.occursOn], now);
+    await tx.execute(
+      `UPDATE event_occurrences SET done_at = ?, snoozed_until = ?, skipped = ?, updated_at = ?
+       WHERE event_id = ? AND occurs_on = ?`,
+      [
+        state.doneAt,
+        state.snoozedUntil,
+        state.skipped ? 1 : 0,
+        at,
+        target.eventId,
+        target.occursOn,
+      ],
+    );
+    if (!target.isRepeating) {
       await tx.execute('UPDATE events SET done_at = ?, updated_at = ? WHERE id = ?', [
         state.doneAt,
         at,

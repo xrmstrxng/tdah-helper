@@ -19,7 +19,7 @@
 9. Each occurrence is tracked separately. Marking one done, snoozing it or skipping it never changes another occurrence or the series. Paying October does not pay November.
 10. An occurrence row (`event_occurrences`) exists only when an occurrence was marked done, snoozed or skipped. It is identified by `event_id` and `occurs_on` (unique together).
 11. Marking an occurrence that the rule does not produce fails with `OCCURRENCE_NOT_IN_SERIES`.
-12. A non-repeating event uses `events.done_at` instead of occurrence rows.
+12. A non-repeating event keeps done in `events.done_at`; its snooze (Postpone, rule 20) lives in its occurrence row like any other. Until 2026-11-25 the app wrote only `done_at` for one-off events, so postponing one changed nothing (found by the maintainer on the phone).
 
 ## Birthdays
 

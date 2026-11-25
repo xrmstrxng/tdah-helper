@@ -1,9 +1,10 @@
 import type { CommonPowerSyncDatabase } from '@powersync/common';
-import { markOccurrenceDone, skipOccurrence } from './occurrence-repository';
+import { markOccurrenceDone, skipOccurrence, snoozeOccurrence } from './occurrence-repository';
 
 jest.mock('expo-crypto', () => ({ getRandomBytes: () => new Uint8Array(16) }));
 
 const NOW = new Date('2027-10-10T15:00:00.000Z');
+const at = (date: Date) => date.toISOString();
 
 function fakeDatabase() {
   const tx = {
@@ -37,14 +38,36 @@ describe('occurrence writes (scheduling rules 9 to 12)', () => {
     expect(sqls(tx).some((sql) => sql.includes('UPDATE events'))).toBe(false);
   });
 
-  it('marks a one-off event done on the event itself (rule 12)', async () => {
+  it('marks a one-off event done on the event itself as well (rule 12)', async () => {
     const { tx, db } = fakeDatabase();
     await markOccurrenceDone(
       db,
       { eventId: 'e1', noteId: null, occursOn: '2027-10-10', isRepeating: false },
       NOW,
     );
-    expect(sqls(tx)).toEqual(['UPDATE events SET done_at = ?, updated_at = ? WHERE id = ?']);
+    expect(sqls(tx).at(-1)).toBe('UPDATE events SET done_at = ?, updated_at = ? WHERE id = ?');
+    expect(tx.execute.mock.calls.at(-1)?.[1]).toEqual([NOW.toISOString(), at(NOW), 'e1']);
+  });
+
+  it('postpones a one-off event in its occurrence row, leaving the event open (rule 20)', async () => {
+    const { tx, db } = fakeDatabase();
+    const until = new Date('2027-10-11T13:00:00.000Z');
+    await snoozeOccurrence(
+      db,
+      { eventId: 'e1', noteId: 'n1', occursOn: '2027-10-10', isRepeating: false },
+      until,
+      NOW,
+    );
+    expect(sqls(tx)[0]).toContain('INSERT INTO event_occurrences');
+    expect(tx.execute.mock.calls[1]?.[1]).toEqual([
+      null,
+      until.toISOString(),
+      0,
+      NOW.toISOString(),
+      'e1',
+      '2027-10-10',
+    ]);
+    expect(tx.execute.mock.calls[2]?.[1]).toEqual([null, NOW.toISOString(), 'e1']);
   });
 
   it('skips one day and touches the note', async () => {
