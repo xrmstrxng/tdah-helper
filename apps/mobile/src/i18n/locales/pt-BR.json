@@ -250,7 +250,8 @@
     "hint": "Por exemplo: sexta 15h, 20/10, amanhã 9h",
     "notUnderstood": "Não entendi a data. Tente \"sexta 15h\".",
     "undo": "Não é data",
-    "remove": "Tirar data"
+    "remove": "Tirar data",
+    "save": "Salvar"
   },
   "repeat": {
     "none": "Não repete",
@@ -302,13 +303,18 @@
   "occurrence": {
     "next": "Próxima: {{when}}",
     "overdue": "Atrasado: {{when}}",
-    "done": "Já fiz",
+    "done": "Feito",
     "snooze": "Adiar 1 dia",
     "skip": "Pular esta",
     "allDone": "Nada pendente aqui.",
     "postpone": "Adiar",
     "postponeTo": "Adiar para",
-    "postponePast": "Escolha um horário a partir de agora."
+    "postponePast": "Escolha um horário a partir de agora.",
+    "reschedule": "Mudar data",
+    "rescheduleTo": "Mudar para",
+    "flagHint": "Abre Feito, Adiar e Mudar data.",
+    "postponeHint": "Volta na hora escolhida; a data da nota não muda.",
+    "rescheduleHint": "A data da nota passa a ser essa."
   },
   "reminders": {
     "location": "Onde (opcional)",
@@ -566,5 +572,8 @@
   "resurfacing": {
     "mark": "Trazer notas de volta (\"Lembra disso?\")",
     "unmark": "Parar de trazer notas de volta"
+  },
+  "sheet": {
+    "close": "Fechar"
   }
 }

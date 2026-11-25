@@ -30,7 +30,7 @@ export function OccurrenceActions({ event }: { event: EventRow }) {
   );
   return (
     <View style={styles.section}>
-      <Text variant="caption" font="bodyStrong">
+      <Text variant="caption" font="bodyStrong" tone={occurrence.isOverdue ? 'late' : 'text'}>
         {occurrence.isOverdue ? t('occurrence.overdue', { when }) : t('occurrence.next', { when })}
       </Text>
       {occurrence.isDue ? (

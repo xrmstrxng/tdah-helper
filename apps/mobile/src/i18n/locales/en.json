@@ -250,7 +250,8 @@
     "hint": "For example: friday 3pm, 10/20, tomorrow 9am",
     "notUnderstood": "Not sure what date that is. Try \"friday 3pm\".",
     "undo": "Not a date",
-    "remove": "Remove date"
+    "remove": "Remove date",
+    "save": "Save"
   },
   "repeat": {
     "none": "Does not repeat",
@@ -302,13 +303,18 @@
   "occurrence": {
     "next": "Next: {{when}}",
     "overdue": "Overdue: {{when}}",
-    "done": "I did it",
+    "done": "Done",
     "snooze": "Snooze 1 day",
     "skip": "Skip this one",
     "allDone": "Nothing left to do here.",
     "postpone": "Postpone",
     "postponeTo": "Postpone to",
-    "postponePast": "Pick a moment from now on."
+    "postponePast": "Pick a moment from now on.",
+    "reschedule": "Change date",
+    "rescheduleTo": "Change to",
+    "flagHint": "Opens Done, Postpone and Change date.",
+    "postponeHint": "Comes back at the picked moment; the note keeps its date.",
+    "rescheduleHint": "The note's date becomes this one."
   },
   "reminders": {
     "location": "Where (optional)",
@@ -566,5 +572,8 @@
   "resurfacing": {
     "mark": "Bring notes back (\"Remember this?\")",
     "unmark": "Stop bringing notes back"
+  },
+  "sheet": {
+    "close": "Close"
   }
 }

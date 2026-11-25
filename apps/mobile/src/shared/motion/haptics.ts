@@ -9,7 +9,7 @@ export function tapLight(): void {
   if (isSupported) void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
 }
 
-/** Something was done ("Já fiz"). */
+/** Something was done ("Feito"). */
 export function tapSuccess(): void {
   if (isSupported) void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 }

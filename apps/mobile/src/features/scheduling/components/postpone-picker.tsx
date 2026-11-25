@@ -11,19 +11,21 @@ interface PostponePickerProps {
   onCancel: () => void;
   /** Why the last pick was refused, if it was. */
   message?: PostponeMessage | undefined;
+  /** "Postpone to" unless the sheet asks something else, such as "Change to". */
+  title?: string | undefined;
 }
 
 /** "Postpone to": Today, Tomorrow or typed words, the same chips capture uses (rule 20). */
-export function PostponePicker({ onPick, onCancel, message }: PostponePickerProps) {
+export function PostponePicker({ onPick, onCancel, message, title }: PostponePickerProps) {
   const { t } = useTranslation();
   return (
     <View style={styles.section} testID="postpone-picker">
       <Text variant="label" tone="muted" accessibilityRole="header">
-        {t('occurrence.postponeTo')}
+        {title ?? t('occurrence.postponeTo')}
       </Text>
       <DateChips when={undefined} onPick={onPick} onClear={onCancel} />
       {message ? (
-        <Text tone="accent" variant="caption" accessibilityRole="alert">
+        <Text tone="late" variant="caption" accessibilityRole="alert">
           {t(message)}
         </Text>
       ) : null}

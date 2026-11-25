@@ -16,6 +16,21 @@ import { PostponeControl } from './postpone-control';
 /** Priority rule 8: the strong card, a marked row, or plain text. */
 export type HighlightLevel = 'now' | 'attention' | 'calm';
 
+type Translate = (key: string) => string;
+
+/**
+ * The date line's words and color. Overdue is wine, said in words as well (priority rule 10:
+ * never color alone); a highlighted row that is not late is navy with its reason; a calm one
+ * is grey, saying only "Done" when it is.
+ */
+function describeDateLine(item: TodayItem, level: HighlightLevel, t: Translate) {
+  const isDone = item.status === 'done';
+  const isLate = item.isOverdue && !isDone;
+  if (isLate) return { isLate, tone: 'late' as const, prefix: t('priority.overdue') };
+  if (level !== 'calm') return { isLate, tone: 'accent' as const, prefix: t('priority.high') };
+  return { isLate, tone: 'muted' as const, prefix: isDone ? t('occurrence.done') : undefined };
+}
+
 interface AgendaRowProps {
   item: TodayItem;
   timeZone: string;
@@ -27,8 +42,8 @@ interface AgendaRowProps {
 }
 
 /**
- * One echo: when, what, then Done and Later. Highlighted levels also say why in words (rule
- * 10: never color alone). Tapping opens the note or person.
+ * One echo: when, what, then Done and Postpone. Highlighted levels also say why in words (rule
+ * 10: never color alone), and overdue ones are wine. Tapping opens the note or person.
  */
 export function AgendaRow({ item, timeZone, level = 'calm', onDone, onPostpone }: AgendaRowProps) {
   const { t, i18n } = useTranslation();
@@ -42,7 +57,7 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onPostpone }
     timeZone,
     withTime: !item.allDay,
   });
-  const reason = item.isOverdue ? t('priority.overdue') : t('priority.high');
+  const line = describeDateLine(item, level, t);
   const open = () => {
     if (item.noteId) router.push({ pathname: '/notes/[id]', params: { id: item.noteId } });
     else if (item.collectionId) {
@@ -56,16 +71,18 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onPostpone }
       style={[
         styles.row,
         { borderBottomColor: colors.border, paddingVertical: density === 'compact' ? 8 : 14 },
-        level === 'now' && [styles.now, { backgroundColor: colors.attBg }],
-        level === 'attention' && [styles.attention, { borderLeftColor: colors.att }],
+        level === 'now' && [
+          styles.now,
+          { backgroundColor: line.isLate ? colors.lateBg : colors.attBg },
+        ],
+        level === 'attention' && [
+          styles.attention,
+          { borderLeftColor: line.isLate ? colors.late : colors.att },
+        ],
       ]}
     >
       <Pressable accessibilityRole="link" onPress={open} style={styles.text}>
-        <DateLine
-          parts={parts}
-          tone={level === 'calm' ? 'muted' : 'accent'}
-          prefix={level === 'calm' ? (isDone ? t('occurrence.done') : undefined) : reason}
-        />
+        <DateLine parts={parts} tone={line.tone} prefix={line.prefix} />
         <Text
           variant={level === 'now' ? 'title' : 'body'}
           font="bodyStrong"

@@ -1,13 +1,19 @@
 import { Text } from '@recto/ui';
 import { useRouter } from 'expo-router';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { formatDateParts } from '../../../shared/time/format-date-parts';
 import { useRecentNotes } from '../hooks/use-recent-notes';
 import { NoteListItem } from './note-list-item';
 
+interface RecentNotesProps {
+  /** What goes at the right of a note's row, such as the due flag the route composes. */
+  renderTrailing?: ((noteId: string) => ReactNode) | undefined;
+}
+
 /** Home's "Recent" section: the newest notes, wherever they live. */
-export function RecentNotes() {
+export function RecentNotes({ renderTrailing }: RecentNotesProps) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const recent = useRecentNotes();
@@ -40,6 +46,7 @@ export function RecentNotes() {
           meta={t('home.writtenAt', { when: time.format(new Date(note.last_touched_at)) })}
           dateParts={datePartsOf(note)}
           dateLead={t('home.dueOn')}
+          trailing={renderTrailing?.(note.id)}
           onOpen={() => {
             router.push({ pathname: '/notes/[id]', params: { id: note.id } });
           }}

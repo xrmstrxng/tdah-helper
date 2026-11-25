@@ -1,4 +1,5 @@
 import { Button, Text, useTheme } from '@recto/ui';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -21,6 +22,8 @@ interface NoteListItemProps {
   /** Opens the note; rows without it (Trash) are read only. */
   onOpen?: (() => void) | undefined;
   action?: { label: string; onPress: () => void } | undefined;
+  /** At the right of the text, before the action: the due flag on Home (scheduling rule 29). */
+  trailing?: ReactNode;
 }
 
 /** A calm row on a hairline: meta, heading, a two-line preview and at most one quiet action. */
@@ -31,6 +34,7 @@ export function NoteListItem({
   dateLead,
   onOpen,
   action,
+  trailing,
 }: NoteListItemProps) {
   const { colors, density } = useTheme();
   const isHidden = useIsNoteHidden(note.id);
@@ -78,6 +82,7 @@ export function NoteListItem({
         </View>
         {body ? <NoteBody text={body} /> : null}
       </Pressable>
+      {trailing}
       {action ? <Button label={action.label} variant="quiet" onPress={action.onPress} /> : null}
     </Animated.View>
   );

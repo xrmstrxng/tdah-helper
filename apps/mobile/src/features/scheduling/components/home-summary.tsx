@@ -34,7 +34,7 @@ export function HomeSummary() {
           }}
           style={styles.row}
         >
-          <Text variant="label" tone="accent">
+          <Text variant="label" tone={item.isOverdue ? 'late' : 'accent'}>
             {item.isOverdue ? t('priority.overdue') : t('priority.high')}
           </Text>
           <Text numberOfLines={1} style={styles.title}>
