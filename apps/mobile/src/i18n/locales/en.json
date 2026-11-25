@@ -5,7 +5,10 @@
     "recentEmpty": "Nothing here yet. What is on your mind?",
     "writtenAt": "Written {{when}}",
     "dueOn": "For",
-    "rememberThis": "Remember this?"
+    "rememberThis": "Remember this?",
+    "tagline": "Record now, recap later",
+    "searchOpen": "Search",
+    "searchClose": "Close search"
   },
   "createNote": {
     "title": "New note"
@@ -354,12 +357,11 @@
     "inHours": "{{hours}} h {{minutes}} min",
     "inMinutes_one": "{{count}} min",
     "inMinutes_other": "{{count}} min",
-    "comingBack_one": "{{count}} recap today",
-    "comingBack_other": "{{count}} recaps today",
     "today": "Today",
     "scheduled": "Scheduled",
     "later": "Later, picked for you",
-    "comingBackTitle": "Recaps today"
+    "comingBackTitle": "Recaps today",
+    "emptyToday": "Nothing coming back today."
   },
   "tabs": {
     "home": "Home",

@@ -104,7 +104,8 @@ step('mention offered as a suggestion and linked only after the tap');
 // 6. Phase 3 acceptance: search ignores accents and tolerates one typo, offline.
 await goHome();
 await capture(page, 'Aniversário da Carla');
-await page.goto(baseUrl + '/today');
+await page.goto(baseUrl + '/');
+await page.getByTestId('home-search').click();
 await page.getByTestId('search-query').fill('aniversario');
 await page.getByText('Aniversário da Carla').filter({ visible: true }).waitFor();
 await page.getByTestId('search-query').fill('anivesario');
@@ -134,7 +135,8 @@ await page
   .getByText('Nada aqui ainda.', { exact: false })
   .filter({ visible: true })
   .waitFor({ timeout: 60000 });
-await page.goto(baseUrl + '/today');
+await page.goto(baseUrl + '/');
+await page.getByTestId('home-search').click();
 await page.getByTestId('search-query').fill('carla');
 await page.getByText('Aniversário da Carla').filter({ visible: true }).waitFor();
 step('an untouched note was archived, left the Inbox and is still found by search');

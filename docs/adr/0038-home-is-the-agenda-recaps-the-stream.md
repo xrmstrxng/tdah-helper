@@ -1,6 +1,6 @@
 # 0038. Home is the agenda, Recaps the stream with search
 
-- Status: Accepted
+- Status: Superseded in part by [0039](0039-home-header-with-search-and-todays-recaps.md)
 - Date: 2026-11-25
 - Supersedes in part: [0037](0037-home-without-greeting-and-a-navy-accent.md) and [0032](0032-product-name-recto-and-home.md) (what each tab shows)
 

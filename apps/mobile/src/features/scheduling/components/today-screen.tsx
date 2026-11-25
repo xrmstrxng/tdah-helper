@@ -11,15 +11,17 @@ import { EchoGroup } from './echo-group';
 import { TodayGroup } from './today-group';
 
 interface TodayScreenProps {
-  /** What stands at the top: on Home, the brand header composed by the route. */
+  /** The title, composed by the route. */
   heading?: ReactNode;
+  /** After the agenda: the recent notes, composed by the route (ADR 0039). */
+  footer?: ReactNode;
 }
 
 /**
- * The agenda, Home since ADR 0038 (the Recaps tab before): what comes back today, what
- * slipped, and what comes back later (rule 26).
+ * Recaps, all of them (rule 26): what comes back today, what slipped, and what comes back
+ * later. Home shows only today's share (`DueToday`).
  */
-export function TodayScreen({ heading }: TodayScreenProps) {
+export function TodayScreen({ heading, footer }: TodayScreenProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const tabBarInset = useTabBarInset();
@@ -44,7 +46,7 @@ export function TodayScreen({ heading }: TodayScreenProps) {
 
   return (
     <ScrollView
-      testID="home-agenda"
+      testID="recaps-screen"
       style={{ backgroundColor: colors.bg }}
       contentContainerStyle={[styles.content, { paddingBottom: 32 + tabBarInset }]}
       keyboardShouldPersistTaps="handled"
@@ -56,6 +58,7 @@ export function TodayScreen({ heading }: TodayScreenProps) {
       <TodayGroup budget={today.budget} doneToday={today.doneToday} renderRow={todayRow} />
       <EchoGroup label={t('today.scheduled')} items={today.scheduled} renderRow={aheadRow} />
       <EchoGroup label={t('today.later')} items={today.later} renderRow={aheadRow} />
+      {footer}
     </ScrollView>
   );
 }

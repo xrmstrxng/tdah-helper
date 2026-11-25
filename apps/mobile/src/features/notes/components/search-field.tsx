@@ -7,7 +7,7 @@ interface SearchFieldProps {
   onChangeQuery: (query: string) => void;
 }
 
-/** The search box on Recaps: typing swaps the recaps for the matching notes. */
+/** The search box under Home's header: typing swaps the stream for the matching notes. */
 export function SearchField({ query, onChangeQuery }: SearchFieldProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();

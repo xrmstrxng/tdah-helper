@@ -22,15 +22,15 @@ The account, sign-out and every preference live in the Profile tab.
 
 ## Home
 
-Home is the agenda ([ADR 0038](../adr/0038-home-is-the-agenda-recaps-the-stream.md)): the logo header, the countdown to the next commitment, Today (what slipped first, with Done and Postpone), Scheduled and "Later, picked for you" (scheduling rule 26). **Recaps** is the calm stream, with the search box under its title (typing shows the matching notes instead), then: the mood of the day, centered; one card, "Remember this?" (today's resurfaced notes, only when a collection brings notes back); the dump bar (one tap to capture); how many recaps come back today (linking to Home, hidden when none); the recent notes. A recent note that is overdue or due today carries a flag at the right; tapping it opens a sheet with Done, Postpone and Change date (scheduling rule 29). Under the mood faces, small grey links: "See the month" opens the calendar of moods and notes and, with hard day mode on, "Hard day?" opens the comfort cards. The tabs below are Home, Recaps, the record button, Spaces and Profile, so capture is one tap from every tab. Under each note, Recaps shows when it is for ("For") and when it was written ("Written"). On wide web the tabs become a sidebar and a right rail lists what comes back today.
+Home ([ADR 0039](../adr/0039-home-header-with-search-and-todays-recaps.md)) opens with a header: the logo at the left, the motto "Record now, recap later" in the middle (its "rec" in wine) and a magnifier at the right that opens the search bar under the header (typing shows the matching notes instead of the stream). Then the calm stream: the mood of the day, centered; one card, "Remember this?" (today's resurfaced notes, only when a collection brings notes back); the dump bar (one tap to capture); and today's recaps, what slipped and what is due today, with Done and Postpone. **Recaps** lists every recap (the countdown to the next commitment, Today, Scheduled and "Later, picked for you", scheduling rule 26), then the recent notes. A recent note that is overdue or due today carries a flag at the right; tapping it opens a sheet with Done, Postpone and Change date (scheduling rule 29). Under the mood faces, small grey links: "See the month" opens the calendar of moods and notes and, with hard day mode on, "Hard day?" opens the comfort cards. The tabs below are Home, Recaps, the record button, Spaces and Profile, so capture is one tap from every tab. Under each recent note, Recaps shows when it is for ("For") and when it was written ("Written"). On wide web the tabs become a sidebar and a right rail lists what comes back today.
 
 ```mermaid
 flowchart TD
-  Open([Open app]) --> Home{Home: the agenda}
-  Home -->|record button| Capture[Capture sheet<br/>keyboard up]
+  Open([Open app]) --> Home{Home}
+  Home -->|dump bar or record button| Capture[Capture sheet<br/>keyboard up]
+  Home -->|magnifier| Search[Search bar]
   Home -->|due item| Note[Note]
-  Home -->|Recaps tab| Recaps[Recaps: search and stream]
-  Recaps -->|dump bar| Capture
+  Home -->|Recaps tab| Recaps[Recaps: every recap, recent notes]
   Recaps -->|recent note| Note
   Home -->|Spaces tab| Spaces[Spaces]
 ```

@@ -42,3 +42,4 @@ Format: Context, Options considered, Decision, Consequences ([template](0000-tem
 | [0036](0036-voice-recordings-are-not-kept.md)                      | Voice recordings are transcribed and not kept                                               |
 | [0037](0037-home-without-greeting-and-a-navy-accent.md)            | Home without a greeting, and a navy accent instead of wine                                  |
 | [0038](0038-home-is-the-agenda-recaps-the-stream.md)               | Home is the agenda, Recaps the stream with search                                           |
+| [0039](0039-home-header-with-search-and-todays-recaps.md)          | A Home header with search, today's recaps on Home, all recaps on the Recaps tab             |
