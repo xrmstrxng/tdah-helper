@@ -23,6 +23,7 @@ interface OccurrenceSheetProps {
 /**
  * The sheet a due flag opens (rule 29): the note's date, then Done, Postpone (rule 20) and
  * Change date (the event itself moves; not for repeating events, whose series would move).
+ * Done is outlined like the others: a filled button read as "already done" (maintainer).
  */
 export function OccurrenceSheet({ visible, item, due, onClose }: OccurrenceSheetProps) {
   const { t, i18n } = useTranslation();
@@ -61,7 +62,12 @@ export function OccurrenceSheet({ visible, item, due, onClose }: OccurrenceSheet
       />
       {mode === 'menu' ? (
         <View style={styles.actions}>
-          <Button testID="sheet-done" label={t('occurrence.done')} onPress={() => void done()} />
+          <Button
+            testID="sheet-done"
+            label={t('occurrence.done')}
+            variant="secondary"
+            onPress={() => void done()}
+          />
           <Button
             testID="sheet-postpone"
             label={t('occurrence.postpone')}

@@ -38,6 +38,7 @@ export function OccurrenceActions({ event }: { event: EventRow }) {
           <Button
             testID="occurrence-done"
             label={t('occurrence.done')}
+            variant="secondary"
             onPress={() => void occurrence.markDone()}
           />
           <PostponeControl testID="occurrence-postpone" onPostpone={occurrence.postpone} />
