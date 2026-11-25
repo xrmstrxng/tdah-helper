@@ -6,7 +6,7 @@ Source of truth for values: [`packages/ui/src/theme/palettes.ts`](../../packages
 
 - Feel: minimal, editorial. Black, white, light greys and one navy accent. Wine is kept for what is late ([ADR 0037](../adr/0037-home-without-greeting-and-a-navy-accent.md)): the maintainer found a red accent read as a warning.
 - Fonts: **Instrument Serif** (screen titles and big counts only), **Geist** (UI, body, dates and section labels). Geist Mono is loaded but no UI text uses it since the Phase 7 review: the maintainer found it heavy on date lines.
-- The navy accent is rare on purpose: the record button, the echo dot, the logo dot and the primary Save. Everything else is black, white and grey.
+- The navy accent is rare on purpose: the echo dot, the logo dot and the primary Save. The record button alone keeps the wine (`record`): it is the app's mark (maintainer, 2026-11-25). Everything else is black, white and grey.
 - No textures. Save echo: the accent dot pulses once.
 
 ## Token roles
@@ -19,6 +19,7 @@ Source of truth for values: [`packages/ui/src/theme/palettes.ts`](../../packages
 | `muted`           | Secondary text, inactive tab labels, placeholders                                                                                          |
 | `border`          | Hairlines and outlines (decorative, not text)                                                                                              |
 | `now` / `onNow`   | Navy fill and the text on it; a step lighter in dark, where the light navy disappears. Never text: on the dark `bg` it reaches only 2.59:1 |
+| `record`          | The record button's wine fill; its dot uses `onNow`. The only red that does not mean late                                                  |
 | `attBg` / `att`   | Soft navy background (selected echo option, birthday card) and its text; `att` is also the accent text                                     |
 | `lateBg` / `late` | Overdue and error background and its text (always with an icon or text); the only wine left                                                |
 | `done`            | Completed state text and icons                                                                                                             |
@@ -33,6 +34,7 @@ Source of truth for values: [`packages/ui/src/theme/palettes.ts`](../../packages
 | muted         | `#6B6A66`             | `#9A9995`             |
 | border        | `#E6E5E2`             | `#262624`             |
 | now / onNow   | `#1B2F6E` / `#FFFFFF` | `#2E4FA3` / `#FFFFFF` |
+| record        | `#9C2440`             | `#9C2440`             |
 | attBg / att   | `#E9EDF7` / `#1B2F6E` | `#121A33` / `#8FA6E8` |
 | lateBg / late | `#F6EAED` / `#7E1A30` | `#1F0D11` / `#E35560` |
 | done          | `#5F5E5B`             | `#8A8985`             |
@@ -43,7 +45,7 @@ The handoff's `faint` grey (`#A3A29E` light, `#5F5E5B` dark) fails 4.5:1 as text
 
 ## Contrast test
 
-[`contrast.test.ts`](../../packages/ui/src/theme/contrast.test.ts) checks these pairs for both appearances and fails CI below **4.5:1**: `text` on `bg`, `surface` and `chip`; `muted` on `bg`, `surface` and `chip`; `onNow` on `now`; `att` on `attBg`, `bg` and `surface`; `late` on `lateBg`; `done` on `bg` and `surface`. Every handoff value passed without adjustment.
+[`contrast.test.ts`](../../packages/ui/src/theme/contrast.test.ts) checks these pairs for both appearances and fails CI below **4.5:1**: `text` on `bg`, `surface` and `chip`; `muted` on `bg`, `surface` and `chip`; `onNow` on `now` and on `record`; `att` on `attBg`, `bg` and `surface`; `late` on `lateBg`; `done` on `bg` and `surface`. Every handoff value passed without adjustment.
 
 ## High contrast
 
@@ -55,6 +57,7 @@ A preference (Phase 6) that swaps in a second palette, where the same pairs must
 | text / muted  | `#000000` / `#3A3936` | `#FFFFFF` / `#CFCECA` |
 | border / chip | `#6B6A66` / `#E8E7E3` | `#8A8985` / `#1C1C1A` |
 | now / onNow   | `#15255A` / `#FFFFFF` | `#2E4FA3` / `#FFFFFF` |
+| record        | `#7E1A30`             | `#9C2440`             |
 | attBg / att   | `#E9EDF7` / `#15255A` | `#0D1430` / `#FFFFFF` |
 | lateBg / late | `#F6EAED` / `#6A1226` | `#24090F` / `#FFFFFF` |
 | done          | `#3A3936`             | `#CFCECA`             |

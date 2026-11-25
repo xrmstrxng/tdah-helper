@@ -18,6 +18,12 @@ export interface ColorTokens {
    */
   now: string;
   onNow: string;
+  /**
+   * The record button's wine fill, the one red that is not "late" (maintainer, 2026-11-25): it
+   * is the app's mark and stays wine while everything else turned navy. The dot on it uses
+   * `onNow`.
+   */
+  record: string;
   /** Soft navy: selected echo options, the birthday card. Text on it and accent text use `att`. */
   attBg: string;
   att: string;

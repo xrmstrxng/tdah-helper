@@ -14,6 +14,7 @@ export const textColorPairs: readonly (readonly [foreground: ColorRole, backgrou
     ['muted', 'bg'],
     ['muted', 'surface'],
     ['onNow', 'now'],
+    ['onNow', 'record'],
     ['att', 'attBg'],
     ['late', 'lateBg'],
     ['done', 'bg'],

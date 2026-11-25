@@ -11,8 +11,9 @@ Testing Phase 7 on the phone, the maintainer found Home too full: a date line, t
 ## Decision
 
 - Home shows, in order: the mood faces, centered, with "See the month" and (with hard day mode on) "Hard day?" centered under them; one main card, "Remember this?", only when a collection brings notes back today; the optional summary; the dump bar; the count of recaps coming back today (hidden when none); the recent notes. There is no date line and no greeting. The `greeting` strings and `getGreetingKey` are removed.
-- The accent (`now`, `onNow`, `attBg`, `att`) is navy: `#1B2F6E` in light, `#2E4FA3` in dark (the light navy all but disappears on black). The record button, recap dot, logo dot, primary Save, selected options and accent text follow, because they use the tokens.
-- Wine stays for `late` and `lateBg` only, and for the last mood step. Red now means late, rough or an error, nothing else.
+- The accent (`now`, `onNow`, `attBg`, `att`) is navy: `#1B2F6E` in light, `#2E4FA3` in dark (the light navy all but disappears on black). The recap dot, logo dot, primary Save, selected options and accent text follow, because they use the tokens.
+- The record button keeps the wine, in a token of its own (`record`): the maintainer asked for it the same day, as the app's mark.
+- Wine stays for `late` and `lateBg`, the record button and the last mood step. Red now means late, rough, an error or "record", nothing else.
 - High contrast uses the same navies with white text in dark, as it did with the wine (ADR 0034).
 
 ## Consequences

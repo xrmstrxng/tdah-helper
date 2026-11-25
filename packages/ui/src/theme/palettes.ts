@@ -4,7 +4,7 @@ import type { Appearance, ColorTokens, ThemeName } from './tokens';
 // every appearance; when it fails, adjust the value minimally and update the doc.
 //
 // The accent is navy since the Phase 7 review (ADR 0037): the maintainer found that a red accent
-// read as a warning or something overdue. Wine stays for `late` only, so red now means late.
+// read as a warning or something overdue. Wine stays for `late` and the record button (`record`), so red means late or "record".
 export const palettes: Record<ThemeName, Record<Appearance, ColorTokens>> = {
   recto: {
     light: {
@@ -15,6 +15,7 @@ export const palettes: Record<ThemeName, Record<Appearance, ColorTokens>> = {
       border: '#E6E5E2',
       now: '#1B2F6E',
       onNow: '#FFFFFF',
+      record: '#9C2440',
       attBg: '#E9EDF7',
       att: '#1B2F6E',
       lateBg: '#F6EAED',
@@ -33,6 +34,7 @@ export const palettes: Record<ThemeName, Record<Appearance, ColorTokens>> = {
       // this one shows as much as the old wine did (2.6:1) and still carries white text.
       now: '#2E4FA3',
       onNow: '#FFFFFF',
+      record: '#9C2440',
       attBg: '#121A33',
       att: '#8FA6E8',
       lateBg: '#1F0D11',
@@ -59,6 +61,7 @@ export const highContrastPalettes: Record<Appearance, ColorTokens> = {
     border: '#6B6A66',
     now: '#15255A',
     onNow: '#FFFFFF',
+    record: '#7E1A30',
     attBg: '#E9EDF7',
     att: '#15255A',
     lateBg: '#F6EAED',
@@ -75,6 +78,7 @@ export const highContrastPalettes: Record<Appearance, ColorTokens> = {
     border: '#8A8985',
     now: '#2E4FA3',
     onNow: '#FFFFFF',
+    record: '#9C2440',
     attBg: '#0D1430',
     att: '#FFFFFF',
     lateBg: '#24090F',

@@ -12,7 +12,10 @@ import Animated, {
 import { tapLight } from '../motion/haptics';
 import { useSaveEcho } from '../motion/save-echo';
 
-/** The one wine button: opens capture from every tab. Its dot pulses once per saved note. */
+/**
+ * The one wine button (`record`, kept wine when the accent turned navy): opens capture from
+ * every tab. Its dot pulses once per saved note.
+ */
 export function RecordButton() {
   const { t } = useTranslation();
   const { colors, reduceMotion } = useTheme();
@@ -43,7 +46,7 @@ export function RecordButton() {
         }}
         style={({ pressed }) => [
           styles.button,
-          { backgroundColor: colors.now },
+          { backgroundColor: colors.record },
           pressed && styles.pressed,
         ]}
       >
