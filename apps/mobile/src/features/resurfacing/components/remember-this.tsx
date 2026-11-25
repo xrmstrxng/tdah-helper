@@ -34,5 +34,11 @@ export function RememberThis() {
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: radius.card, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 4 },
+  card: {
+    borderRadius: radius.card,
+    paddingHorizontal: 16,
+    paddingTop: 14,
+    paddingBottom: 4,
+    gap: 6,
+  },
 });

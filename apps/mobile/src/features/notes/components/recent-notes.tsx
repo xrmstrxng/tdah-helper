@@ -57,5 +57,5 @@ export function RecentNotes({ renderTrailing }: RecentNotesProps) {
 }
 
 const styles = StyleSheet.create({
-  section: { gap: 2 },
+  section: { gap: 8 },
 });

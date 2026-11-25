@@ -23,5 +23,5 @@ export function EchoGroup({ label, items, renderRow }: EchoGroupProps) {
 }
 
 const styles = StyleSheet.create({
-  group: { gap: 2 },
+  group: { gap: 8 },
 });

@@ -43,5 +43,5 @@ export function TodayGroup({ budget, doneToday, renderRow, label }: TodayGroupPr
 }
 
 const styles = StyleSheet.create({
-  group: { gap: 2 },
+  group: { gap: 8 },
 });

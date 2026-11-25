@@ -71,10 +71,7 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onPostpone }
       style={[
         styles.row,
         { borderBottomColor: colors.border, paddingVertical: density === 'compact' ? 8 : 14 },
-        level === 'now' && [
-          styles.now,
-          { backgroundColor: line.isLate ? colors.lateBg : colors.attBg },
-        ],
+        level === 'now' && [styles.now, { backgroundColor: colors.surface }],
         level === 'attention' && [
           styles.attention,
           { borderLeftColor: line.isLate ? colors.late : colors.att },
@@ -112,6 +109,7 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onPostpone }
 
 const styles = StyleSheet.create({
   row: { gap: 10, paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth },
+  // A neutral card: on a wine tint the wine text looked like a darker red (maintainer).
   now: { padding: 18, borderRadius: radius.card, borderBottomWidth: 0, marginBottom: 8 },
   attention: { borderLeftWidth: 3, paddingLeft: 12 },
   text: { gap: 4 },
