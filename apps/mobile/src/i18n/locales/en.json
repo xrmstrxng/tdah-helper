@@ -225,13 +225,20 @@
     "label": "Search your notes",
     "noResults": "Nothing found. Try fewer words.",
     "filters": {
-      "person": "Person",
-      "place": "Place",
-      "tag": "Tag",
+      "title": "Filters",
+      "person": "People",
+      "place": "Places",
+      "collections": "Collections",
+      "tag": "Tags",
       "day": "Days",
       "status": "Status",
-      "clear": "Clear filter",
-      "none": "Nothing to pick yet."
+      "all": "All",
+      "allPeople": "All people",
+      "allPlaces": "All places",
+      "none": "Nothing to pick yet.",
+      "done": "Done",
+      "clearAll": "Clear all",
+      "remove": "Remove the filter {{name}}"
     },
     "day": {
       "today": "Today",
@@ -250,12 +257,7 @@
       "upcoming": "Upcoming",
       "priority": "Priority"
     },
-    "empty": "Nothing here yet. What is on your mind?",
-    "about": {
-      "person": "People",
-      "place": "Places"
-    },
-    "advanced": "Advanced filters"
+    "empty": "Nothing here yet. What is on your mind?"
   },
   "views": {
     "title": "Views",

@@ -16,9 +16,9 @@ import { useState } from 'react';
 import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';
 import {
   FILTERABLE_NOTES_SQL,
-  FILTER_PROFILES_SQL,
+  FILTER_COLLECTIONS_SQL,
   FILTER_TAGS_SQL,
-  type FilterProfileRow,
+  type FilterCollectionRow,
   type FilterTagRow,
   type FilterableNoteRow,
 } from '../queries';
@@ -27,23 +27,34 @@ import { toSearchDocument } from '../search-documents';
 /** Enough to scan; a longer list means the query should be more precise. */
 const MAX_RESULTS = 100;
 
+/** What the filter sheet edits: lists are "or" within "where" and within tags; the rest "and". */
 export interface SearchFilterState {
-  /** "People" or "Places": notes on any page of that kind. */
-  about?: 'person' | 'place' | undefined;
-  personId?: string | undefined;
-  placeId?: string | undefined;
-  tagId?: string | undefined;
+  collectionIds: readonly string[];
+  /** "All people", "all places". */
+  profileModels: readonly string[];
+  tagIds: readonly string[];
   day?: DayFilter | undefined;
   status?: StatusFilter | undefined;
 }
 
+export const EMPTY_FILTERS: SearchFilterState = {
+  collectionIds: [],
+  profileModels: [],
+  tagIds: [],
+};
+
+const PROFILE_MODELS = ['person', 'pet', 'place'];
+
 const splitIds = (ids: string | null) => (ids ? ids.split(',') : []);
+
+const toggled = (list: readonly string[], value: string) =>
+  list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
 
 function toFilterable(row: FilterableNoteRow): FilterableNote & SortableNote {
   return {
     id: row.id,
-    collectionIds: splitIds(row.collection_ids),
-    collectionModels: splitIds(row.collection_models),
+    collectionIds: [...splitIds(row.collection_ids), ...splitIds(row.parent_ids)],
+    collectionModels: [...splitIds(row.collection_models), ...splitIds(row.parent_models)],
     tagIds: splitIds(row.tag_ids),
     startsAt: row.starts_at ? new Date(row.starts_at) : null,
     doneAt: row.done_at ? new Date(row.done_at) : null,
@@ -54,24 +65,18 @@ function toFilterable(row: FilterableNoteRow): FilterableNote & SortableNote {
 
 /**
  * The inbox on Recaps (notes and collections rules 41, 43 and 44): every live note, narrowed
- * by typed words and by a person, a place, a tag, days and status, in the picked order. Typed
- * words rank the notes while the order is "recent"; any other order wins over relevance.
+ * by typed words and by the filters, in the picked order. Typed words rank the notes while
+ * the order is "recent"; any other order wins over relevance.
  */
 export function useFilteredSearch() {
   const timeZone = useUserTimeZone();
   const notes = useQuery<FilterableNoteRow>(FILTERABLE_NOTES_SQL);
-  const profiles = useQuery<FilterProfileRow>(FILTER_PROFILES_SQL);
+  const collections = useQuery<FilterCollectionRow>(FILTER_COLLECTIONS_SQL);
   const tags = useQuery<FilterTagRow>(FILTER_TAGS_SQL);
   const [query, setQuery] = useState('');
-  const [filters, setFilters] = useState<SearchFilterState>({});
+  const [filters, setFilters] = useState<SearchFilterState>(EMPTY_FILTERS);
   const [order, setOrder] = useState<NoteOrder>('recent');
-  const noteFilters: NoteFilters = {
-    profileModel: filters.about,
-    collectionIds: [filters.personId, filters.placeId].filter((id) => id !== undefined),
-    tagId: filters.tagId,
-    day: filters.day,
-    status: filters.status,
-  };
+  const noteFilters: NoteFilters = filters;
   const hasText = query.trim() !== '';
   const now = new Date();
   const matching = notes.data
@@ -88,21 +93,51 @@ export function useFilteredSearch() {
     hasText && order === 'recent'
       ? ranked
       : [...ranked].sort((a, b) => compareNotes(order)(a.note, b.note));
+  const byModel = (model: string) =>
+    collections.data.filter((collection) => collection.model === model);
   return {
     query,
     setQuery,
     filters,
-    setFilter: (patch: SearchFilterState) => {
-      setFilters({ ...filters, ...patch });
+    toggleCollection: (id: string) => {
+      setFilters({ ...filters, collectionIds: toggled(filters.collectionIds, id) });
     },
+    toggleProfileModel: (model: string) => {
+      setFilters({ ...filters, profileModels: toggled(filters.profileModels, model) });
+    },
+    toggleTag: (id: string) => {
+      setFilters({ ...filters, tagIds: toggled(filters.tagIds, id) });
+    },
+    setDay: (day: DayFilter | undefined) => {
+      setFilters({ ...filters, day });
+    },
+    setStatus: (status: StatusFilter | undefined) => {
+      setFilters({ ...filters, status });
+    },
+    clearFilters: () => {
+      setFilters(EMPTY_FILTERS);
+    },
+    /** How many picks are on, for the Filters button. */
+    filterCount:
+      filters.collectionIds.length +
+      filters.profileModels.length +
+      filters.tagIds.length +
+      (filters.day ? 1 : 0) +
+      (filters.status ? 1 : 0),
     order,
     setOrder,
     isLoading: notes.isLoading,
     results: ordered.slice(0, MAX_RESULTS).map((entry) => entry.row),
     /** Words or a filter are narrowing the list. */
     isActive: hasText || hasAnyFilter(noteFilters),
-    people: profiles.data.filter((profile) => profile.model === 'person'),
-    places: profiles.data.filter((profile) => profile.model === 'place'),
+    people: byModel('person'),
+    places: byModel('place'),
+    /** The user's own collections, people's and places' pages aside. */
+    collections: collections.data.filter(
+      (collection) => !PROFILE_MODELS.includes(collection.model),
+    ),
     tags: tags.data,
   };
 }
+
+export type FilteredSearch = ReturnType<typeof useFilteredSearch>;

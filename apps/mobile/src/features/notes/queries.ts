@@ -145,6 +145,9 @@ export interface FilterableNoteRow extends SearchableNoteRow {
   collection_ids: string | null;
   /** Comma separated models of those collections, in the same order. */
   collection_models: string | null;
+  /** The parents of those collections and their models: a section counts for its profile. */
+  parent_ids: string | null;
+  parent_models: string | null;
   /** Comma separated ids of the tags on those collections. */
   tag_ids: string | null;
   starts_at: string | null;
@@ -166,6 +169,14 @@ export const FILTERABLE_NOTES_SQL = `
     (SELECT group_concat(c.model) FROM note_collections nc
      JOIN collections c ON c.id = nc.collection_id AND c.deleted_at IS NULL
      WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS collection_models,
+    (SELECT group_concat(p.id) FROM note_collections nc
+     JOIN collections c ON c.id = nc.collection_id AND c.deleted_at IS NULL
+     JOIN collections p ON p.id = c.parent_id AND p.deleted_at IS NULL
+     WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS parent_ids,
+    (SELECT group_concat(p.model) FROM note_collections nc
+     JOIN collections c ON c.id = nc.collection_id AND c.deleted_at IS NULL
+     JOIN collections p ON p.id = c.parent_id AND p.deleted_at IS NULL
+     WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS parent_models,
     (SELECT group_concat(ct.tag_id) FROM note_collections nc
      JOIN collection_tags ct ON ct.collection_id = nc.collection_id AND ct.deleted_at IS NULL
      WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS tag_ids,
@@ -177,17 +188,26 @@ export const FILTERABLE_NOTES_SQL = `
   WHERE n.deleted_at IS NULL
   ORDER BY n.last_touched_at DESC`;
 
-export interface FilterProfileRow {
+const PROFILE_MODELS_SQL = profileModels.map((model) => `'${model}'`).join(', ');
+
+export interface FilterCollectionRow {
   id: string;
   label: string;
   model: string;
 }
 
-/** People and places to filter by, by name (people and tags rule 24). */
-export const FILTER_PROFILES_SQL = `
-  SELECT id, name AS label, model FROM collections
-  WHERE deleted_at IS NULL AND model IN ('person', 'place')
-  ORDER BY name COLLATE NOCASE`;
+/**
+ * Everything a filter can name, by name: people, places and the user's collections. Not the
+ * Inbox, not profile sections (they count for their profile).
+ */
+export const FILTER_COLLECTIONS_SQL = `
+  SELECT c.id, c.name AS label, c.model
+  FROM collections c
+  LEFT JOIN collections p ON p.id = c.parent_id
+  WHERE c.deleted_at IS NULL
+    AND c.system_key IS NULL
+    AND (p.id IS NULL OR p.model NOT IN (${PROFILE_MODELS_SQL}))
+  ORDER BY c.name COLLATE NOCASE`;
 
 export interface FilterTagRow {
   id: string;
@@ -244,8 +264,6 @@ export const INBOX_CANDIDATES_SQL = `
 export interface CaptureCollectionRow extends CollectionOptionRow {
   model: string;
 }
-
-const PROFILE_MODELS_SQL = profileModels.map((model) => `'${model}'`).join(', ');
 
 /**
  * Collections a new note can go in: people and other profiles for "About", the rest as

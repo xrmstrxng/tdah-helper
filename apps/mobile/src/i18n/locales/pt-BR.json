@@ -225,13 +225,20 @@
     "label": "Buscar nas suas notas",
     "noResults": "Nada encontrado. Tente menos palavras.",
     "filters": {
-      "person": "Pessoa",
-      "place": "Lugar",
-      "tag": "Tag",
+      "title": "Filtros",
+      "person": "Pessoas",
+      "place": "Lugares",
+      "collections": "Coleções",
+      "tag": "Tags",
       "day": "Dias",
       "status": "Status",
-      "clear": "Limpar filtro",
-      "none": "Nada para escolher ainda."
+      "all": "Todas",
+      "allPeople": "Todas as pessoas",
+      "allPlaces": "Todos os lugares",
+      "none": "Nada para escolher ainda.",
+      "done": "Pronto",
+      "clearAll": "Limpar tudo",
+      "remove": "Tirar o filtro {{name}}"
     },
     "day": {
       "today": "Hoje",
@@ -250,12 +257,7 @@
       "upcoming": "Próximos",
       "priority": "Prioridade"
     },
-    "empty": "Nada aqui ainda. O que está na sua cabeça?",
-    "about": {
-      "person": "Pessoas",
-      "place": "Lugares"
-    },
-    "advanced": "Filtros avançados"
+    "empty": "Nada aqui ainda. O que está na sua cabeça?"
   },
   "views": {
     "title": "Visões",

@@ -10,8 +10,8 @@ import { DueProvider } from '../../src/features/scheduling/due-context';
 import { TabScreen } from '../../src/shared/layout/tab-screen';
 
 /**
- * Recaps (ADR 0040): the inbox of every note. Search, scopes, advanced filters and the order
- * on top; a due note carries its flag (scheduling rule 29).
+ * Recaps (ADR 0040): the inbox of every note. Search, the Filters sheet and the order on top;
+ * a due note carries its flag (scheduling rule 29).
  */
 export default function RecapsTab() {
   const { t } = useTranslation();
@@ -27,15 +27,7 @@ export default function RecapsTab() {
         controls={
           <>
             <SearchField query={search.query} onChangeQuery={search.setQuery} />
-            <SearchControls
-              filters={search.filters}
-              onChange={search.setFilter}
-              order={search.order}
-              onChangeOrder={search.setOrder}
-              people={search.people}
-              places={search.places}
-              tags={search.tags}
-            />
+            <SearchControls search={search} />
           </>
         }
         list={
