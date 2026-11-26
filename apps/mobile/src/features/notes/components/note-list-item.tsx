@@ -90,9 +90,12 @@ export function NoteListItem({
             {heading}
           </Text>
           {isFavorite ? (
-            <Text variant="caption" tone="late" accessibilityLabel={t('note.favorite')}>
-              ♥
-            </Text>
+            <Ionicons
+              name="heart"
+              size={14}
+              color={colors.late}
+              accessibilityLabel={t('note.favorite')}
+            />
           ) : null}
           {isHidden ? <Ionicons name="lock-closed-outline" size={14} color={colors.muted} /> : null}
           {attachmentCount > 0 ? (

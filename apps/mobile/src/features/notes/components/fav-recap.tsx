@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { formatLocalDate, orderForDay, toLocalDateTime } from '@recto/core';
 import { Text, radius, useTheme } from '@recto/ui';
 import { useQuery } from '@powersync/react';
@@ -43,7 +44,7 @@ export function FavRecap() {
         <Text variant="label" tone="accent">
           {t('home.favRecap')}
         </Text>
-        <Text style={[styles.heart, { color: colors.late }]}>♥</Text>
+        <Ionicons name="heart" size={14} color={colors.late} />
         {favorites.data.length > 1 ? (
           <Text variant="caption" tone="muted">
             {t('home.favCount', { count: favorites.data.length })}
@@ -65,6 +66,5 @@ export function FavRecap() {
 const styles = StyleSheet.create({
   card: { borderRadius: radius.card, padding: 18, gap: 8 },
   labelRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  heart: { fontSize: 16, lineHeight: 18 },
   pressed: { opacity: 0.85 },
 });

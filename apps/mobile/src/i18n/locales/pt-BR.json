@@ -16,7 +16,8 @@
     "inDays_other": "em {{count}} dias",
     "todayShort": "hoje",
     "personDate": "data",
-    "fact": "Curiosidade"
+    "fact": "Curiosidade",
+    "factOf": "· {{label}}"
   },
   "createNote": {
     "title": "Nova nota"
@@ -599,7 +600,7 @@
   },
   "lock": {
     "lockedNote": "Nota bloqueada",
-    "lockedTitle": "🔒 Bloqueado",
+    "lockedTitle": "Bloqueado",
     "lockedHint": "Isto está numa coleção bloqueada.",
     "unlock": "Desbloquear",
     "prompt": "Desbloquear o rec.to",

@@ -114,43 +114,52 @@ export function CaptureScreen(props: CaptureScreenProps) {
       </View>
       <SyncStatus />
       {capture.isRestored ? (
-        <ScrollView contentContainerStyle={styles.fields} keyboardShouldPersistTaps="handled">
-          <CaptureComposer
-            value={capture.content}
-            onChangeText={capture.setContent}
-            onSelectionChange={(event) => {
-              setCursor(event.nativeEvent.selection.end);
-            }}
-          />
-          {mention ? (
-            <MentionSuggestions query={mention.text} people={people} onPick={pickPerson} />
-          ) : null}
-          <CaptureToolbar
-            leading={
-              <>
-                {props.voice?.(addText)}
-                {props.imageButtons}
-              </>
-            }
-            open={panel}
-            isSet={isSet}
-            hasAbout={about.length > 0 || spaces.length > 0}
-            onToggle={(next) => {
-              setPanel(panel === next ? undefined : next);
-            }}
-          />
-          {props.images}
-          {panel === 'when' || extraIsSet ? extra : null}
-          {panel === 'about' ? (
-            <CaptureCollectionChips
-              selectedIds={capture.collectionIds}
-              onChange={capture.setCollectionIds}
+        <>
+          <ScrollView contentContainerStyle={styles.fields} keyboardShouldPersistTaps="handled">
+            <CaptureComposer
+              value={capture.content}
+              onChangeText={capture.setContent}
+              onSelectionChange={(event) => {
+                setCursor(event.nativeEvent.selection.end);
+              }}
             />
-          ) : null}
-          {panel === 'priority' ? (
-            <CapturePriority value={capture.priority} onChange={capture.setPriority} />
-          ) : null}
-        </ScrollView>
+            {mention ? (
+              <MentionSuggestions query={mention.text} people={people} onPick={pickPerson} />
+            ) : null}
+            {props.images}
+          </ScrollView>
+          {/* Docked above the keyboard, like a composer: the panel opens right over its icon. */}
+          <View style={[styles.dock, { borderTopColor: colors.border }]}>
+            {panel === 'when' || extraIsSet ? <View style={styles.panel}>{extra}</View> : null}
+            {panel === 'about' ? (
+              <View style={styles.panel}>
+                <CaptureCollectionChips
+                  selectedIds={capture.collectionIds}
+                  onChange={capture.setCollectionIds}
+                />
+              </View>
+            ) : null}
+            {panel === 'priority' ? (
+              <View style={styles.panel}>
+                <CapturePriority value={capture.priority} onChange={capture.setPriority} />
+              </View>
+            ) : null}
+            <CaptureToolbar
+              leading={
+                <>
+                  {props.voice?.(addText)}
+                  {props.imageButtons}
+                </>
+              }
+              open={panel}
+              isSet={isSet}
+              hasAbout={about.length > 0 || spaces.length > 0}
+              onToggle={(next) => {
+                setPanel(panel === next ? undefined : next);
+              }}
+            />
+          </View>
+        </>
       ) : null}
     </KeyboardAvoidingView>
   );
@@ -167,5 +176,12 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
-  fields: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 40, gap: 18 },
+  fields: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 24, gap: 18 },
+  dock: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    gap: 10,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
+  panel: { paddingHorizontal: 8, paddingTop: 10 },
 });

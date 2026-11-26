@@ -40,5 +40,5 @@ export function CaptureComposer({ value, onChangeText, onSelectionChange }: Capt
 }
 
 const styles = StyleSheet.create({
-  content: { minHeight: 160, paddingVertical: 4 },
+  content: { minHeight: 120, paddingVertical: 4 },
 });

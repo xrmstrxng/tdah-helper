@@ -16,7 +16,8 @@
     "inDays_other": "in {{count}} days",
     "todayShort": "today",
     "personDate": "date",
-    "fact": "Did you know"
+    "fact": "Did you know",
+    "factOf": "· {{label}}"
   },
   "createNote": {
     "title": "New note"
@@ -599,7 +600,7 @@
   },
   "lock": {
     "lockedNote": "Locked note",
-    "lockedTitle": "🔒 Locked",
+    "lockedTitle": "Locked",
     "lockedHint": "This is in a locked collection.",
     "unlock": "Unlock",
     "prompt": "Unlock rec.to",

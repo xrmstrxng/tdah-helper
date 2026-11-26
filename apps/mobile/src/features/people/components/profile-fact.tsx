@@ -74,26 +74,20 @@ export function ProfileFact() {
         pressed && styles.pressed,
       ]}
     >
-      <View style={styles.labelRow}>
-        <Text variant="label" tone="muted">
-          {t('home.fact')}
-        </Text>
-        <Text variant="caption" tone="accent">
-          {fact.profileName}
-        </Text>
+      <Text variant="label" tone="muted">
+        {t('home.fact')}
+      </Text>
+      <View style={styles.who}>
+        <Text font="bodyStrong">{fact.profileName}</Text>
+        <Text tone="muted">{t('home.factOf', { label: fact.label.toLocaleLowerCase() })}</Text>
       </View>
-      <Text variant="title" numberOfLines={3}>
-        {fact.value}
-      </Text>
-      <Text variant="caption" tone="muted">
-        {fact.label}
-      </Text>
+      <Text numberOfLines={3}>{fact.value}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   card: { borderRadius: radius.card, borderWidth: 1, padding: 18, gap: 6 },
-  labelRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  who: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: 6 },
   pressed: { opacity: 0.85 },
 });
