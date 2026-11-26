@@ -1,5 +1,6 @@
 // Public API of the functional core.
 export * from './archive/auto-archive.js';
+export * from './capture/mention-autocomplete.js';
 export * from './capture/mentions.js';
 export * from './capture/date-mention-text.js';
 export * from './capture/lists.js';

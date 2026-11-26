@@ -22,6 +22,8 @@ export interface NoteFilters {
   day?: DayFilter | undefined;
   /** Whether the note's date is done, still ahead or already past. Undated notes match none. */
   status?: StatusFilter | undefined;
+  /** At least this many stars (rule 45). Unrated notes match none. */
+  minRating?: number | undefined;
 }
 
 export interface FilterableNote {
@@ -34,6 +36,8 @@ export interface FilterableNote {
   /** The note's first live event, if any. */
   startsAt: Date | null;
   doneAt: Date | null;
+  /** 1 to 5 stars, or null. */
+  rating: number | null;
 }
 
 const some = (list: readonly string[] | undefined) => list !== undefined && list.length > 0;
@@ -44,7 +48,8 @@ export function hasAnyFilter(filters: NoteFilters): boolean {
     some(filters.profileModels) ||
     some(filters.tagIds) ||
     filters.day ||
-    filters.status,
+    filters.status ||
+    filters.minRating,
   );
 }
 
@@ -80,8 +85,9 @@ export function matchesFilters(
   filters: NoteFilters,
   options: { now: Date; timeZone: string },
 ): boolean {
-  const { tagIds = [], day, status } = filters;
+  const { tagIds = [], day, status, minRating } = filters;
   if (!matchesWhere(note, filters)) return false;
+  if (minRating !== undefined && (note.rating === null || note.rating < minRating)) return false;
   if (tagIds.length > 0 && !tagIds.some((id) => note.tagIds.includes(id))) return false;
   if (day !== undefined && !matchesDay(note, day, options.now, options.timeZone)) return false;
   if (status !== undefined && !matchesStatus(note, status, options.now)) return false;

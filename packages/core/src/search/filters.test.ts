@@ -11,6 +11,7 @@ const note = (overrides: Partial<FilterableNote>): FilterableNote => ({
   tagIds: [],
   startsAt: null,
   doneAt: null,
+  rating: null,
   ...overrides,
 });
 
@@ -65,6 +66,12 @@ describe('matchesFilters (notes and collections rule 43)', () => {
     expect(matchesFilters(done, { status: 'done' }, options)).toBe(true);
     expect(matchesFilters(done, { status: 'overdue' }, options)).toBe(false);
     expect(matchesFilters(note({}), { status: 'pending' }, options)).toBe(false);
+  });
+
+  it('a minimum rating leaves unrated notes out (rule 45)', () => {
+    expect(matchesFilters(note({ rating: 4 }), { minRating: 3 }, options)).toBe(true);
+    expect(matchesFilters(note({ rating: 2 }), { minRating: 3 }, options)).toBe(false);
+    expect(matchesFilters(note({}), { minRating: 1 }, options)).toBe(false);
   });
 
   it('combines the dimensions with and', () => {
