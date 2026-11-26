@@ -92,6 +92,13 @@
       "when": 1795652639325,
       "tag": "0012_add_note_rating",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795693286266,
+      "tag": "0013_add_note_favorite",
+      "breakpoints": true
     }
   ]
 }

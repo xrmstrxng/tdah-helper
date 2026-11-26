@@ -28,6 +28,8 @@ export const notes = pgTable(
     lastTouchedAt: timestamp('last_touched_at', { withTimezone: true }).defaultNow().notNull(),
     /** 1 to 5 stars, or none (notes and collections rule 45). */
     rating: integer('rating'),
+    /** The heart (notes and collections rule 47). */
+    favorite: boolean('favorite').notNull().default(false),
   },
   (table) => [index('notes_user_id_idx').on(table.userId)],
 );
