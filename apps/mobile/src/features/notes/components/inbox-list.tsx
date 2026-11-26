@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import { useLastSave } from '../../../shared/motion/save-echo';
 import { formatDateParts } from '../../../shared/time/format-date-parts';
 import type { FilterableNoteRow } from '../queries';
 import { NoteListItem } from './note-list-item';
@@ -23,6 +24,7 @@ interface InboxListProps {
 export function InboxList({ notes, isLoading, isNarrowed, renderTrailing }: InboxListProps) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
+  const lastSave = useLastSave();
   const datePartsOf = (note: FilterableNoteRow) =>
     note.starts_at
       ? formatDateParts(new Date(note.starts_at), {
@@ -54,6 +56,7 @@ export function InboxList({ notes, isLoading, isNarrowed, renderTrailing }: Inbo
           dateLead={t('home.dueOn')}
           trailing={renderTrailing?.(note.id)}
           isFavorite={note.favorite === 1}
+          isFresh={note.id === lastSave.noteId}
           onOpen={() => {
             router.push({ pathname: '/notes/[id]', params: { id: note.id } });
           }}

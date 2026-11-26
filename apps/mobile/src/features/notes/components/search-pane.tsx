@@ -1,5 +1,6 @@
 import { useTheme } from '@recto/ui';
-import { ScrollView, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useTabBarInset } from '../../../shared/navigation/tab-bar-inset';
 import { useSearch } from '../hooks/use-search';
 import { SearchField } from './search-field';
@@ -10,11 +11,12 @@ import { SearchResults } from './search-results';
  * the keyboard up, then the matching notes. Closing it (unmounting) forgets the query.
  */
 export function SearchPane() {
-  const { colors } = useTheme();
+  const { colors, reduceMotion } = useTheme();
   const tabBarInset = useTabBarInset();
   const search = useSearch();
   return (
-    <ScrollView
+    <Animated.ScrollView
+      {...(reduceMotion ? {} : { entering: FadeInDown.duration(200) })}
       testID="search-pane"
       style={[styles.pane, { backgroundColor: colors.bg }]}
       contentContainerStyle={[styles.content, { paddingBottom: 32 + tabBarInset }]}
@@ -24,7 +26,7 @@ export function SearchPane() {
     >
       <SearchField query={search.query} onChangeQuery={search.setQuery} autoFocus />
       {search.hasQuery ? <SearchResults results={search.results} /> : null}
-    </ScrollView>
+    </Animated.ScrollView>
   );
 }
 

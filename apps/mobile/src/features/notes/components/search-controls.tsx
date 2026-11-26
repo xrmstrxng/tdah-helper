@@ -1,8 +1,9 @@
-import { Chip } from '@recto/ui';
+import { Chip, useTheme } from '@recto/ui';
 import type { TFunction } from 'i18next';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import Animated, { FadeInRight, FadeOut, LinearTransition } from 'react-native-reanimated';
 import type { FilteredSearch } from '../hooks/use-filtered-search';
 import { FilterSheet } from './filter-sheet';
 import { SortChips } from './sort-chips';
@@ -88,10 +89,18 @@ function listPicks(search: FilteredSearch, t: TFunction): Pick[] {
  */
 export function SearchControls({ search }: { search: FilteredSearch }) {
   const { t } = useTranslation();
+  const { reduceMotion } = useTheme();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [isOrderOpen, setIsOrderOpen] = useState(false);
   const { filterCount, order } = search;
   const picks = listPicks(search, t);
+  const pickMotion = reduceMotion
+    ? {}
+    : {
+        entering: FadeInRight.duration(180),
+        exiting: FadeOut.duration(120),
+        layout: LinearTransition.duration(180),
+      };
   return (
     <View style={styles.section}>
       <View style={styles.row}>
@@ -121,13 +130,14 @@ export function SearchControls({ search }: { search: FilteredSearch }) {
       {picks.length > 0 ? (
         <View style={styles.row} testID="active-filters">
           {picks.map((pick) => (
-            <Chip
-              key={pick.key}
-              label={`${pick.label} ×`}
-              selected
-              accessibilityLabel={t('search.filters.remove', { name: pick.label })}
-              onPress={pick.remove}
-            />
+            <Animated.View key={pick.key} {...pickMotion}>
+              <Chip
+                label={`${pick.label} ×`}
+                selected
+                accessibilityLabel={t('search.filters.remove', { name: pick.label })}
+                onPress={pick.remove}
+              />
+            </Animated.View>
           ))}
         </View>
       ) : null}

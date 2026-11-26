@@ -3,7 +3,9 @@ import { Button, Text, radius, useTheme } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated from 'react-native-reanimated';
+import { useState } from 'react';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 import { useIsNoteHidden } from '../../../shared/lock/locked-content';
 import { tapSuccess } from '../../../shared/motion/haptics';
 import { useRevealMotion } from '../../../shared/motion/use-reveal-motion';
@@ -46,10 +48,31 @@ interface AgendaRowProps {
  */
 export function AgendaRow({ item, timeZone, level = 'calm', onDone, onPostpone }: AgendaRowProps) {
   const { t, i18n } = useTranslation();
-  const { colors, density } = useTheme();
+  const { colors, density, reduceMotion } = useTheme();
   const router = useRouter();
   const reveal = useRevealMotion();
   const isDone = item.status === 'done';
+  // Done: the text is struck through, the row slides out, then the list closes the gap.
+  const [isLeaving, setIsLeaving] = useState(false);
+  const leave = useSharedValue(0);
+  const leavingStyle = useAnimatedStyle(() => ({
+    opacity: 1 - leave.get(),
+    transform: [{ translateX: 48 * leave.get() }],
+  }));
+  const finish = () => {
+    tapSuccess();
+    if (!onDone) return;
+    if (reduceMotion) {
+      onDone();
+      return;
+    }
+    setIsLeaving(true);
+    leave.set(
+      withTiming(1, { duration: 280 }, (finished) => {
+        if (finished) scheduleOnRN(onDone);
+      }),
+    );
+  };
   const isHidden = useIsNoteHidden(item.noteId);
   const parts = formatDateParts(item.startsAt, {
     locale: i18n.language,
@@ -75,6 +98,7 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onPostpone }
           styles.attention,
           { borderLeftColor: line.isLate ? colors.late : colors.att },
         ],
+        leavingStyle,
       ]}
     >
       <Pressable accessibilityRole="link" onPress={open} style={styles.text}>
@@ -83,7 +107,8 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onPostpone }
           variant={level === 'now' ? 'title' : 'body'}
           font="bodyStrong"
           numberOfLines={2}
-          tone={isDone ? 'muted' : 'text'}
+          tone={isDone || isLeaving ? 'muted' : 'text'}
+          style={isLeaving ? styles.struck : undefined}
         >
           {isHidden ? t('lock.lockedNote') : item.title}
         </Text>
@@ -94,10 +119,8 @@ export function AgendaRow({ item, timeZone, level = 'calm', onDone, onPostpone }
             testID="agenda-done"
             label={t('occurrence.done')}
             variant="secondary"
-            onPress={() => {
-              tapSuccess();
-              onDone();
-            }}
+            disabled={isLeaving}
+            onPress={finish}
           />
           {onPostpone ? <PostponeControl testID="agenda-postpone" onPostpone={onPostpone} /> : null}
         </View>
@@ -112,5 +135,6 @@ const styles = StyleSheet.create({
   now: { padding: 18, borderRadius: radius.card, borderBottomWidth: 0, marginBottom: 8 },
   attention: { borderLeftWidth: 3, paddingLeft: 12 },
   text: { gap: 4 },
+  struck: { textDecorationLine: 'line-through' },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

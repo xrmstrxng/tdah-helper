@@ -23,3 +23,4 @@ Motion uses Reanimated 4 layout animations (fade and linear transition), expo-bl
 - In high contrast dark, the wine accent shows as a background tint, not as text color.
 - Stack headers stay solid; a blurred header would need every screen to inset its content.
 - Amended on 2026-11-25: the phone tab bar is solid too (the maintainer found the translucent bar unclear). expo-blur stays for the scrim behind action sheets.
+- Amended on 2026-11-26: the micro-interactions of the Phase 7 review (struck-through Done, mood ripple, springing sheets, filling chips, tab slide, blinking dot, turning magnifier, save glow) are all Reanimated shared values or layout animations, and all skip when reduce motion is on.

@@ -2,7 +2,8 @@ import { Button, Text, useTheme } from '@recto/ui';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated from 'react-native-reanimated';
+import { useEffect } from 'react';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useAttachmentCount } from '../../../shared/attachments/attachment-counts';
 import { useIsNoteHidden } from '../../../shared/lock/locked-content';
 import { useRevealMotion } from '../../../shared/motion/use-reveal-motion';
@@ -26,6 +27,8 @@ interface NoteListItemProps {
   trailing?: ReactNode;
   /** Shows the heart next to the heading (rule 47). */
   isFavorite?: boolean | undefined;
+  /** Just saved: the row glows navy for a moment, then settles. */
+  isFresh?: boolean | undefined;
 }
 
 /** A calm row on a hairline: meta, heading, a two-line preview and at most one quiet action. */
@@ -38,8 +41,16 @@ export function NoteListItem({
   action,
   trailing,
   isFavorite = false,
+  isFresh = false,
 }: NoteListItemProps) {
-  const { colors, density } = useTheme();
+  const { colors, density, reduceMotion } = useTheme();
+  const glow = useSharedValue(0);
+  useEffect(() => {
+    if (!isFresh || reduceMotion) return;
+    glow.set(1);
+    glow.set(withTiming(0, { duration: 1400 }));
+  }, [isFresh, reduceMotion, glow]);
+  const glowStyle = useAnimatedStyle(() => ({ opacity: glow.get() }));
   const isHidden = useIsNoteHidden(note.id);
   const preview = getNotePreview(note);
   const { t } = useTranslation();
@@ -56,6 +67,10 @@ export function NoteListItem({
         { borderBottomColor: colors.border, paddingVertical: density === 'compact' ? 8 : 14 },
       ]}
     >
+      <Animated.View
+        pointerEvents="none"
+        style={[styles.glow, { backgroundColor: colors.attBg }, glowStyle]}
+      />
       <Pressable
         style={styles.text}
         disabled={!onOpen}
@@ -105,6 +120,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   text: { flex: 1, gap: 4 },
+  glow: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: 12 },
   heading: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   headingText: { flexShrink: 1 },
 });

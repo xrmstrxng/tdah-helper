@@ -2,9 +2,9 @@ import { moodValues } from '@recto/contracts';
 import { Button, Text, useTheme } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTodayMood } from '../hooks/use-today-mood';
-import { MoodFace } from './mood-face';
+import { MoodFaceButton } from './mood-face-button';
 
 /**
  * Five faces, centered; one tap saves today's mood, tapping it again clears it (mood rule 2).
@@ -28,22 +28,15 @@ export function MoodPicker() {
           // moodValues go best to worst, like the scale: green to wine.
           const color = moodScale[index] ?? colors.muted;
           return (
-            <Pressable
+            <MoodFaceButton
               key={value}
-              testID={`mood-${value}`}
-              accessibilityRole="radio"
-              accessibilityLabel={t(`mood.value.${value}`)}
-              accessibilityState={{ checked: isPicked }}
+              value={value}
+              label={t(`mood.value.${value}`)}
+              color={color}
+              features={features}
+              isPicked={isPicked}
               onPress={() => void today.tap(value)}
-              style={[styles.face, isPicked && { backgroundColor: `${color}29` }]}
-            >
-              <MoodFace
-                value={value}
-                size={28}
-                ink={color}
-                picked={isPicked ? { fill: color, features } : undefined}
-              />
-            </Pressable>
+            />
           );
         })}
       </View>
@@ -66,5 +59,4 @@ const styles = StyleSheet.create({
   centered: { textAlign: 'center' },
   section: { gap: 6, alignItems: 'center' },
   row: { flexDirection: 'row', justifyContent: 'center', gap: 4 },
-  face: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
 });
