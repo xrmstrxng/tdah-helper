@@ -53,6 +53,7 @@ export function InboxList({ notes, isLoading, isNarrowed, renderTrailing }: Inbo
           dateParts={datePartsOf(note)}
           dateLead={t('home.dueOn')}
           trailing={renderTrailing?.(note.id)}
+          isFavorite={note.favorite === 1}
           onOpen={() => {
             router.push({ pathname: '/notes/[id]', params: { id: note.id } });
           }}

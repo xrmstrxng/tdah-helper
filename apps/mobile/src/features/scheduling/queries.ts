@@ -58,12 +58,14 @@ export interface SchedulableEventRow {
   /** 1 when the note is in a collection whose default priority is Important (a bill). */
   is_bill: number;
   person_name: string | null;
+  /** The person field that made the event, such as `birthday` (scheduling rule 13). */
+  source_field: string | null;
 }
 
 /** Every live event whose note or person is live: what notifications are planned from. */
 export const SCHEDULABLE_EVENTS_SQL = `
-  SELECT e.id, e.note_id, e.collection_id, e.source, e.starts_at, e.all_day, e.rrule,
-    e.travel_minutes, e.nag_until_done, e.done_at,
+  SELECT e.id, e.note_id, e.collection_id, e.source, e.source_field, e.starts_at, e.all_day,
+    e.rrule, e.travel_minutes, e.nag_until_done, e.done_at,
     n.title AS note_title, n.content AS note_content, n.priority AS note_priority,
     c.name AS person_name,
     EXISTS (

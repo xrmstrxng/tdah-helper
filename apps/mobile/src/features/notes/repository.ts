@@ -325,6 +325,19 @@ export async function archiveNotes(
 }
 
 /** Sets a note's stored priority (priority rules 1 and 2). */
+/** The heart on or off (notes and collections rule 47). */
+export async function setNoteFavorite(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  favorite: boolean,
+  now: Date,
+): Promise<void> {
+  await db.writeTransaction(async (tx) => {
+    await tx.execute('UPDATE notes SET favorite = ? WHERE id = ?', [favorite ? 1 : 0, id]);
+    await touchNote(tx, id, now);
+  });
+}
+
 /** Rate, or clear the rating with null (notes and collections rule 45). */
 export async function setNoteRating(
   db: CommonPowerSyncDatabase,

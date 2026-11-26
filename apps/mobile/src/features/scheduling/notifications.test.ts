@@ -25,6 +25,7 @@ const row = (extra: Partial<SchedulableEventRow>): SchedulableEventRow => ({
   note_priority: 'normal',
   is_bill: 0,
   person_name: null,
+  source_field: null,
   ...extra,
 });
 const plan = (rows: SchedulableEventRow[]) =>

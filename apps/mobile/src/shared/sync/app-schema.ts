@@ -42,6 +42,7 @@ const notes = new Table(
     archived_at: column.text,
     last_touched_at: column.text,
     rating: column.integer,
+    favorite: column.integer,
     ...syncedColumns,
   },
   { indexes: { last_touched: ['last_touched_at'] } },

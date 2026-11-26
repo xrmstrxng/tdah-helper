@@ -44,3 +44,29 @@ export const PERSON_FIELD_SUGGESTIONS_SQL = `
   SELECT id, model, user_id, key, label_key, label, type, sort_order, active, creates_event
   FROM field_suggestions
   WHERE model = ? AND deleted_at IS NULL`;
+
+export interface FactProfileRow {
+  id: string;
+  name: string | null;
+  model: string;
+  fields: string | null;
+}
+
+/** Live people and places with at least one filled field, for Home's daily fact (rule 48). */
+export const FACT_PROFILES_SQL = `
+  SELECT id, name, model, fields FROM collections
+  WHERE deleted_at IS NULL AND model IN ('person', 'place')
+    AND fields IS NOT NULL AND fields <> '{}'`;
+
+export interface FactSuggestionRow {
+  model: string;
+  key: string;
+  label_key: string | null;
+  label: string | null;
+  creates_event: number | null;
+}
+
+/** How every field is labelled, and which ones make events (left out of the fact). */
+export const FACT_SUGGESTIONS_SQL = `
+  SELECT model, key, label_key, label, creates_event FROM field_suggestions
+  WHERE deleted_at IS NULL`;

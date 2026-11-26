@@ -156,6 +156,7 @@ export interface FilterableNoteRow extends SearchableNoteRow {
   last_touched_at: string;
   priority: string;
   rating: number | null;
+  favorite: number | null;
 }
 
 /**
@@ -181,7 +182,7 @@ export const FILTERABLE_NOTES_SQL = `
     (SELECT group_concat(ct.tag_id) FROM note_collections nc
      JOIN collection_tags ct ON ct.collection_id = nc.collection_id AND ct.deleted_at IS NULL
      WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS tag_ids,
-    e.starts_at, e.all_day, e.done_at, n.last_touched_at, n.priority, n.rating
+    e.starts_at, e.all_day, e.done_at, n.last_touched_at, n.priority, n.rating, n.favorite
   FROM notes n
   LEFT JOIN events e ON e.id = (
     SELECT id FROM events WHERE note_id = n.id AND deleted_at IS NULL ORDER BY starts_at LIMIT 1
@@ -287,3 +288,18 @@ export const CAPTURE_COLLECTIONS_SQL = `
 
 export const NOTE_PRIORITY_SQL = `SELECT priority FROM notes WHERE id = ?`;
 export const NOTE_RATING_SQL = `SELECT rating FROM notes WHERE id = ?`;
+export const NOTE_FAVORITE_SQL = `SELECT favorite FROM notes WHERE id = ?`;
+
+/** Home's "Fav recap" picks one of these a day (rule 48). */
+export const FAVORITE_NOTES_SQL = `
+  SELECT n.id, n.title, n.content FROM notes n
+  WHERE n.deleted_at IS NULL AND n.favorite = 1
+  ORDER BY n.last_touched_at DESC`;
+
+/** Home's "Important, no date" (rule 48): Important notes without a live event, newest first. */
+export const IMPORTANT_UNDATED_SQL = `
+  SELECT n.id, n.title, n.content FROM notes n
+  WHERE n.deleted_at IS NULL AND n.archived_at IS NULL AND n.priority = 'high'
+    AND NOT EXISTS (SELECT 1 FROM events e WHERE e.note_id = n.id AND e.deleted_at IS NULL)
+  ORDER BY n.last_touched_at DESC
+  LIMIT ?`;

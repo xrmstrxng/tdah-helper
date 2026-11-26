@@ -15,6 +15,7 @@ import { SyncStatus } from '../../../shared/sync/sync-status';
 import { useNoteEditor } from '../hooks/use-note-editor';
 import { NoteCollectionsSection } from './note-collections-section';
 import { NoteLinksSection } from './note-links-section';
+import { NoteFavorite } from './note-favorite';
 import { NoteRating } from './note-rating';
 import { PriorityChip } from './priority-chip';
 
@@ -79,7 +80,10 @@ export function NoteScreen({ noteId, summary, extra }: NoteScreenProps) {
           ]}
         />
         {summary}
-        <NoteRating noteId={noteId} />
+        <View style={styles.marks}>
+          <NoteRating noteId={noteId} />
+          <NoteFavorite noteId={noteId} />
+        </View>
         <Button
           testID="note-settings"
           label={showSettings ? t('note.hideSettings') : t('note.settings')}
@@ -105,6 +109,7 @@ export function NoteScreen({ noteId, summary, extra }: NoteScreenProps) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
+  marks: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 20 },
   settingsButton: { alignSelf: 'flex-start', marginTop: 8 },
   settings: {
     gap: 32,

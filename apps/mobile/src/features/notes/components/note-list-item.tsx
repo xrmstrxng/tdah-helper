@@ -24,6 +24,8 @@ interface NoteListItemProps {
   action?: { label: string; onPress: () => void } | undefined;
   /** At the right of the text, before the action: the due flag on Home (scheduling rule 29). */
   trailing?: ReactNode;
+  /** Shows the heart next to the heading (rule 47). */
+  isFavorite?: boolean | undefined;
 }
 
 /** A calm row on a hairline: meta, heading, a two-line preview and at most one quiet action. */
@@ -35,6 +37,7 @@ export function NoteListItem({
   onOpen,
   action,
   trailing,
+  isFavorite = false,
 }: NoteListItemProps) {
   const { colors, density } = useTheme();
   const isHidden = useIsNoteHidden(note.id);
@@ -70,6 +73,11 @@ export function NoteListItem({
           <Text font="bodyStrong" numberOfLines={1} style={styles.headingText}>
             {heading}
           </Text>
+          {isFavorite ? (
+            <Text variant="caption" tone="late" accessibilityLabel={t('note.favorite')}>
+              ♥
+            </Text>
+          ) : null}
           {attachmentCount > 0 ? (
             <Text
               tone="muted"

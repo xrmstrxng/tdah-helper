@@ -6,7 +6,17 @@
     "rememberThis": "Lembra disso?",
     "tagline": "Record now, recap later",
     "searchOpen": "Buscar",
-    "searchClose": "Fechar a busca"
+    "searchClose": "Fechar a busca",
+    "importantUndated": "Importante, sem data",
+    "favRecap": "Fav recap",
+    "favCount_one": "{{count}} favorita",
+    "favCount_other": "{{count}} favoritas",
+    "peopleDates": "Datas chegando",
+    "inDays_one": "em {{count}} dia",
+    "inDays_other": "em {{count}} dias",
+    "todayShort": "hoje",
+    "personDate": "data",
+    "fact": "Curiosidade"
   },
   "createNote": {
     "title": "Nova nota"
@@ -150,7 +160,9 @@
     "hideSettings": "Esconder ajustes",
     "rate": "Avaliar",
     "stars_one": "{{count}} estrela",
-    "stars_other": "{{count}} estrelas"
+    "stars_other": "{{count}} estrelas",
+    "favorite": "Favorita",
+    "unfavorite": "Tirar dos favoritos"
   },
   "noteFields": {
     "ideaStatus": {

@@ -30,6 +30,9 @@ export interface TodayItem extends AgendaItem, HighlightCandidate {
   title: string;
   /** The app picked the day (scheduling rule 25). */
   isLater: boolean;
+  /** A person's date (scheduling rule 13), shown as a tile on Home (rule 48). */
+  isPersonDate: boolean;
+  fieldKey: string | null;
 }
 
 const toTarget = (item: AgendaItem): OccurrenceTarget => ({
@@ -72,6 +75,8 @@ export function useToday() {
       sortOrder: 0,
       title: getEventTitle(row, t),
       isLater: row?.source === 'later',
+      isPersonDate: row?.source === 'person_field',
+      fieldKey: row?.source_field ?? null,
     };
   };
   const upcoming = agenda.upcoming.map(withTitle);

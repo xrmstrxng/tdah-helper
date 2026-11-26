@@ -6,7 +6,17 @@
     "rememberThis": "Remember this?",
     "tagline": "Record now, recap later",
     "searchOpen": "Search",
-    "searchClose": "Close search"
+    "searchClose": "Close search",
+    "importantUndated": "Important, no date",
+    "favRecap": "Fav recap",
+    "favCount_one": "{{count}} favorite",
+    "favCount_other": "{{count}} favorites",
+    "peopleDates": "Dates coming up",
+    "inDays_one": "in {{count}} day",
+    "inDays_other": "in {{count}} days",
+    "todayShort": "today",
+    "personDate": "date",
+    "fact": "Did you know"
   },
   "createNote": {
     "title": "New note"
@@ -150,7 +160,9 @@
     "hideSettings": "Hide settings",
     "rate": "Rate",
     "stars_one": "{{count}} star",
-    "stars_other": "{{count}} stars"
+    "stars_other": "{{count}} stars",
+    "favorite": "Favorite",
+    "unfavorite": "Remove from favorites"
   },
   "noteFields": {
     "ideaStatus": {

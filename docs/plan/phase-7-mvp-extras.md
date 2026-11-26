@@ -80,6 +80,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-25: fix found on the phone: nothing synced after a Postpone. The API turned only `*_at` columns into dates, so `snoozed_until` reached Drizzle as a string and every upload with a snooze failed with 500, which stops the device queue (PowerSync retries the same batch). `_until` is a timestamp suffix now; unit test added.
 - 2026-11-25: asked in review: a 1 to 5 star rating on the note page (notes and collections rule 45; `rating` column, migration 0012, filter "N★ or more" and order in the inbox; pulled from the post-MVP list), and "@" autocomplete of people in the capture text and in the Recaps search (rule 46; `findMentionQuery`, `suggestPeople`, `completeMention` in `core`, tested).
 - 2026-11-25: asked in review: the phone tab bar is opaque; the blur and the translucent background went (ADR 0034 amended).
+- 2026-11-26: asked in review, to fill the empty Home: a heart on notes (rule 47; `favorite` column, migration 0013) and four blocks under today's recaps (rule 48): Important without a date, one favorite a day ("Fav recap", navy tint), people's dates within 30 days as tiles (`source_field` now travels with the agenda item), and one profile field a day ("Did you know"). Each hides when empty.
 
 ## Review summary
 

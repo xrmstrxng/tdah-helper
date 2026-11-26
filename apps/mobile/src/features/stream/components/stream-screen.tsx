@@ -13,13 +13,15 @@ interface StreamScreenProps {
   summary?: ReactNode;
   /** Under the dump bar: today's recaps, composed by the route. */
   recent?: ReactNode;
+  /** After them: the blocks of rule 48 (important undated, fav recap, dates, a fact). */
+  extras?: ReactNode;
 }
 
 /**
  * Home's calm stream (ADR 0039): mood, the highlight card, the optional summary, dump bar,
  * today's recaps. The header and the search live in the tabs layout.
  */
-export function StreamScreen({ mood, highlight, summary, recent }: StreamScreenProps) {
+export function StreamScreen({ mood, highlight, summary, recent, extras }: StreamScreenProps) {
   const tabBarInset = useTabBarInset();
   const router = useRouter();
 
@@ -40,6 +42,7 @@ export function StreamScreen({ mood, highlight, summary, recent }: StreamScreenP
         }}
       />
       {recent ? <View style={styles.recent}>{recent}</View> : null}
+      {extras ? <View style={styles.extras}>{extras}</View> : null}
     </ScrollView>
   );
 }
@@ -56,4 +59,5 @@ const styles = StyleSheet.create({
   },
   mood: { alignItems: 'center', gap: 4 },
   recent: { marginTop: 10 },
+  extras: { gap: 24, marginTop: 8 },
 });
