@@ -33,6 +33,8 @@ export const noteRowSchema = z.object({
   archived_at: nullableTimestampSchema,
   last_touched_at: isoTimestampSchema,
   rating: ratingSchema.nullable().default(null),
+  /** The heart (notes and collections rule 47). */
+  favorite: sqliteBooleanSchema.default(false),
   ...syncedColumnsShape,
 });
 export type NoteRow = z.output<typeof noteRowSchema>;
