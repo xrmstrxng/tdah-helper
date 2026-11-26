@@ -1,5 +1,4 @@
 import { Button, Logo, useTheme } from '@recto/ui';
-import { BlurView } from 'expo-blur';
 import { useState } from 'react';
 import { useRouter } from 'expo-router';
 import { TabList, TabSlot, TabTrigger, Tabs } from 'expo-router/ui';
@@ -28,7 +27,7 @@ const tabs = [
  */
 export default function TabsLayout() {
   const { t } = useTranslation();
-  const { colors, appearance, highContrast } = useTheme();
+  const { colors } = useTheme();
   const [barHeight, setBarHeight] = useState(0);
   const [isSearching, setIsSearching] = useState(false);
   const insets = useSafeAreaInsets();
@@ -87,20 +86,13 @@ export default function TabsLayout() {
         style={[
           styles.bar,
           {
-            // High contrast keeps a solid bar: text behind a blur is harder to read.
-            backgroundColor: highContrast ? colors.bg : `${colors.bg}CC`,
+            // Solid since 2026-11-25: the maintainer found the translucent, blurred bar unclear.
+            backgroundColor: colors.bg,
             borderTopColor: colors.border,
             paddingBottom: Math.max(insets.bottom, 12),
           },
         ]}
       >
-        {highContrast ? null : (
-          <BlurView
-            tint={appearance === 'dark' ? 'dark' : 'light'}
-            intensity={40}
-            style={StyleSheet.absoluteFill}
-          />
-        )}
         {home}
         {echoes}
         <RecordButton />

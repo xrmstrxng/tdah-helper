@@ -22,3 +22,4 @@ Motion uses Reanimated 4 layout animations (fade and linear transition), expo-bl
 - No Moti or Skia dependency.
 - In high contrast dark, the wine accent shows as a background tint, not as text color.
 - Stack headers stay solid; a blurred header would need every screen to inset its content.
+- Amended on 2026-11-25: the phone tab bar is solid too (the maintainer found the translucent bar unclear). expo-blur stays for the scrim behind action sheets.
