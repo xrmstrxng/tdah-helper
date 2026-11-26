@@ -63,7 +63,12 @@
     "save": "Salvar",
     "about": "Sobre",
     "spaces": "Espaços",
-    "mentionHint": "Sobre quem?"
+    "mentionHint": "Sobre quem?",
+    "tools": {
+      "when": "Quando",
+      "about": "Sobre e espaços",
+      "priority": "Prioridade"
+    }
   },
   "sync": {
     "offline": "Offline, salvo neste aparelho",
@@ -430,14 +435,7 @@
     "title": "Perfil"
   },
   "echo": {
-    "title": "Recap",
-    "time": "Num horário",
-    "timeHint": "Você escolhe quando",
-    "later": "Mais tarde",
-    "laterHint": "A gente escolhe um bom dia",
-    "place": "Num lugar",
-    "person": "Com alguém",
-    "soon": "Em breve"
+    "later": "Mais tarde"
   },
   "mood": {
     "ask": "Como está hoje?",
@@ -578,7 +576,7 @@
     "removeNumbered": "Remover imagem {{number}}"
   },
   "voice": {
-    "record": "🎙 Gravar",
+    "record": "Gravar",
     "stop": "Parar de gravar",
     "transcribing": "Transcrevendo…",
     "offline": "A gravação de voz precisa de internet. Digite ou use o ditado do teclado.",
@@ -600,7 +598,7 @@
     "importFailed": "Não deu para ler esse arquivo. Escolha um zip com arquivos Markdown."
   },
   "lock": {
-    "lockedNote": "🔒 Nota bloqueada",
+    "lockedNote": "Nota bloqueada",
     "lockedTitle": "🔒 Bloqueado",
     "lockedHint": "Isto está numa coleção bloqueada.",
     "unlock": "Desbloquear",
@@ -620,7 +618,7 @@
   },
   "comfort": {
     "title": "Dia difícil",
-    "hardDay": "Dia difícil? 🫂",
+    "hardDay": "Dia difícil?",
     "intro": "Coisas que você guardou para dias assim. Vá no seu tempo.",
     "empty": "Nada aqui ainda. Marque uma coleção como \"Conforto\" nas opções dela: frases, fotos, mensagens carinhosas, o que ajudar.",
     "mark": "Coleção de conforto",

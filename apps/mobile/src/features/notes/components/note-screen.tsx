@@ -109,7 +109,7 @@ export function NoteScreen({ noteId, summary, extra }: NoteScreenProps) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  marks: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 20 },
+  marks: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   settingsButton: { alignSelf: 'flex-start', marginTop: 8 },
   settings: {
     gap: 32,

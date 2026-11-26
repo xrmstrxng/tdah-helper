@@ -8,6 +8,7 @@ Source of truth for values: [`packages/ui/src/theme/palettes.ts`](../../packages
 - Fonts: **Instrument Serif** (screen titles and big counts only), **Geist** (UI, body, dates and section labels). Geist Mono is loaded but no UI text uses it since the Phase 7 review: the maintainer found it heavy on date lines.
 - The navy accent is rare on purpose: the echo dot, the primary Save and selected options. The record button and the logo dot keep the wine (`record`): the app's mark, like a camera's recording light (maintainer, 2026-11-25, [ADR 0039](../adr/0039-home-header-with-search-and-todays-recaps.md)). Everything else is black, white and grey.
 - No textures. Save echo: the accent dot pulses once.
+- Icons are Ionicons, outline weight, never emoji in the UI (maintainer, 2026-11-26): toolbars are icon only, with the label for screen readers (`IconButton`).
 
 ## Token roles
 

@@ -11,44 +11,43 @@ import { CaptureCollectionChips } from './capture-collection-chips';
 import { CaptureComposer } from './capture-composer';
 import { CapturePriority } from './capture-priority';
 import { CaptureSuggestions } from './capture-suggestions';
+import { CaptureToolbar, type CapturePanel } from './capture-toolbar';
 import { MentionSuggestions } from './mention-suggestions';
 
 interface CaptureScreenProps {
   collectionId?: string | undefined;
-  /** Shown after About and Spaces, such as "Recap". Composed by the route. */
+  /** The panel behind the clock, such as "Recap". Composed by the route. */
   extra?: ReactNode;
+  /** The clock's option has a value (a date read or picked, or "later"): the panel stays open. */
+  extraIsSet?: boolean;
   /** The text as it changes, for whoever reads dates from it. */
   onTextChange?: (text: string) => void;
   /** Runs once the note exists, before leaving: for example to save its recap. */
   onSaved?: (noteId: string) => Promise<void>;
   /** Changes the text right before saving, such as removing a date that became the event. */
   cleanContent?: (content: string) => string;
-  /** Right under the text, such as voice capture; `addText` appends to the note. */
+  /** The microphone on the toolbar; `addText` appends to the note. */
   voice?: (addText: (text: string) => void) => ReactNode;
-  /** Under the voice button: images picked before the note exists. */
+  /** The camera and the clip on the toolbar. */
+  imageButtons?: ReactNode;
+  /** Under the toolbar: the images picked before the note exists. */
   images?: ReactNode;
 }
 
 /**
  * Capture in under 3 seconds: a sheet with the keyboard up, and nothing below the text is
- * mandatory (principle 1).
+ * mandatory (principle 1). Under the text, one row of icons; each option opens on a tap.
  */
-export function CaptureScreen({
-  collectionId,
-  extra,
-  onTextChange,
-  onSaved,
-  cleanContent,
-  voice,
-  images,
-}: CaptureScreenProps) {
+export function CaptureScreen(props: CaptureScreenProps) {
+  const { collectionId, extra, extraIsSet = false, onTextChange, onSaved, cleanContent } = props;
   const { t } = useTranslation();
   const { colors } = useTheme();
   const router = useRouter();
   const capture = useCaptureNote(collectionId);
   const [saved, setSaved] = useState<CaptureResult | undefined>(undefined);
+  const [panel, setPanel] = useState<CapturePanel | undefined>(undefined);
+  const { people, about, spaces } = useCaptureCollections();
   // Rule 46: "@le" offers Léo and Lena; picking one names them and puts the note on their page.
-  const { people } = useCaptureCollections();
   const [cursor, setCursor] = useState(0);
   const mention = findMentionQuery(capture.content, cursor);
   const pickPerson = (person: { id: string; name: string }) => {
@@ -91,6 +90,11 @@ export function CaptureScreen({
     return <CaptureSuggestions result={saved} onDone={leave} />;
   }
 
+  const isSet: Record<CapturePanel, boolean> = {
+    when: extraIsSet,
+    about: capture.collectionIds.length > 0,
+    priority: capture.priority !== undefined,
+  };
   return (
     <KeyboardAvoidingView
       style={[styles.screen, { backgroundColor: colors.bg }]}
@@ -121,14 +125,31 @@ export function CaptureScreen({
           {mention ? (
             <MentionSuggestions query={mention.text} people={people} onPick={pickPerson} />
           ) : null}
-          {voice?.(addText)}
-          {images}
-          <CaptureCollectionChips
-            selectedIds={capture.collectionIds}
-            onChange={capture.setCollectionIds}
+          <CaptureToolbar
+            leading={
+              <>
+                {props.voice?.(addText)}
+                {props.imageButtons}
+              </>
+            }
+            open={panel}
+            isSet={isSet}
+            hasAbout={about.length > 0 || spaces.length > 0}
+            onToggle={(next) => {
+              setPanel(panel === next ? undefined : next);
+            }}
           />
-          {extra}
-          <CapturePriority value={capture.priority} onChange={capture.setPriority} />
+          {props.images}
+          {panel === 'when' || extraIsSet ? extra : null}
+          {panel === 'about' ? (
+            <CaptureCollectionChips
+              selectedIds={capture.collectionIds}
+              onChange={capture.setCollectionIds}
+            />
+          ) : null}
+          {panel === 'priority' ? (
+            <CapturePriority value={capture.priority} onChange={capture.setPriority} />
+          ) : null}
         </ScrollView>
       ) : null}
     </KeyboardAvoidingView>
@@ -146,5 +167,5 @@ const styles = StyleSheet.create({
     paddingBottom: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
-  fields: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 40, gap: 22 },
+  fields: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 40, gap: 18 },
 });

@@ -35,7 +35,7 @@ flowchart TD
   Home -->|Spaces tab| Spaces[Spaces]
 ```
 
-The capture sheet has Text and Link modes, a Record button (voice capture, transcribed on the server), list buttons, "@" suggestions of people while typing (rule 46), "About" (a person, pet or place), Spaces chips and "Recap" (scheduling rule 25). Spaces lists People, Places and the top-level collections, then "More" (Random stuff, all collections, Trash, automatic views). Profile holds the account and the collapsible Appearance, Behavior, Notifications and Your data (Markdown export and import) sections. A note shows its images under the text, with "Take photo" and "Add image" right there; a locked collection asks for Face ID before opening.
+The capture sheet is the text and, under it, one row of icons (maintainer, 2026-11-26): microphone (voice capture, transcribed on the server), camera, clip, clock (the recap: today, tomorrow, another date or "later"), person (About and Spaces) and flag (priority). Each opens its options on a tap and turns navy when set; a date read from the text opens the clock by itself. Also "@" suggestions of people while typing (rule 46), "About" (a person, pet or place), Spaces chips and "Recap" (scheduling rule 25). Spaces lists People, Places and the top-level collections, then "More" (Random stuff, all collections, Trash, automatic views). Profile holds the account and the collapsible Appearance, Behavior, Notifications and Your data (Markdown export and import) sections. A note shows its images under the text, with "Take photo" and "Add image" right there; a locked collection asks for Face ID before opening.
 
 ## Create note
 

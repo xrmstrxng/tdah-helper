@@ -1,13 +1,14 @@
 import { removeDateMention } from '@recto/core';
 import { useLocalSearchParams } from 'expo-router';
-import { CaptureImages } from '../../src/features/attachments/components/capture-images';
+import { CaptureImageButtons } from '../../src/features/attachments/components/capture-image-buttons';
+import { CaptureImageStrip } from '../../src/features/attachments/components/capture-image-strip';
 import { useCaptureImages } from '../../src/features/attachments/hooks/use-capture-images';
 import { CaptureScreen } from '../../src/features/notes/components/capture-screen';
 import { VoiceCaptureButton } from '../../src/features/voice/components/voice-capture-button';
 import { EchoPicker } from '../../src/features/scheduling/components/echo-picker';
 import { useCaptureDate } from '../../src/features/scheduling/hooks/use-capture-date';
 
-/** Capture with "Bring it back"; a date typed in the text pre-fills "At a time". */
+/** Capture with the recap behind the clock; a date typed in the text pre-fills it. */
 export default function NewNoteRoute() {
   const { collectionId } = useLocalSearchParams<{ collectionId?: string }>();
   const echo = useCaptureDate();
@@ -25,7 +26,9 @@ export default function NewNoteRoute() {
         echo.mentionText ? removeDateMention(content, echo.mentionText) : content
       }
       voice={(addText) => <VoiceCaptureButton onText={addText} />}
-      images={<CaptureImages images={images} />}
+      imageButtons={<CaptureImageButtons images={images} />}
+      images={<CaptureImageStrip images={images} />}
+      extraIsSet={echo.when !== undefined || echo.mode === 'later'}
       extra={
         <EchoPicker
           mode={echo.mode}

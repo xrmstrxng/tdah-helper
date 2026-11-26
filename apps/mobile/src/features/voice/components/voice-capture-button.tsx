@@ -1,39 +1,36 @@
-import { Button, Text } from '@recto/ui';
+import { IconButton, Text } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { useVoiceCapture } from '../hooks/use-voice-capture';
 
-/** "Record": speak instead of typing; the text joins the note (voice capture rule 1). */
+/**
+ * The microphone on the capture toolbar (voice capture rule 1): a tap records (the icon turns
+ * wine, a stop square), another tap stops; a spinner while the server transcribes. A message,
+ * when there is one, wraps to its own line under the toolbar.
+ */
 export function VoiceCaptureButton({ onText }: { onText: (text: string) => void }) {
   const { t } = useTranslation();
   const voice = useVoiceCapture(onText);
-  const label =
-    voice.state === 'recording'
-      ? t('voice.stop')
-      : voice.state === 'transcribing'
-        ? t('voice.transcribing')
-        : t('voice.record');
+  const isRecording = voice.state === 'recording';
   return (
-    <View style={styles.voice}>
-      <Button
+    <>
+      <IconButton
         testID="capture-voice"
-        label={label}
-        variant={voice.state === 'recording' ? 'accent' : 'secondary'}
-        disabled={voice.state === 'transcribing'}
-        accessibilityState={{ busy: voice.state !== 'idle' }}
-        style={styles.button}
+        name={isRecording ? 'stop' : 'mic-outline'}
+        label={isRecording ? t('voice.stop') : t('voice.record')}
+        alert={isRecording}
+        busy={voice.state === 'transcribing'}
         onPress={voice.toggle}
       />
       {voice.message ? (
-        <Text tone="muted" variant="caption" accessibilityRole="alert">
+        <Text tone="muted" variant="caption" accessibilityRole="alert" style={styles.message}>
           {t(voice.message)}
         </Text>
       ) : null}
-    </View>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  voice: { gap: 8 },
-  button: { alignSelf: 'flex-start' },
+  message: { width: '100%' },
 });

@@ -39,6 +39,7 @@ await shot('1-list');
 step('"- " became a bullet, Enter continued the list and an empty item ended it');
 
 // 2. "Later" brings the note back on a day the app picks: three local days ahead.
+await page.getByTestId('capture-when').click();
 await page.getByTestId('echo-later').click();
 await page.getByTestId('capture-done').click();
 await page.getByTestId('tab-record').waitFor();
