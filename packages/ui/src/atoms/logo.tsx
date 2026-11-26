@@ -13,10 +13,12 @@ export interface LogoProps {
   size: number;
   /** `symbol`: the straight r and its dot. `lockup`: symbol plus wordmark. */
   variant?: 'symbol' | 'lockup';
+  /** The dot blinks once when the logo appears. */
+  blink?: boolean;
 }
 
 /** The rec.to logo. In the lockup the wordmark stands on the same line as the symbol's r. */
-export function Logo({ size, variant = 'lockup' }: LogoProps) {
+export function Logo({ size, variant = 'lockup', blink = false }: LogoProps) {
   const fontSize = size * 0.8;
   return (
     <View
@@ -24,7 +26,7 @@ export function Logo({ size, variant = 'lockup' }: LogoProps) {
       accessibilityLabel={PRODUCT_NAME}
       style={{ flexDirection: 'row', alignItems: 'flex-start', gap: size * 0.24 }}
     >
-      <LogoSymbol size={size} />
+      <LogoSymbol size={size} blink={blink} />
       {variant === 'lockup' ? (
         <View style={{ marginTop: size * SYMBOL_BASELINE - getWordmarkBaseline(fontSize) }}>
           <LogoWordmark fontSize={fontSize} />
