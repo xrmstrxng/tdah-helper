@@ -71,19 +71,21 @@ await waitUntil(
 );
 step('mood picked, changed and cleared, with one row for the day');
 
-// 4. A pet is a profile in Spaces, with its own suggestions.
+// 4. A place is a profile in Spaces, with its own suggestions (pets left Spaces on 2026-11-25).
 await page.getByTestId('tab-spaces').click();
-await page.getByTestId('space-pet').click();
-await page.getByTestId('person-name').fill('Luna');
+await page.getByTestId('space-place').click();
+await page.getByTestId('person-name').fill('Padaria da esquina');
 await page.getByTestId('person-create').click();
 await page.getByTestId('field-invite').waitFor({ timeout: 30000 });
-await page.getByText('Espécie').filter({ visible: true }).waitFor();
+await page.getByText('Endereço').filter({ visible: true }).waitFor();
 await waitUntil(
-  () => sql(`select model from collections where user_id = :user and name = 'Luna'`) === 'pet',
-  'pet in Postgres',
+  () =>
+    sql(`select model from collections where user_id = :user and name = 'Padaria da esquina'`) ===
+    'place',
+  'place in Postgres',
 );
-await shot('3-pet');
-step('Luna was created as a pet and asked for her species first');
+await shot('3-place');
+step('the bakery was created as a place and asked for its address first');
 
 await page.goto(baseUrl + '/');
 console.log('page errors:', errors.length ? errors : 'none');

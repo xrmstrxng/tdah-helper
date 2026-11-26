@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { useSpaces } from '../hooks/use-spaces';
 import { SpaceRow } from './space-row';
 
-/** Spaces: People, Pets and Places, then every top-level collection, and "+ New space". */
+/** Spaces: People and Places, then every top-level collection, and "+ New space". */
 export function SpacesList() {
   const { t } = useTranslation();
   const router = useRouter();

@@ -1,4 +1,4 @@
-import { profileModels, type ProfileModel } from '@recto/contracts';
+import type { ProfileModel } from '@recto/contracts';
 import { useQuery } from '@powersync/react';
 import { useTranslation } from 'react-i18next';
 import { getCollectionName } from '../../../shared/collections/collection-name';
@@ -22,13 +22,19 @@ export interface CollectionSpace {
   noteCount: number;
 }
 
-/** The Spaces tab: People, Pets and Places always, then the user's top-level collections. */
+/**
+ * Pets left Spaces on 2026-11-25 (people and tags rule 24): not everyone has one, and the row
+ * took room. The model stays for data already there; its pages still open.
+ */
+const SPACE_MODELS: readonly ProfileModel[] = ['person', 'place'];
+
+/** The Spaces tab: People and Places always, then the user's top-level collections. */
 export function useSpaces() {
   const { t } = useTranslation();
   const profiles = useQuery<SpaceProfileRow>(SPACE_PROFILES_SQL);
   const collections = useQuery<SpaceCollectionRow>(SPACE_COLLECTIONS_SQL);
   return {
-    profiles: profileModels.map((model): ProfileSpace => ({
+    profiles: SPACE_MODELS.map((model): ProfileSpace => ({
       model,
       names: profiles.data
         .filter((row) => row.model === model)
