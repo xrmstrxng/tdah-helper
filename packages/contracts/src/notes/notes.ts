@@ -17,6 +17,9 @@ export type NoteKind = z.infer<typeof noteKindSchema>;
 
 export const NOTE_TITLE_MAX = 500;
 export const NOTE_CONTENT_MAX = 100_000;
+/** Stars a note can be given (notes and collections rule 45). */
+export const RATING_MAX = 5;
+export const ratingSchema = z.number().int().min(1).max(RATING_MAX);
 
 /** A note row as the device writes it (docs/domain/notes-and-collections.md). */
 export const noteRowSchema = z.object({
@@ -29,6 +32,7 @@ export const noteRowSchema = z.object({
   locked: sqliteBooleanSchema.default(false),
   archived_at: nullableTimestampSchema,
   last_touched_at: isoTimestampSchema,
+  rating: ratingSchema.nullable().default(null),
   ...syncedColumnsShape,
 });
 export type NoteRow = z.output<typeof noteRowSchema>;
