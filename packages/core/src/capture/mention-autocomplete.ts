@@ -1,3 +1,4 @@
+import { normalizeForMatching } from '../shared/text.js';
 import type { NamedItem } from './shortcuts.js';
 
 // "@" autocomplete (notes and collections rule 46): while the user types "@le", the people
@@ -11,9 +12,6 @@ export interface MentionQuery {
   /** The letters after the "@", possibly empty. */
   text: string;
 }
-
-/** Lower case without accents, so "lé" finds Lena and Léo alike. */
-const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 /**
  * The "@word" being typed right before the cursor, when the "@" starts the text or follows a
@@ -33,9 +31,9 @@ export function suggestPeople<T extends NamedItem>(
   people: readonly T[],
   limit = 5,
 ): T[] {
-  const typed = fold(query.trim());
+  const typed = normalizeForMatching(query.trim());
   return people
-    .filter((person) => fold(person.name).startsWith(typed))
+    .filter((person) => normalizeForMatching(person.name).startsWith(typed))
     .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }))
     .slice(0, limit);
 }
