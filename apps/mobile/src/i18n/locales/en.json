@@ -52,7 +52,8 @@
     "cancel": "Cancel",
     "save": "Save",
     "about": "About",
-    "spaces": "Spaces"
+    "spaces": "Spaces",
+    "mentionHint": "About whom?"
   },
   "sync": {
     "offline": "Offline, saved on this device",
@@ -146,7 +147,10 @@
     "noLinkMatches": "No notes found.",
     "backlinks": "Notes linking here",
     "settings": "Settings",
-    "hideSettings": "Hide settings"
+    "hideSettings": "Hide settings",
+    "rate": "Rate",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars"
   },
   "noteFields": {
     "ideaStatus": {
@@ -242,7 +246,8 @@
       "more": "+{{count}}",
       "seeAll": "See all",
       "searchName": "Search by name",
-      "back": "Back"
+      "back": "Back",
+      "rating": "Rating"
     },
     "day": {
       "today": "Today",
@@ -259,9 +264,14 @@
     "order": {
       "recent": "Recent",
       "upcoming": "Upcoming",
-      "priority": "Priority"
+      "priority": "Priority",
+      "rating": "Rating"
     },
-    "empty": "Nothing here yet. What is on your mind?"
+    "empty": "Nothing here yet. What is on your mind?",
+    "rating": {
+      "atLeast_one": "{{count}}★ or more",
+      "atLeast_other": "{{count}}★ or more"
+    }
   },
   "views": {
     "title": "Views",

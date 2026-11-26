@@ -18,7 +18,9 @@ Version **1.0.0** is released only when the maintainer declares the MVP stable, 
 
 ## After the MVP (separate planning)
 
-Google sign-in · AI screenshot capture (bills and events, bring your own key, confirmation card) · rating 1 to 5 · routines · daily summary · spaced resurfacing · share capture · widget · semantic search · observability stack (metrics, tracing, crash reporting) · admin role · Postgres row level security · LGPD tooling · store publishing.
+Google sign-in · AI screenshot capture (bills and events, bring your own key, confirmation card) · routines · daily summary · spaced resurfacing · share capture · widget · semantic search · observability stack (metrics, tracing, crash reporting) · admin role · Postgres row level security · LGPD tooling · store publishing.
+
+"Rating 1 to 5" left this list on 2026-11-25: the maintainer asked for it during the Phase 7 review (notes and collections rule 45).
 
 ### Idea kept for later: capture from anywhere
 

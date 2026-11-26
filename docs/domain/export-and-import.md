@@ -18,3 +18,5 @@ Added in Phase 7. The export is the user's way out: plain files they own, readab
 9. Every file becomes a **new** note: importing the same zip twice makes copies, and nothing already in the app is changed. Title, kind, priority, dates, archive state, fields and collections come from the frontmatter; without a `title`, a file outside a rec.to export is titled after its file name (Obsidian's convention). Links in `links` that point at another imported file become note links.
 10. Images embedded as `![[...jpg]]` (or png, webp, heic) that are in the zip become the note's attachments and are removed from its text. They are kept on the device and upload like any new image ([attachments](attachments.md) rule 4); one over 10 MB is skipped.
 11. An import works offline: everything goes into the device's database and syncs later. A file that is not a zip, or has nothing readable, shows "Couldn't read that file" and adds nothing.
+
+Not exported yet: the note rating (notes and collections rule 45), with the dates, repetitions, moods and preferences listed in the Phase 7 review.

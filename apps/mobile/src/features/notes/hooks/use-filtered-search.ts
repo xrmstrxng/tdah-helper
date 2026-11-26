@@ -35,6 +35,7 @@ export interface SearchFilterState {
   tagIds: readonly string[];
   day?: DayFilter | undefined;
   status?: StatusFilter | undefined;
+  minRating?: number | undefined;
 }
 
 export const EMPTY_FILTERS: SearchFilterState = {
@@ -60,6 +61,7 @@ function toFilterable(row: FilterableNoteRow): FilterableNote & SortableNote {
     doneAt: row.done_at ? new Date(row.done_at) : null,
     lastTouchedAt: new Date(row.last_touched_at),
     priority: prioritySchema.catch('normal').parse(row.priority),
+    rating: row.rating,
   };
 }
 
@@ -114,6 +116,9 @@ export function useFilteredSearch() {
     setStatus: (status: StatusFilter | undefined) => {
       setFilters({ ...filters, status });
     },
+    setMinRating: (minRating: number | undefined) => {
+      setFilters({ ...filters, minRating });
+    },
     clearFilters: () => {
       setFilters(EMPTY_FILTERS);
     },
@@ -123,7 +128,8 @@ export function useFilteredSearch() {
       filters.profileModels.length +
       filters.tagIds.length +
       (filters.day ? 1 : 0) +
-      (filters.status ? 1 : 0),
+      (filters.status ? 1 : 0) +
+      (filters.minRating ? 1 : 0),
     order,
     setOrder,
     isLoading: notes.isLoading,

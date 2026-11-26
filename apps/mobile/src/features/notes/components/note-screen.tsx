@@ -15,6 +15,7 @@ import { SyncStatus } from '../../../shared/sync/sync-status';
 import { useNoteEditor } from '../hooks/use-note-editor';
 import { NoteCollectionsSection } from './note-collections-section';
 import { NoteLinksSection } from './note-links-section';
+import { NoteRating } from './note-rating';
 import { PriorityChip } from './priority-chip';
 
 interface NoteScreenProps {
@@ -78,6 +79,7 @@ export function NoteScreen({ noteId, summary, extra }: NoteScreenProps) {
           ]}
         />
         {summary}
+        <NoteRating noteId={noteId} />
         <Button
           testID="note-settings"
           label={showSettings ? t('note.hideSettings') : t('note.settings')}

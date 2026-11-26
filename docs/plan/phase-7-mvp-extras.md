@@ -78,6 +78,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-25: fix found on the phone: the keyboard covered the typed postpone date on Home; the Home, Recaps and search lists now make room for the keyboard (iOS inset adjustment).
 - 2026-11-25: asked in review: Pets left the Spaces list (people and tags rule 24); the model stays for data already there.
 - 2026-11-25: fix found on the phone: nothing synced after a Postpone. The API turned only `*_at` columns into dates, so `snoozed_until` reached Drizzle as a string and every upload with a snooze failed with 500, which stops the device queue (PowerSync retries the same batch). `_until` is a timestamp suffix now; unit test added.
+- 2026-11-25: asked in review: a 1 to 5 star rating on the note page (notes and collections rule 45; `rating` column, migration 0012, filter "N★ or more" and order in the inbox; pulled from the post-MVP list), and "@" autocomplete of people in the capture text and in the Recaps search (rule 46; `findMentionQuery`, `suggestPeople`, `completeMention` in `core`, tested).
 
 ## Review summary
 

@@ -4,6 +4,7 @@ import { InboxList } from '../../src/features/notes/components/inbox-list';
 import { InboxScreen } from '../../src/features/notes/components/inbox-screen';
 import { SearchControls } from '../../src/features/notes/components/search-controls';
 import { SearchField } from '../../src/features/notes/components/search-field';
+import { SearchMentions } from '../../src/features/notes/components/search-mentions';
 import { useFilteredSearch } from '../../src/features/notes/hooks/use-filtered-search';
 import { DueFlagForNote } from '../../src/features/scheduling/components/due-flag';
 import { DueProvider } from '../../src/features/scheduling/due-context';
@@ -27,6 +28,7 @@ export default function RecapsTab() {
         controls={
           <>
             <SearchField query={search.query} onChangeQuery={search.setQuery} />
+            <SearchMentions search={search} />
             <SearchControls search={search} />
           </>
         }

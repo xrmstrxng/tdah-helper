@@ -1,3 +1,4 @@
+import { RATING_MAX } from '@recto/contracts';
 import {
   dayFilters,
   searchDocuments,
@@ -185,6 +186,9 @@ export function FilterSheet({ visible, search, onClose }: FilterSheetProps) {
   };
   const dayOptions = dayFilters.map((id) => ({ id, label: t(`search.day.${id}`) }));
   const statusOptions = statusFilters.map((id) => ({ id, label: t(`search.status.${id}`) }));
+  const ratingOptions = Array.from({ length: RATING_MAX }, (_, index) => RATING_MAX - index).map(
+    (stars) => ({ id: String(stars), label: t('search.rating.atLeast', { count: stars }) }),
+  );
   const profileOptions = (kind: ProfileKind) => (kind === 'person' ? search.people : search.places);
   const profileGroup = (kind: ProfileKind) => {
     const options = profileOptions(kind);
@@ -280,6 +284,14 @@ export function FilterSheet({ visible, search, onClose }: FilterSheetProps) {
             picked={filters.status}
             onPick={(value) => {
               search.setStatus(value as StatusFilter | undefined);
+            }}
+          />
+          <SingleChoice
+            title={t('search.filters.rating')}
+            options={ratingOptions}
+            picked={filters.minRating === undefined ? undefined : String(filters.minRating)}
+            onPick={(value) => {
+              search.setMinRating(value === undefined ? undefined : Number(value));
             }}
           />
           {search.filterCount > 0 ? (

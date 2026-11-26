@@ -155,6 +155,7 @@ export interface FilterableNoteRow extends SearchableNoteRow {
   done_at: string | null;
   last_touched_at: string;
   priority: string;
+  rating: number | null;
 }
 
 /**
@@ -180,7 +181,7 @@ export const FILTERABLE_NOTES_SQL = `
     (SELECT group_concat(ct.tag_id) FROM note_collections nc
      JOIN collection_tags ct ON ct.collection_id = nc.collection_id AND ct.deleted_at IS NULL
      WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS tag_ids,
-    e.starts_at, e.all_day, e.done_at, n.last_touched_at, n.priority
+    e.starts_at, e.all_day, e.done_at, n.last_touched_at, n.priority, n.rating
   FROM notes n
   LEFT JOIN events e ON e.id = (
     SELECT id FROM events WHERE note_id = n.id AND deleted_at IS NULL ORDER BY starts_at LIMIT 1
@@ -285,3 +286,4 @@ export const CAPTURE_COLLECTIONS_SQL = `
   ORDER BY c.sort_order, c.name`;
 
 export const NOTE_PRIORITY_SQL = `SELECT priority FROM notes WHERE id = ?`;
+export const NOTE_RATING_SQL = `SELECT rating FROM notes WHERE id = ?`;

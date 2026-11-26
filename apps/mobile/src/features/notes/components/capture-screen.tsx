@@ -1,14 +1,17 @@
+import { completeMention, findMentionQuery } from '@recto/core';
 import { Button, Text, useTheme } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SyncStatus } from '../../../shared/sync/sync-status';
+import { useCaptureCollections } from '../hooks/use-capture-collections';
 import { useCaptureNote, type CaptureResult } from '../hooks/use-capture-note';
 import { CaptureCollectionChips } from './capture-collection-chips';
 import { CaptureComposer } from './capture-composer';
 import { CapturePriority } from './capture-priority';
 import { CaptureSuggestions } from './capture-suggestions';
+import { MentionSuggestions } from './mention-suggestions';
 
 interface CaptureScreenProps {
   collectionId?: string | undefined;
@@ -44,6 +47,19 @@ export function CaptureScreen({
   const router = useRouter();
   const capture = useCaptureNote(collectionId);
   const [saved, setSaved] = useState<CaptureResult | undefined>(undefined);
+  // Rule 46: "@le" offers Léo and Lena; picking one names them and puts the note on their page.
+  const { people } = useCaptureCollections();
+  const [cursor, setCursor] = useState(0);
+  const mention = findMentionQuery(capture.content, cursor);
+  const pickPerson = (person: { id: string; name: string }) => {
+    if (!mention) return;
+    const completed = completeMention(capture.content, mention, person.name);
+    capture.setContent(completed.text);
+    setCursor(completed.cursor);
+    if (!capture.collectionIds.includes(person.id)) {
+      capture.setCollectionIds([...capture.collectionIds, person.id]);
+    }
+  };
 
   // An effect event: a new callback from the parent does not re-run the effect.
   const reportText = useEffectEvent((text: string) => {
@@ -95,7 +111,16 @@ export function CaptureScreen({
       <SyncStatus />
       {capture.isRestored ? (
         <ScrollView contentContainerStyle={styles.fields} keyboardShouldPersistTaps="handled">
-          <CaptureComposer value={capture.content} onChangeText={capture.setContent} />
+          <CaptureComposer
+            value={capture.content}
+            onChangeText={capture.setContent}
+            onSelectionChange={(event) => {
+              setCursor(event.nativeEvent.selection.end);
+            }}
+          />
+          {mention ? (
+            <MentionSuggestions query={mention.text} people={people} onPick={pickPerson} />
+          ) : null}
           {voice?.(addText)}
           {images}
           <CaptureCollectionChips

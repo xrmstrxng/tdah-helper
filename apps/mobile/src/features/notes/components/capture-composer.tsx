@@ -2,18 +2,20 @@ import { NOTE_CONTENT_MAX } from '@recto/contracts';
 import { applyListTyping } from '@recto/core';
 import { typeScale, useTheme } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, TextInput } from 'react-native';
+import { StyleSheet, TextInput, type TextInputSelectionChangeEvent } from 'react-native';
 
 interface CaptureComposerProps {
   value: string;
   onChangeText: (text: string) => void;
+  /** Where the cursor is, for the "@" suggestions (rule 46). */
+  onSelectionChange?: (event: TextInputSelectionChangeEvent) => void;
 }
 
 /**
  * The capture field. One kind of field for everything: a link is just text that contains a
  * web address, and the Links view finds it (notes and collections rule 39).
  */
-export function CaptureComposer({ value, onChangeText }: CaptureComposerProps) {
+export function CaptureComposer({ value, onChangeText, onSelectionChange }: CaptureComposerProps) {
   const { t } = useTranslation();
   const { colors, fonts } = useTheme();
   const label = t('capture.contentPlaceholder');
@@ -24,6 +26,7 @@ export function CaptureComposer({ value, onChangeText }: CaptureComposerProps) {
       onChangeText={(next) => {
         onChangeText(applyListTyping(value, next));
       }}
+      onSelectionChange={onSelectionChange}
       placeholder={label}
       placeholderTextColor={colors.muted}
       accessibilityLabel={label}

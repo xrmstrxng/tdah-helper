@@ -21,6 +21,8 @@ export function useCaptureCollections() {
     name: getCollectionName(row, t),
   });
   return {
+    /** For the "@" suggestions while typing (rule 46). */
+    people: rows.data.filter((row) => row.model === 'person').map(toChoice),
     about: rows.data.filter(isProfile).map(toChoice),
     spaces: rows.data.filter((row) => !isProfile(row)).map(toChoice),
   };

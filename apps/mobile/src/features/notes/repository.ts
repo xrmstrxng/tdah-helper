@@ -4,6 +4,7 @@ import {
   noteRowSchema,
   systemCollectionKeySchema,
   prioritySchema,
+  ratingSchema,
   type NoteKind,
   type NoteRow,
   type Priority,
@@ -324,6 +325,20 @@ export async function archiveNotes(
 }
 
 /** Sets a note's stored priority (priority rules 1 and 2). */
+/** Rate, or clear the rating with null (notes and collections rule 45). */
+export async function setNoteRating(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  rating: number | null,
+  now: Date,
+): Promise<void> {
+  const value = ratingSchema.nullable().parse(rating);
+  await db.writeTransaction(async (tx) => {
+    await tx.execute('UPDATE notes SET rating = ? WHERE id = ?', [value, id]);
+    await touchNote(tx, id, now);
+  });
+}
+
 export async function setNotePriority(
   db: CommonPowerSyncDatabase,
   id: string,

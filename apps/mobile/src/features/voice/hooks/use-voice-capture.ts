@@ -56,6 +56,10 @@ export function useVoiceCapture(onText: (text: string) => void) {
       if (text === '') setMessage('voice.nothingHeard');
       else onText(text);
     } catch (error) {
+      // The message the user sees is generic; the cause goes to the dev log (no audio, no text).
+      console.warn(
+        `[voice] transcription failed: ${error instanceof Error ? error.message : String(error)}`,
+      );
       setMessage(getErrorTranslationKey(error));
     } finally {
       if (uri) removeRecording(uri);

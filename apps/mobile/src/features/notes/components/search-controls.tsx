@@ -67,6 +67,17 @@ function listPicks(search: FilteredSearch, t: TFunction): Pick[] {
           },
         ]
       : []),
+    ...(filters.minRating
+      ? [
+          {
+            key: 'rating',
+            label: t('search.rating.atLeast', { count: filters.minRating }),
+            remove: () => {
+              search.setMinRating(undefined);
+            },
+          },
+        ]
+      : []),
   ];
 }
 
