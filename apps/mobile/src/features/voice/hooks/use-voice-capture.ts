@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getErrorTranslationKey } from '../../../shared/api/api-error';
 import { authSession } from '../../../shared/auth/auth-session-instance';
-import { removeRecording } from '../recording-form';
+import { removeRecording } from '../remove-recording';
 import { transcribeRecording } from '../transcribe-recording';
 
 export type VoiceState = 'idle' | 'recording' | 'transcribing';
