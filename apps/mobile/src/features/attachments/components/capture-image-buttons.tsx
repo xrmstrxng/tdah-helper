@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 import type { useCaptureImages } from '../hooks/use-capture-images';
 
-/** The camera and the clip on the capture toolbar: icons only, like most apps. */
+/** The camera and the picture icon on the capture toolbar: icons only, like most apps. */
 export function CaptureImageButtons({ images }: { images: ReturnType<typeof useCaptureImages> }) {
   const { t } = useTranslation();
   return (
@@ -19,7 +19,7 @@ export function CaptureImageButtons({ images }: { images: ReturnType<typeof useC
       )}
       <IconButton
         testID="capture-add-image"
-        name="attach-outline"
+        name="image-outline"
         label={t('attachments.add')}
         busy={images.isAdding}
         onPress={() => void images.add('library')}

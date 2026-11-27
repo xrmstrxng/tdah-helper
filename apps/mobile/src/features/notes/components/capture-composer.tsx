@@ -1,8 +1,12 @@
 import { NOTE_CONTENT_MAX } from '@recto/contracts';
 import { applyListTyping } from '@recto/core';
 import { typeScale, useTheme } from '@recto/ui';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, type TextInputSelectionChangeEvent } from 'react-native';
+
+/** Just over the modal's slide-in. */
+const FOCUS_DELAY_MS = 400;
 
 interface CaptureComposerProps {
   value: string;
@@ -19,8 +23,17 @@ export function CaptureComposer({ value, onChangeText, onSelectionChange }: Capt
   const { t } = useTranslation();
   const { colors, fonts } = useTheme();
   const label = t('capture.contentPlaceholder');
+  // The sheet slides in first; a focus asked before that is lost on iOS, so it is asked again.
+  const input = useRef<TextInput>(null);
+  useEffect(() => {
+    const timer = setTimeout(() => input.current?.focus(), FOCUS_DELAY_MS);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, []);
   return (
     <TextInput
+      ref={input}
       value={value}
       testID="capture-content"
       onChangeText={(next) => {
