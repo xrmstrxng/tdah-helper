@@ -1,7 +1,7 @@
 import { NOTE_CONTENT_MAX } from '@recto/contracts';
 import { applyListTyping } from '@recto/core';
-import { typeScale, useTheme } from '@recto/ui';
-import { useEffect, useRef } from 'react';
+import { Text, typeScale, useTheme } from '@recto/ui';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, type TextInputSelectionChangeEvent } from 'react-native';
 
@@ -13,13 +13,39 @@ interface CaptureComposerProps {
   onChangeText: (text: string) => void;
   /** Where the cursor is, for the "@" suggestions (rule 46). */
   onSelectionChange?: (event: TextInputSelectionChangeEvent) => void;
+  /** Names of the people the note is about: shown in navy, underlined, where they appear. */
+  highlights?: readonly string[];
+}
+
+const escapeForRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** The text split around the highlighted names, each name as a styled span. */
+function renderHighlighted(text: string, names: readonly string[], color: string): ReactNode {
+  const known = names.filter((name) => name.trim() !== '');
+  if (known.length === 0) return text;
+  const pattern = new RegExp(`(${known.map(escapeForRegExp).join('|')})`, 'giu');
+  return text.split(pattern).map((piece, index) =>
+    index % 2 === 1 ? (
+      <Text key={String(index)} style={{ color, textDecorationLine: 'underline' }}>
+        {piece}
+      </Text>
+    ) : (
+      piece
+    ),
+  );
 }
 
 /**
  * The capture field. One kind of field for everything: a link is just text that contains a
- * web address, and the Links view finds it (notes and collections rule 39).
+ * web address, and the Links view finds it (notes and collections rule 39). The names of the
+ * people picked for the note read as mentions (rule 46).
  */
-export function CaptureComposer({ value, onChangeText, onSelectionChange }: CaptureComposerProps) {
+export function CaptureComposer({
+  value,
+  onChangeText,
+  onSelectionChange,
+  highlights = [],
+}: CaptureComposerProps) {
   const { t } = useTranslation();
   const { colors, fonts } = useTheme();
   const label = t('capture.contentPlaceholder');
@@ -34,7 +60,6 @@ export function CaptureComposer({ value, onChangeText, onSelectionChange }: Capt
   return (
     <TextInput
       ref={input}
-      value={value}
       testID="capture-content"
       onChangeText={(next) => {
         onChangeText(applyListTyping(value, next));
@@ -48,7 +73,11 @@ export function CaptureComposer({ value, onChangeText, onSelectionChange }: Capt
       autoFocus
       textAlignVertical="top"
       style={[typeScale.composer, styles.content, { color: colors.text, fontFamily: fonts.body }]}
-    />
+    >
+      <Text style={[typeScale.composer, { color: colors.text, fontFamily: fonts.body }]}>
+        {renderHighlighted(value, highlights, colors.att)}
+      </Text>
+    </TextInput>
   );
 }
 

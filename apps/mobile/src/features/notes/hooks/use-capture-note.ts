@@ -56,7 +56,7 @@ export function useCaptureNote(collectionId?: string, now: () => Date = currentT
     );
     await clearDraft(db);
     const targets = await loadShortcutTargets(db, noteId, t);
-    const plan = planCaptureShortcuts(`${title}\n${content}`, targets);
+    const plan = planCaptureShortcuts(`${title}\n${content}`, targets, collectionIds);
     await applyCapturePlan(db, noteId, plan, now());
     emitSaveEcho(noteId);
     return { noteId, suggestions: plan.suggestions };

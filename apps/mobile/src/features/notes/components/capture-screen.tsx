@@ -136,6 +136,9 @@ export function CaptureScreen(props: CaptureScreenProps) {
             <CaptureComposer
               value={capture.content}
               onChangeText={capture.setContent}
+              highlights={about
+                .filter((choice) => capture.collectionIds.includes(choice.id))
+                .map((choice) => choice.name)}
               onSelectionChange={(event) => {
                 setCursor(event.nativeEvent.selection.end);
               }}

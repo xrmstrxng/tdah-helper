@@ -49,10 +49,21 @@ function toSuggestions(
   ];
 }
 
-/** Decides what the shortcuts and name mentions in `text` do. Pure: nothing is written. */
-export function planCaptureShortcuts(text: string, targets: ShortcutTargets): CapturePlan {
+/**
+ * Decides what the shortcuts and name mentions in `text` do. Pure: nothing is written.
+ * `linkedIds` are collections the note already goes into (About, a picked "@" person): their
+ * people are never offered again (rule 46).
+ */
+export function planCaptureShortcuts(
+  text: string,
+  targets: ShortcutTargets,
+  linkedIds: readonly string[] = [],
+): CapturePlan {
   const resolved = resolveShortcuts(text, targets);
-  const mentionedIds = findMentionedPeople(text, targets.people, resolved.personIds);
+  const mentionedIds = findMentionedPeople(text, targets.people, [
+    ...resolved.personIds,
+    ...linkedIds,
+  ]);
   const mentioned = targets.people.filter((person) => mentionedIds.includes(person.id));
   return {
     collectionIds: [...resolved.collectionIds, ...resolved.personIds],
