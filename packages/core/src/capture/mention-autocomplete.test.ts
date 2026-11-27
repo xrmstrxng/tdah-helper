@@ -31,12 +31,12 @@ describe('"@" autocomplete (notes and collections rule 46)', () => {
     expect(suggestPeople('zz', people)).toEqual([]);
   });
 
-  it('completes the name and leaves the cursor after a space', () => {
+  it('completes the name without the @ and leaves the cursor after a space', () => {
     const query = findMentionQuery('almoço com @le amanhã', 14);
     if (!query) throw new Error('no query');
     expect(completeMention('almoço com @le amanhã', query, 'Léo')).toEqual({
-      text: 'almoço com @Léo  amanhã',
-      cursor: 16,
+      text: 'almoço com Léo  amanhã',
+      cursor: 15,
     });
   });
 });

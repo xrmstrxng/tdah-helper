@@ -38,13 +38,16 @@ export function suggestPeople<T extends NamedItem>(
     .slice(0, limit);
 }
 
-/** The text with "@query" replaced by "@Name " and where the cursor lands after it. */
+/**
+ * The text with "@query" replaced by "Name " (the "@" was only the way to ask; the note is put
+ * on the page by the pick itself) and where the cursor lands after it.
+ */
 export function completeMention(
   text: string,
   query: MentionQuery,
   name: string,
 ): { text: string; cursor: number } {
-  const completed = `@${name} `;
+  const completed = `${name} `;
   return {
     text: text.slice(0, query.start) + completed + text.slice(query.end),
     cursor: query.start + completed.length,
