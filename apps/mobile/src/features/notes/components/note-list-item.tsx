@@ -125,7 +125,7 @@ export function NoteListItem({
   return (
     <SwipeActions
       actions={[
-        { label: t('note.moveTo'), icon: 'folder-outline', onPress: swipe.onMove },
+        { label: t('note.move'), icon: 'folder-outline', onPress: swipe.onMove },
         { label: t('note.delete'), icon: 'trash-outline', tone: 'danger', onPress: swipe.onDelete },
       ]}
     >

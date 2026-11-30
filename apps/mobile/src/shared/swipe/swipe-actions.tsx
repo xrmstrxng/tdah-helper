@@ -14,7 +14,7 @@ export interface SwipeAction {
   onPress: () => void;
 }
 
-const ACTION_WIDTH = 84;
+const ACTION_WIDTH = 76;
 
 /**
  * A row that slides left to show its actions (notes and collections rule 49), like mail
@@ -62,10 +62,12 @@ export function SwipeActions({
   );
   return (
     <ReanimatedSwipeable
-      friction={2}
+      friction={1}
       rightThreshold={ACTION_WIDTH / 2}
       overshootRight={false}
       renderRightActions={renderRightActions}
+      // The row covers the actions until it slides away: no text showing through.
+      childrenContainerStyle={{ backgroundColor: colors.bg }}
     >
       {children}
     </ReanimatedSwipeable>

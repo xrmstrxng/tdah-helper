@@ -172,7 +172,8 @@
     "moveTo": "Move to",
     "delete": "Delete",
     "moveHint": "The note leaves its other spaces and pages.",
-    "backToInbox": "Take out of every space (back to {{inbox}})"
+    "backToInbox": "Take out of every space (back to {{inbox}})",
+    "move": "Move"
   },
   "noteFields": {
     "ideaStatus": {
