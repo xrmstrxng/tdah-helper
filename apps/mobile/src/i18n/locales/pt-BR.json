@@ -78,7 +78,7 @@
     "dismissHint": "Esconde esta mensagem"
   },
   "collections": {
-    "inbox": "Coisas aleatórias",
+    "inbox": "Aleatoriedades",
     "ideas": "Ideias",
     "shopping": "Compras",
     "grocery": "Mercado",
@@ -171,8 +171,7 @@
     "unfavorite": "Tirar dos favoritos",
     "moveTo": "Mover para",
     "delete": "Excluir",
-    "moveHint": "A nota sai das outras caixas e páginas.",
-    "nowhereToMove": "Crie um espaço ou uma pessoa primeiro."
+    "moveHint": "A nota sai das outras caixas e páginas."
   },
   "noteFields": {
     "ideaStatus": {
@@ -522,7 +521,7 @@
     "homeSummaryHint": "Até três coisas importantes de hoje, acima da nota rápida.",
     "autoEscalate": "Subir a prioridade quando a data chega perto",
     "autoEscalateHint": "Pode esperar vira Normal 3 dias antes, e tudo vira Importante na véspera.",
-    "autoArchive": "Arquivar notas paradas em Coisas aleatórias depois de",
+    "autoArchive": "Arquivar notas paradas em Aleatoriedades depois de",
     "autoArchiveHint": "Notas arquivadas continuam aparecendo na busca.",
     "days_one": "{{count}} dia",
     "days_other": "{{count}} dias",

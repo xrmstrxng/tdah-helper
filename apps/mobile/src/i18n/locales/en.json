@@ -171,8 +171,7 @@
     "unfavorite": "Remove from favorites",
     "moveTo": "Move to",
     "delete": "Delete",
-    "moveHint": "The note leaves its other spaces and pages.",
-    "nowhereToMove": "Create a space or a person first."
+    "moveHint": "The note leaves its other spaces and pages."
   },
   "noteFields": {
     "ideaStatus": {

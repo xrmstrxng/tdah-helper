@@ -197,6 +197,23 @@ export async function addNoteToCollection(
   });
 }
 
+/** "Move to Random stuff" (rule 49): the note leaves every space and page; the Inbox is implicit (rule 2). */
+export async function moveNoteToInbox(
+  db: CommonPowerSyncDatabase,
+  noteId: string,
+  now: Date,
+): Promise<void> {
+  const at = now.toISOString();
+  await db.writeTransaction(async (tx) => {
+    await tx.execute(
+      `UPDATE note_collections SET deleted_at = ?, updated_at = ?
+       WHERE note_id = ? AND deleted_at IS NULL`,
+      [at, at, noteId],
+    );
+    await touchNote(tx, noteId, now);
+  });
+}
+
 /**
  * "Move to" (rule 49): the note leaves every space and page it was in and goes into one.
  * The old memberships are soft deleted, so they sync as tombstones like any removal.

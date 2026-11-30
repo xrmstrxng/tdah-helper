@@ -7,7 +7,8 @@ import { useCaptureCollections } from '../hooks/use-capture-collections';
 interface NoteMoveSheetProps {
   /** The note being moved; undefined keeps the sheet closed. */
   noteId: string | undefined;
-  onPick: (noteId: string, collectionId: string) => void;
+  /** `null` is the Inbox ("Random stuff"). */
+  onPick: (noteId: string, collectionId: string | null) => void;
   onClose: () => void;
 }
 
@@ -44,15 +45,20 @@ export function NoteMoveSheet({ noteId, onPick, onClose }: NoteMoveSheetProps) {
       onClose={onClose}
       testID="note-move-sheet"
     >
+      <View style={styles.chips}>
+        <Chip
+          testID="move-inbox"
+          label={t('collections.inbox')}
+          onPress={() => {
+            if (noteId) onPick(noteId, null);
+          }}
+        />
+      </View>
       {group(t('capture.spaces'), spaces)}
       {group(t('capture.about'), about)}
-      {spaces.length === 0 && about.length === 0 ? (
-        <Text tone="muted">{t('note.nowhereToMove')}</Text>
-      ) : (
-        <Text tone="muted" variant="caption">
-          {t('note.moveHint')}
-        </Text>
-      )}
+      <Text tone="muted" variant="caption">
+        {t('note.moveHint')}
+      </Text>
     </ActionSheet>
   );
 }
