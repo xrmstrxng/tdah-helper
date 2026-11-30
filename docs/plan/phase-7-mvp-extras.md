@@ -87,6 +87,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-26: asked in review: the tab switch transition is gone; the capture toolbar is docked at the bottom of the sheet above the keyboard, with its panel opening over the icons, instead of floating under the text; the last heart glyphs became icons; the daily fact card leads with the person and the field, the value under them.
 - 2026-11-26: asked in review: the picture icon replaces the clip; the capture toolbar follows the keyboard height the system announces, since KeyboardAvoidingView left it behind the keys inside the modal; the composer asks for focus again once the sheet is up, so the keyboard opens by itself.
 - 2026-11-26: asked in review: a person picked from the "@" suggestions is written without the "@" and shown in navy, underlined, in the capture text (the input renders styled spans for the linked names); the save no longer offers that person again.
+- 2026-11-30: fix found on the phone: a postponed note kept its original date in the Recaps inbox while the countdown already used the new one; the inbox query now takes the open snooze into account (scheduling rule 20).
 
 ## Review summary
 

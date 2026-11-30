@@ -160,7 +160,8 @@ export interface FilterableNoteRow extends SearchableNoteRow {
 }
 
 /**
- * Every live note with what the search filters and the order read (notes and collections rule 43): its
+ * Every live note with what the search filters and the order read. A postponed occurrence
+ * gives the note the day it comes back (scheduling rule 20), like the agenda does. (notes and collections rule 43): its
  * collections, their tags, and its first live event.
  */
 export const FILTERABLE_NOTES_SQL = `
@@ -182,10 +183,16 @@ export const FILTERABLE_NOTES_SQL = `
     (SELECT group_concat(ct.tag_id) FROM note_collections nc
      JOIN collection_tags ct ON ct.collection_id = nc.collection_id AND ct.deleted_at IS NULL
      WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS tag_ids,
-    e.starts_at, e.all_day, e.done_at, n.last_touched_at, n.priority, n.rating, n.favorite
+    COALESCE(o.snoozed_until, e.starts_at) AS starts_at, e.all_day, e.done_at,
+    n.last_touched_at, n.priority, n.rating, n.favorite
   FROM notes n
   LEFT JOIN events e ON e.id = (
     SELECT id FROM events WHERE note_id = n.id AND deleted_at IS NULL ORDER BY starts_at LIMIT 1
+  )
+  LEFT JOIN event_occurrences o ON o.id = (
+    SELECT id FROM event_occurrences
+    WHERE event_id = e.id AND deleted_at IS NULL AND done_at IS NULL AND snoozed_until IS NOT NULL
+    ORDER BY snoozed_until DESC LIMIT 1
   )
   WHERE n.deleted_at IS NULL
   ORDER BY n.last_touched_at DESC`;
