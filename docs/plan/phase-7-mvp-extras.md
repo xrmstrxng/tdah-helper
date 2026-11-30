@@ -98,6 +98,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-30: fix found on the phone: holding a postponed note did nothing, because the due map kept only pending occurrences; postponed ones count too, for the day they come back (rule 30).
 - 2026-11-30: asked in review: after Today or Tomorrow (or any day picked without a time) a "Time" chip offers a typed time ("15h", "9:30"); optional, the day alone stays all-day (scheduling rule 31). Core got `parseTypedTime` and `atTimeOfDay`.
 - 2026-11-30: fix found on the phone: an all-day note for today showed as late from midnight (Home flag, "Atrasado", the Overdue filter). An all-day item is late from the next local day only (scheduling rule 32); the escalation rule and the search filters take `allDay`. The typed time now applies as soon as it is understood: a note saved right after typing "19h" kept the day without the time.
+- 2026-11-30: asked in review: the Order button reads "Order: Upcoming" once an order is picked and folds the orders after the pick; Days and Status in the Filters sheet take any number of picks (any of them), like the other groups (notes and collections rules 43 and 44).
 
 ## Review summary
 

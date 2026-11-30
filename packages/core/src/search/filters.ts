@@ -18,10 +18,10 @@ export interface NoteFilters {
   profileModels?: readonly string[];
   /** One of the note's collections carries any of these tags (tags are on collections). */
   tagIds?: readonly string[];
-  /** The note's date, in the user's local days. */
-  day?: DayFilter | undefined;
-  /** Whether the note's date is done, still ahead or already past. Undated notes match none. */
-  status?: StatusFilter | undefined;
+  /** The note's date, in the user's local days: any of these. */
+  days?: readonly DayFilter[];
+  /** Done, still ahead or already past: any of these. Undated notes match none. */
+  statuses?: readonly StatusFilter[];
   /** Any of these star counts (rule 45). Unrated notes match none. */
   ratings?: readonly number[];
 }
@@ -45,13 +45,13 @@ export interface FilterableNote {
 const some = (list: readonly unknown[] | undefined) => list !== undefined && list.length > 0;
 
 export function hasAnyFilter(filters: NoteFilters): boolean {
-  return Boolean(
+  return (
     some(filters.collectionIds) ||
     some(filters.profileModels) ||
     some(filters.tagIds) ||
-    filters.day ||
-    filters.status ||
-    some(filters.ratings),
+    some(filters.days) ||
+    some(filters.statuses) ||
+    some(filters.ratings)
   );
 }
 
@@ -98,12 +98,20 @@ export function matchesFilters(
   filters: NoteFilters,
   options: { now: Date; timeZone: string },
 ): boolean {
-  const { tagIds = [], day, status, ratings = [] } = filters;
+  const { tagIds = [], days = [], statuses = [], ratings = [] } = filters;
   if (!matchesWhere(note, filters)) return false;
   if (ratings.length > 0 && (note.rating === null || !ratings.includes(note.rating))) return false;
   if (tagIds.length > 0 && !tagIds.some((id) => note.tagIds.includes(id))) return false;
-  if (day !== undefined && !matchesDay(note, day, options.now, options.timeZone)) return false;
-  if (status !== undefined && !matchesStatus(note, status, options.now, options.timeZone)) {
+  if (
+    days.length > 0 &&
+    !days.some((day) => matchesDay(note, day, options.now, options.timeZone))
+  ) {
+    return false;
+  }
+  if (
+    statuses.length > 0 &&
+    !statuses.some((status) => matchesStatus(note, status, options.now, options.timeZone))
+  ) {
     return false;
   }
   return true;

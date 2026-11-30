@@ -46,28 +46,20 @@ function listPicks(search: FilteredSearch, t: TFunction): Pick[] {
         search.toggleTag(option.id);
       },
     })),
-    ...(filters.day
-      ? [
-          {
-            key: 'day',
-            label: t(`search.day.${filters.day}`),
-            remove: () => {
-              search.setDay(undefined);
-            },
-          },
-        ]
-      : []),
-    ...(filters.status
-      ? [
-          {
-            key: 'status',
-            label: t(`search.status.${filters.status}`),
-            remove: () => {
-              search.setStatus(undefined);
-            },
-          },
-        ]
-      : []),
+    ...filters.days.map((day) => ({
+      key: `day:${day}`,
+      label: t(`search.day.${day}`),
+      remove: () => {
+        search.toggleDay(day);
+      },
+    })),
+    ...filters.statuses.map((status) => ({
+      key: `status:${status}`,
+      label: t(`search.status.${status}`),
+      remove: () => {
+        search.toggleStatus(status);
+      },
+    })),
     ...filters.ratings.map((stars) => ({
       key: `rating:${String(stars)}`,
       label: t('search.rating.stars', { count: stars }),
@@ -81,7 +73,8 @@ function listPicks(search: FilteredSearch, t: TFunction): Pick[] {
 /**
  * Under the search box (notes and collections rules 43 and 44): two buttons. "Filters" opens
  * the sheet where picks are added, changed or taken away, and shows how many are on; "Order"
- * unfolds Recent, Upcoming and Priority. Under them, the picks on, each one removable.
+ * unfolds the orders and folds them again once one is picked, reading "Order: Upcoming" from
+ * then on. Under them, the picks on, each one removable.
  */
 export function SearchControls({ search }: { search: FilteredSearch }) {
   const { t } = useTranslation();
@@ -114,7 +107,11 @@ export function SearchControls({ search }: { search: FilteredSearch }) {
         />
         <Chip
           testID="search-order"
-          label={order === 'recent' ? t('search.orderBy') : t(`search.order.${order}`)}
+          label={
+            order === 'recent'
+              ? t('search.orderBy')
+              : `${t('search.orderBy')}: ${t(`search.order.${order}`)}`
+          }
           selected={isOrderOpen || order !== 'recent'}
           accessibilityState={{ expanded: isOrderOpen }}
           onPress={() => {
@@ -122,7 +119,15 @@ export function SearchControls({ search }: { search: FilteredSearch }) {
           }}
         />
       </View>
-      {isOrderOpen ? <SortChips order={order} onChange={search.setOrder} /> : null}
+      {isOrderOpen ? (
+        <SortChips
+          order={order}
+          onChange={(next) => {
+            search.setOrder(next);
+            setIsOrderOpen(false);
+          }}
+        />
+      ) : null}
       {picks.length > 0 ? (
         <View style={styles.row} testID="active-filters">
           {picks.map((pick) => (

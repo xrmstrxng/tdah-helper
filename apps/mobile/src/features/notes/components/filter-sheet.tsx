@@ -79,37 +79,6 @@ function FilterGroup({ title, all, options, more, selectedIds, onToggle, emptyTe
   );
 }
 
-interface SingleChoiceProps {
-  title: string;
-  options: readonly Option[];
-  picked: string | undefined;
-  onPick: (value: string | undefined) => void;
-}
-
-/** Days or status: one pick, tapped again to clear. */
-function SingleChoice({ title, options, picked, onPick }: SingleChoiceProps) {
-  return (
-    <View style={styles.group}>
-      <Text variant="label" tone="muted" accessibilityRole="header">
-        {title}
-      </Text>
-      <View style={styles.chips}>
-        {options.map((option) => (
-          <Chip
-            key={option.id}
-            label={option.label}
-            selected={option.id === picked}
-            accessibilityState={{ selected: option.id === picked }}
-            onPress={() => {
-              onPick(option.id === picked ? undefined : option.id);
-            }}
-          />
-        ))}
-      </View>
-    </View>
-  );
-}
-
 interface AllOptionsProps {
   options: readonly RankedOption[];
   selectedIds: readonly string[];
@@ -174,7 +143,8 @@ type ProfileKind = 'person' | 'place';
  * The Filters sheet (notes and collections rule 43): people, places and the user's collections
  * (any of the picked ones, "Léo or Lisboa"), tags, days and status. People and places show
  * their three busiest pages and "+N" for the rest, which opens the whole list with a search by
- * name. Picks apply as they are tapped; the sheet is where they are added, changed or taken away.
+ * name. Days and status take any number of picks. Picks apply as they are tapped; the sheet is
+ * where they are added, changed or taken away.
  */
 export function FilterSheet({ visible, search, onClose }: FilterSheetProps) {
   const { t } = useTranslation();
@@ -270,21 +240,23 @@ export function FilterSheet({ visible, search, onClose }: FilterSheetProps) {
             onToggle={search.toggleTag}
             emptyText={t('search.filters.none')}
           />
-          <SingleChoice
+          <FilterGroup
             title={t('search.filters.day')}
             options={dayOptions}
-            picked={filters.day}
-            onPick={(value) => {
-              search.setDay(value as DayFilter | undefined);
+            selectedIds={filters.days}
+            onToggle={(id) => {
+              search.toggleDay(id as DayFilter);
             }}
+            emptyText={t('search.filters.none')}
           />
-          <SingleChoice
+          <FilterGroup
             title={t('search.filters.status')}
             options={statusOptions}
-            picked={filters.status}
-            onPick={(value) => {
-              search.setStatus(value as StatusFilter | undefined);
+            selectedIds={filters.statuses}
+            onToggle={(id) => {
+              search.toggleStatus(id as StatusFilter);
             }}
+            emptyText={t('search.filters.none')}
           />
           <FilterGroup
             title={t('search.filters.rating')}

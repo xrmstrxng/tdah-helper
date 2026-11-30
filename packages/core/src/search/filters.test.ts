@@ -46,31 +46,31 @@ describe('matchesFilters (notes and collections rule 43)', () => {
   it('reads days in the local time zone', () => {
     // 23:30 in São Paulo on the 25th is already the 26th in UTC.
     const lateTonight = note({ startsAt: new Date('2026-11-26T02:30:00Z') });
-    expect(matchesFilters(lateTonight, { day: 'today' }, options)).toBe(true);
-    expect(matchesFilters(lateTonight, { day: 'tomorrow' }, options)).toBe(false);
+    expect(matchesFilters(lateTonight, { days: ['today'] }, options)).toBe(true);
+    expect(matchesFilters(lateTonight, { days: ['tomorrow'] }, options)).toBe(false);
     const inSixDays = note({ startsAt: new Date('2026-12-01T12:00:00Z') });
-    expect(matchesFilters(inSixDays, { day: 'week' }, options)).toBe(true);
-    expect(matchesFilters(inSixDays, { day: 'today' }, options)).toBe(false);
+    expect(matchesFilters(inSixDays, { days: ['week'] }, options)).toBe(true);
+    expect(matchesFilters(inSixDays, { days: ['today'] }, options)).toBe(false);
     const inNineDays = note({ startsAt: new Date('2026-12-04T12:00:00Z') });
-    expect(matchesFilters(inNineDays, { day: 'week' }, options)).toBe(false);
-    expect(matchesFilters(note({}), { day: 'undated' }, options)).toBe(true);
-    expect(matchesFilters(inSixDays, { day: 'undated' }, options)).toBe(false);
+    expect(matchesFilters(inNineDays, { days: ['week'] }, options)).toBe(false);
+    expect(matchesFilters(note({}), { days: ['undated'] }, options)).toBe(true);
+    expect(matchesFilters(inSixDays, { days: ['undated'] }, options)).toBe(false);
   });
 
   it('tells overdue, pending and done apart; undated notes have no status', () => {
     const past = note({ startsAt: new Date('2026-11-24T13:00:00Z') });
     const ahead = note({ startsAt: new Date('2026-11-27T13:00:00Z') });
     const done = note({ startsAt: new Date('2026-11-24T13:00:00Z'), doneAt: options.now });
-    expect(matchesFilters(past, { status: 'overdue' }, options)).toBe(true);
-    expect(matchesFilters(past, { status: 'pending' }, options)).toBe(false);
-    expect(matchesFilters(ahead, { status: 'pending' }, options)).toBe(true);
-    expect(matchesFilters(done, { status: 'done' }, options)).toBe(true);
-    expect(matchesFilters(done, { status: 'overdue' }, options)).toBe(false);
-    expect(matchesFilters(note({}), { status: 'pending' }, options)).toBe(false);
+    expect(matchesFilters(past, { statuses: ['overdue'] }, options)).toBe(true);
+    expect(matchesFilters(past, { statuses: ['pending'] }, options)).toBe(false);
+    expect(matchesFilters(ahead, { statuses: ['pending'] }, options)).toBe(true);
+    expect(matchesFilters(done, { statuses: ['done'] }, options)).toBe(true);
+    expect(matchesFilters(done, { statuses: ['overdue'] }, options)).toBe(false);
+    expect(matchesFilters(note({}), { statuses: ['pending'] }, options)).toBe(false);
     // An all-day note for today (midnight in São Paulo) is still pending at noon (rule 32).
     const todayAllDay = note({ startsAt: new Date('2026-11-25T03:00:00Z'), allDay: true });
-    expect(matchesFilters(todayAllDay, { status: 'pending' }, options)).toBe(true);
-    expect(matchesFilters(todayAllDay, { status: 'overdue' }, options)).toBe(false);
+    expect(matchesFilters(todayAllDay, { statuses: ['pending'] }, options)).toBe(true);
+    expect(matchesFilters(todayAllDay, { statuses: ['overdue'] }, options)).toBe(false);
   });
 
   it('picked star counts match exactly and leave unrated notes out (rule 45)', () => {
@@ -80,14 +80,25 @@ describe('matchesFilters (notes and collections rule 43)', () => {
     expect(hasAnyFilter({ ratings: [] })).toBe(false);
   });
 
+  it('several days or statuses picked are any of them (maintainer, 2026-11-30)', () => {
+    const lateTonight = note({ startsAt: new Date('2026-11-26T02:30:00Z') });
+    expect(matchesFilters(lateTonight, { days: ['tomorrow', 'today'] }, options)).toBe(true);
+    expect(matchesFilters(lateTonight, { days: ['tomorrow', 'undated'] }, options)).toBe(false);
+    const done = note({ startsAt: new Date('2026-11-24T13:00:00Z'), doneAt: options.now });
+    expect(matchesFilters(done, { statuses: ['overdue', 'done'] }, options)).toBe(true);
+    expect(matchesFilters(done, { statuses: ['overdue', 'pending'] }, options)).toBe(false);
+  });
+
   it('combines the dimensions with and', () => {
     const leoToday = note({
       collectionIds: ['leo'],
       collectionModels: ['person'],
       startsAt: new Date('2026-11-25T18:00:00Z'),
     });
-    expect(matchesFilters(leoToday, { collectionIds: ['leo'], day: 'today' }, options)).toBe(true);
-    expect(matchesFilters(leoToday, { collectionIds: ['leo'], status: 'done' }, options)).toBe(
+    expect(matchesFilters(leoToday, { collectionIds: ['leo'], days: ['today'] }, options)).toBe(
+      true,
+    );
+    expect(matchesFilters(leoToday, { collectionIds: ['leo'], statuses: ['done'] }, options)).toBe(
       false,
     );
   });

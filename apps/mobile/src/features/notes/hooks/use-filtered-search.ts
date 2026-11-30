@@ -33,8 +33,9 @@ export interface SearchFilterState {
   /** "All people", "all places". */
   profileModels: readonly string[];
   tagIds: readonly string[];
-  day?: DayFilter | undefined;
-  status?: StatusFilter | undefined;
+  /** Any of the picked days; any of the picked statuses. */
+  days: readonly DayFilter[];
+  statuses: readonly StatusFilter[];
   /** Star counts picked, any of them. */
   ratings: readonly number[];
 }
@@ -43,6 +44,8 @@ export const EMPTY_FILTERS: SearchFilterState = {
   collectionIds: [],
   profileModels: [],
   tagIds: [],
+  days: [],
+  statuses: [],
   ratings: [],
 };
 
@@ -113,11 +116,11 @@ export function useFilteredSearch() {
     toggleTag: (id: string) => {
       setFilters({ ...filters, tagIds: toggled(filters.tagIds, id) });
     },
-    setDay: (day: DayFilter | undefined) => {
-      setFilters({ ...filters, day });
+    toggleDay: (day: DayFilter) => {
+      setFilters({ ...filters, days: toggled(filters.days, day) });
     },
-    setStatus: (status: StatusFilter | undefined) => {
-      setFilters({ ...filters, status });
+    toggleStatus: (status: StatusFilter) => {
+      setFilters({ ...filters, statuses: toggled(filters.statuses, status) });
     },
     toggleRating: (stars: number) => {
       setFilters({ ...filters, ratings: toggled(filters.ratings, stars) });
@@ -130,8 +133,8 @@ export function useFilteredSearch() {
       filters.collectionIds.length +
       filters.profileModels.length +
       filters.tagIds.length +
-      (filters.day ? 1 : 0) +
-      (filters.status ? 1 : 0) +
+      filters.days.length +
+      filters.statuses.length +
       filters.ratings.length,
     order,
     setOrder,
