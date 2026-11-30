@@ -1,3 +1,4 @@
+import type { TimeOfDay } from '../reminders/quiet-hours.js';
 import { normalizeForMatching } from '../shared/text.js';
 import {
   addDays,
@@ -247,6 +248,17 @@ function findTime(text: string): TimeMatch | undefined {
     return { index: match.index, length: match[0].length, hour, minute };
   }
   return undefined;
+}
+
+/** A time typed on its own ("15h", "9:30", "3pm"), or undefined when there is none. */
+export function parseTypedTime(typed: string): TimeOfDay | undefined {
+  const time = findTime(normalizeForMatching(typed.normalize('NFC')));
+  return time && { hour: time.hour, minute: time.minute };
+}
+
+/** The same local day as `day` at `time` (scheduling rule 31). */
+export function atTimeOfDay(day: Date, time: TimeOfDay, timeZone: string): Date {
+  return fromLocalDateTime({ ...toLocalDateTime(day, timeZone), ...time }, timeZone);
 }
 
 function spanText(original: string, matches: readonly Match[]): string {

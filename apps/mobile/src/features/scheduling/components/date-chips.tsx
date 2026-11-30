@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { formatWhen } from '../format-when';
 import { useDateParser } from '../hooks/use-date-parser';
 import { TypedDateField } from './typed-date-field';
+import { TypedTimeField } from './typed-time-field';
 import type { When } from '../repository';
 
 interface DateChipsProps {
@@ -18,30 +19,53 @@ interface DateChipsProps {
 
 /**
  * Optional date for a note: Today, Tomorrow, or typed in plain words ("sexta 15h"). Nothing
- * forces a date; a note without one is still a note (scheduling rule 1).
+ * forces a date; a note without one is still a note (scheduling rule 1). A day picked without
+ * a time offers one ("Time"), never requires it (rule 31).
  */
 export function DateChips({ when, isPrefilled = false, onPick, onClear }: DateChipsProps) {
   const { t, i18n } = useTranslation();
   const { timeZone } = useDateParser();
   const [isTyping, setIsTyping] = useState(false);
+  const [isTypingTime, setIsTypingTime] = useState(false);
   const pickDay = (daysAhead: number) => {
     onPick({ startsAt: calculateLocalDayStart(new Date(), timeZone, daysAhead), allDay: true });
   };
 
   if (when) {
     return (
-      <View style={styles.row}>
-        <Chip
-          testID="date-chip"
-          label={formatWhen(when, i18n.language, timeZone)}
-          selected
-          disabled
-        />
-        <Chip
-          testID="date-clear"
-          label={isPrefilled ? t('when.undo') : t('when.remove')}
-          onPress={onClear}
-        />
+      <View style={styles.section}>
+        <View style={styles.row}>
+          <Chip
+            testID="date-chip"
+            label={formatWhen(when, i18n.language, timeZone)}
+            selected
+            disabled
+          />
+          {when.allDay ? (
+            <Chip
+              testID="time-add"
+              label={t('when.addTime')}
+              selected={isTypingTime}
+              onPress={() => {
+                setIsTypingTime(!isTypingTime);
+              }}
+            />
+          ) : null}
+          <Chip
+            testID="date-clear"
+            label={isPrefilled ? t('when.undo') : t('when.remove')}
+            onPress={onClear}
+          />
+        </View>
+        {isTypingTime && when.allDay ? (
+          <TypedTimeField
+            day={when}
+            onPick={(timed) => {
+              setIsTypingTime(false);
+              onPick(timed);
+            }}
+          />
+        ) : null}
       </View>
     );
   }

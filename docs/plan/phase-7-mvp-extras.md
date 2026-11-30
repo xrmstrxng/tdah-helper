@@ -96,6 +96,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-30: asked in review: holding a Recaps row of a note with an open date opens the Done, Postpone and Change date sheet (scheduling rule 30); the due context now knows every open occurrence of the agenda window, not only today's and the overdue ones. The row's heading signs moved to their own component to keep the row's complexity under the limit.
 - 2026-11-30: found in review: "2 de dezembro" was not read as a date (only the weekday before it was, and the words stayed in the text). The parser now reads a day with its month's name, in both languages, with an optional weekday before and year after (scheduling rule 3).
 - 2026-11-30: fix found on the phone: holding a postponed note did nothing, because the due map kept only pending occurrences; postponed ones count too, for the day they come back (rule 30).
+- 2026-11-30: asked in review: after Today or Tomorrow (or any day picked without a time) a "Time" chip offers a typed time ("15h", "9:30"); optional, the day alone stays all-day (scheduling rule 31). Core got `parseTypedTime` and `atTimeOfDay`.
 
 ## Review summary
 

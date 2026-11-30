@@ -323,7 +323,11 @@
     "notUnderstood": "Not sure what date that is. Try \"friday 3pm\".",
     "undo": "Not a date",
     "remove": "Remove date",
-    "save": "Save"
+    "save": "Save",
+    "addTime": "Time",
+    "timeLabel": "What time?",
+    "timeHint": "For example: 3pm, 9:30",
+    "timeNotUnderstood": "Not sure what time that is. Try \"3pm\"."
   },
   "repeat": {
     "none": "Does not repeat",

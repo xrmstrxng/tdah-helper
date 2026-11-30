@@ -323,7 +323,11 @@
     "notUnderstood": "Não entendi a data. Tente \"sexta 15h\".",
     "undo": "Não é data",
     "remove": "Tirar data",
-    "save": "Salvar"
+    "save": "Salvar",
+    "addTime": "Hora",
+    "timeLabel": "Que hora?",
+    "timeHint": "Por exemplo: 15h, 9:30",
+    "timeNotUnderstood": "Não entendi a hora. Tente \"15h\"."
   },
   "repeat": {
     "none": "Não repete",

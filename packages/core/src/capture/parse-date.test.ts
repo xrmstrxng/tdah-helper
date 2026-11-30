@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseDateMention, type DateLocale } from './parse-date.js';
+import { atTimeOfDay, parseDateMention, parseTypedTime, type DateLocale } from './parse-date.js';
 
 const TZ = 'America/Sao_Paulo';
 // Wednesday 2026-10-14, 10:00 in São Paulo.
@@ -61,5 +61,17 @@ describe('parseDateMention (scheduling rule 3, Phase 4 acceptance)', () => {
   it('finds nothing in text without a date', () => {
     expect(parse('comprar pão')).toBeUndefined();
     expect(parse('25 graus lá fora')).toBeUndefined();
+  });
+  it('puts a typed time on a day already picked, and leaves it all-day otherwise (rule 31)', () => {
+    const day = parse('amanha');
+    expect(day?.allDay).toBe(true);
+    const dayStart = day?.startsAt ?? new Date(0);
+    expect(parseTypedTime('15h')).toEqual({ hour: 15, minute: 0 });
+    expect(parseTypedTime('9:30')).toEqual({ hour: 9, minute: 30 });
+    expect(parseTypedTime('3pm')).toEqual({ hour: 15, minute: 0 });
+    expect(parseTypedTime('logo')).toBeUndefined();
+    expect(atTimeOfDay(dayStart, { hour: 15, minute: 0 }, TZ).toISOString()).toBe(
+      '2026-10-15T18:00:00.000Z',
+    );
   });
 });
