@@ -92,6 +92,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-30: asked in review: the Inbox is "Aleatoriedades" in Portuguese (English keeps "Random stuff"), and Move to offers it only as a quiet last link, only for a note that is in a space (`moveNoteToInbox` leaves every space and page): a loose note starts there, as the maintainer pointed out.
 - 2026-11-30: fix found on the phone: the swiped row let its text show over the actions while opening and closing (transparent row) and dragged with double friction; the row now has the screen background, no friction, narrower actions and a shorter "Move" label.
 - 2026-11-30: asked in review: the rating filter is a pick of star counts ("1 ★" to "5 ★", any number of them) instead of "N or more".
+- 2026-11-30: asked in review: dragging a row past 60% of its width fills the pane with Delete and runs it on release, like WhatsApp, with a light haptic at the threshold.
 
 ## Review summary
 
