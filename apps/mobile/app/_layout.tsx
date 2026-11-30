@@ -6,6 +6,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useAttachmentUploads } from '../src/features/attachments/hooks/use-attachment-uploads';
 import { useOfflineAttachments } from '../src/features/attachments/hooks/use-offline-attachments';
 import { useAutoArchive } from '../src/features/notes/hooks/use-auto-archive';
@@ -97,14 +98,17 @@ export default function RootLayout() {
   if (!isReady) return null;
 
   return (
-    <PowerSyncContext.Provider value={localDatabase}>
-      <PreferencesProvider>
-        <AttachmentCountsProvider>
-          <LockedContentProvider>
-            <ThemedStack isSignedIn={auth.status === 'signed-in'} />
-          </LockedContentProvider>
-        </AttachmentCountsProvider>
-      </PreferencesProvider>
-    </PowerSyncContext.Provider>
+    // Swipeable rows (notes and collections rule 49) need the gesture root above everything.
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <PowerSyncContext.Provider value={localDatabase}>
+        <PreferencesProvider>
+          <AttachmentCountsProvider>
+            <LockedContentProvider>
+              <ThemedStack isSignedIn={auth.status === 'signed-in'} />
+            </LockedContentProvider>
+          </AttachmentCountsProvider>
+        </PreferencesProvider>
+      </PowerSyncContext.Provider>
+    </GestureHandlerRootView>
   );
 }
