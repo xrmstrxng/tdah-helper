@@ -27,8 +27,10 @@ export function DueProvider({ children }: { children: ReactNode }) {
   const db = usePowerSync();
   const today = useToday();
   const byNote = new Map<string, TodayItem>();
+  // Open: still pending, or waiting to come back from a postpone (its row shows the new day).
+  const isOpen = (status: TodayItem['status']) => status === 'pending' || status === 'snoozed';
   for (const item of [...today.overdue, ...today.today, ...today.scheduled, ...today.later]) {
-    if (item.status !== 'pending' || !item.noteId || byNote.has(item.noteId)) continue;
+    if (!isOpen(item.status) || !item.noteId || byNote.has(item.noteId)) continue;
     byNote.set(item.noteId, item);
   }
   const value: DueActions = {
