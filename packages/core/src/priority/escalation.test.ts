@@ -72,4 +72,16 @@ describe('calculateEffectivePriority (priority rules 5 to 7)', () => {
       calculateEffectivePriority(input({ stored: 'low', dueAt: today, autoEscalate: false })),
     ).toEqual({ priority: 'low', isOverdue: false });
   });
+  it('an all-day item is late from the next local day, not during its day (scheduling rule 32)', () => {
+    // Midnight in São Paulo on the 11th (today) and on the 10th.
+    const todayAllDay = at('2027-10-11T03:00:00.000Z');
+    const yesterdayAllDay = at('2027-10-10T03:00:00.000Z');
+    expect(calculateEffectivePriority(input({ dueAt: todayAllDay, allDay: true })).isOverdue).toBe(
+      false,
+    );
+    expect(calculateEffectivePriority(input({ dueAt: todayAllDay })).isOverdue).toBe(true);
+    expect(
+      calculateEffectivePriority(input({ dueAt: yesterdayAllDay, allDay: true })).isOverdue,
+    ).toBe(true);
+  });
 });

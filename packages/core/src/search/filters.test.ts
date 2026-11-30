@@ -10,6 +10,7 @@ const note = (overrides: Partial<FilterableNote>): FilterableNote => ({
   collectionModels: [],
   tagIds: [],
   startsAt: null,
+  allDay: false,
   doneAt: null,
   rating: null,
   ...overrides,
@@ -66,6 +67,10 @@ describe('matchesFilters (notes and collections rule 43)', () => {
     expect(matchesFilters(done, { status: 'done' }, options)).toBe(true);
     expect(matchesFilters(done, { status: 'overdue' }, options)).toBe(false);
     expect(matchesFilters(note({}), { status: 'pending' }, options)).toBe(false);
+    // An all-day note for today (midnight in São Paulo) is still pending at noon (rule 32).
+    const todayAllDay = note({ startsAt: new Date('2026-11-25T03:00:00Z'), allDay: true });
+    expect(matchesFilters(todayAllDay, { status: 'pending' }, options)).toBe(true);
+    expect(matchesFilters(todayAllDay, { status: 'overdue' }, options)).toBe(false);
   });
 
   it('picked star counts match exactly and leave unrated notes out (rule 45)', () => {

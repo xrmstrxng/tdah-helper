@@ -60,6 +60,7 @@ function toFilterable(row: FilterableNoteRow): FilterableNote & SortableNote {
     collectionModels: [...splitIds(row.collection_models), ...splitIds(row.parent_models)],
     tagIds: splitIds(row.tag_ids),
     startsAt: row.starts_at ? new Date(row.starts_at) : null,
+    allDay: row.all_day === 1,
     doneAt: row.done_at ? new Date(row.done_at) : null,
     lastTouchedAt: new Date(row.last_touched_at),
     priority: prioritySchema.catch('normal').parse(row.priority),

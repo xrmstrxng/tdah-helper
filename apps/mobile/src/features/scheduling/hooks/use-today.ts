@@ -62,6 +62,7 @@ export function useToday() {
     const effective = calculateEffectivePriority({
       stored: prioritySchema.catch('normal').parse(row?.note_priority ?? 'normal'),
       dueAt: item.startsAt,
+      allDay: item.allDay,
       isOpen: item.status === 'pending',
       autoEscalate: preferences.auto_escalate,
       now,

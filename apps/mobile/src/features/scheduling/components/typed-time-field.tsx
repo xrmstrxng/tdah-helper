@@ -10,21 +10,25 @@ interface TypedTimeFieldProps {
   /** The day already picked; the time goes on it. */
   day: When;
   onPick: (when: When) => void;
+  /** The field is done with: Save, the chip or the keyboard's Done. */
+  onDone: () => void;
 }
 
 /**
  * A time typed in plain words ("15h", "9:30") for a day already picked (scheduling rule 31).
- * How the app understood it is shown as a chip; Save (or the chip, or the keyboard's Done)
- * confirms it.
+ * The time applies as soon as it is understood, so saving the note right away keeps it; the
+ * chip shows how the app read it, and Save only closes the field.
  */
-export function TypedTimeField({ day, onPick }: TypedTimeFieldProps) {
+export function TypedTimeField({ day, onPick, onDone }: TypedTimeFieldProps) {
   const { t, i18n } = useTranslation();
   const { parseTime, withTime, timeZone } = useDateParser();
   const [typed, setTyped] = useState('');
   const time = typed.trim() === '' ? undefined : parseTime(typed);
   const timed = time ? withTime(day, time) : undefined;
-  const confirm = () => {
-    if (timed) onPick(timed);
+  const change = (text: string) => {
+    setTyped(text);
+    const read = parseTime(text);
+    if (read) onPick(withTime(day, read));
   };
   return (
     <>
@@ -33,10 +37,10 @@ export function TypedTimeField({ day, onPick }: TypedTimeFieldProps) {
         label={t('when.timeLabel')}
         hint={t('when.timeHint')}
         value={typed}
-        onChangeText={setTyped}
+        onChangeText={change}
         autoFocus
         returnKeyType="done"
-        onSubmitEditing={confirm}
+        onSubmitEditing={onDone}
       />
       {timed ? (
         <View style={styles.row}>
@@ -44,9 +48,9 @@ export function TypedTimeField({ day, onPick }: TypedTimeFieldProps) {
             testID="time-confirm"
             label={formatWhen(timed, i18n.language, timeZone)}
             selected
-            onPress={confirm}
+            onPress={onDone}
           />
-          <Button testID="time-save" label={t('when.save')} onPress={confirm} />
+          <Button testID="time-save" label={t('when.save')} onPress={onDone} />
         </View>
       ) : typed.trim() !== '' ? (
         <Text tone="muted" variant="caption">

@@ -35,6 +35,8 @@ export interface FilterableNote {
   tagIds: readonly string[];
   /** The note's first live event, if any. */
   startsAt: Date | null;
+  /** An all-day date is overdue from the next local day only (scheduling rule 32). */
+  allDay: boolean;
   doneAt: Date | null;
   /** 1 to 5 stars, or null. */
   rating: number | null;
@@ -72,11 +74,22 @@ function matchesDay(note: FilterableNote, day: DayFilter, now: Date, timeZone: s
   return compareLocalDates(date, today) >= 0 && compareLocalDates(date, addDays(today, 7)) <= 0;
 }
 
-function matchesStatus(note: FilterableNote, status: StatusFilter, now: Date): boolean {
+function isLate(note: FilterableNote, startsAt: Date, now: Date, timeZone: string): boolean {
+  if (!note.allDay) return startsAt < now;
+  return compareLocalDates(toLocalDateTime(startsAt, timeZone), toLocalDateTime(now, timeZone)) < 0;
+}
+
+function matchesStatus(
+  note: FilterableNote,
+  status: StatusFilter,
+  now: Date,
+  timeZone: string,
+): boolean {
   if (note.startsAt === null) return false;
   if (status === 'done') return note.doneAt !== null;
   if (note.doneAt !== null) return false;
-  return status === 'overdue' ? note.startsAt < now : note.startsAt >= now;
+  const late = isLate(note, note.startsAt, now, timeZone);
+  return status === 'overdue' ? late : !late;
 }
 
 /** Every dimension set must hold; an empty filter set matches every note. */
@@ -90,6 +103,8 @@ export function matchesFilters(
   if (ratings.length > 0 && (note.rating === null || !ratings.includes(note.rating))) return false;
   if (tagIds.length > 0 && !tagIds.some((id) => note.tagIds.includes(id))) return false;
   if (day !== undefined && !matchesDay(note, day, options.now, options.timeZone)) return false;
-  if (status !== undefined && !matchesStatus(note, status, options.now)) return false;
+  if (status !== undefined && !matchesStatus(note, status, options.now, options.timeZone)) {
+    return false;
+  }
   return true;
 }

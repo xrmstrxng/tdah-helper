@@ -19,8 +19,8 @@ interface DateChipsProps {
 
 /**
  * Optional date for a note: Today, Tomorrow, or typed in plain words ("sexta 15h"). Nothing
- * forces a date; a note without one is still a note (scheduling rule 1). A day picked without
- * a time offers one ("Time"), never requires it (rule 31).
+ * forces a date; a note without one is still a note (scheduling rule 1). A picked day offers a
+ * time ("Time"), never requires it; the time applies as soon as it is read (rule 31).
  */
 export function DateChips({ when, isPrefilled = false, onPick, onClear }: DateChipsProps) {
   const { t, i18n } = useTranslation();
@@ -41,28 +41,26 @@ export function DateChips({ when, isPrefilled = false, onPick, onClear }: DateCh
             selected
             disabled
           />
-          {when.allDay ? (
-            <Chip
-              testID="time-add"
-              label={t('when.addTime')}
-              selected={isTypingTime}
-              onPress={() => {
-                setIsTypingTime(!isTypingTime);
-              }}
-            />
-          ) : null}
+          <Chip
+            testID="time-add"
+            label={t('when.addTime')}
+            selected={isTypingTime}
+            onPress={() => {
+              setIsTypingTime(!isTypingTime);
+            }}
+          />
           <Chip
             testID="date-clear"
             label={isPrefilled ? t('when.undo') : t('when.remove')}
             onPress={onClear}
           />
         </View>
-        {isTypingTime && when.allDay ? (
+        {isTypingTime ? (
           <TypedTimeField
             day={when}
-            onPick={(timed) => {
+            onPick={onPick}
+            onDone={() => {
               setIsTypingTime(false);
-              onPick(timed);
             }}
           />
         ) : null}

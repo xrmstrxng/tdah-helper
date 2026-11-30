@@ -12,6 +12,8 @@ export interface EscalationInput {
   dueAt: Date | undefined;
   /** False for done, skipped or snoozed occurrences: they do not escalate (rule 7). */
   isOpen: boolean;
+  /** An all-day item is late from the next local day, never during its day (scheduling rule 32). */
+  allDay?: boolean;
   /** The `auto_escalate` preference (rule 5); on by default. */
   autoEscalate: boolean;
   now: Date;
@@ -33,14 +35,14 @@ const higherOf = (a: Priority, b: Priority): Priority => (rank[a] >= rank[b] ? a
  * `high` from 1 local day before.
  */
 export function calculateEffectivePriority(input: EscalationInput): EffectivePriority {
-  const { stored, dueAt, isOpen, autoEscalate, now, timeZone } = input;
+  const { stored, dueAt, isOpen, autoEscalate, now, timeZone, allDay = false } = input;
   if (!dueAt || !isOpen) return { priority: stored, isOverdue: false };
-  const isOverdue = dueAt.getTime() < now.getTime();
-  if (!autoEscalate) return { priority: stored, isOverdue };
   const daysLeft = compareLocalDates(
     toLocalDateTime(dueAt, timeZone),
     toLocalDateTime(now, timeZone),
   );
+  const isOverdue = allDay ? daysLeft < 0 : dueAt.getTime() < now.getTime();
+  if (!autoEscalate) return { priority: stored, isOverdue };
   let priority = stored;
   if (daysLeft <= LOW_ESCALATES_DAYS_BEFORE) priority = higherOf(priority, 'normal');
   if (daysLeft <= NORMAL_ESCALATES_DAYS_BEFORE) priority = higherOf(priority, 'high');
