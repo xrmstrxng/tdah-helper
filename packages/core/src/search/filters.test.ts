@@ -68,10 +68,11 @@ describe('matchesFilters (notes and collections rule 43)', () => {
     expect(matchesFilters(note({}), { status: 'pending' }, options)).toBe(false);
   });
 
-  it('a minimum rating leaves unrated notes out (rule 45)', () => {
-    expect(matchesFilters(note({ rating: 4 }), { minRating: 3 }, options)).toBe(true);
-    expect(matchesFilters(note({ rating: 2 }), { minRating: 3 }, options)).toBe(false);
-    expect(matchesFilters(note({}), { minRating: 1 }, options)).toBe(false);
+  it('picked star counts match exactly and leave unrated notes out (rule 45)', () => {
+    expect(matchesFilters(note({ rating: 4 }), { ratings: [3, 4] }, options)).toBe(true);
+    expect(matchesFilters(note({ rating: 2 }), { ratings: [3, 4] }, options)).toBe(false);
+    expect(matchesFilters(note({}), { ratings: [1] }, options)).toBe(false);
+    expect(hasAnyFilter({ ratings: [] })).toBe(false);
   });
 
   it('combines the dimensions with and', () => {

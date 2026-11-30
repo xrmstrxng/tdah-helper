@@ -22,8 +22,8 @@ export interface NoteFilters {
   day?: DayFilter | undefined;
   /** Whether the note's date is done, still ahead or already past. Undated notes match none. */
   status?: StatusFilter | undefined;
-  /** At least this many stars (rule 45). Unrated notes match none. */
-  minRating?: number | undefined;
+  /** Any of these star counts (rule 45). Unrated notes match none. */
+  ratings?: readonly number[];
 }
 
 export interface FilterableNote {
@@ -40,7 +40,7 @@ export interface FilterableNote {
   rating: number | null;
 }
 
-const some = (list: readonly string[] | undefined) => list !== undefined && list.length > 0;
+const some = (list: readonly unknown[] | undefined) => list !== undefined && list.length > 0;
 
 export function hasAnyFilter(filters: NoteFilters): boolean {
   return Boolean(
@@ -49,7 +49,7 @@ export function hasAnyFilter(filters: NoteFilters): boolean {
     some(filters.tagIds) ||
     filters.day ||
     filters.status ||
-    filters.minRating,
+    some(filters.ratings),
   );
 }
 
@@ -85,9 +85,9 @@ export function matchesFilters(
   filters: NoteFilters,
   options: { now: Date; timeZone: string },
 ): boolean {
-  const { tagIds = [], day, status, minRating } = filters;
+  const { tagIds = [], day, status, ratings = [] } = filters;
   if (!matchesWhere(note, filters)) return false;
-  if (minRating !== undefined && (note.rating === null || note.rating < minRating)) return false;
+  if (ratings.length > 0 && (note.rating === null || !ratings.includes(note.rating))) return false;
   if (tagIds.length > 0 && !tagIds.some((id) => note.tagIds.includes(id))) return false;
   if (day !== undefined && !matchesDay(note, day, options.now, options.timeZone)) return false;
   if (status !== undefined && !matchesStatus(note, status, options.now)) return false;
