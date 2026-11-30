@@ -4,7 +4,7 @@
 
 1. A commitment is a note with an event. There is no choice between "note" and "event" before writing.
 2. An event has `starts_at` (or a date with `all_day`), and optionally `rrule`, `location`, `travel_minutes` and `nag_until_done`.
-3. Dates typed in the note ("sexta 15h", "friday 3pm") are parsed on the device and pre-fill the date chips. The user can undo the pre-fill with one tap. Parsing takes the locale, `now` and the timezone as parameters.
+3. Dates typed in the note ("sexta 15h", "friday 3pm", "2 de dezembro", "December 2nd", with or without a year) are parsed on the device and pre-fill the date chips. A weekday written before such a date is part of it. The user can undo the pre-fill with one tap. Parsing takes the locale, `now` and the timezone as parameters.
 4. All date math happens in the user's timezone (`users.timezone`, default `America/Sao_Paulo`) and is stored in UTC.
 
 ## Recurrence
