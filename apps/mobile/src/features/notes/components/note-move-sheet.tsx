@@ -1,8 +1,10 @@
-import { Chip, Text } from '@recto/ui';
+import { Button, Chip, Text } from '@recto/ui';
+import { useQuery } from '@powersync/react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { ActionSheet } from '../../../shared/sheet/action-sheet';
 import { useCaptureCollections } from '../hooks/use-capture-collections';
+import { NOTE_COLLECTIONS_SQL } from '../queries';
 
 interface NoteMoveSheetProps {
   /** The note being moved; undefined keeps the sheet closed. */
@@ -14,11 +16,14 @@ interface NoteMoveSheetProps {
 
 /**
  * "Move to" (notes and collections rule 49): the user's spaces and profile pages as chips.
- * One tap moves the note there and closes the sheet.
+ * One tap moves the note there and closes the sheet. A note that is in a space can also go
+ * back to Random stuff, a quiet link at the end; a loose note is there already.
  */
 export function NoteMoveSheet({ noteId, onPick, onClose }: NoteMoveSheetProps) {
   const { t } = useTranslation();
   const { about, spaces } = useCaptureCollections();
+  const memberships = useQuery<{ id: string }>(NOTE_COLLECTIONS_SQL, [noteId ?? '']);
+  const isInASpace = memberships.data.length > 0;
   const group = (title: string, choices: typeof spaces) =>
     choices.length === 0 ? null : (
       <View style={styles.group}>
@@ -45,20 +50,23 @@ export function NoteMoveSheet({ noteId, onPick, onClose }: NoteMoveSheetProps) {
       onClose={onClose}
       testID="note-move-sheet"
     >
-      <View style={styles.chips}>
-        <Chip
-          testID="move-inbox"
-          label={t('collections.inbox')}
-          onPress={() => {
-            if (noteId) onPick(noteId, null);
-          }}
-        />
-      </View>
       {group(t('capture.spaces'), spaces)}
       {group(t('capture.about'), about)}
       <Text tone="muted" variant="caption">
         {t('note.moveHint')}
       </Text>
+      {isInASpace ? (
+        <Button
+          testID="move-inbox"
+          label={t('note.backToInbox', { inbox: t('collections.inbox') })}
+          variant="quiet"
+          size="small"
+          style={styles.back}
+          onPress={() => {
+            if (noteId) onPick(noteId, null);
+          }}
+        />
+      ) : null}
     </ActionSheet>
   );
 }
@@ -66,4 +74,5 @@ export function NoteMoveSheet({ noteId, onPick, onClose }: NoteMoveSheetProps) {
 const styles = StyleSheet.create({
   group: { gap: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  back: { alignSelf: 'flex-start' },
 });

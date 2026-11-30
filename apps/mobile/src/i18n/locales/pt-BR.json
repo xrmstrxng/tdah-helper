@@ -171,7 +171,8 @@
     "unfavorite": "Tirar dos favoritos",
     "moveTo": "Mover para",
     "delete": "Excluir",
-    "moveHint": "A nota sai das outras caixas e páginas."
+    "moveHint": "A nota sai das outras caixas e páginas.",
+    "backToInbox": "Tirar de todas as caixas (volta para {{inbox}})"
   },
   "noteFields": {
     "ideaStatus": {

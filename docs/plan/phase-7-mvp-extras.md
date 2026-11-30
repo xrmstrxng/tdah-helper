@@ -89,7 +89,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-26: asked in review: a person picked from the "@" suggestions is written without the "@" and shown in navy, underlined, in the capture text (the input renders styled spans for the linked names); the save no longer offers that person again.
 - 2026-11-30: fix found on the phone: a postponed note kept its original date in the Recaps inbox while the countdown already used the new one; the inbox query now takes the open snooze into account (scheduling rule 20).
 - 2026-11-30: asked in review (notes and collections rule 49): a Recaps row slides left to show Move to and Delete (`react-native-gesture-handler`'s ReanimatedSwipeable, added to the app). Delete is the 30 day Trash; Move to opens a sheet of spaces and pages and replaces every membership (`moveNoteToCollection`).
-- 2026-11-30: asked in review: the Inbox is "Aleatoriedades" in Portuguese (English keeps "Random stuff"), and it is the first choice in Move to (`moveNoteToInbox` leaves every space and page).
+- 2026-11-30: asked in review: the Inbox is "Aleatoriedades" in Portuguese (English keeps "Random stuff"), and Move to offers it only as a quiet last link, only for a note that is in a space (`moveNoteToInbox` leaves every space and page): a loose note starts there, as the maintainer pointed out.
 
 ## Review summary
 
