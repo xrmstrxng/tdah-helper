@@ -186,8 +186,8 @@ export function FilterSheet({ visible, search, onClose }: FilterSheetProps) {
   };
   const dayOptions = dayFilters.map((id) => ({ id, label: t(`search.day.${id}`) }));
   const statusOptions = statusFilters.map((id) => ({ id, label: t(`search.status.${id}`) }));
-  const ratingOptions = Array.from({ length: RATING_MAX }, (_, index) => RATING_MAX - index).map(
-    (stars) => ({ id: String(stars), label: t('search.rating.atLeast', { count: stars }) }),
+  const ratingOptions = Array.from({ length: RATING_MAX }, (_, index) => index + 1).map(
+    (stars) => ({ id: String(stars), label: t('search.rating.stars', { count: stars }) }),
   );
   const profileOptions = (kind: ProfileKind) => (kind === 'person' ? search.people : search.places);
   const profileGroup = (kind: ProfileKind) => {
@@ -286,13 +286,14 @@ export function FilterSheet({ visible, search, onClose }: FilterSheetProps) {
               search.setStatus(value as StatusFilter | undefined);
             }}
           />
-          <SingleChoice
+          <FilterGroup
             title={t('search.filters.rating')}
             options={ratingOptions}
-            picked={filters.minRating === undefined ? undefined : String(filters.minRating)}
-            onPick={(value) => {
-              search.setMinRating(value === undefined ? undefined : Number(value));
+            selectedIds={filters.ratings.map(String)}
+            onToggle={(id) => {
+              search.toggleRating(Number(id));
             }}
+            emptyText={t('search.filters.none')}
           />
           {search.filterCount > 0 ? (
             <Button

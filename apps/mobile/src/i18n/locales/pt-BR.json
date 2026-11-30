@@ -292,8 +292,8 @@
     },
     "empty": "Nada aqui ainda. O que está na sua cabeça?",
     "rating": {
-      "atLeast_one": "{{count}}★ ou mais",
-      "atLeast_other": "{{count}}★ ou mais"
+      "stars_one": "{{count}} ★",
+      "stars_other": "{{count}} ★"
     }
   },
   "views": {

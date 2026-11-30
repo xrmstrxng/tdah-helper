@@ -292,8 +292,8 @@
     },
     "empty": "Nothing here yet. What is on your mind?",
     "rating": {
-      "atLeast_one": "{{count}}★ or more",
-      "atLeast_other": "{{count}}★ or more"
+      "stars_one": "{{count}} ★",
+      "stars_other": "{{count}} ★"
     }
   },
   "views": {

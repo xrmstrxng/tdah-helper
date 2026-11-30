@@ -35,20 +35,22 @@ export interface SearchFilterState {
   tagIds: readonly string[];
   day?: DayFilter | undefined;
   status?: StatusFilter | undefined;
-  minRating?: number | undefined;
+  /** Star counts picked, any of them. */
+  ratings: readonly number[];
 }
 
 export const EMPTY_FILTERS: SearchFilterState = {
   collectionIds: [],
   profileModels: [],
   tagIds: [],
+  ratings: [],
 };
 
 const PROFILE_MODELS = ['person', 'pet', 'place'];
 
 const splitIds = (ids: string | null) => (ids ? ids.split(',') : []);
 
-const toggled = (list: readonly string[], value: string) =>
+const toggled = <T>(list: readonly T[], value: T) =>
   list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
 
 function toFilterable(row: FilterableNoteRow): FilterableNote & SortableNote {
@@ -116,8 +118,8 @@ export function useFilteredSearch() {
     setStatus: (status: StatusFilter | undefined) => {
       setFilters({ ...filters, status });
     },
-    setMinRating: (minRating: number | undefined) => {
-      setFilters({ ...filters, minRating });
+    toggleRating: (stars: number) => {
+      setFilters({ ...filters, ratings: toggled(filters.ratings, stars) });
     },
     clearFilters: () => {
       setFilters(EMPTY_FILTERS);
@@ -129,7 +131,7 @@ export function useFilteredSearch() {
       filters.tagIds.length +
       (filters.day ? 1 : 0) +
       (filters.status ? 1 : 0) +
-      (filters.minRating ? 1 : 0),
+      filters.ratings.length,
     order,
     setOrder,
     isLoading: notes.isLoading,
