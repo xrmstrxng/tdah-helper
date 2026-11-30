@@ -40,7 +40,7 @@ export function DueFlagForNote({ noteId }: { noteId: string }) {
   const due = useDue();
   const [isOpen, setIsOpen] = useState(false);
   const item = due?.itemFor(noteId);
-  if (!due || !item) return null;
+  if (!due || !item || item.showsOn > due.todayKey) return null;
   return (
     <>
       <DueFlag

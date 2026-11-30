@@ -1,3 +1,4 @@
+import { formatLocalDate, toLocalDateTime } from '@recto/core';
 import { usePowerSync } from '@powersync/react';
 import { createContext, useContext, type ReactNode } from 'react';
 import { useToday, type TodayItem } from './hooks/use-today';
@@ -7,7 +8,9 @@ import { rescheduleEvent, type RescheduleOutcome } from './reschedule-event';
 
 export interface DueActions {
   timeZone: string;
-  /** The note's open occurrence that is due today or overdue, if there is one. */
+  /** Today's local date, to tell what is due today from what is still ahead. */
+  todayKey: string;
+  /** The note's next open occurrence (overdue, today or within the agenda window), if any. */
   itemFor: (noteId: string) => TodayItem | undefined;
   markDone: (item: TodayItem) => Promise<void>;
   postpone: (item: TodayItem, when: When) => Promise<PostponeOutcome>;
@@ -17,19 +20,20 @@ export interface DueActions {
 const DueContext = createContext<DueActions | undefined>(undefined);
 
 /**
- * What is due, by note, for lists outside this feature (Home's recent notes, rule 29). One
- * agenda for the whole list instead of one per row.
+ * What is due, by note, for lists outside this feature (Home's recent notes, rule 29; the
+ * Recaps rows held down, rule 30). One agenda for the whole list instead of one per row.
  */
 export function DueProvider({ children }: { children: ReactNode }) {
   const db = usePowerSync();
   const today = useToday();
   const byNote = new Map<string, TodayItem>();
-  for (const item of [...today.overdue, ...today.today]) {
+  for (const item of [...today.overdue, ...today.today, ...today.scheduled, ...today.later]) {
     if (item.status !== 'pending' || !item.noteId || byNote.has(item.noteId)) continue;
     byNote.set(item.noteId, item);
   }
   const value: DueActions = {
     timeZone: today.timeZone,
+    todayKey: formatLocalDate(toLocalDateTime(today.now, today.timeZone)),
     itemFor: (noteId) => byNote.get(noteId),
     markDone: (item) => today.markDone(item),
     postpone: (item, when) => today.postpone(item, when),

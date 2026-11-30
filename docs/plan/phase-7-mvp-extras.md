@@ -93,6 +93,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-30: fix found on the phone: the swiped row let its text show over the actions while opening and closing (transparent row) and dragged with double friction; the row now has the screen background, no friction, narrower actions and a shorter "Move" label.
 - 2026-11-30: asked in review: the rating filter is a pick of star counts ("1 ★" to "5 ★", any number of them) instead of "N or more".
 - 2026-11-30: asked in review: dragging a row past 60% of its width fills the pane with Delete and runs it on release, like WhatsApp, with a light haptic at the threshold.
+- 2026-11-30: asked in review: holding a Recaps row of a note with an open date opens the Done, Postpone and Change date sheet (scheduling rule 30); the due context now knows every open occurrence of the agenda window, not only today's and the overdue ones. The row's heading signs moved to their own component to keep the row's complexity under the limit.
 
 ## Review summary
 

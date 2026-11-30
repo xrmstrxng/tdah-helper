@@ -21,8 +21,8 @@ interface OccurrenceSheetProps {
 }
 
 /**
- * The sheet a due flag opens (rule 29): the note's date, then Done, Postpone (rule 20) and
- * Change date (the event itself moves; not for repeating events, whose series would move).
+ * The sheet a due flag opens (rule 29) or holding a Recaps row opens (rule 30): the note's
+ * date, then Done, Postpone (rule 20) and Change date (the event itself moves; not for repeating events, whose series would move).
  * Done is outlined like the others: a filled button read as "already done" (maintainer).
  */
 export function OccurrenceSheet({ visible, item, due, onClose }: OccurrenceSheetProps) {
@@ -48,6 +48,7 @@ export function OccurrenceSheet({ visible, item, due, onClose }: OccurrenceSheet
     if (outcome === 'in-the-past') setMessage('occurrence.postponePast');
     else close();
   };
+  const isAhead = item.showsOn > due.todayKey;
   const done = async () => {
     tapSuccess();
     await due.markDone(item);
@@ -57,8 +58,9 @@ export function OccurrenceSheet({ visible, item, due, onClose }: OccurrenceSheet
     <ActionSheet visible={visible} title={item.title} onClose={close} testID="occurrence-sheet">
       <DateLine
         parts={parts}
-        prefix={item.isOverdue ? t('priority.overdue') : t('today.today')}
-        tone={item.isOverdue ? 'late' : 'accent'}
+        prefix={isAhead ? undefined : item.isOverdue ? t('priority.overdue') : t('today.today')}
+        lead={isAhead ? t('home.dueOn') : undefined}
+        tone={isAhead ? 'text' : item.isOverdue ? 'late' : 'accent'}
       />
       {mode === 'menu' ? (
         <View style={styles.actions}>

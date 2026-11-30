@@ -385,6 +385,7 @@
     "reschedule": "Change date",
     "rescheduleTo": "Change to",
     "flagHint": "Opens Done, Postpone and Change date.",
+    "holdHint": "Hold to mark done, postpone or change the date.",
     "postponeHint": "Comes back at the picked moment; the note keeps its date.",
     "rescheduleHint": "The note's date becomes this one."
   },

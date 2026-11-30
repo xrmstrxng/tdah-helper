@@ -385,6 +385,7 @@
     "reschedule": "Mudar data",
     "rescheduleTo": "Mudar para",
     "flagHint": "Abre Feito, Adiar e Mudar data.",
+    "holdHint": "Segure para marcar feito, adiar ou mudar a data.",
     "postponeHint": "Volta na hora escolhida; a data da nota não muda.",
     "rescheduleHint": "A data da nota passa a ser essa."
   },

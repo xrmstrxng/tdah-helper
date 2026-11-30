@@ -1,17 +1,16 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { Button, Text, useTheme } from '@recto/ui';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import { useEffect } from 'react';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
-import { useAttachmentCount } from '../../../shared/attachments/attachment-counts';
 import { useIsNoteHidden } from '../../../shared/lock/locked-content';
 import { useRevealMotion } from '../../../shared/motion/use-reveal-motion';
 import { SwipeActions } from '../../../shared/swipe/swipe-actions';
 import { DateLine } from '../../../shared/time/date-line';
 import { getNotePreview } from '../note-preview';
 import { NoteBody } from './note-body';
+import { NoteHeading } from './note-heading';
 import type { NoteListRow } from '../queries';
 
 interface NoteListItemProps {
@@ -24,6 +23,8 @@ interface NoteListItemProps {
   dateLead?: string | undefined;
   /** Opens the note; rows without it (Trash) are read only. */
   onOpen?: (() => void) | undefined;
+  /** Holding the row down, for a dated note: its Done, Postpone and Change date (rule 30). */
+  onHold?: (() => void) | undefined;
   action?: { label: string; onPress: () => void } | undefined;
   /** At the right of the text, before the action: the due flag on Home (scheduling rule 29). */
   trailing?: ReactNode;
@@ -42,6 +43,7 @@ export function NoteListItem({
   dateParts,
   dateLead,
   onOpen,
+  onHold,
   action,
   trailing,
   isFavorite = false,
@@ -63,7 +65,6 @@ export function NoteListItem({
   const heading = isHidden ? t('lock.lockedNote') : preview.heading;
   const body = isHidden ? null : preview.body;
   const reveal = useRevealMotion();
-  const attachmentCount = useAttachmentCount(note.id);
   const row = (
     <Animated.View
       {...reveal}
@@ -80,7 +81,9 @@ export function NoteListItem({
         style={styles.text}
         disabled={!onOpen}
         accessibilityRole={onOpen ? 'link' : undefined}
+        accessibilityHint={onHold ? t('occurrence.holdHint') : undefined}
         onPress={onOpen}
+        onLongPress={onHold}
       >
         {dateParts ? (
           <DateLine parts={dateParts} lead={dateLead} tone="text" />
@@ -89,32 +92,12 @@ export function NoteListItem({
             {meta}
           </Text>
         ) : null}
-        <View style={styles.heading}>
-          <Text font="bodyStrong" numberOfLines={1} style={styles.headingText}>
-            {heading}
-          </Text>
-          {isFavorite ? (
-            <Ionicons
-              name="heart"
-              size={14}
-              color={colors.late}
-              accessibilityLabel={t('note.favorite')}
-            />
-          ) : null}
-          {isHidden ? <Ionicons name="lock-closed-outline" size={14} color={colors.muted} /> : null}
-          {attachmentCount > 0 ? (
-            <View
-              style={styles.count}
-              accessible
-              accessibilityLabel={t('attachments.count', { count: attachmentCount })}
-            >
-              <Ionicons name="attach-outline" size={14} color={colors.muted} />
-              <Text tone="muted" variant="caption">
-                {String(attachmentCount)}
-              </Text>
-            </View>
-          ) : null}
-        </View>
+        <NoteHeading
+          noteId={note.id}
+          heading={heading}
+          isFavorite={isFavorite}
+          isHidden={isHidden}
+        />
         {body ? <NoteBody text={body} /> : null}
       </Pressable>
       {trailing}
@@ -144,7 +127,4 @@ const styles = StyleSheet.create({
   },
   text: { flex: 1, gap: 4 },
   glow: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: 12 },
-  heading: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  headingText: { flexShrink: 1 },
-  count: { flexDirection: 'row', alignItems: 'center', gap: 2 },
 });

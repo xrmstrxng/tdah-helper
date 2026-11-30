@@ -7,12 +7,14 @@ import { SearchField } from '../../src/features/notes/components/search-field';
 import { SearchMentions } from '../../src/features/notes/components/search-mentions';
 import { useFilteredSearch } from '../../src/features/notes/hooks/use-filtered-search';
 import { DueFlagForNote } from '../../src/features/scheduling/components/due-flag';
+import { DueSheetForNote } from '../../src/features/scheduling/components/due-sheet-for-note';
 import { DueProvider } from '../../src/features/scheduling/due-context';
 import { TabScreen } from '../../src/shared/layout/tab-screen';
 
 /**
  * Recaps (ADR 0040): the inbox of every note. Search, the Filters sheet and the order on top;
- * a due note carries its flag (scheduling rule 29).
+ * a due note carries its flag (scheduling rule 29); holding a dated row opens its Done,
+ * Postpone and Change date (rule 30).
  */
 export default function RecapsTab() {
   const { t } = useTranslation();
@@ -39,6 +41,9 @@ export default function RecapsTab() {
               isLoading={search.isLoading}
               isNarrowed={search.isActive}
               renderTrailing={(noteId) => <DueFlagForNote noteId={noteId} />}
+              renderHoldSheet={(noteId, onClose) => (
+                <DueSheetForNote noteId={noteId} onClose={onClose} />
+              )}
             />
           </DueProvider>
         }

@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import { tapLight } from '../../../shared/motion/haptics';
 import { useLastSave } from '../../../shared/motion/save-echo';
 import { formatDateParts } from '../../../shared/time/format-date-parts';
 import type { FilterableNoteRow } from '../queries';
@@ -17,18 +18,34 @@ interface InboxListProps {
   isNarrowed: boolean;
   /** What goes at the right of a note's row, such as the due flag the route composes. */
   renderTrailing?: ((noteId: string) => ReactNode) | undefined;
+  /** The sheet for the dated note held down (scheduling rule 30), closed with `onClose`. */
+  renderHoldSheet?: ((noteId: string | undefined, onClose: () => void) => ReactNode) | undefined;
 }
 
 /**
  * The inbox rows on Recaps (ADR 0040): a dated note shows "For" and its date, the others
  * "Written" and when (scheduling rule 28); a due one carries its flag (rule 29).
  */
-export function InboxList({ notes, isLoading, isNarrowed, renderTrailing }: InboxListProps) {
+export function InboxList({
+  notes,
+  isLoading,
+  isNarrowed,
+  renderTrailing,
+  renderHoldSheet,
+}: InboxListProps) {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const lastSave = useLastSave();
   const actions = useNoteSwipeActions();
   const [movingId, setMovingId] = useState<string | undefined>(undefined);
+  const [heldId, setHeldId] = useState<string | undefined>(undefined);
+  const holdFor = (note: FilterableNoteRow) =>
+    renderHoldSheet && note.starts_at && !note.done_at
+      ? () => {
+          tapLight();
+          setHeldId(note.id);
+        }
+      : undefined;
   const datePartsOf = (note: FilterableNoteRow) =>
     note.starts_at
       ? formatDateParts(new Date(note.starts_at), {
@@ -70,8 +87,12 @@ export function InboxList({ notes, isLoading, isNarrowed, renderTrailing }: Inbo
           onOpen={() => {
             router.push({ pathname: '/notes/[id]', params: { id: note.id } });
           }}
+          onHold={holdFor(note)}
         />
       ))}
+      {renderHoldSheet?.(heldId, () => {
+        setHeldId(undefined);
+      })}
       <NoteMoveSheet
         noteId={movingId}
         onPick={(noteId, collectionId) => {
