@@ -197,6 +197,28 @@ export async function addNoteToCollection(
   });
 }
 
+/**
+ * "Move to" (rule 49): the note leaves every space and page it was in and goes into one.
+ * The old memberships are soft deleted, so they sync as tombstones like any removal.
+ */
+export async function moveNoteToCollection(
+  db: CommonPowerSyncDatabase,
+  noteId: string,
+  collectionId: string,
+  now: Date,
+): Promise<void> {
+  const at = now.toISOString();
+  await db.writeTransaction(async (tx) => {
+    await tx.execute(
+      `UPDATE note_collections SET deleted_at = ?, updated_at = ?
+       WHERE note_id = ? AND deleted_at IS NULL AND collection_id <> ?`,
+      [at, at, noteId, collectionId],
+    );
+    await attachPair(tx, 'note_collections', [noteId, collectionId], now);
+    await touchNote(tx, noteId, now);
+  });
+}
+
 export async function removeNoteFromCollection(
   db: CommonPowerSyncDatabase,
   noteId: string,

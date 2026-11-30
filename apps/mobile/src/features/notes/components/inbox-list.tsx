@@ -1,12 +1,14 @@
 import { Text } from '@recto/ui';
 import { useRouter } from 'expo-router';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useLastSave } from '../../../shared/motion/save-echo';
 import { formatDateParts } from '../../../shared/time/format-date-parts';
 import type { FilterableNoteRow } from '../queries';
+import { useNoteSwipeActions } from '../hooks/use-note-swipe-actions';
 import { NoteListItem } from './note-list-item';
+import { NoteMoveSheet } from './note-move-sheet';
 
 interface InboxListProps {
   notes: readonly FilterableNoteRow[];
@@ -25,6 +27,8 @@ export function InboxList({ notes, isLoading, isNarrowed, renderTrailing }: Inbo
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const lastSave = useLastSave();
+  const actions = useNoteSwipeActions();
+  const [movingId, setMovingId] = useState<string | undefined>(undefined);
   const datePartsOf = (note: FilterableNoteRow) =>
     note.starts_at
       ? formatDateParts(new Date(note.starts_at), {
@@ -57,11 +61,27 @@ export function InboxList({ notes, isLoading, isNarrowed, renderTrailing }: Inbo
           trailing={renderTrailing?.(note.id)}
           isFavorite={note.favorite === 1}
           isFresh={note.id === lastSave.noteId}
+          swipe={{
+            onMove: () => {
+              setMovingId(note.id);
+            },
+            onDelete: () => void actions.trash(note.id),
+          }}
           onOpen={() => {
             router.push({ pathname: '/notes/[id]', params: { id: note.id } });
           }}
         />
       ))}
+      <NoteMoveSheet
+        noteId={movingId}
+        onPick={(noteId, collectionId) => {
+          void actions.move(noteId, collectionId);
+          setMovingId(undefined);
+        }}
+        onClose={() => {
+          setMovingId(undefined);
+        }}
+      />
     </View>
   );
 }

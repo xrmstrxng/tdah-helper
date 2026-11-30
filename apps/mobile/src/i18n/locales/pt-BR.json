@@ -168,7 +168,11 @@
     "stars_one": "{{count}} estrela",
     "stars_other": "{{count}} estrelas",
     "favorite": "Favorita",
-    "unfavorite": "Tirar dos favoritos"
+    "unfavorite": "Tirar dos favoritos",
+    "moveTo": "Mover para",
+    "delete": "Excluir",
+    "moveHint": "A nota sai das outras caixas e páginas.",
+    "nowhereToMove": "Crie um espaço ou uma pessoa primeiro."
   },
   "noteFields": {
     "ideaStatus": {

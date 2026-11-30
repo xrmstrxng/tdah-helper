@@ -8,6 +8,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-na
 import { useAttachmentCount } from '../../../shared/attachments/attachment-counts';
 import { useIsNoteHidden } from '../../../shared/lock/locked-content';
 import { useRevealMotion } from '../../../shared/motion/use-reveal-motion';
+import { SwipeActions } from '../../../shared/swipe/swipe-actions';
 import { DateLine } from '../../../shared/time/date-line';
 import { getNotePreview } from '../note-preview';
 import { NoteBody } from './note-body';
@@ -30,6 +31,8 @@ interface NoteListItemProps {
   isFavorite?: boolean | undefined;
   /** Just saved: the row glows navy for a moment, then settles. */
   isFresh?: boolean | undefined;
+  /** Sliding the row left shows Move and Delete (rule 49). */
+  swipe?: { onMove: () => void; onDelete: () => void } | undefined;
 }
 
 /** A calm row on a hairline: meta, heading, a two-line preview and at most one quiet action. */
@@ -43,6 +46,7 @@ export function NoteListItem({
   trailing,
   isFavorite = false,
   isFresh = false,
+  swipe,
 }: NoteListItemProps) {
   const { colors, density, reduceMotion } = useTheme();
   const glow = useSharedValue(0);
@@ -60,7 +64,7 @@ export function NoteListItem({
   const body = isHidden ? null : preview.body;
   const reveal = useRevealMotion();
   const attachmentCount = useAttachmentCount(note.id);
-  return (
+  const row = (
     <Animated.View
       {...reveal}
       style={[
@@ -116,6 +120,17 @@ export function NoteListItem({
       {trailing}
       {action ? <Button label={action.label} variant="quiet" onPress={action.onPress} /> : null}
     </Animated.View>
+  );
+  if (!swipe) return row;
+  return (
+    <SwipeActions
+      actions={[
+        { label: t('note.moveTo'), icon: 'folder-outline', onPress: swipe.onMove },
+        { label: t('note.delete'), icon: 'trash-outline', tone: 'danger', onPress: swipe.onDelete },
+      ]}
+    >
+      {row}
+    </SwipeActions>
   );
 }
 
