@@ -4,16 +4,19 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useAttachmentUploads } from '../src/features/attachments/hooks/use-attachment-uploads';
 import { useOfflineAttachments } from '../src/features/attachments/hooks/use-offline-attachments';
 import { useAutoArchive } from '../src/features/notes/hooks/use-auto-archive';
+import { TodayRail } from '../src/features/scheduling/components/today-rail';
 import { useNotificationScheduler } from '../src/features/scheduling/hooks/use-notification-scheduler';
 import { initI18n } from '../src/i18n/i18n';
 import { AttachmentCountsProvider } from '../src/shared/attachments/attachment-counts';
+import { useIsWide } from '../src/shared/layout/use-is-wide';
 import { LockedContentProvider } from '../src/shared/lock/locked-content';
+import { WebShell } from '../src/shared/navigation/web-shell';
 import { useRelockInBackground } from '../src/shared/lock/unlock-session';
 import { authSession } from '../src/shared/auth/auth-session-instance';
 import { useAuthState } from '../src/shared/auth/use-auth-state';
@@ -24,6 +27,13 @@ import { useSyncConnection } from '../src/shared/sync/use-sync-connection';
 initI18n();
 void SplashScreen.preventAutoHideAsync();
 
+/** On wide web, signed in, every screen lives in the middle column of the frame. */
+function Framed({ isSignedIn, children }: { isSignedIn: boolean; children: ReactNode }) {
+  const isWide = useIsWide();
+  if (!isWide || !isSignedIn) return children;
+  return <WebShell rail={<TodayRail />}>{children}</WebShell>;
+}
+
 function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
   const { t } = useTranslation();
   const { colors, fonts, appearance, reduceMotion } = useTheme();
@@ -33,7 +43,7 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
   useOfflineAttachments(isSignedIn);
   useRelockInBackground();
   return (
-    <>
+    <Framed isSignedIn={isSignedIn}>
       <StatusBar style={appearance === 'dark' ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
@@ -76,7 +86,7 @@ function ThemedStack({ isSignedIn }: { isSignedIn: boolean }) {
           <Stack.Screen name="sign-up" options={{ headerShown: false }} />
         </Stack.Protected>
       </Stack>
-    </>
+    </Framed>
   );
 }
 

@@ -1,12 +1,10 @@
-import { Button, Logo, useTheme } from '@recto/ui';
+import { useTheme } from '@recto/ui';
 import { useState } from 'react';
-import { useRouter } from 'expo-router';
 import { TabList, TabSlot, TabTrigger, Tabs } from 'expo-router/ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SearchPane } from '../../src/features/notes/components/search-pane';
-import { TodayRail } from '../../src/features/scheduling/components/today-rail';
 import { useIsWide } from '../../src/shared/layout/use-is-wide';
 import { AppHeader } from '../../src/shared/navigation/app-header';
 import { RecordButton } from '../../src/shared/navigation/record-button';
@@ -23,7 +21,8 @@ const tabs = [
 /**
  * Home, Recaps, Spaces, Profile. On a phone: the brand header with the search above every tab
  * (ADR 0039), and a text-only bottom bar around the record button.
- * On wide web: the same tabs as a sidebar, and a right rail with what comes back today.
+ * On wide web the root layout's frame holds the sidebar and the rail around every screen; the
+ * triggers here only tell the router which routes are tabs, and stay out of sight.
  */
 export default function TabsLayout() {
   const { t } = useTranslation();
@@ -31,34 +30,27 @@ export default function TabsLayout() {
   const [barHeight, setBarHeight] = useState(0);
   const [isSearching, setIsSearching] = useState(false);
   const insets = useSafeAreaInsets();
-  const router = useRouter();
   const isWide = useIsWide();
   const triggers = (placement: 'bar' | 'side') =>
     tabs.map((tab) => (
       <TabTrigger key={tab.name} name={tab.name} href={tab.href} asChild>
-        <TabButton label={t(tab.labelKey)} testID={tab.testID} placement={placement} />
+        <TabButton
+          label={t(tab.labelKey)}
+          // The wide sidebar's links carry the IDs; the hidden triggers must not double them.
+          testID={placement === 'bar' ? tab.testID : undefined}
+          placement={placement}
+        />
       </TabTrigger>
     ));
 
   if (isWide) {
     return (
-      <Tabs style={[styles.fill, styles.row, { backgroundColor: colors.bg }]}>
-        <TabList style={[styles.sidebar, { borderRightColor: colors.border }]}>
-          <View style={styles.logo}>
-            <Logo size={26} />
-          </View>
-          <Button
-            testID="sidebar-new-note"
-            label={t('createNote.title')}
-            onPress={() => {
-              router.push('/notes/new');
-            }}
-          />
-          {/* Triggers must be direct children (or in a fragment) for the router to see them. */}
+      <Tabs style={[styles.fill, { backgroundColor: colors.bg }]}>
+        {/* Triggers must be direct children (or in a fragment) for the router to see them. */}
+        <TabList style={styles.hidden}>
           <>{triggers('side')}</>
         </TabList>
         <TabSlot style={styles.fill} />
-        <TodayRail />
       </Tabs>
     );
   }
@@ -106,7 +98,6 @@ export default function TabsLayout() {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   hidden: { display: 'none' },
-  row: { flexDirection: 'row' },
   bar: {
     position: 'absolute',
     left: 0,
@@ -118,13 +109,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     borderTopWidth: StyleSheet.hairlineWidth,
   },
-  sidebar: {
-    width: 244,
-    flexDirection: 'column',
-    justifyContent: 'flex-start',
-    gap: 20,
-    padding: 20,
-    borderRightWidth: StyleSheet.hairlineWidth,
-  },
-  logo: { paddingVertical: 8 },
 });
