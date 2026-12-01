@@ -3,10 +3,12 @@ import { applyListTyping } from '@recto/core';
 import { Text, typeScale, useTheme } from '@recto/ui';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, TextInput, type TextInputSelectionChangeEvent } from 'react-native';
+import { Platform, StyleSheet, TextInput, type TextInputSelectionChangeEvent } from 'react-native';
 
 /** Just over the modal's slide-in. */
 const FOCUS_DELAY_MS = 400;
+
+const isWeb = Platform.OS === 'web';
 
 interface CaptureComposerProps {
   value: string;
@@ -38,7 +40,8 @@ function renderHighlighted(text: string, names: readonly string[], color: string
 /**
  * The capture field. One kind of field for everything: a link is just text that contains a
  * web address, and the Links view finds it (notes and collections rule 39). The names of the
- * people picked for the note read as mentions (rule 46).
+ * people picked for the note read as mentions (rule 46) on the phone; styled text inside a
+ * field is native only, so the web shows the plain text.
  */
 export function CaptureComposer({
   value,
@@ -73,10 +76,13 @@ export function CaptureComposer({
       autoFocus
       textAlignVertical="top"
       style={[typeScale.composer, styles.content, { color: colors.text, fontFamily: fonts.body }]}
+      value={isWeb ? value : undefined}
     >
-      <Text style={[typeScale.composer, { color: colors.text, fontFamily: fonts.body }]}>
-        {renderHighlighted(value, highlights, colors.att)}
-      </Text>
+      {isWeb ? null : (
+        <Text style={[typeScale.composer, { color: colors.text, fontFamily: fonts.body }]}>
+          {renderHighlighted(value, highlights, colors.att)}
+        </Text>
+      )}
     </TextInput>
   );
 }

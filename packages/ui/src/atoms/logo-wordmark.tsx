@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import Svg, { Circle, G, Path, Text as SvgText } from 'react-native-svg';
 import { useTheme } from '../theme/theme-provider';
 
@@ -58,6 +59,16 @@ export function getWordmarkBaseline(fontSize: number): number {
   return (ASCENT * fontSize) / 1000;
 }
 
+// Decorative: the wordmark is read by the text next to it. The web's <svg> takes aria-hidden;
+// a native prop it does not know would land on the DOM.
+const hiddenFromReaders =
+  Platform.OS === 'web'
+    ? { 'aria-hidden': true }
+    : {
+        importantForAccessibility: 'no-hide-descendants' as const,
+        accessibilityElementsHidden: true,
+      };
+
 /** "rec.to" with the straight r and a centered accent dot, all bold. */
 export function LogoWordmark({ fontSize }: { fontSize: number }) {
   const { colors } = useTheme();
@@ -74,7 +85,7 @@ export function LogoWordmark({ fontSize }: { fontSize: number }) {
       width={(INK_RIGHT + PAD) * scale}
       height={(ASCENT + DESCENT) * scale}
       viewBox={VIEW_BOX}
-      importantForAccessibility="no-hide-descendants"
+      {...hiddenFromReaders}
     >
       <Path d={R_PATH} fill={colors.text} />
       {letter('e', E_X)}

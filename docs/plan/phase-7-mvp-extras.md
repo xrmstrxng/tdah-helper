@@ -100,6 +100,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-11-30: fix found on the phone: an all-day note for today showed as late from midnight (Home flag, "Atrasado", the Overdue filter). An all-day item is late from the next local day only (scheduling rule 32); the escalation rule and the search filters take `allDay`. The typed time now applies as soon as it is understood: a note saved right after typing "19h" kept the day without the time.
 - 2026-11-30: asked in review: the Order button reads "Order: Upcoming" once an order is picked and folds the orders after the pick; Days and Status in the Filters sheet take any number of picks (any of them), like the other groups (notes and collections rules 43 and 44).
 - 2026-12-01: asked in review: a done dated note shows a green check next to its heading on Recaps (scheduling rule 33). The theme's `done` token, a grey nobody used, turned green in both palettes (themes doc updated).
+- 2026-12-01: found on the web in review: two React errors showed as toasts over the capture toolbar, which hid the icons (the toasts are dev only). The composer put styled text inside the field, which the web does not take (a plain controlled field there); the logo passed an Android-only accessibility prop that the web forwarded to the DOM (now `aria-hidden` on the web, the native props elsewhere).
 
 ## Review summary
 
