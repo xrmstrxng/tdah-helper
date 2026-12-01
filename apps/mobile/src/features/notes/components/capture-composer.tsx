@@ -3,7 +3,13 @@ import { applyListTyping } from '@recto/core';
 import { Text, typeScale, useTheme } from '@recto/ui';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, StyleSheet, TextInput, type TextInputSelectionChangeEvent } from 'react-native';
+import {
+  Platform,
+  StyleSheet,
+  TextInput,
+  type TextInputSelectionChangeEvent,
+  type TextStyle,
+} from 'react-native';
 
 /** Just over the modal's slide-in. */
 const FOCUS_DELAY_MS = 400;
@@ -41,7 +47,9 @@ function renderHighlighted(text: string, names: readonly string[], color: string
  * The capture field. One kind of field for everything: a link is just text that contains a
  * web address, and the Links view finds it (notes and collections rule 39). The names of the
  * people picked for the note read as mentions (rule 46) on the phone; styled text inside a
- * field is native only, so the web shows the plain text.
+ * field is native only, so the web shows the plain text. On the web the browser's focus ring
+ * is off: the field is the screen and opens focused, so the ring only framed it in white
+ * (maintainer, 2026-12-01).
  */
 export function CaptureComposer({
   value,
@@ -75,7 +83,12 @@ export function CaptureComposer({
       multiline
       autoFocus
       textAlignVertical="top"
-      style={[typeScale.composer, styles.content, { color: colors.text, fontFamily: fonts.body }]}
+      style={[
+        typeScale.composer,
+        styles.content,
+        isWeb ? webStyle : null,
+        { color: colors.text, fontFamily: fonts.body },
+      ]}
       value={isWeb ? value : undefined}
     >
       {isWeb ? null : (
@@ -90,3 +103,7 @@ export function CaptureComposer({
 const styles = StyleSheet.create({
   content: { minHeight: 120, paddingVertical: 4 },
 });
+
+// React Native's types list only the native outline styles; react-native-web takes the CSS
+// `none`, the one value the browser honors (it keeps its ring over a zero width).
+const webStyle = { outlineStyle: 'none' } as unknown as TextStyle;
