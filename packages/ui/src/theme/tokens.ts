@@ -32,6 +32,7 @@ export interface ColorTokens {
    */
   lateBg: string;
   late: string;
+  /** Green: the check on a done dated note, always with the word or the date it belongs to. */
   done: string;
   /** Chip and tag background. */
   chip: string;

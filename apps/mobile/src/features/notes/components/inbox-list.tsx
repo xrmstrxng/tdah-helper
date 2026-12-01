@@ -77,6 +77,7 @@ export function InboxList({
           dateLead={t('home.dueOn')}
           trailing={renderTrailing?.(note.id)}
           isFavorite={note.favorite === 1}
+          isDone={note.done_at !== null}
           isFresh={note.id === lastSave.noteId}
           swipe={{
             onMove: () => {

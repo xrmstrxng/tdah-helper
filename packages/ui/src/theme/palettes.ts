@@ -5,6 +5,9 @@ import type { Appearance, ColorTokens, ThemeName } from './tokens';
 //
 // The accent is navy since the Phase 7 review (ADR 0037): the maintainer found that a red accent
 // read as a warning or something overdue. Wine stays for `late` and the record button (`record`), so red means late or "record".
+//
+// `done` is green since 2026-12-01: the maintainer asked for a green check on done dated notes.
+// The handoff's grey never got used.
 export const palettes: Record<ThemeName, Record<Appearance, ColorTokens>> = {
   recto: {
     light: {
@@ -20,7 +23,7 @@ export const palettes: Record<ThemeName, Record<Appearance, ColorTokens>> = {
       att: '#1B2F6E',
       lateBg: '#F6EAED',
       late: '#7E1A30',
-      done: '#5F5E5B',
+      done: '#2A7349',
       chip: '#EFEEEB',
       scrim: 'rgba(11,11,11,0.28)',
     },
@@ -39,7 +42,7 @@ export const palettes: Record<ThemeName, Record<Appearance, ColorTokens>> = {
       att: '#8FA6E8',
       lateBg: '#1F0D11',
       late: '#E35560',
-      done: '#8A8985',
+      done: '#5FBF86',
       chip: '#1E1E1C',
       scrim: 'rgba(0,0,0,0.55)',
     },
@@ -66,7 +69,7 @@ export const highContrastPalettes: Record<Appearance, ColorTokens> = {
     att: '#15255A',
     lateBg: '#F6EAED',
     late: '#6A1226',
-    done: '#3A3936',
+    done: '#1B5232',
     chip: '#E8E7E3',
     scrim: 'rgba(0,0,0,0.4)',
   },
@@ -83,7 +86,7 @@ export const highContrastPalettes: Record<Appearance, ColorTokens> = {
     att: '#FFFFFF',
     lateBg: '#24090F',
     late: '#FFFFFF',
-    done: '#CFCECA',
+    done: '#7FD8A2',
     chip: '#1C1C1A',
     scrim: 'rgba(0,0,0,0.7)',
   },

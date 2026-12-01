@@ -30,6 +30,8 @@ interface NoteListItemProps {
   trailing?: ReactNode;
   /** Shows the heart next to the heading (rule 47). */
   isFavorite?: boolean | undefined;
+  /** A dated note already done: a green check next to the heading (scheduling rule 33). */
+  isDone?: boolean | undefined;
   /** Just saved: the row glows navy for a moment, then settles. */
   isFresh?: boolean | undefined;
   /** Sliding the row left shows Move and Delete (rule 49). */
@@ -47,6 +49,7 @@ export function NoteListItem({
   action,
   trailing,
   isFavorite = false,
+  isDone,
   isFresh = false,
   swipe,
 }: NoteListItemProps) {
@@ -97,6 +100,7 @@ export function NoteListItem({
           heading={heading}
           isFavorite={isFavorite}
           isHidden={isHidden}
+          isDone={isDone}
         />
         {body ? <NoteBody text={body} /> : null}
       </Pressable>

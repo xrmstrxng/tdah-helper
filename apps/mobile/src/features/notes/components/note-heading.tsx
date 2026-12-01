@@ -11,10 +11,12 @@ interface NoteHeadingProps {
   isFavorite: boolean;
   /** Lock rule 4: a hidden note shows that it is locked. */
   isHidden: boolean;
+  /** A dated note already done shows a green check (scheduling rule 33). */
+  isDone?: boolean | undefined;
 }
 
-/** A row's heading with its small signs: favorite, locked, how many attachments. */
-export function NoteHeading({ noteId, heading, isFavorite, isHidden }: NoteHeadingProps) {
+/** A row's heading with its small signs: done, favorite, locked, how many attachments. */
+export function NoteHeading({ noteId, heading, isFavorite, isHidden, isDone }: NoteHeadingProps) {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const attachmentCount = useAttachmentCount(noteId);
@@ -23,6 +25,15 @@ export function NoteHeading({ noteId, heading, isFavorite, isHidden }: NoteHeadi
       <Text font="bodyStrong" numberOfLines={1} style={styles.headingText}>
         {heading}
       </Text>
+      {isDone ? (
+        <Ionicons
+          testID="note-done"
+          name="checkmark-circle"
+          size={16}
+          color={colors.done}
+          accessibilityLabel={t('occurrence.done')}
+        />
+      ) : null}
       {isFavorite ? (
         <Ionicons
           name="heart"

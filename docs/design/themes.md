@@ -23,7 +23,7 @@ Source of truth for values: [`packages/ui/src/theme/palettes.ts`](../../packages
 | `record`          | The record button's wine fill; its dot uses `onNow`. The only red that does not mean late                                                  |
 | `attBg` / `att`   | Soft navy background (selected echo option, birthday card) and its text; `att` is also the accent text                                     |
 | `lateBg` / `late` | Overdue and error background and its text (always with an icon or text): the `late` text tone, overdue agenda rows and the due flag        |
-| `done`            | Completed state text and icons                                                                                                             |
+| `done`            | Green for what is done: the check on a done dated note, always next to its text. The handoff's grey, green since 2026-12-01                |
 | `chip`            | Chip and tag background                                                                                                                    |
 | `scrim`           | Behind bottom sheets; translucent, never text                                                                                              |
 
@@ -38,7 +38,7 @@ Source of truth for values: [`packages/ui/src/theme/palettes.ts`](../../packages
 | record        | `#9C2440`             | `#9C2440`             |
 | attBg / att   | `#E9EDF7` / `#1B2F6E` | `#121A33` / `#8FA6E8` |
 | lateBg / late | `#F6EAED` / `#7E1A30` | `#1F0D11` / `#E35560` |
-| done          | `#5F5E5B`             | `#8A8985`             |
+| done          | `#2A7349`             | `#5FBF86`             |
 | chip          | `#EFEEEB`             | `#1E1E1C`             |
 | scrim         | `rgba(11,11,11,0.28)` | `rgba(0,0,0,0.55)`    |
 
@@ -46,7 +46,7 @@ The handoff's `faint` grey (`#A3A29E` light, `#5F5E5B` dark) fails 4.5:1 as text
 
 ## Contrast test
 
-[`contrast.test.ts`](../../packages/ui/src/theme/contrast.test.ts) checks these pairs for both appearances and fails CI below **4.5:1**: `text` on `bg`, `surface` and `chip`; `muted` on `bg`, `surface` and `chip`; `onNow` on `now` and on `record`; `att` on `attBg`, `bg` and `surface`; `late` on `lateBg`; `done` on `bg` and `surface`. Every handoff value passed without adjustment.
+[`contrast.test.ts`](../../packages/ui/src/theme/contrast.test.ts) checks these pairs for both appearances and fails CI below **4.5:1**: `text` on `bg`, `surface` and `chip`; `muted` on `bg`, `surface` and `chip`; `onNow` on `now` and on `record`; `att` on `attBg`, `bg` and `surface`; `late` on `lateBg`; `done` on `bg` and `surface`. Every handoff value passed without adjustment; the green `done` (2026-12-01) was picked to pass both tests.
 
 ## High contrast
 
@@ -61,7 +61,7 @@ A preference (Phase 6) that swaps in a second palette, where the same pairs must
 | record        | `#7E1A30`             | `#9C2440`             |
 | attBg / att   | `#E9EDF7` / `#15255A` | `#0D1430` / `#FFFFFF` |
 | lateBg / late | `#F6EAED` / `#6A1226` | `#24090F` / `#FFFFFF` |
-| done          | `#3A3936`             | `#CFCECA`             |
+| done          | `#1B5232`             | `#7FD8A2`             |
 
 In dark, accent and late text are white on a navy or wine tint: a color light enough for 7:1 on black loses its hue (the wine turned pink). They stay recognizable by their tint, their dots and the words that always go with them.
 
