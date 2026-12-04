@@ -105,6 +105,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-12-01: asked in review: the capture field on the web no longer shows the browser's focus ring (it framed the field in white).
 - 2026-12-01: asked in review: on wide web, every screen (capture, a note, a space, the calendar) now sits in the middle column between the sidebar and the rail, like X; before, only the four tabs had the frame and the rest filled the window. The frame moved from the tabs layout to the root layout (`WebShell`, `WebSidebar`).
 - 2026-12-04: asked in review, for the App Store (guideline 5.1.1): "Delete account" under the account on Profile. A sheet explains what goes, suggests exporting first and asks the password again; `POST /v1/auth/delete-account` removes the files, the user row and everything under it by cascade (security doc, "Account deletion"; offline behavior rule 5). Taken out of the post-MVP list in the scope doc.
+- 2026-12-04: local setup: PowerSync's host port comes from `POWERSYNC_PORT` in `infra/.env` (default 8080), because 8080 is taken on the maintainer's machine; before, a scratch compose override did it and got lost between sessions.
 
 ## Review summary
 
