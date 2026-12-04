@@ -1,4 +1,9 @@
-import type { AuthSession as ApiSession, SignInRequest, SignUpRequest } from '@recto/contracts';
+import type {
+  AuthSession as ApiSession,
+  DeleteAccountRequest,
+  SignInRequest,
+  SignUpRequest,
+} from '@recto/contracts';
 import { ApiError, NETWORK_ERROR } from '../api/api-error';
 import type { AuthApi } from './auth-api';
 import { AuthSession } from './auth-session';
@@ -29,6 +34,7 @@ function setup(stored?: StoredSession) {
     signIn: jest.fn((_request: SignInRequest) => Promise.resolve(apiSession('access-1'))),
     refresh: jest.fn((_sessionToken: string) => Promise.resolve(apiSession('access-2'))),
     signOut: jest.fn((_sessionToken: string) => Promise.resolve()),
+    deleteAccount: jest.fn((_request: DeleteAccountRequest) => Promise.resolve()),
   };
   const storage = {
     loadStoredSession: jest.fn(() => Promise.resolve(saved)),
@@ -128,5 +134,26 @@ describe('AuthSession', () => {
     await session.restore();
     await session.signIn({ email: user.email, password: 'secret password' });
     expect(listener).toHaveBeenCalledTimes(2);
+  });
+  describe('deleteAccount', () => {
+    it('sends the session token and the password, then ends the session like a sign-out', async () => {
+      const { session, api, getSaved } = setup({ sessionToken: 'session-1', user });
+      await session.restore();
+      await session.deleteAccount('correct horse');
+      expect(api.deleteAccount).toHaveBeenCalledWith({
+        sessionToken: 'session-1',
+        password: 'correct horse',
+      });
+      expect(session.getState()).toEqual({ status: 'signed-out' });
+      expect(getSaved()).toBeUndefined();
+    });
+
+    it('keeps the session when the API says no (wrong password, offline)', async () => {
+      const { session, api } = setup({ sessionToken: 'session-1', user });
+      await session.restore();
+      api.deleteAccount.mockRejectedValueOnce(new ApiError('INVALID_CREDENTIALS', 401));
+      await expect(session.deleteAccount('nope')).rejects.toBeInstanceOf(ApiError);
+      expect(session.getState()).toEqual({ status: 'signed-in', user });
+    });
   });
 });

@@ -78,6 +78,15 @@ export class AttachmentsService {
     return { url: download.url, expires_at: download.expiresAt.toISOString() };
   }
 
+  /**
+   * Removes every file of a user, right before the account goes (the rows follow by cascade).
+   * A failure here stops the deletion, so no account disappears leaving files behind.
+   */
+  async deleteFilesOf(userId: string): Promise<void> {
+    const keys = await this.repository.findStorageKeysOf(userId);
+    await this.storage.deleteObjects(keys);
+  }
+
   /** Removes purged attachments and their files; runs before the notes purge. */
   async purgeTrashedBefore(cutoff: Date): Promise<number> {
     const purgeable = await this.repository.findPurgeable(cutoff);

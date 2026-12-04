@@ -74,6 +74,17 @@ export class AuthSession {
     }
   }
 
+  /**
+   * Deletes the account on the server (the password typed again), then ends the session here,
+   * which clears this device like a sign-out. Unlike sign-out, nothing happens offline or on a
+   * wrong password: the API has to say yes first.
+   */
+  async deleteAccount(password: string): Promise<void> {
+    if (!this.sessionToken) throw new ApiError('SESSION_EXPIRED');
+    await this.deps.api.deleteAccount({ sessionToken: this.sessionToken, password });
+    await this.endSession();
+  }
+
   /** A valid access token, refreshing it once when needed. Throws ApiError on failure. */
   async loadAccessToken(): Promise<string> {
     if (this.accessToken && this.accessToken.expiresAt - EXPIRY_MARGIN_MS > this.deps.now()) {

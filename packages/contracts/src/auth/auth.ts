@@ -66,3 +66,13 @@ export const sessionTokenRequestSchema = z.object({
   sessionToken: z.string().min(1).max(512),
 });
 export type SessionTokenRequest = z.infer<typeof sessionTokenRequestSchema>;
+/**
+ * Body of /v1/auth/delete-account: the session token proves who is asking (like refresh), the
+ * password typed again proves it is them.
+ */
+export const deleteAccountRequestSchema = z.object({
+  sessionToken: z.string().min(1).max(512),
+  // No length rule here: a wrong password must look like any other wrong password.
+  password: z.string().min(1).max(1024),
+});
+export type DeleteAccountRequest = z.infer<typeof deleteAccountRequestSchema>;

@@ -90,6 +90,16 @@ export class AuthService {
   }
 
   /**
+   * Deletes the account: Better Auth checks the password typed again, the lifecycle hook
+   * removes the files, the user row goes and every table cascades from it, sessions included.
+   */
+  async deleteAccount(sessionToken: string, password: string): Promise<void> {
+    await callBetterAuth(() =>
+      this.auth.api.deleteUser({ body: { password }, headers: toBearerHeaders(sessionToken) }),
+    );
+  }
+
+  /**
    * A token only PowerSync accepts (audience `powersync`), signed with the same keys as access
    * tokens. PowerSync requires `iat`, which Better Auth only sets when given.
    */

@@ -1,6 +1,7 @@
 import type { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
 import {
   authSessionSchema,
+  deleteAccountRequestSchema,
   sessionTokenRequestSchema,
   signInRequestSchema,
   signUpRequestSchema,
@@ -63,6 +64,25 @@ export function registerAuthPaths(registry: OpenAPIRegistry, problem: ZodType): 
     summary: 'End the session. Succeeds even if it already ended.',
     request: sessionTokenBody,
     responses: { 204: { description: 'Signed out' } },
+  });
+
+  registry.registerPath({
+    ...common,
+    method: 'post',
+    path: '/v1/auth/delete-account',
+    summary:
+      'Delete the account for good: every row, file and session. The password is typed again.',
+    request: {
+      body: {
+        content: jsonContent(deleteAccountRequestSchema.meta({ id: 'DeleteAccountRequest' })),
+      },
+    },
+    responses: {
+      204: { description: 'Account deleted' },
+      401: problemResponse(problem, 'INVALID_CREDENTIALS, or SESSION_EXPIRED'),
+      422: problemResponse(problem, 'VALIDATION_FAILED'),
+      429: problemResponse(problem, 'RATE_LIMITED'),
+    },
   });
 
   registry.registerPath({

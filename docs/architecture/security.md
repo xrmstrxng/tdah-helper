@@ -37,6 +37,7 @@ Decision: [ADR 0026](../adr/0026-better-auth-sessions-and-short-lived-jwt.md). B
 - [`AuthSession`](../../apps/mobile/src/shared/auth/auth-session.ts) refreshes an access token 30 seconds before it expires and shares one refresh between concurrent requests. [`requestAuthorized`](../../apps/mobile/src/shared/api/request-authorized.ts) retries once after `SESSION_EXPIRED`.
 - Only a `SESSION_EXPIRED` answer to a refresh signs the user out. A network failure never does.
 - Signing out clears local storage first, then tells the API; if the API cannot be reached the session still ends locally and expires on the server within 7 days.
+- **Account deletion** (`POST /v1/auth/delete-account`, asked by the maintainer on 2026-12-04 because the App Store requires it): the session token and the password typed again, rate limited like sign-in. Better Auth checks the password; then the files go (every `storage_key` of the user's `attachments` rows, trashed ones included), then the user row, and every table cascades from it (`ON DELETE CASCADE`), sessions included. A file deletion that fails stops the whole thing, so no account disappears leaving files behind. No grace period and no soft delete: the rows are gone when the response arrives. The device then clears itself like a sign-out; nothing happens offline, the API has to say yes first. An access token issued before stays valid for its 15 minutes but finds no user (`401 UNAUTHENTICATED`).
 
 ## Authorization model: ownership
 

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { and, eq, inArray, isNull, lt, or } from 'drizzle-orm';
+import { and, eq, inArray, isNotNull, isNull, lt, or } from 'drizzle-orm';
 import { Database } from '../../shared/db/database.js';
 import { ownedBy } from '../../shared/db/ownership.js';
 import { attachments, notes } from '../../shared/db/schema/index.js';
@@ -45,6 +45,15 @@ export class AttachmentsRepository {
       .select({ id: attachments.id, storageKey: attachments.storageKey })
       .from(attachments)
       .where(or(lt(attachments.deletedAt, cutoff), inArray(attachments.noteId, trashedNotes)));
+  }
+
+  /** The keys of every file the user has, trashed ones included. */
+  async findStorageKeysOf(userId: string): Promise<string[]> {
+    const rows = await this.database.db
+      .select({ storageKey: attachments.storageKey })
+      .from(attachments)
+      .where(and(ownedBy(attachments, userId), isNotNull(attachments.storageKey)));
+    return rows.flatMap(({ storageKey }) => (storageKey ? [storageKey] : []));
   }
 
   async deleteRows(ids: readonly string[]): Promise<number> {

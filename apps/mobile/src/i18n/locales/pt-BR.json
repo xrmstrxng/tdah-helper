@@ -49,7 +49,10 @@
     "showPassword": "Mostrar senha",
     "hidePassword": "Ocultar senha",
     "signOutLosesChanges_one": "{{count}} alteração ainda não sincronizou e será perdida se você sair agora.",
-    "signOutLosesChanges_other": "{{count}} alterações ainda não sincronizaram e serão perdidas se você sair agora."
+    "signOutLosesChanges_other": "{{count}} alterações ainda não sincronizaram e serão perdidas se você sair agora.",
+    "deleteAccount": "Excluir conta",
+    "deleteAccountHint": "Suas notas, imagens, espaços e a própria conta são apagados do servidor e deste aparelho, de vez. Exporte seus dados antes se quiser guardá-los. Digite sua senha para confirmar.",
+    "deleteAccountConfirm": "Excluir minha conta de vez"
   },
   "capture": {
     "titlePlaceholder": "Título (opcional)",

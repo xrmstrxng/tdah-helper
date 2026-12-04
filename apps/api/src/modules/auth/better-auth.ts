@@ -19,6 +19,8 @@ export const ACCESS_TOKEN_LIFETIME = '15m';
 export interface AuthLifecycle {
   /** Runs after a user row is created, before sign-up returns. */
   onUserCreated: (userId: string) => Promise<void>;
+  /** Runs once the password checked out, right before the user row and all under it go. */
+  onUserDeleting: (userId: string) => Promise<void>;
 }
 
 /**
@@ -53,6 +55,12 @@ export function createBetterAuth(env: Env, db: Db, lifecycle: AuthLifecycle) {
       additionalFields: {
         timezone: { type: 'string', required: true, input: true },
         locale: { type: 'string', required: true, input: true },
+      },
+      // The account goes with the password typed again (docs/architecture/security.md,
+      // "Account deletion"): the files first, in the hook; the rows by cascade.
+      deleteUser: {
+        enabled: true,
+        beforeDelete: (user) => lifecycle.onUserDeleting(user.id),
       },
     },
     session: { expiresIn: 7 * DAY_SECONDS, updateAge: DAY_SECONDS },

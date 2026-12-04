@@ -31,6 +31,7 @@ Everything in the post-MVP list of the [roadmap](../product/roadmap.md).
 - [x] Comfort collections and hard day mode
 - [x] Resurfacing with daily limit
 - [x] Docs audit and review summary
+- [x] Account deletion (asked in review on 2026-12-04: the App Store requires it)
 
 ## Acceptance criteria
 
@@ -103,6 +104,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-12-01: found on the web in review: two React errors showed as toasts over the capture toolbar, which hid the icons (the toasts are dev only). The composer put styled text inside the field, which the web does not take (a plain controlled field there); the logo passed an Android-only accessibility prop that the web forwarded to the DOM (now `aria-hidden` on the web, the native props elsewhere).
 - 2026-12-01: asked in review: the capture field on the web no longer shows the browser's focus ring (it framed the field in white).
 - 2026-12-01: asked in review: on wide web, every screen (capture, a note, a space, the calendar) now sits in the middle column between the sidebar and the rail, like X; before, only the four tabs had the frame and the rest filled the window. The frame moved from the tabs layout to the root layout (`WebShell`, `WebSidebar`).
+- 2026-12-04: asked in review, for the App Store (guideline 5.1.1): "Delete account" under the account on Profile. A sheet explains what goes, suggests exporting first and asks the password again; `POST /v1/auth/delete-account` removes the files, the user row and everything under it by cascade (security doc, "Account deletion"; offline behavior rule 5). Taken out of the post-MVP list in the scope doc.
 
 ## Review summary
 
@@ -114,8 +116,9 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - **Biometric lock:** per collection, person, pet or place; Face ID, fingerprint or passcode; one unlock until the app goes to the background; "🔒 Locked note" in lists ([lock](../domain/lock.md)).
 - **Calendar** (Home > "See the month"): the month's mood faces, a dot on days with notes, the picked day's notes (mood rules 5 and 6).
 - **Hard day mode** (off by default) and comfort collections: "Hard day?" on Home opens the comfort notes as cards (notes and collections rule 23).
+- **Account deletion** (Profile > account > "Delete account", 2026-12-04): the password typed again, then every row, file and session goes on the server and the device clears itself ([security](../architecture/security.md), "Account deletion").
 - **"Remember this?":** collections marked "Bring notes back" resurface up to a daily limit (0 to 3, default 1) as a notification at a chosen time and as a Home section, rotating through the pool (reminders rules 10, 16 and 17).
-- **Server:** `attachments` table (migration 0010), `hard_day_mode` and `resurfacing_daily_limit` preferences (0011), `POST /v1/attachments/presign`, `GET /v1/attachments/:id/download`, `POST /v1/transcriptions`, new error codes `ATTACHMENT_NOT_FOUND`, `ATTACHMENT_TOO_LARGE`, `UNSUPPORTED_MEDIA_TYPE`, `PAYLOAD_TOO_LARGE`, `TRANSCRIPTION_UNAVAILABLE`; `S3_PUBLIC_ENDPOINT` and `TRANSCRIPTION_URL`.
+- **Server:** `attachments` table (migration 0010), `hard_day_mode` and `resurfacing_daily_limit` preferences (0011), `POST /v1/attachments/presign`, `GET /v1/attachments/:id/download`, `POST /v1/transcriptions`, `POST /v1/auth/delete-account`, new error codes `ATTACHMENT_NOT_FOUND`, `ATTACHMENT_TOO_LARGE`, `UNSUPPORTED_MEDIA_TYPE`, `PAYLOAD_TOO_LARGE`, `TRANSCRIPTION_UNAVAILABLE`; `S3_PUBLIC_ENDPOINT` and `TRANSCRIPTION_URL`.
 
 ### How to try it
 
