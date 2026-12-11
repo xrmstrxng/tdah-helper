@@ -1,3 +1,3 @@
-import { InboxScreen } from '../src/features/notes/components/inbox-screen';
+import { InboxCollectionScreen } from '../src/features/notes/components/inbox-collection-screen';
 
-export default InboxScreen;
+export default InboxCollectionScreen;
