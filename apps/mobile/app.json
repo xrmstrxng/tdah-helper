@@ -2,7 +2,7 @@
   "expo": {
     "name": "rec.to",
     "slug": "recto",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "orientation": "portrait",
     "scheme": "recto",
     "userInterfaceStyle": "automatic",
