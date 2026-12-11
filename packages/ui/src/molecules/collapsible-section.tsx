@@ -16,11 +16,13 @@ export interface CollapsibleSectionProps {
 export function CollapsibleSection({ title, testID, children }: CollapsibleSectionProps) {
   const { colors, reduceMotion } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
+  // Reanimated's props take an animation or nothing, not `undefined`, so they are spread in.
+  const layout = reduceMotion ? {} : { layout: LinearTransition.duration(220) };
+  const fade = reduceMotion
+    ? {}
+    : { entering: FadeIn.duration(220), exiting: FadeOut.duration(140) };
   return (
-    <Animated.View
-      layout={reduceMotion ? undefined : LinearTransition.duration(220)}
-      style={[styles.section, { borderBottomColor: colors.border }]}
-    >
+    <Animated.View {...layout} style={[styles.section, { borderBottomColor: colors.border }]}>
       <Pressable
         testID={testID}
         accessibilityRole="button"
@@ -34,10 +36,7 @@ export function CollapsibleSection({ title, testID, children }: CollapsibleSecti
         <Ionicons name={isOpen ? 'chevron-up' : 'chevron-down'} size={20} color={colors.muted} />
       </Pressable>
       {isOpen ? (
-        <Animated.View
-          entering={reduceMotion ? undefined : FadeIn.duration(220)}
-          exiting={reduceMotion ? undefined : FadeOut.duration(140)}
-        >
+        <Animated.View {...fade}>
           <View style={styles.content}>{children}</View>
         </Animated.View>
       ) : null}

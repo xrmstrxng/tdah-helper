@@ -3,7 +3,7 @@ import { MoodPicker } from '../../src/features/mood/components/mood-picker';
 import { FavRecap } from '../../src/features/notes/components/fav-recap';
 import { ImportantUndated } from '../../src/features/notes/components/important-undated';
 import { ProfileFact } from '../../src/features/people/components/profile-fact';
-import { RememberThis } from '../../src/features/resurfacing/components/remember-this';
+import { RememberThis } from '../../src/features/notes/components/remember-this';
 import { DueToday } from '../../src/features/scheduling/components/due-today';
 import { HomeSummary } from '../../src/features/scheduling/components/home-summary';
 import { PeopleDates } from '../../src/features/scheduling/components/people-dates';

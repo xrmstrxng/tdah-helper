@@ -31,7 +31,8 @@ async function captureWithDate(text) {
   await page.getByTestId('date-chip').waitFor();
 }
 
-// 1. "sexta 15h" typed in the note pre-fills the date; saving makes it a commitment.
+// 1. "sexta 15h" typed in the note pre-fills the date; saving makes it a commitment. The date
+// words leave the text on save (scheduling rule 28), so the note is looked up as 'Dentista'.
 await captureWithDate('Dentista sexta 15h');
 await shot('1-prefilled');
 await page.getByTestId('capture-done').click();
@@ -40,14 +41,12 @@ await waitUntil(
   () =>
     sql(
       `select extract(isodow from starts_at ${local}) || ':' || extract(hour from starts_at ${local})
-       from events where note_id = ${noteWith('Dentista sexta 15h')}`,
+       from events where note_id = ${noteWith('Dentista')}`,
     ) === '5:15',
   'event on Friday 15:00 in Postgres',
   60000,
 );
-if (
-  sql(`select count(*) from reminders where event_id = ${eventOf('Dentista sexta 15h')}`) !== '1'
-) {
+if (sql(`select count(*) from reminders where event_id = ${eventOf('Dentista')}`) !== '1') {
   throw new Error('default reminder missing');
 }
 step('"sexta 15h" became Friday 15:00 with the default reminder');
@@ -69,15 +68,13 @@ if (
 step('the pre-filled date was undone with one tap');
 
 // 3. Repetition and per-occurrence done on the note page.
-const dentistId = sql(
-  `select id from notes where content = 'Dentista sexta 15h' and user_id = :user`,
-);
+const dentistId = sql(`select id from notes where content = 'Dentista' and user_id = :user`);
 await page.goto(`${baseUrl}/notes/${dentistId}`);
 await page.getByTestId('note-settings').click();
 await page.getByTestId('repeat-monthly').click();
 await waitUntil(
   () =>
-    sql(`select rrule from events where id = ${eventOf('Dentista sexta 15h')}`).startsWith(
+    sql(`select rrule from events where id = ${eventOf('Dentista')}`).startsWith(
       'FREQ=MONTHLY;BYMONTHDAY=',
     ),
   'monthly rule in Postgres',
@@ -125,13 +122,12 @@ for (const text of ['Pagar luz hoje', 'Reunião amanhã 9h']) {
   await page.getByTestId('tab-record').waitFor();
 }
 await page.goto(baseUrl + '/');
-await page.getByText('Pagar luz hoje').filter({ visible: true }).waitFor({ timeout: 30000 });
+await page.getByText('Pagar luz').filter({ visible: true }).waitFor({ timeout: 30000 });
 await page.getByTestId('countdown').waitFor();
 await shot('3-today');
 await page.getByTestId('agenda-done').first().click();
 await waitUntil(
-  () =>
-    sql(`select done_at is not null from events where id = ${eventOf('Pagar luz hoje')}`) === 't',
+  () => sql(`select done_at is not null from events where id = ${eventOf('Pagar luz')}`) === 't',
   'done from Today',
 );
 step('Home showed the bill and the countdown, and Done marked it');

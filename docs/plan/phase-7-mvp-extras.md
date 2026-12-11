@@ -106,6 +106,7 @@ After this phase's review, the maintainer decides whether to declare the MVP sta
 - 2026-12-01: asked in review: on wide web, every screen (capture, a note, a space, the calendar) now sits in the middle column between the sidebar and the rail, like X; before, only the four tabs had the frame and the rest filled the window. The frame moved from the tabs layout to the root layout (`WebShell`, `WebSidebar`).
 - 2026-12-04: asked in review, for the App Store (guideline 5.1.1): "Delete account" under the account on Profile. A sheet explains what goes, suggests exporting first and asks the password again; `POST /v1/auth/delete-account` removes the files, the user row and everything under it by cascade (security doc, "Account deletion"; offline behavior rule 5). Taken out of the post-MVP list in the scope doc.
 - 2026-12-04: local setup: PowerSync's host port comes from `POWERSYNC_PORT` in `infra/.env` (default 8080), because 8080 is taken on the maintainer's machine; before, a scratch compose override did it and got lost between sessions.
+- 2026-12-11: closing, at the maintainer's request: every check ran on the branch (see the review summary). Found and fixed: the Inbox space (Spaces > More) showed no notes since ADR 0040 took the `InboxScreen` name for Recaps and left the route rendering it without its parts; the Inbox space has its own `InboxCollectionScreen` again (the browser e2e caught it). Three type errors in `@recto/ui` under `exactOptionalPropertyTypes` (the theme options and the collapsible section's animation props). The mobile tests could not import `@recto/ui` because Reanimated 4's worklets module is native only under Jest: the Jest config now uses the package's own resolver. The archive test's fake database lacked `getOptional`, read for the preference since Phase 5. Two feature imports broke the dependency rule: the "Remember this?" planner and pool query moved to `src/shared/resurfacing` (scheduling and notes both need them) and the Home card and its hook to `notes`; the `resurfacing` feature folder is gone. The organization and scheduling e2e scripts looked notes up by their typed text, which scheduling rule 28 trims on save ("Almoço com Bia na sexta" is stored as "Almoço com Bia").
 
 ## Review summary
 
@@ -127,18 +128,27 @@ Rebuild the API image, start the stack (the `whisper` service downloads its mode
 
 ### Checks
 
-Following the maintainer's decision of 2026-11-23, checks were **not run** on this branch: lint (beyond the commit hook on staged files), typecheck, unit tests, API integration tests and `pnpm e2e:web`. `contracts` and `core` were built after each change and the API built once for `openapi.json`. Nothing was tried on a device.
+Run on 2026-12-11, before the pull request, at the maintainer's request (the 2026-11-23 decision had kept them for the end):
+
+| Check            | Result                                                                                                                                                     |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm lint`      | Passes: 0 errors, no dependency violations, no dashes. 9 `max-lines-per-function` warnings on screens that are one responsibility each (left as they are). |
+| `pnpm typecheck` | Passes in the 7 packages.                                                                                                                                  |
+| `pnpm test`      | Passes: core 35 files, contracts 4, ui 1, API 18 files (112 tests, Postgres in Testcontainers), mobile 35 suites (132 tests), scripts.                     |
+| `pnpm e2e:web`   | The four scripts pass against the compose stack and the web dev server (Edge, headless). The first run caught the Inbox space bug (progress log).          |
+
+Nothing was tried on a device yet: voice capture, the biometric lock and the offline upload of an image wait for the first iPhone build.
 
 ### Acceptance criteria
 
-| Criterion                                                                         | Result                                                                                                |
-| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| An attachment added offline uploads after reconnecting                            | Built (the queue runs when the connection returns), not checked on a device                           |
-| An oversized file returns `ATTACHMENT_TOO_LARGE`, shown with a translated message | Written, not run (`attachments.integration.test.ts`); the device also refuses before keeping the file |
-| Export then import round trip preserves notes, collections, links and attachments | Written, not run (`markdown-import.test.ts` round trips notes, collections, links and image embeds)   |
-| A locked collection requires biometrics                                           | Built, not checked on a device                                                                        |
-| Mood data never leaves through any AI related code path                           | Holds: voice capture only carries the recording made on the capture sheet (voice capture rule 6)      |
-| Resurfacing respects the daily limit                                              | Written, not run (`resurfacing.test.ts`)                                                              |
+| Criterion                                                                         | Result                                                                                           |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| An attachment added offline uploads after reconnecting                            | Built (the queue runs when the connection returns), not checked on a device                      |
+| An oversized file returns `ATTACHMENT_TOO_LARGE`, shown with a translated message | Passes (`attachments.integration.test.ts`); the device also refuses before keeping the file      |
+| Export then import round trip preserves notes, collections, links and attachments | Passes (`markdown-import.test.ts` round trips notes, collections, links and image embeds)        |
+| A locked collection requires biometrics                                           | Built, not checked on a device                                                                   |
+| Mood data never leaves through any AI related code path                           | Holds: voice capture only carries the recording made on the capture sheet (voice capture rule 6) |
+| Resurfacing respects the daily limit                                              | Passes (`resurfacing.test.ts`)                                                                   |
 
 ### Deviations
 
@@ -152,7 +162,7 @@ Following the maintainer's decision of 2026-11-23, checks were **not run** on th
 
 ### Open questions for the maintainer
 
-1. Should the checks (`pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm e2e:web`) run now on this branch before you review?
+1. Resolved on 2026-12-11: the checks ran before the pull request (see Checks).
 2. Keep "Remember this?" as built (invisible until a collection is marked), or drop it from the MVP?
 3. After this review: declare the MVP stable and release 1.0.0 ([ADR 0022](../adr/0022-release-please-semver-from-commits.md))? Phase 4 is still formally in review.
 4. The maintainer asked to look at people and places next; that work is not part of this phase.

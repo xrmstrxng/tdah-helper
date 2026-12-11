@@ -94,11 +94,12 @@ await page.getByTestId('capture-done').click();
 const offer = page.getByRole('button', { name: 'Colocar na página de Bia' });
 await offer.waitFor();
 await page.waitForTimeout(1500);
-if (membershipsOf('Almoço com Bia na sexta') !== 0) throw new Error('linked without a tap');
+// 'na sexta' is read as the date and leaves the text (scheduling rule 28).
+if (membershipsOf('Almoço com Bia') !== 0) throw new Error('linked without a tap');
 await shot('3-suggestion');
 await offer.click();
 await page.getByTestId('capture-suggestions-done').click();
-await waitUntil(() => membershipsOf('Almoço com Bia na sexta') === 1, 'mention linked');
+await waitUntil(() => membershipsOf('Almoço com Bia') === 1, 'mention linked');
 step('mention offered as a suggestion and linked only after the tap');
 
 // 6. Phase 3 acceptance: search ignores accents and tolerates one typo, offline.

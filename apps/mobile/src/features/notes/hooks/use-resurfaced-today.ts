@@ -2,7 +2,7 @@ import { formatLocalDate, pickResurfacedNotes, toLocalDateTime } from '@recto/co
 import { useQuery } from '@powersync/react';
 import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';
 import { usePreferences } from '../../../shared/preferences/use-preferences';
-import { RESURFACING_POOL_SQL, type ResurfacingNoteRow } from '../queries';
+import { RESURFACING_POOL_SQL, type ResurfacingNoteRow } from '../../../shared/resurfacing/queries';
 
 /** Today's "remember this?" notes, the same ones the notifications bring (rules 16 and 17). */
 export function useResurfacedToday() {

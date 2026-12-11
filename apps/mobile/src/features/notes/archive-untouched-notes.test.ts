@@ -10,6 +10,7 @@ function fakeDatabase(rows: { id: string; last_touched_at: string }[]) {
   const tx = { execute: jest.fn((_sql: string, _params?: unknown[]) => Promise.resolve({})) };
   const db = {
     getAll: jest.fn(() => Promise.resolve(rows)),
+    getOptional: jest.fn(() => Promise.resolve(null)),
     writeTransaction: jest.fn((fn: (context: typeof tx) => Promise<void>) => fn(tx)),
   };
   return {

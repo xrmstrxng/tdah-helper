@@ -1,13 +1,13 @@
 import { parseTimeOfDay, planResurfacing, type QuietHours } from '@recto/core';
 import type { CommonPowerSyncDatabase } from '@powersync/common';
 import type { TFunction } from 'i18next';
-import type { LocalNotification } from '../../shared/notifications/notification-adapter-types';
+import type { LocalNotification } from '../notifications/notification-adapter-types';
 import {
   NOTIFICATION_SETTINGS_SQL,
   PREFERENCES_SQL,
   readNotificationSettings,
   readPreferences,
-} from '../../shared/preferences/preferences';
+} from '../preferences/preferences';
 import { RESURFACING_POOL_SQL, type ResurfacingNoteRow } from './queries';
 
 /** A note's heading: its title, else its first line. */

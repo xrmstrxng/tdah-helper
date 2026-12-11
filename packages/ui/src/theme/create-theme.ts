@@ -5,11 +5,12 @@ import { fonts, readableFonts } from './typography';
 
 export interface ThemeOptions {
   appearance: Appearance;
-  textScale?: number;
-  density?: Density;
-  highContrast?: boolean;
-  readableFont?: boolean;
-  reduceMotion?: boolean;
+  // `| undefined` because the provider forwards its props as they come, set or not.
+  textScale?: number | undefined;
+  density?: Density | undefined;
+  highContrast?: boolean | undefined;
+  readableFont?: boolean | undefined;
+  reduceMotion?: boolean | undefined;
 }
 
 export function createTheme({

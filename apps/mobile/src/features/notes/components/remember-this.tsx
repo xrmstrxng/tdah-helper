@@ -2,7 +2,7 @@ import { Text, radius, useTheme } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import { NoteListItem } from '../../notes/components/note-list-item';
+import { NoteListItem } from './note-list-item';
 import { useResurfacedToday } from '../hooks/use-resurfaced-today';
 
 /**

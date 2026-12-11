@@ -7,7 +7,7 @@ import {
 import type { CommonPowerSyncDatabase } from '@powersync/common';
 import { notificationAdapter } from '../../shared/notifications/notification-adapter';
 import type { LocalNotification } from '../../shared/notifications/notification-adapter-types';
-import { planResurfacingNotifications } from '../resurfacing/plan-resurfacing-notifications';
+import { planResurfacingNotifications } from '../../shared/resurfacing/plan-resurfacing-notifications';
 import { loadNotificationPlanSettings } from '../../shared/preferences/plan-options';
 import type { NotificationResponse } from '../../shared/notifications/notification-adapter-types';
 import { buildNotificationText, type TextContext } from './notification-texts';
