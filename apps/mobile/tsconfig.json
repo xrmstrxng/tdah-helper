@@ -3,7 +3,9 @@
   "compilerOptions": {
     "declaration": false,
     "sourceMap": false,
-    "types": ["jest"]
+    // expo/types is listed here because the generated expo-env.d.ts is ignored by git, so CI
+    // would type process.env as any without it.
+    "types": ["jest", "expo/types"]
   },
   "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
 }
