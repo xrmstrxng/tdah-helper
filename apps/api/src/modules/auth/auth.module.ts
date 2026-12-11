@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { ENV, type Env } from '../../shared/config/env.js';
+import { AttachmentsModule } from '../attachments/attachments.module.js';
+import { AttachmentsService } from '../attachments/attachments.service.js';
 import { CollectionsModule } from '../collections/collections.module.js';
 import { CollectionsService } from '../collections/collections.service.js';
 import { Database } from '../../shared/db/database.js';
@@ -15,6 +17,7 @@ import { MeController } from './me.controller.js';
 
 @Module({
   imports: [
+    AttachmentsModule,
     CollectionsModule,
     ThrottlerModule.forRootAsync({
       inject: [ENV],
@@ -27,10 +30,16 @@ import { MeController } from './me.controller.js';
   providers: [
     {
       provide: BETTER_AUTH,
-      inject: [ENV, Database, CollectionsService],
-      useFactory: (env: Env, database: Database, collections: CollectionsService) =>
+      inject: [ENV, Database, CollectionsService, AttachmentsService],
+      useFactory: (
+        env: Env,
+        database: Database,
+        collections: CollectionsService,
+        attachments: AttachmentsService,
+      ) =>
         createBetterAuth(env, database.db, {
           onUserCreated: (userId) => collections.createSystemCollections(userId),
+          onUserDeleting: (userId) => attachments.deleteFilesOf(userId),
         }),
     },
     AuthService,

@@ -1,4 +1,4 @@
-import type { Appearance } from '@echodump/ui';
+import type { Appearance } from '@recto/ui';
 import { useColorScheme } from 'react-native';
 
 /** Follows the system light/dark setting (the `auto` preference, the only one until Phase 5). */

@@ -1,4 +1,4 @@
-import type { SyncUploadResponse } from '@echodump/contracts';
+import type { SyncUploadResponse } from '@recto/contracts';
 import request from 'supertest';
 import { v7 as uuidv7 } from 'uuid';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';

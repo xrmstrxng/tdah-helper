@@ -1,3 +1,5 @@
+import { profileModels } from '@recto/contracts';
+
 // Live queries on the local database. Soft-deleted rows stay on the device (Trash, sync
 // tombstones), so every list filters on deleted_at explicitly.
 
@@ -138,6 +140,98 @@ export const LIVE_NOTES_SQL = `
   WHERE n.deleted_at IS NULL
   ORDER BY n.last_touched_at DESC`;
 
+export interface FilterableNoteRow extends SearchableNoteRow {
+  /** Comma separated ids of the live collections holding the note. */
+  collection_ids: string | null;
+  /** Comma separated models of those collections, in the same order. */
+  collection_models: string | null;
+  /** The parents of those collections and their models: a section counts for its profile. */
+  parent_ids: string | null;
+  parent_models: string | null;
+  /** Comma separated ids of the tags on those collections. */
+  tag_ids: string | null;
+  starts_at: string | null;
+  all_day: number | null;
+  done_at: string | null;
+  last_touched_at: string;
+  priority: string;
+  rating: number | null;
+  favorite: number | null;
+}
+
+/**
+ * Every live note with what the search filters and the order read. A postponed occurrence
+ * gives the note the day it comes back (scheduling rule 20), like the agenda does. (notes and collections rule 43): its
+ * collections, their tags, and its first live event.
+ */
+export const FILTERABLE_NOTES_SQL = `
+  SELECT ${SEARCHABLE_COLUMNS},
+    (SELECT group_concat(nc.collection_id) FROM note_collections nc
+     JOIN collections c ON c.id = nc.collection_id AND c.deleted_at IS NULL
+     WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS collection_ids,
+    (SELECT group_concat(c.model) FROM note_collections nc
+     JOIN collections c ON c.id = nc.collection_id AND c.deleted_at IS NULL
+     WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS collection_models,
+    (SELECT group_concat(p.id) FROM note_collections nc
+     JOIN collections c ON c.id = nc.collection_id AND c.deleted_at IS NULL
+     JOIN collections p ON p.id = c.parent_id AND p.deleted_at IS NULL
+     WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS parent_ids,
+    (SELECT group_concat(p.model) FROM note_collections nc
+     JOIN collections c ON c.id = nc.collection_id AND c.deleted_at IS NULL
+     JOIN collections p ON p.id = c.parent_id AND p.deleted_at IS NULL
+     WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS parent_models,
+    (SELECT group_concat(ct.tag_id) FROM note_collections nc
+     JOIN collection_tags ct ON ct.collection_id = nc.collection_id AND ct.deleted_at IS NULL
+     WHERE nc.note_id = n.id AND nc.deleted_at IS NULL) AS tag_ids,
+    COALESCE(o.snoozed_until, e.starts_at) AS starts_at, e.all_day, e.done_at,
+    n.last_touched_at, n.priority, n.rating, n.favorite
+  FROM notes n
+  LEFT JOIN events e ON e.id = (
+    SELECT id FROM events WHERE note_id = n.id AND deleted_at IS NULL ORDER BY starts_at LIMIT 1
+  )
+  LEFT JOIN event_occurrences o ON o.id = (
+    SELECT id FROM event_occurrences
+    WHERE event_id = e.id AND deleted_at IS NULL AND done_at IS NULL AND snoozed_until IS NOT NULL
+    ORDER BY snoozed_until DESC LIMIT 1
+  )
+  WHERE n.deleted_at IS NULL
+  ORDER BY n.last_touched_at DESC`;
+
+const PROFILE_MODELS_SQL = profileModels.map((model) => `'${model}'`).join(', ');
+
+export interface FilterCollectionRow {
+  id: string;
+  label: string;
+  model: string;
+  /** Live notes on the page or in its sections: ranks the busiest people and places. */
+  noteCount: number;
+}
+
+/**
+ * Everything a filter can name, by name: people, places and the user's collections. Not the
+ * Inbox, not profile sections (they count for their profile).
+ */
+export const FILTER_COLLECTIONS_SQL = `
+  SELECT c.id, c.name AS label, c.model,
+    (SELECT count(*) FROM note_collections nc
+     JOIN notes n ON n.id = nc.note_id AND n.deleted_at IS NULL
+     LEFT JOIN collections s ON s.id = nc.collection_id
+     WHERE nc.deleted_at IS NULL AND (nc.collection_id = c.id OR s.parent_id = c.id)) AS noteCount
+  FROM collections c
+  LEFT JOIN collections p ON p.id = c.parent_id
+  WHERE c.deleted_at IS NULL
+    AND c.system_key IS NULL
+    AND (p.id IS NULL OR p.model NOT IN (${PROFILE_MODELS_SQL}))
+  ORDER BY c.name COLLATE NOCASE`;
+
+export interface FilterTagRow {
+  id: string;
+  label: string;
+}
+
+export const FILTER_TAGS_SQL = `
+  SELECT id, name AS label FROM tags WHERE deleted_at IS NULL ORDER BY name COLLATE NOCASE`;
+
 /** This week: notes touched since the given time. */
 export const TOUCHED_SINCE_SQL = `
   SELECT ${SEARCHABLE_COLUMNS} FROM notes n
@@ -181,3 +275,38 @@ export const INBOX_CANDIDATES_SQL = `
     AND n.archived_at IS NULL
     AND ${IS_IN_INBOX}
   ORDER BY n.last_touched_at ASC`;
+
+export interface CaptureCollectionRow extends CollectionOptionRow {
+  model: string;
+}
+
+/**
+ * Collections a new note can go in: people and other profiles for "About", the rest as
+ * Spaces. Sections inside a profile stay on the profile's page (people rule 19).
+ */
+export const CAPTURE_COLLECTIONS_SQL = `
+  SELECT c.id, c.name, c.system_key, c.model
+  FROM collections c
+  LEFT JOIN collections p ON p.id = c.parent_id
+  WHERE c.deleted_at IS NULL
+    AND (c.system_key IS NULL OR c.system_key <> 'inbox')
+    AND (p.id IS NULL OR p.model NOT IN (${PROFILE_MODELS_SQL}))
+  ORDER BY c.sort_order, c.name`;
+
+export const NOTE_PRIORITY_SQL = `SELECT priority FROM notes WHERE id = ?`;
+export const NOTE_RATING_SQL = `SELECT rating FROM notes WHERE id = ?`;
+export const NOTE_FAVORITE_SQL = `SELECT favorite FROM notes WHERE id = ?`;
+
+/** Home's "Fav recap" picks one of these a day (rule 48). */
+export const FAVORITE_NOTES_SQL = `
+  SELECT n.id, n.title, n.content FROM notes n
+  WHERE n.deleted_at IS NULL AND n.favorite = 1
+  ORDER BY n.last_touched_at DESC`;
+
+/** Home's "Important, no date" (rule 48): Important notes without a live event, newest first. */
+export const IMPORTANT_UNDATED_SQL = `
+  SELECT n.id, n.title, n.content FROM notes n
+  WHERE n.deleted_at IS NULL AND n.archived_at IS NULL AND n.priority = 'high'
+    AND NOT EXISTS (SELECT 1 FROM events e WHERE e.note_id = n.id AND e.deleted_at IS NULL)
+  ORDER BY n.last_touched_at DESC
+  LIMIT ?`;

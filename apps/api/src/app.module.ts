@@ -4,6 +4,7 @@ import { APP_FILTER } from '@nestjs/core';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { HealthModule } from './modules/health/health.module.js';
 import { SyncModule } from './modules/sync/sync.module.js';
+import { TranscriptionModule } from './modules/transcription/transcription.module.js';
 import { TrashModule } from './modules/trash/trash.module.js';
 import { ConfigModule } from './shared/config/config.module.js';
 import type { Env } from './shared/config/env.js';
@@ -28,6 +29,7 @@ export class AppModule {
         AuthModule,
         SyncModule,
         TrashModule,
+        TranscriptionModule,
       ],
       providers: [{ provide: APP_FILTER, useClass: ProblemDetailsFilter }],
     };

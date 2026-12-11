@@ -1,4 +1,10 @@
-import { parseDateMention, type DateLocale } from '@echodump/core';
+import {
+  atTimeOfDay,
+  parseDateMention,
+  parseTypedTime,
+  type DateLocale,
+  type TimeOfDay,
+} from '@recto/core';
 import { useTranslation } from 'react-i18next';
 import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';
 import type { When } from '../repository';
@@ -19,5 +25,11 @@ export function useDateParser() {
     timeZone,
     parse: (text: string): ParsedWhen | undefined =>
       parseDateMention(text, { locale, now: new Date(), timeZone }),
+    parseTime: (text: string): TimeOfDay | undefined => parseTypedTime(text),
+    /** The picked day at a time: the item stops being all-day (scheduling rule 31). */
+    withTime: (day: When, time: TimeOfDay): When => ({
+      startsAt: atTimeOfDay(day.startsAt, time, timeZone),
+      allDay: false,
+    }),
   };
 }

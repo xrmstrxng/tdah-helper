@@ -1,5 +1,5 @@
-import { formatRecurrenceRule } from '@echodump/core';
-import { Chip, Text } from '@echodump/ui';
+import { formatRecurrenceRule } from '@recto/core';
+import { Chip, Text } from '@recto/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -19,9 +19,14 @@ export function RepetitionSection({ event }: { event: EventRow }) {
 
   return (
     <View style={styles.section}>
-      <Text variant="caption" font="bodyStrong">
-        {repetition.rule ? describeRepetition(repetition.rule, t, i18n.language) : t('repeat.none')}
+      <Text variant="label" tone="muted" accessibilityRole="header">
+        {t('repeat.title')}
       </Text>
+      {repetition.rule ? (
+        <Text variant="caption" tone="muted">
+          {describeRepetition(repetition.rule, t, i18n.language)}
+        </Text>
+      ) : null}
       <View style={styles.row}>
         <Chip
           label={t('repeat.noneShort')}
@@ -59,6 +64,6 @@ export function RepetitionSection({ event }: { event: EventRow }) {
 }
 
 const styles = StyleSheet.create({
-  section: { gap: 8 },
+  section: { gap: 12 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

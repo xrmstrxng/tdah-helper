@@ -1,4 +1,5 @@
-import { getAncestorIds } from '@echodump/core';
+import { isProfileModel } from '@recto/contracts';
+import { getAncestorIds } from '@recto/core';
 import type { CollectionRow } from './queries';
 
 export interface TreeItem {
@@ -24,10 +25,11 @@ export function flattenTree(rows: readonly CollectionRow[]): TreeItem[] {
   return childrenOf(null).flatMap((row) => visit(row, 0));
 }
 
-/** People and their sections have their own screens, so collection lists leave them out. */
-export function excludePeople(rows: readonly CollectionRow[]): CollectionRow[] {
+/** Profiles (people, pets, places) and their sections have their own screens, so collection
+ * lists leave them out. */
+export function excludeProfiles(rows: readonly CollectionRow[]): CollectionRow[] {
   const nodes = rows.map((row) => ({ id: row.id, parentId: row.parent_id }));
-  const personIds = new Set(rows.filter((row) => row.model === 'person').map((row) => row.id));
+  const personIds = new Set(rows.filter((row) => isProfileModel(row.model)).map((row) => row.id));
   return rows.filter(
     (row) =>
       !personIds.has(row.id) &&

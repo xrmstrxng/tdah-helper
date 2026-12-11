@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { signInRequestSchema, signUpRequestSchema, timezoneSchema } from './auth.js';
+import {
+  deleteAccountRequestSchema,
+  signInRequestSchema,
+  signUpRequestSchema,
+  timezoneSchema,
+} from './auth.js';
 
 const validSignUp = {
   email: 'Ana@Example.com',
@@ -42,5 +47,16 @@ describe('timezoneSchema', () => {
 describe('signInRequestSchema', () => {
   it('accepts any non-empty password so wrong ones fail the same way', () => {
     expect(signInRequestSchema.safeParse({ email: 'a@b.co', password: 'x' }).success).toBe(true);
+  });
+});
+describe('deleteAccountRequestSchema', () => {
+  it('needs the session token and a password, of any length', () => {
+    expect(deleteAccountRequestSchema.safeParse({ sessionToken: 's', password: 'x' }).success).toBe(
+      true,
+    );
+    expect(deleteAccountRequestSchema.safeParse({ sessionToken: 's', password: '' }).success).toBe(
+      false,
+    );
+    expect(deleteAccountRequestSchema.safeParse({ password: 'x' }).success).toBe(false);
   });
 });

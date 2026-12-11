@@ -1,4 +1,4 @@
-import { AppError } from '@echodump/contracts';
+import { AppError } from '@recto/contracts';
 import { PgDialect, pgTable, text, uuid } from 'drizzle-orm/pg-core';
 import { describe, expect, it } from 'vitest';
 import { assertOwnedBy, ownedBy } from './ownership.js';

@@ -4,6 +4,7 @@ import { PowerSyncDatabase } from '@powersync/react-native';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { AppSchema } from './app-schema';
 
+// Kept from the old product name: renaming it would orphan the local database (ADR 0032).
 const DB_FILENAME = 'echodump.db';
 
 /**

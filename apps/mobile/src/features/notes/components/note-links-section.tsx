@@ -1,4 +1,4 @@
-import { Button, Text } from '@echodump/ui';
+import { Button, Text } from '@recto/ui';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -19,7 +19,9 @@ export function NoteLinksSection({ noteId }: { noteId: string }) {
 
   return (
     <View style={styles.section}>
-      <Text font="bodyStrong">{t('note.links')}</Text>
+      <Text variant="label" tone="muted" accessibilityRole="header">
+        {t('note.links')}
+      </Text>
       {links.links.length === 0 && !isPicking ? (
         <Text tone="muted" variant="caption">
           {t('note.noLinks')}
@@ -58,7 +60,9 @@ export function NoteLinksSection({ noteId }: { noteId: string }) {
       />
       {links.backlinks.length > 0 ? (
         <>
-          <Text font="bodyStrong">{t('note.backlinks')}</Text>
+          <Text variant="label" tone="muted" accessibilityRole="header">
+            {t('note.backlinks')}
+          </Text>
           {links.backlinks.map((note) => (
             <NoteListItem
               key={note.id}
@@ -75,6 +79,6 @@ export function NoteLinksSection({ noteId }: { noteId: string }) {
 }
 
 const styles = StyleSheet.create({
-  section: { gap: 8 },
+  section: { gap: 12 },
   toggle: { alignSelf: 'flex-start' },
 });

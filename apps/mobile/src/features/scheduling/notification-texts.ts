@@ -1,4 +1,4 @@
-import type { PlannedNotification } from '@echodump/core';
+import type { PlannedNotification } from '@recto/core';
 import type { TFunction } from 'i18next';
 import type { SchedulableEventRow } from './queries';
 

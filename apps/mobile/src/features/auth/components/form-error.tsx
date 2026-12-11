@@ -1,4 +1,4 @@
-import { Text, useTheme } from '@echodump/ui';
+import { Text, useTheme } from '@recto/ui';
 import { StyleSheet } from 'react-native';
 
 /** A form-level error, already translated. `late` text only appears on `lateBg`. */

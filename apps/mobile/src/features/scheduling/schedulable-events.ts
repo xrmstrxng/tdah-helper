@@ -1,4 +1,4 @@
-import type { SchedulableEvent } from '@echodump/core';
+import type { SchedulableEvent } from '@recto/core';
 import type { EventOccurrenceRow, ReminderOffsetRow, SchedulableEventRow } from './queries';
 
 /** Local rows to the shape `core` plans notifications from. */
@@ -11,8 +11,9 @@ export function toSchedulableEvents(
     id: row.id,
     noteId: row.note_id,
     collectionId: row.collection_id,
-    // Bills are told apart by priority in Phase 5; until then a note's event is a commitment.
-    type: row.source === 'person_field' ? 'birthday' : 'commitment',
+    // Glossary: a bill is a commitment in a collection whose default priority is Important.
+    type: row.source === 'person_field' ? 'birthday' : row.is_bill === 1 ? 'bill' : 'commitment',
+    isImportant: row.note_priority === 'high',
     schedule: { startsAt: row.starts_at, allDay: row.all_day === 1, rrule: row.rrule },
     travelMinutes: row.travel_minutes,
     nagUntilDone: row.nag_until_done === 1,

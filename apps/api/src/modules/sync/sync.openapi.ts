@@ -3,7 +3,7 @@ import {
   syncCredentialsSchema,
   syncUploadRequestSchema,
   syncUploadResponseSchema,
-} from '@echodump/contracts';
+} from '@recto/contracts';
 import { jsonContent, problemResponse } from '../../openapi/content.js';
 import type { ZodType } from 'zod';
 

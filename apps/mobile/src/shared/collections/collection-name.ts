@@ -1,4 +1,4 @@
-import { systemCollectionKeySchema } from '@echodump/contracts';
+import { systemCollectionKeySchema } from '@recto/contracts';
 import type { TFunction } from 'i18next';
 
 export interface CollectionNameSource {

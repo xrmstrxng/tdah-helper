@@ -124,6 +124,47 @@ describe('useCaptureNote', () => {
     expect(sqlCalls(db, 'INSERT OR REPLACE INTO drafts')).toHaveLength(0);
   });
 
+  it('does not bring the saved note back as the next draft', async () => {
+    const db = fakeDatabase();
+    const { result, unmount } = await renderCapture(db);
+    await act(() => {
+      result.current.setContent('call the dentist');
+    });
+    await act(async () => {
+      await result.current.finish();
+    });
+    // The app goes to the background and the screen closes after Done: both save the draft,
+    // which must be empty by now, never the note that was just created.
+    appStateListener?.('background');
+    await unmount();
+    expect(result.current.content).toBe('');
+    for (const [, params] of sqlCalls(db, 'INSERT OR REPLACE INTO drafts')) {
+      expect(params).not.toContain('call the dentist');
+    }
+  });
+
+  it('puts the note in every collection picked on capture', async () => {
+    const db = fakeDatabase();
+    const { result } = await renderCapture(db);
+    await act(() => {
+      result.current.setContent('ask about the vet');
+      result.current.setCollectionIds([
+        '00000000-0000-4000-8000-000000000001',
+        '00000000-0000-4000-8000-000000000002',
+      ]);
+    });
+    await act(async () => {
+      await result.current.finish();
+    });
+    const memberships = sqlCalls(db, 'INSERT INTO note_collections').map(
+      ([, params]) => (params as unknown[])[2],
+    );
+    expect(memberships).toEqual([
+      '00000000-0000-4000-8000-000000000001',
+      '00000000-0000-4000-8000-000000000002',
+    ]);
+  });
+
   it('saves nothing when Done is tapped on an empty note', async () => {
     const db = fakeDatabase();
     const { result } = await renderCapture(db);

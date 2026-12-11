@@ -4,7 +4,7 @@ import {
   type SyncCredentials,
   type SyncUploadRequest,
   type SyncUploadResponse,
-} from '@echodump/contracts';
+} from '@recto/contracts';
 import { CurrentUserId } from '../../shared/auth/current-user-id.decorator.js';
 import { ZodValidationPipe } from '../../shared/validation/zod-validation.pipe.js';
 import { AuthService } from '../auth/auth.service.js';

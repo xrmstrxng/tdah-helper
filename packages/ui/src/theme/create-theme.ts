@@ -1,8 +1,36 @@
-import { palettes } from './palettes';
-import type { Appearance, Theme } from './tokens';
-import { minimalFonts } from './typography';
+import { moodScales } from './mood-scale';
+import { highContrastPalettes, palettes } from './palettes';
+import type { Appearance, Density, Theme } from './tokens';
+import { fonts, readableFonts } from './typography';
 
-// Only the Minimal theme ships fonts until the theme picker exists (Phase 6).
-export function createMinimalTheme(appearance: Appearance): Theme {
-  return { name: 'minimal', appearance, colors: palettes.minimal[appearance], fonts: minimalFonts };
+export interface ThemeOptions {
+  appearance: Appearance;
+  // `| undefined` because the provider forwards its props as they come, set or not.
+  textScale?: number | undefined;
+  density?: Density | undefined;
+  highContrast?: boolean | undefined;
+  readableFont?: boolean | undefined;
+  reduceMotion?: boolean | undefined;
+}
+
+export function createTheme({
+  appearance,
+  textScale = 1,
+  density = 'comfortable',
+  highContrast = false,
+  readableFont = false,
+  reduceMotion = false,
+}: ThemeOptions): Theme {
+  return {
+    name: 'recto',
+    appearance,
+    colors: highContrast ? highContrastPalettes[appearance] : palettes.recto[appearance],
+    fonts: readableFont ? readableFonts : fonts,
+    textScale,
+    density,
+    highContrast,
+    readableFont,
+    reduceMotion,
+    moodScale: moodScales[appearance],
+  };
 }

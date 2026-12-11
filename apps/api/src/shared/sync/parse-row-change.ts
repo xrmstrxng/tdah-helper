@@ -27,18 +27,22 @@ export function parsePatch<Schema extends RowSchema>(
   ) as Partial<z.output<Schema>>;
 }
 
+/** Every timestamp column the devices send ends in one of these. */
+const isTimestampColumn = (column: string) => column.endsWith('_at') || column.endsWith('_until');
+
 const toCamelCase = (column: string) =>
   column.replace(/_([a-z])/g, (_match, letter: string) => letter.toUpperCase());
 
 /**
  * Device column names and values to Drizzle insert values: `sort_order` becomes `sortOrder`
- * and `*_at` ISO strings become Dates.
+ * and the ISO strings of timestamp columns (`*_at`, and `snoozed_until`) become Dates. Until
+ * 2026-11-25 `_until` was missed, so every snooze upload failed and blocked the device queue.
  */
 export function toColumnValues(row: Record<string, unknown>): Record<string, unknown> {
   return Object.fromEntries(
     Object.entries(row).map(([column, value]) => [
       toCamelCase(column),
-      column.endsWith('_at') && typeof value === 'string' ? new Date(value) : value,
+      isTimestampColumn(column) && typeof value === 'string' ? new Date(value) : value,
     ]),
   );
 }

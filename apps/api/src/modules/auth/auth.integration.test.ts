@@ -1,6 +1,9 @@
+import { attachmentStorageKey } from '@recto/contracts';
+import { eq } from 'drizzle-orm';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { Database } from '../../shared/db/database.js';
+import { attachments, notes, users } from '../../shared/db/schema/index.js';
 import { createIntegrationApp, type IntegrationApp } from '../../testing/create-integration-app.js';
 
 const password = 'correct horse battery staple';
@@ -220,6 +223,74 @@ describe('auth (Postgres)', () => {
         .post('/v1/auth/sign-out')
         .send({ sessionToken: ana.sessionToken });
       expect(response.status).toBe(204);
+    });
+  });
+
+  describe('delete account', () => {
+    const beaPassword = 'another horse staple';
+    const noteId = '0193a000-0000-7000-8000-000000000001';
+    const attachmentId = '0193a000-0000-7000-8000-000000000002';
+    let bea: SessionBody;
+    let beaId: string;
+
+    beforeAll(async () => {
+      const response = await request(harness.server)
+        .post('/v1/auth/sign-up')
+        .send({ ...signUpBody('bea@example.com'), password: beaPassword });
+      bea = response.body as SessionBody;
+      beaId = (response.body as { user: { id: string } }).user.id;
+      const { db } = harness.app.get(Database);
+      await db.insert(notes).values({ id: noteId, userId: beaId, content: 'with a photo' });
+      await db.insert(attachments).values({
+        id: attachmentId,
+        userId: beaId,
+        noteId,
+        storageKey: attachmentStorageKey(beaId, attachmentId),
+        mimeType: 'image/jpeg',
+        sizeBytes: 10,
+        status: 'uploaded',
+      });
+    });
+
+    it('rejects a wrong password with 401 INVALID_CREDENTIALS and keeps everything', async () => {
+      const response = await request(harness.server)
+        .post('/v1/auth/delete-account')
+        .send({ sessionToken: bea.sessionToken, password: 'wrong password!' });
+      expect(response.status).toBe(401);
+      expect(response.body).toMatchObject({ code: 'INVALID_CREDENTIALS' });
+      expect(harness.storage.deletedKeys).toHaveLength(0);
+      const me = await request(harness.server)
+        .get('/v1/me')
+        .set('Authorization', `Bearer ${bea.accessToken}`);
+      expect(me.status).toBe(200);
+    });
+
+    it('deletes the account with 204: files first, then rows and sessions', async () => {
+      const response = await request(harness.server)
+        .post('/v1/auth/delete-account')
+        .send({ sessionToken: bea.sessionToken, password: beaPassword });
+      expect(response.status).toBe(204);
+      expect(harness.storage.deletedKeys).toEqual([attachmentStorageKey(beaId, attachmentId)]);
+
+      const { db } = harness.app.get(Database);
+      expect(await db.select().from(users).where(eq(users.id, beaId))).toHaveLength(0);
+      expect(await db.select().from(notes).where(eq(notes.userId, beaId))).toHaveLength(0);
+
+      const refresh = await request(harness.server)
+        .post('/v1/auth/refresh')
+        .send({ sessionToken: bea.sessionToken });
+      expect(refresh.status).toBe(401);
+      const signIn = await request(harness.server)
+        .post('/v1/auth/sign-in')
+        .send({ email: 'bea@example.com', password: beaPassword });
+      expect(signIn.status).toBe(401);
+      expect(signIn.body).toMatchObject({ code: 'INVALID_CREDENTIALS' });
+      // An access token issued before still verifies, but its user is gone.
+      const me = await request(harness.server)
+        .get('/v1/me')
+        .set('Authorization', `Bearer ${bea.accessToken}`);
+      expect(me.status).toBe(401);
+      expect(me.body).toMatchObject({ code: 'UNAUTHENTICATED' });
     });
   });
 

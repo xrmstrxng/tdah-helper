@@ -6,7 +6,7 @@ import {
   type ErrorCode,
   type FieldError,
   type ProblemDetails,
-} from '@echodump/contracts';
+} from '@recto/contracts';
 import { ZodError } from 'zod';
 
 interface ResolvedError {
@@ -27,6 +27,7 @@ const codeByHttpStatus: Partial<Record<number, ErrorCode>> = {
   [HttpStatus.FORBIDDEN]: 'FORBIDDEN',
   [HttpStatus.NOT_FOUND]: 'RESOURCE_NOT_FOUND',
   [HttpStatus.METHOD_NOT_ALLOWED]: 'RESOURCE_NOT_FOUND',
+  [HttpStatus.PAYLOAD_TOO_LARGE]: 'PAYLOAD_TOO_LARGE',
   [HttpStatus.UNPROCESSABLE_ENTITY]: 'VALIDATION_FAILED',
   [HttpStatus.TOO_MANY_REQUESTS]: 'RATE_LIMITED',
   [HttpStatus.SERVICE_UNAVAILABLE]: 'SERVICE_UNAVAILABLE',

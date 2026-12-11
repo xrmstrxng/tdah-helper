@@ -1,5 +1,5 @@
-import type { AutomaticView } from '@echodump/core';
-import { Text, useTheme } from '@echodump/ui';
+import type { AutomaticView } from '@recto/core';
+import { Text, useTheme } from '@recto/ui';
 import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet } from 'react-native';

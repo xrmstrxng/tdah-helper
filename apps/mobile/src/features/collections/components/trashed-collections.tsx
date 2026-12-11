@@ -1,4 +1,4 @@
-import { Button, Text, radius, useTheme } from '@echodump/ui';
+import { Button, Text, radius, useTheme } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useTrashedCollections } from '../hooks/use-trashed-collections';

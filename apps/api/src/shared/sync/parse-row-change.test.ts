@@ -1,4 +1,4 @@
-import { noteRowSchema } from '@echodump/contracts';
+import { noteRowSchema } from '@recto/contracts';
 import { describe, expect, it } from 'vitest';
 import { parsePatch, toColumnValues } from './parse-row-change.js';
 
@@ -23,5 +23,12 @@ describe('toColumnValues', () => {
     expect(
       toColumnValues({ sort_order: 2, deleted_at: '2026-10-14T12:00:00Z', archived_at: null }),
     ).toEqual({ sortOrder: 2, deletedAt: new Date('2026-10-14T12:00:00Z'), archivedAt: null });
+  });
+
+  it('turns snoozed_until into a date too (scheduling rule 20)', () => {
+    expect(toColumnValues({ snoozed_until: '2026-11-26T13:00:00Z', skipped: false })).toEqual({
+      snoozedUntil: new Date('2026-11-26T13:00:00Z'),
+      skipped: false,
+    });
   });
 });

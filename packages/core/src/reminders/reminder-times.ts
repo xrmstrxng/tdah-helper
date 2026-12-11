@@ -1,9 +1,8 @@
+import type { NotificationType } from '@recto/contracts';
 import { fromLocalDateTime, parseLocalDate } from '../scheduling/local-time.js';
 
 // Reminders rules 1, 2 and 4. Offsets are minutes before the event, or before the time to
 // leave when the event has travel time.
-
-export type NotificationType = 'commitment' | 'bill' | 'birthday';
 
 /**
  * Offsets a new event gets until notification settings exist (Phase 5): an hour before a
@@ -13,6 +12,8 @@ export const DEFAULT_REMINDER_OFFSETS: Readonly<Record<NotificationType, readonl
   commitment: [60],
   bill: [24 * 60],
   birthday: [0],
+  // Resurfacing has no "before": it fires at its time of day (reminders rule 16).
+  resurfacing: [0],
 };
 
 /** An all-day event has no time, so its reminders count back from this hour on its day. */
@@ -31,6 +32,8 @@ export interface ReminderTarget {
   occursOn: string;
   allDay: boolean;
   travelMinutes: number | null;
+  /** When all-day reminders count back from; the type's time of day (default 9:00). */
+  allDayAt?: { hour: number; minute: number };
 }
 
 /** When one reminder of one occurrence fires. */
@@ -42,7 +45,10 @@ export function calculateReminderTime(
   const day = parseLocalDate(target.occursOn);
   const base =
     target.allDay && day
-      ? fromLocalDateTime({ ...day, hour: ALL_DAY_REMINDER_HOUR, minute: 0 }, timeZone)
+      ? fromLocalDateTime(
+          { ...day, ...(target.allDayAt ?? { hour: ALL_DAY_REMINDER_HOUR, minute: 0 }) },
+          timeZone,
+        )
       : calculateLeaveTime(target.startsAt, target.travelMinutes);
   return new Date(base.getTime() - offsetMinutes * MINUTE_MS);
 }

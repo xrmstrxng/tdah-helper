@@ -1,4 +1,4 @@
-import { AppError } from '@echodump/contracts';
+import { AppError } from '@recto/contracts';
 
 /**
  * A join row (note and collection, two linked notes, collection and tag) exists once per

@@ -1,4 +1,4 @@
-import { Text, useTheme } from '@echodump/ui';
+import { Text, useTheme } from '@recto/ui';
 import type { ReactNode } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 import { SyncStatus } from '../../../shared/sync/sync-status';

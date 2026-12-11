@@ -4,8 +4,8 @@ import {
   collectionRowSchema,
   fieldSuggestionRowSchema,
   type SyncOperation,
-} from '@echodump/contracts';
-import { assertCanPlaceCollection, planSystemCollections } from '@echodump/core';
+} from '@recto/contracts';
+import { assertCanPlaceCollection, planSystemCollections } from '@recto/core';
 import { v7 as uuidv7 } from 'uuid';
 import { applyRowOperation } from '../../shared/sync/apply-row-operation.js';
 import { CollectionsRepository } from './collections.repository.js';

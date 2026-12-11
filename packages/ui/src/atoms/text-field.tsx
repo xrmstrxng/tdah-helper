@@ -12,35 +12,55 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style'> {
   hint?: string | undefined;
   /** Rendered inside the field, after the text (for example a show password button). */
   accessory?: ReactNode;
+  /** Rendered inside the field, before the text (for example a search icon). */
+  leading?: ReactNode;
+  /** Keeps the label for screen readers only, when the icon and placeholder say enough. */
+  labelHidden?: boolean;
 }
 
-export function TextField({ label, error, hint, accessory, ...props }: TextFieldProps) {
+export function TextField({
+  label,
+  error,
+  hint,
+  accessory,
+  leading,
+  labelHidden = false,
+  ...props
+}: TextFieldProps) {
   const { colors, fonts } = useTheme();
   const describedBy = useId();
   const message = error ?? hint;
   return (
     <View style={styles.container}>
-      <Text variant="caption" font="bodyStrong">
-        {label}
-      </Text>
+      {labelHidden ? null : (
+        <Text variant="label" tone="muted">
+          {label}
+        </Text>
+      )}
       <View
         style={[
           styles.box,
           {
             backgroundColor: colors.surface,
-            // Error state does not rely on color alone: thicker border plus a message.
-            borderColor: error ? colors.text : colors.border,
+            // Error state does not rely on color alone: a visible border plus a message.
+            borderColor: error ? colors.text : colors.surface,
             borderWidth: error ? 2 : 1,
           },
         ]}
       >
+        {leading ? <View style={styles.leading}>{leading}</View> : null}
         <TextInput
           accessibilityLabel={label}
           accessibilityHint={message}
           aria-describedby={message ? describedBy : undefined}
           aria-invalid={Boolean(error)}
           placeholderTextColor={colors.muted}
-          style={[styles.input, typeScale.body, { color: colors.text, fontFamily: fonts.body }]}
+          style={[
+            styles.input,
+            typeScale.body,
+            { color: colors.text, fontFamily: fonts.body },
+            leading ? styles.afterLeading : null,
+          ]}
           maxFontSizeMultiplier={2}
           {...props}
         />
@@ -76,6 +96,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   input: { flex: 1, alignSelf: 'stretch', paddingHorizontal: 16 },
+  leading: { paddingLeft: 14 },
+  afterLeading: { paddingLeft: 10 },
   error: {
     alignSelf: 'flex-start',
     paddingHorizontal: 10,

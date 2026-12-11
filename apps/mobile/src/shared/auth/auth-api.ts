@@ -1,4 +1,9 @@
-import type { AuthSession, SignInRequest, SignUpRequest } from '@echodump/contracts';
+import type {
+  AuthSession,
+  DeleteAccountRequest,
+  SignInRequest,
+  SignUpRequest,
+} from '@recto/contracts';
 import { requestJson } from '../api/request-json';
 
 export interface AuthApi {
@@ -6,6 +11,7 @@ export interface AuthApi {
   signIn: (request: SignInRequest) => Promise<AuthSession>;
   refresh: (sessionToken: string) => Promise<AuthSession>;
   signOut: (sessionToken: string) => Promise<void>;
+  deleteAccount: (request: DeleteAccountRequest) => Promise<void>;
 }
 
 export const authApi: AuthApi = {
@@ -15,4 +21,5 @@ export const authApi: AuthApi = {
     requestJson('/v1/auth/refresh', { method: 'POST', body: { sessionToken } }),
   signOut: (sessionToken) =>
     requestJson('/v1/auth/sign-out', { method: 'POST', body: { sessionToken } }),
+  deleteAccount: (body) => requestJson('/v1/auth/delete-account', { method: 'POST', body }),
 };

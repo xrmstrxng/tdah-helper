@@ -1,4 +1,4 @@
-import type { AutomaticView } from '@echodump/core';
+import type { AutomaticView } from '@recto/core';
 
 /** The translated name of each automatic view, for Browse and the view's own header. */
 export const viewTitleKeys = {

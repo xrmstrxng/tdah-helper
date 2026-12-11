@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { calculateTrashPurgeCutoff } from '@echodump/core';
+import { calculateTrashPurgeCutoff } from '@recto/core';
 import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 import { TRASH_PURGERS, type TrashPurger } from './trash-purgers.js';
 

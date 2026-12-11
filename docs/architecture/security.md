@@ -37,6 +37,7 @@ Decision: [ADR 0026](../adr/0026-better-auth-sessions-and-short-lived-jwt.md). B
 - [`AuthSession`](../../apps/mobile/src/shared/auth/auth-session.ts) refreshes an access token 30 seconds before it expires and shares one refresh between concurrent requests. [`requestAuthorized`](../../apps/mobile/src/shared/api/request-authorized.ts) retries once after `SESSION_EXPIRED`.
 - Only a `SESSION_EXPIRED` answer to a refresh signs the user out. A network failure never does.
 - Signing out clears local storage first, then tells the API; if the API cannot be reached the session still ends locally and expires on the server within 7 days.
+- **Account deletion** (`POST /v1/auth/delete-account`, asked by the maintainer on 2026-12-04 because the App Store requires it): the session token and the password typed again, rate limited like sign-in. Better Auth checks the password; then the files go (every `storage_key` of the user's `attachments` rows, trashed ones included), then the user row, and every table cascades from it (`ON DELETE CASCADE`), sessions included. A file deletion that fails stops the whole thing, so no account disappears leaving files behind. No grace period and no soft delete: the rows are gone when the response arrives. The device then clears itself like a sign-out; nothing happens offline, the API has to say yes first. An access token issued before stays valid for its 15 minutes but finds no user (`401 UNAUTHENTICATED`).
 
 ## Authorization model: ownership
 
@@ -54,3 +55,10 @@ Decision: [ADR 0026](../adr/0026-better-auth-sessions-and-short-lived-jwt.md). B
 ## Reporting vulnerabilities
 
 See [SECURITY.md](../../SECURITY.md).
+
+## Added in Phase 7
+
+- **Attachment files** live in object storage under `users/<user id>/attachments/<attachment id>`. The API signs an upload URL (15 minutes, content type and length signed) only for that key, and a device can only point a row at its own key ([attachments](../domain/attachments.md) rule 5). Download URLs last an hour and are signed only for the caller's live, uploaded attachments. The storage is never public.
+- **Voice recordings** go to the API over the authenticated route and from there only to the self-hosted Whisper service; they are not stored ([voice capture](../domain/voice-capture.md) rule 5, [ADR 0036](../adr/0036-voice-recordings-are-not-kept.md)).
+- **The biometric lock** is a privacy screen on the device, not encryption: locked notes sync and are stored like any other ([lock](../domain/lock.md) rule 7). On the web, locked collections stay locked.
+- **Exports** hold every note in plain Markdown; when anything is locked, the export asks to unlock first. The zip goes wherever the user shares it.

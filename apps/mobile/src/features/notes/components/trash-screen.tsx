@@ -1,4 +1,4 @@
-import { Text } from '@echodump/ui';
+import { Text } from '@recto/ui';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native';

@@ -13,6 +13,8 @@ export interface LocalNotification {
   body: string;
   fireAt: Date;
   data: OccurrenceNotificationData;
+  /** `occurrence` offers Done and Snooze; `resurfacing` only opens the note. */
+  category: 'occurrence' | 'resurfacing';
 }
 
 export type NotificationActionId = 'done' | 'snooze' | 'open';

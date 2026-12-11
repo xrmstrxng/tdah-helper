@@ -3,10 +3,13 @@ import {
   collectionModelSchema,
   noteRowSchema,
   systemCollectionKeySchema,
+  prioritySchema,
+  ratingSchema,
   type NoteKind,
   type NoteRow,
-} from '@echodump/contracts';
-import { getNoteKindForCollection } from '@echodump/core';
+  type Priority,
+} from '@recto/contracts';
+import { calculateCreationPriority, getNoteKindForCollection } from '@recto/core';
 import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
 import { insertCollection } from '../../shared/collections/insert-collection';
 import { generateId } from '../../shared/ids/generate-id';
@@ -46,9 +49,25 @@ async function loadKindFor(tx: LockContext, collectionId: string): Promise<NoteK
  * collection, the note joins it and takes the kind its model implies (rule 4). Returns the
  * new ID.
  */
+/** The default priorities of these collections, for a new note's priority (priority rule 4). */
+async function loadCreationPriority(
+  executor: Pick<LockContext, 'getAll'>,
+  collectionIds: readonly string[],
+): Promise<Priority> {
+  if (collectionIds.length === 0) return 'normal';
+  const rows = await executor.getAll<{ default_priority: string | null }>(
+    `SELECT default_priority FROM collections WHERE id IN (${collectionIds.map(() => '?').join(', ')})`,
+    [...collectionIds],
+  );
+  return calculateCreationPriority(
+    rows.map((row) => prioritySchema.nullable().catch(null).parse(row.default_priority)),
+  );
+}
+
+/** A new note, with its collection's default priority unless `input.priority` says otherwise. */
 export async function createNote(
   db: CommonPowerSyncDatabase,
-  input: NoteInput,
+  input: NoteInput & { priority?: Priority },
   now: Date,
   collectionId?: string,
 ): Promise<string> {
@@ -58,6 +77,8 @@ export async function createNote(
   await db.writeTransaction(async (tx) => {
     const row = noteRowSchema.parse({
       kind: collectionId ? await loadKindFor(tx, collectionId) : 'note',
+      priority:
+        input.priority ?? (await loadCreationPriority(tx, collectionId ? [collectionId] : [])),
       title: title === '' ? null : title,
       content: input.content,
       created_at: at,
@@ -91,6 +112,23 @@ async function insertNote(tx: LockContext, id: string, row: NoteRow) {
 }
 
 /** Soft delete: the note goes to Trash for 30 days (notes and collections rule 24). */
+/**
+ * A new note in several collections at once: the first decides its kind (rule 3). A priority
+ * picked at capture wins over the collection defaults (priority rule 13).
+ */
+export async function createNoteInCollections(
+  db: CommonPowerSyncDatabase,
+  input: NoteInput & { priority?: Priority | undefined },
+  now: Date,
+  collectionIds: readonly string[],
+): Promise<string> {
+  const [first, ...others] = collectionIds;
+  const priority = input.priority ?? (await loadCreationPriority(db, collectionIds));
+  const id = await createNote(db, { ...input, priority }, now, first);
+  for (const other of others) await addNoteToCollection(db, id, other, now);
+  return id;
+}
+
 export async function moveNoteToTrash(db: CommonPowerSyncDatabase, id: string, now: Date) {
   const at = now.toISOString();
   await db.execute('UPDATE notes SET deleted_at = ?, updated_at = ? WHERE id = ?', [at, at, id]);
@@ -110,7 +148,12 @@ export async function loadDraft(db: CommonPowerSyncDatabase): Promise<Draft | un
   return row ?? undefined;
 }
 
+/** Writes the draft; an empty one is removed instead, so nothing stale greets the next capture. */
 export async function saveDraft(db: CommonPowerSyncDatabase, draft: Draft, now: Date) {
+  if (draft.title.trim() === '' && draft.content.trim() === '') {
+    await clearDraft(db);
+    return;
+  }
   await db.execute(
     `INSERT OR REPLACE INTO drafts (id, title, content, updated_at) VALUES (?, ?, ?, ?)`,
     [CAPTURE_DRAFT_ID, draft.title, draft.content, now.toISOString()],
@@ -149,6 +192,45 @@ export async function addNoteToCollection(
   now: Date,
 ): Promise<void> {
   await db.writeTransaction(async (tx) => {
+    await attachPair(tx, 'note_collections', [noteId, collectionId], now);
+    await touchNote(tx, noteId, now);
+  });
+}
+
+/** "Move to Random stuff" (rule 49): the note leaves every space and page; the Inbox is implicit (rule 2). */
+export async function moveNoteToInbox(
+  db: CommonPowerSyncDatabase,
+  noteId: string,
+  now: Date,
+): Promise<void> {
+  const at = now.toISOString();
+  await db.writeTransaction(async (tx) => {
+    await tx.execute(
+      `UPDATE note_collections SET deleted_at = ?, updated_at = ?
+       WHERE note_id = ? AND deleted_at IS NULL`,
+      [at, at, noteId],
+    );
+    await touchNote(tx, noteId, now);
+  });
+}
+
+/**
+ * "Move to" (rule 49): the note leaves every space and page it was in and goes into one.
+ * The old memberships are soft deleted, so they sync as tombstones like any removal.
+ */
+export async function moveNoteToCollection(
+  db: CommonPowerSyncDatabase,
+  noteId: string,
+  collectionId: string,
+  now: Date,
+): Promise<void> {
+  const at = now.toISOString();
+  await db.writeTransaction(async (tx) => {
+    await tx.execute(
+      `UPDATE note_collections SET deleted_at = ?, updated_at = ?
+       WHERE note_id = ? AND deleted_at IS NULL AND collection_id <> ?`,
+      [at, at, noteId, collectionId],
+    );
     await attachPair(tx, 'note_collections', [noteId, collectionId], now);
     await touchNote(tx, noteId, now);
   });
@@ -278,5 +360,46 @@ export async function archiveNotes(
         [at, at, id],
       );
     }
+  });
+}
+
+/** Sets a note's stored priority (priority rules 1 and 2). */
+/** The heart on or off (notes and collections rule 47). */
+export async function setNoteFavorite(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  favorite: boolean,
+  now: Date,
+): Promise<void> {
+  await db.writeTransaction(async (tx) => {
+    await tx.execute('UPDATE notes SET favorite = ? WHERE id = ?', [favorite ? 1 : 0, id]);
+    await touchNote(tx, id, now);
+  });
+}
+
+/** Rate, or clear the rating with null (notes and collections rule 45). */
+export async function setNoteRating(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  rating: number | null,
+  now: Date,
+): Promise<void> {
+  const value = ratingSchema.nullable().parse(rating);
+  await db.writeTransaction(async (tx) => {
+    await tx.execute('UPDATE notes SET rating = ? WHERE id = ?', [value, id]);
+    await touchNote(tx, id, now);
+  });
+}
+
+export async function setNotePriority(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  priority: Priority,
+  now: Date,
+): Promise<void> {
+  const value = prioritySchema.parse(priority);
+  await db.writeTransaction(async (tx) => {
+    await tx.execute('UPDATE notes SET priority = ? WHERE id = ?', [value, id]);
+    await touchNote(tx, id, now);
   });
 }

@@ -4,7 +4,9 @@ Context for anyone (human or agent) changing this repository. Keep it short: it 
 
 ## What this is
 
-**EchoDump**: an open source (AGPL-3.0), local-first note app for people with ADHD. iOS, Android and web from one Expo codebase, a small NestJS API, PostgreSQL, PowerSync for sync. Product: [docs/product/vision.md](docs/product/vision.md).
+**rec.to** (formerly EchoDump): an open source (AGPL-3.0), local-first note app for people with ADHD. Tagline: "Record now. Recover later." iOS, Android and web from one Expo codebase, a small NestJS API, PostgreSQL, PowerSync for sync. Product: [docs/product/vision.md](docs/product/vision.md). Identity and theme: [docs/design/themes.md](docs/design/themes.md).
+
+Brand rules: the name is always lowercase `rec.to`. One theme, light and dark. The navy accent (`now`) is rare: recap dot, primary Save, selected options; as text it is `att`. Wine is only for the record button and the logo dot (`record`) and what is late (`late`). Screen titles use the display font; section labels are mono uppercase. Collections are shown as "Spaces"; the "Recaps" tab is the inbox of every note with search, filters and an order, and Home shows today's recaps (ADR 0040); code keeps `collection` and `today`. The on-device keys `echodump.session` and `echodump.db` and the local infra names keep the old name on purpose.
 
 ## Structure
 
@@ -28,7 +30,7 @@ pnpm typecheck
 pnpm test
 pnpm build
 pnpm openapi                                   # regenerate apps/api/openapi.json, commit it
-pnpm --filter @echodump/api db:generate        # SQL migration after a schema change, commit it
+pnpm --filter @recto/api db:generate        # SQL migration after a schema change, commit it
 pnpm e2e:web                                   # web end-to-end test (stack + web dev server running)
 docker compose -f infra/docker-compose.yml up  # Postgres, storage, API
 ```
@@ -46,7 +48,7 @@ Setup details: [docs/guides/local-setup.md](docs/guides/local-setup.md).
 ## Workflow rules
 
 1. Read this file, the current phase file and the relevant `docs/domain/` files before coding.
-2. Work task by task. After each task: lint, typecheck, test, one Conventional Commit, tick the checkbox, append to the progress log.
+2. Work task by task. After each task: one Conventional Commit, tick the checkbox, append to the progress log. Write tests with the code, but run lint, typecheck and tests (unit, integration, e2e, browser checks) only when the maintainer asks; the commit hook still lints staged files. Decided by the maintainer on 2026-11-23 to save time.
 3. If a domain rule is unclear or contradictory, ask instead of guessing. If you change a rule or decision, update the doc or ADR in the same commit.
 4. **Keep docs in sync without being asked**, once per phase: before closing the phase, update domain rules, architecture, ADRs (a new or superseding one; never edit an accepted decision), guides, both READMEs, this file and the phase file in one docs commit. Exceptions that stay in the task's own commit: `openapi.json` (CI checks it) and a domain rule the task changes. Decided by the maintainer on 2026-10-15 to shorten phases.
    - The browser end-to-end test (`pnpm e2e:web`) also runs once, at the end of the phase. Unit and integration tests still run after every task.

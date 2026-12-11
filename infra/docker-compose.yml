@@ -70,11 +70,15 @@ services:
       BETTER_AUTH_SECRET: local-development-secret-change-me-0123456789
       DATABASE_URL: postgres://echodump:echodump@postgres:5432/echodump
       S3_ENDPOINT: http://storage:8333
+      # Where devices upload and download attachments. To test on a phone, set
+      # S3_PUBLIC_ENDPOINT in infra/.env to your LAN address (see infra/.env.example).
+      S3_PUBLIC_ENDPOINT: ${S3_PUBLIC_ENDPOINT:-http://localhost:8333}
       S3_REGION: us-east-1
       S3_BUCKET: echodump
       S3_ACCESS_KEY_ID: echodump
       S3_SECRET_ACCESS_KEY: echodump-secret
       S3_FORCE_PATH_STYLE: 'true'
+      TRANSCRIPTION_URL: http://whisper:9000
     ports:
       - '3000:3000'
     depends_on:
@@ -82,6 +86,19 @@ services:
         condition: service_healthy
       storage:
         condition: service_started
+
+  # Transcribes voice capture on this machine; the audio never leaves it (ADR 0033).
+  # The first start downloads the model (a few hundred MB) into the whisper-models volume.
+  whisper:
+    image: onerahmet/openai-whisper-asr-webservice:v1.10.0
+    environment:
+      ASR_ENGINE: faster_whisper
+      # small reads Portuguese well on a CPU; base is faster, medium more accurate.
+      ASR_MODEL: ${WHISPER_MODEL:-small}
+    volumes:
+      - whisper-models:/root/.cache
+    ports:
+      - '9000:9000'
 
   # Streams each user's rows to their devices (ADR 0006, ADR 0027).
   powersync:
@@ -100,7 +117,8 @@ services:
     volumes:
       - ./powersync:/config:ro
     ports:
-      - '8080:8080'
+      # POWERSYNC_PORT moves it when 8080 is taken on the host; keep POWERSYNC_PUBLIC_URL in step.
+      - '${POWERSYNC_PORT:-8080}:8080'
     healthcheck:
       test:
         - CMD
@@ -118,5 +136,6 @@ services:
         condition: service_healthy
 
 volumes:
+  whisper-models:
   postgres-data:
   storage-data:

@@ -1,5 +1,7 @@
-// Live queries for collections. People are collections too (model `person`), but they have
-// their own screens, so the collection screens leave them out.
+import { profileModels } from '@recto/contracts';
+
+// Live queries for collections. People, pets and places are collections too (profiles), but
+// they have their own screens, so the collection screens leave them out.
 
 export interface CollectionRow {
   id: string;
@@ -9,9 +11,15 @@ export interface CollectionRow {
   model: string;
   pinned: number;
   sort_order: number;
+  default_priority: string | null;
+  offline_attachments: number;
+  locked: number;
+  comfort: number;
+  resurfacing: number;
 }
 
-const COLLECTION_COLUMNS = 'id, parent_id, name, system_key, model, pinned, sort_order';
+const COLLECTION_COLUMNS =
+  'id, parent_id, name, system_key, model, pinned, sort_order, default_priority, offline_attachments, locked, comfort, resurfacing';
 
 /** Every live collection: the tree rules in `core` need all of them, people included. */
 export const LIVE_COLLECTIONS_SQL = `
@@ -42,3 +50,43 @@ export const TRASHED_COLLECTIONS_SQL = `
 /** Collections carrying a tag, for the Browse filter (people and tags rule 18). */
 export const TAGGED_COLLECTION_IDS_SQL = `
   SELECT collection_id AS id FROM collection_tags WHERE tag_id = ? AND deleted_at IS NULL`;
+
+export interface SpaceProfileRow {
+  model: string;
+  name: string | null;
+}
+
+const PROFILE_MODELS_SQL = profileModels.map((model) => `'${model}'`).join(', ');
+
+/** Every live profile by model, for the People, Pets and Places rows of Spaces. */
+export const SPACE_PROFILES_SQL = `
+  SELECT model, name
+  FROM collections
+  WHERE deleted_at IS NULL AND parent_id IS NULL AND model IN (${PROFILE_MODELS_SQL})
+  ORDER BY name COLLATE NOCASE`;
+
+export interface SpaceCollectionRow {
+  id: string;
+  name: string | null;
+  system_key: string | null;
+  note_count: number;
+  child_names: string | null;
+}
+
+/**
+ * Top-level collections other than profiles and the Inbox, with their live note count and
+ * the names of their sub-collections, pinned first (notes and collections rule 11).
+ */
+export const SPACE_COLLECTIONS_SQL = `
+  SELECT c.id, c.name, c.system_key,
+    (SELECT count(*) FROM note_collections nc JOIN notes n ON n.id = nc.note_id
+     WHERE nc.collection_id = c.id AND nc.deleted_at IS NULL AND n.deleted_at IS NULL)
+      AS note_count,
+    (SELECT group_concat(child.name, ', ') FROM collections child
+     WHERE child.parent_id = c.id AND child.deleted_at IS NULL) AS child_names
+  FROM collections c
+  WHERE c.deleted_at IS NULL
+    AND c.parent_id IS NULL
+    AND c.model NOT IN (${PROFILE_MODELS_SQL})
+    AND (c.system_key IS NULL OR c.system_key <> 'inbox')
+  ORDER BY c.pinned DESC, c.sort_order, c.name`;

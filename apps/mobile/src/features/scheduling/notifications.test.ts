@@ -1,4 +1,4 @@
-import { planNotifications } from '@echodump/core';
+import { planNotifications } from '@recto/core';
 import i18next from 'i18next';
 import { initI18n } from '../../i18n/i18n';
 import { buildNotificationText } from './notification-texts';
@@ -22,7 +22,10 @@ const row = (extra: Partial<SchedulableEventRow>): SchedulableEventRow => ({
   done_at: null,
   note_title: null,
   note_content: 'Dentista\nlevar exames',
+  note_priority: 'normal',
+  is_bill: 0,
   person_name: null,
+  source_field: null,
   ...extra,
 });
 const plan = (rows: SchedulableEventRow[]) =>

@@ -1,4 +1,4 @@
-import type { CollectionModel, SystemCollectionKey } from '@echodump/contracts';
+import type { CollectionModel, SystemCollectionKey } from '@recto/contracts';
 
 export interface SystemCollectionBlueprint {
   key: SystemCollectionKey;

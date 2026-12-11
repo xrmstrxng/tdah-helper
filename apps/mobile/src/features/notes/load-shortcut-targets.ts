@@ -1,3 +1,4 @@
+import { isProfileModel } from '@recto/contracts';
 import type { CommonPowerSyncDatabase } from '@powersync/common';
 import type { TFunction } from 'i18next';
 import { getCollectionName } from '../../shared/collections/collection-name';
@@ -24,7 +25,7 @@ export async function loadShortcutTargets(
   const named = (rows: readonly ShortcutCollectionRow[]) =>
     rows.map((row) => ({ id: row.id, name: getCollectionName(row, t) }));
   return {
-    collections: named(collections.filter((row) => row.model !== 'person')),
+    collections: named(collections.filter((row) => !isProfileModel(row.model))),
     people: named(collections.filter((row) => row.model === 'person')),
     notes: notes
       .map((note) => ({ id: note.id, name: getNotePreview(note).heading }))

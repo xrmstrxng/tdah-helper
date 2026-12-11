@@ -1,5 +1,5 @@
 import { useQuery } from '@powersync/react';
-import { excludePeople, flattenTree } from '../collection-tree';
+import { excludeProfiles, flattenTree } from '../collection-tree';
 import { LIVE_COLLECTIONS_SQL, TAGGED_COLLECTION_IDS_SQL, type CollectionRow } from '../queries';
 
 /**
@@ -9,7 +9,7 @@ import { LIVE_COLLECTIONS_SQL, TAGGED_COLLECTION_IDS_SQL, type CollectionRow } f
 export function useCollections(tagId: string | null) {
   const collections = useQuery<CollectionRow>(LIVE_COLLECTIONS_SQL);
   const tagged = useQuery<{ id: string }>(TAGGED_COLLECTION_IDS_SQL, [tagId]);
-  const visible = excludePeople(collections.data);
+  const visible = excludeProfiles(collections.data);
   const taggedIds = new Set(tagged.data.map((row) => row.id));
   return {
     isLoading: collections.isLoading,

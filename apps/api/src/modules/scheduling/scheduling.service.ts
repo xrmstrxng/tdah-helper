@@ -5,10 +5,10 @@ import {
   eventRowSchema,
   reminderRowSchema,
   type SyncOperation,
-} from '@echodump/contracts';
+} from '@recto/contracts';
 import { applyRowOperation } from '../../shared/sync/apply-row-operation.js';
 import { assertSamePairRow } from '../../shared/sync/assert-same-pair-row.js';
-import { assertOccursOn, parseRecurrenceRule } from '@echodump/core';
+import { assertOccursOn, parseRecurrenceRule } from '@recto/core';
 import { AuthService } from '../auth/auth.service.js';
 import { CollectionsService } from '../collections/collections.service.js';
 import { NotesService } from '../notes/notes.service.js';

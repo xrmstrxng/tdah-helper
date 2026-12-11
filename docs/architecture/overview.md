@@ -1,6 +1,6 @@
 # Architecture overview
 
-EchoDump is a **modular monolith with a functional core and an imperative shell** ([ADR 0012](../adr/0012-architecture-style.md)). Not full Clean Architecture, not microservices, no serverless.
+rec.to is a **modular monolith with a functional core and an imperative shell** ([ADR 0012](../adr/0012-architecture-style.md)). Not full Clean Architecture, not microservices, no serverless.
 
 ```mermaid
 flowchart LR
@@ -31,7 +31,7 @@ Dependencies point inward. dependency-cruiser enforces it in `pnpm lint` ([`.dep
 | -------------------- | ---------------------------------------------------------------------------- | ------------------------- |
 | `packages/contracts` | Zod schemas, types, error catalog, `AppError`, Problem Details               | nothing internal          |
 | `packages/core`      | Pure business rules. No DB, network, React, Expo, NestJS, Drizzle, PowerSync | `contracts`               |
-| `packages/ui`        | Design system: theme tokens, fonts, atoms, molecules. Knows no EchoDump rule | React Native only         |
+| `packages/ui`        | Design system: theme tokens, fonts, atoms, molecules. Knows no rec.to rule   | React Native only         |
 | `apps/api`           | NestJS modules (shell)                                                       | `contracts`, `core`       |
 | `apps/mobile`        | Expo app (shell)                                                             | `contracts`, `core`, `ui` |
 
@@ -42,7 +42,7 @@ Other enforced rules: a mobile feature never imports another feature; an API mod
 - Pure functions only. **"Now" and the timezone are parameters** (`schedule(event, { now, timezone })`), never `new Date()` inside.
 - Called **both on the device before writing and on the API when receiving uploads**, because writes happen first in the device's SQLite. This is why there are no rich entities: invariants live in `core` functions.
 - Tests sit next to the code and cite domain rules ("scheduling rule 7").
-- Subpath exports (`@echodump/core/recurrence`) and minimal dependencies.
+- Subpath exports (`@recto/core/recurrence`) and minimal dependencies.
 
 Planned layout (folders are created only when a phase needs them):
 
@@ -58,7 +58,8 @@ packages/core/src/
   views/       automatic-views.ts, today.ts (Today and the countdown)
   archive/     auto-archive.ts
   trash/       purge.ts
-  export/      markdown.ts
+  export/      markdown-format.ts, markdown-export.ts, markdown-import.ts (ADR 0035)
+  comfort/     day-order.ts (the hard day cards' daily order)
   shared/      text.ts (accent and case folding), dates.ts
   index.ts     public API only
 ```
@@ -77,7 +78,7 @@ apps/api/src/
   openapi/ OpenAPI document built from the contracts schemas
 ```
 
-Modules are lightweight bounded contexts: each owns its tables; other modules go through its exported service. Planned modules: auth, notes, collections, tags, scheduling, attachments, preferences, mood, sync, health. Today `health`, `auth` (sign-up, sign-in, refresh, sign-out, `/v1/me`, the global access token guard), `collections` (with field suggestions), `notes` (with links), `tags`, `scheduling` (events, occurrences, reminders), `sync` (token and upload; each table's handler is wired in `sync.module.ts`) and `trash` (the daily purge job, which runs every module's purger) exist.
+Modules are lightweight bounded contexts: each owns its tables; other modules go through its exported service. Planned modules: auth, notes, collections, tags, scheduling, attachments, preferences, mood, sync, health. Today `health`, `auth` (sign-up, sign-in, refresh, sign-out, `/v1/me`, the global access token guard), `collections` (with field suggestions), `notes` (with links), `tags`, `scheduling` (events, occurrences, reminders), `sync` (token and upload; each table's handler is wired in `sync.module.ts`) `trash` (the daily purge job, which runs every module's purger), `attachments` (presigned upload and download URLs, the file purge) and `transcription` (voice capture through the Whisper service, ADR 0036) exist.
 
 ## App shell
 
@@ -89,10 +90,10 @@ apps/mobile/
   src/i18n/            i18next setup and locale files
 ```
 
-- Features today: `auth`, `home`, `browse`, `notes` (capture, note screen, lists, search, views, review), `collections`, `people`, `tags`, `scheduling` (date chips, repetition, occurrences, reminders, Today, the notification scheduler). A page that needs two features is composed in its route (a person page is a collection header, person fields, tags and notes).
+- Features today: `auth`, `stream` (Home: the header with search, the dump bar and the calm stream), `browse`, `notes` (capture, note screen, lists, the inbox with search, filters and order, views, review), `collections`, `people`, `tags`, `scheduling` (date chips, repetition, occurrences, reminders, the agenda, the notification scheduler), `preferences` (the Profile screen), `mood` (the picker and the calendar), `attachments` (picker, upload queue, display, offline downloads), `voice` (record and transcribe), `your-data` (Markdown export and import) and `comfort` (the hard day cards). "Remember this?" lives in `notes` (the Home card and its hook); its pool query and the planner of its notifications live in `src/shared/resurfacing`, because both `scheduling` and `notes` need them. `src/shared/motion` holds reduce motion, reveals, haptics and the save echo; `src/shared/attachments` the kept files and download URLs; `src/shared/lock` the biometric lock. A page that needs two features is composed in its route (a person page is a collection header, person fields, tags and notes).
 - **Hooks are the view model.** Components render; hooks load data (live queries), call `core`, expose actions.
 - Screens never touch the database directly.
-- Rule for `packages/ui`: does it know any EchoDump rule? No: `packages/ui`. Yes: the feature.
+- Rule for `packages/ui`: does it know any rec.to rule? No: `packages/ui`. Yes: the feature.
 
 Details in [ADR 0013](../adr/0013-frontend-structure.md).
 

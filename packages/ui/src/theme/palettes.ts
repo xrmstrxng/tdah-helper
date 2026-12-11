@@ -1,128 +1,93 @@
 import type { Appearance, ColorTokens, ThemeName } from './tokens';
 
 // Values come from docs/design/themes.md. The contrast test (contrast.test.ts) must pass for
-// every theme and appearance; when it fails, adjust the value minimally and update the doc.
+// every appearance; when it fails, adjust the value minimally and update the doc.
+//
+// The accent is navy since the Phase 7 review (ADR 0037): the maintainer found that a red accent
+// read as a warning or something overdue. Wine stays for `late` and the record button (`record`), so red means late or "record".
+//
+// `done` is green since 2026-12-01: the maintainer asked for a green check on done dated notes.
+// The handoff's grey never got used.
 export const palettes: Record<ThemeName, Record<Appearance, ColorTokens>> = {
-  minimal: {
+  recto: {
     light: {
-      bg: '#F5F5F2',
-      surface: '#FFFFFF',
-      text: '#0E0E10',
-      muted: '#6E6E73',
-      border: '#E2E2DE',
-      now: '#2F5BFF',
+      bg: '#FFFFFF',
+      surface: '#F4F3F0',
+      text: '#0B0B0B',
+      muted: '#6B6A66',
+      border: '#E6E5E2',
+      now: '#1B2F6E',
       onNow: '#FFFFFF',
-      attBg: '#FFF1C2',
-      att: '#6B4E00',
-      lateBg: '#FDE7E8',
-      late: '#C4262E',
-      done: '#1E7A4C',
+      record: '#9C2440',
+      attBg: '#E9EDF7',
+      att: '#1B2F6E',
+      lateBg: '#F6EAED',
+      late: '#7E1A30',
+      done: '#2A7349',
+      chip: '#EFEEEB',
+      scrim: 'rgba(11,11,11,0.28)',
     },
     dark: {
-      bg: '#0E0E10',
-      surface: '#17171A',
-      text: '#F5F5F2',
-      muted: '#A1A1A6',
-      border: '#2A2A2E',
-      now: '#5B7CFF',
-      onNow: '#0E0E10',
-      attBg: '#3A2F0B',
-      att: '#FFD166',
-      lateBg: '#3A1214',
-      late: '#FF6B70',
-      done: '#5CD69B',
+      bg: '#0B0B0B',
+      surface: '#151514',
+      text: '#F4F3F0',
+      muted: '#9A9995',
+      border: '#262624',
+      // A step lighter than the light navy: the light one all but disappears on black (1.6:1);
+      // this one shows as much as the old wine did (2.6:1) and still carries white text.
+      now: '#2E4FA3',
+      onNow: '#FFFFFF',
+      record: '#9C2440',
+      attBg: '#121A33',
+      att: '#8FA6E8',
+      lateBg: '#1F0D11',
+      late: '#E35560',
+      done: '#5FBF86',
+      chip: '#1E1E1C',
+      scrim: 'rgba(0,0,0,0.55)',
     },
   },
-  ocean: {
-    light: {
-      bg: '#F6F4EF',
-      surface: '#FFFFFF',
-      text: '#1B3358',
-      muted: '#5E6B7E',
-      border: '#E3DED3',
-      now: '#1F4E8C',
-      onNow: '#FFFFFF',
-      attBg: '#F1E4CB',
-      att: '#6B4F1D',
-      lateBg: '#F6DCD6',
-      late: '#A33A2C',
-      done: '#3F6B3A',
-    },
-    dark: {
-      bg: '#0F1B2D',
-      surface: '#16263D',
-      text: '#EAF1F8',
-      muted: '#9DB0C6',
-      border: '#24384F',
-      now: '#A9C4E4',
-      onNow: '#0F1B2D',
-      attBg: '#3A2F1C',
-      att: '#E6CC9C',
-      lateBg: '#3B1C1A',
-      late: '#F2A08F',
-      done: '#A9C98A',
-    },
+};
+
+/**
+ * High contrast (Phase 6): every text pair reaches WCAG AAA (7:1). Pure black and white, darker
+ * muted text, visible hairlines. In dark, accent and late text are white on a tint: a color
+ * light enough for 7:1 on black loses its hue (the maintainer rejected the pink this made of
+ * the wine).
+ */
+export const highContrastPalettes: Record<Appearance, ColorTokens> = {
+  light: {
+    bg: '#FFFFFF',
+    surface: '#F2F1EE',
+    text: '#000000',
+    muted: '#3A3936',
+    border: '#6B6A66',
+    now: '#15255A',
+    onNow: '#FFFFFF',
+    record: '#7E1A30',
+    attBg: '#E9EDF7',
+    att: '#15255A',
+    lateBg: '#F6EAED',
+    late: '#6A1226',
+    done: '#1B5232',
+    chip: '#E8E7E3',
+    scrim: 'rgba(0,0,0,0.4)',
   },
-  editorial: {
-    light: {
-      bg: '#F7F1E3',
-      surface: '#FFFDF7',
-      text: '#1B2F86',
-      muted: '#5A6496',
-      border: '#E6DCC4',
-      // Tomato red is the positive highlight here, not an error color.
-      now: '#D72B30',
-      onNow: '#FFFFFF',
-      attBg: '#FCE8A6',
-      att: '#1B2F86',
-      lateBg: '#F3D3DA',
-      late: '#5B052C',
-      done: '#3F5A26',
-    },
-    dark: {
-      bg: '#111C52',
-      surface: '#1A2766',
-      text: '#FCE8A6',
-      muted: '#D8D2B4',
-      border: '#2A3A80',
-      now: '#D72B30',
-      onNow: '#FFFFFF',
-      attBg: '#FCE8A6',
-      att: '#111C52',
-      lateBg: '#F4BEBB',
-      late: '#5B052C',
-      done: '#BCE8FF',
-    },
-  },
-  'red-wine': {
-    light: {
-      bg: '#F0E6D0',
-      surface: '#F8F1E2',
-      text: '#2A0614',
-      muted: '#7A5A62',
-      border: '#DCCBB0',
-      now: '#8E1B2E',
-      onNow: '#F8F1E2',
-      attBg: '#E7DCC0',
-      // The starting value #556B2F reached 4.36:1 on attBg; darkened minimally to pass AA.
-      att: '#51672C',
-      lateBg: '#F3D5D5',
-      late: '#5B052C',
-      done: '#4A5E28',
-    },
-    dark: {
-      bg: '#2A0614',
-      surface: '#3A0C1E',
-      text: '#F0E6D0',
-      muted: '#C9AFA5',
-      border: '#4E1A2C',
-      now: '#B06C68',
-      onNow: '#2A0614',
-      attBg: '#3B4A22',
-      att: '#E8DDB5',
-      lateBg: '#F0E6D0',
-      late: '#5B052C',
-      done: '#C2CF8F',
-    },
+  dark: {
+    bg: '#000000',
+    surface: '#0F0F0E',
+    text: '#FFFFFF',
+    muted: '#CFCECA',
+    border: '#8A8985',
+    now: '#2E4FA3',
+    onNow: '#FFFFFF',
+    record: '#9C2440',
+    attBg: '#0D1430',
+    att: '#FFFFFF',
+    lateBg: '#24090F',
+    late: '#FFFFFF',
+    done: '#7FD8A2',
+    chip: '#1C1C1A',
+    scrim: 'rgba(0,0,0,0.7)',
   },
 };

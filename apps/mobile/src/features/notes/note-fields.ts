@@ -6,7 +6,7 @@ import {
   type ArtworkFields,
   type IdeaFields,
   type ShoppingItemFields,
-} from '@echodump/contracts';
+} from '@recto/contracts';
 
 /** Stored fields are JSON text; anything unreadable counts as no fields yet. */
 export function parseFields(text: string | null): Record<string, unknown> {

@@ -1,4 +1,4 @@
-import { useTheme } from '@echodump/ui';
+import { useTheme } from '@recto/ui';
 import { useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { CollectionList } from '../../src/features/collections/components/collection-list';

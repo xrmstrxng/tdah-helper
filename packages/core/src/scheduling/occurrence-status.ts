@@ -1,3 +1,5 @@
+import { ALL_DAY_REMINDER_HOUR } from '../reminders/reminder-times.js';
+import { addDays, fromLocalDateTime, toLocalDateTime } from './local-time.js';
 import type { Occurrence } from './occurrences.js';
 
 // Scheduling rules 9 to 12: each occurrence has its own state. A repeating event keeps it in
@@ -41,10 +43,28 @@ export function describeOccurrences(
 }
 
 /** "Snooze 1 day" (reminders rule 6). */
-export const SNOOZE_HOURS = 24;
+export interface SnoozeTarget {
+  now: Date;
+  /** The occurrence's start; its local time of day is kept. */
+  startsAt: Date;
+  allDay: boolean;
+  timeZone: string;
+}
 
-export function calculateSnoozedUntil(now: Date): Date {
-  return new Date(now.getTime() + SNOOZE_HOURS * 60 * 60 * 1000);
+/**
+ * Scheduling rule 20: "Snooze 1 day" brings the occurrence back tomorrow (the local day after
+ * the tap) at its own time of day; an all-day item at the all-day reminder hour.
+ */
+export function calculateSnoozedUntil({ now, startsAt, allDay, timeZone }: SnoozeTarget): Date {
+  const tomorrow = addDays(toLocalDateTime(now, timeZone), 1);
+  const start = toLocalDateTime(startsAt, timeZone);
+  const time = allDay
+    ? { hour: ALL_DAY_REMINDER_HOUR, minute: 0 }
+    : { hour: start.hour, minute: start.minute };
+  return fromLocalDateTime(
+    { year: tomorrow.year, month: tomorrow.month, day: tomorrow.day, ...time },
+    timeZone,
+  );
 }
 
 /**

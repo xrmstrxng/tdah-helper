@@ -1,6 +1,6 @@
 # ADHD principles
 
-EchoDump is a **support tool, not a treatment**. It does not diagnose, treat or replace professional care. The principles below come from evidence-informed strategies for adult ADHD and shape every product decision.
+rec.to is a **support tool, not a treatment**. It does not diagnose, treat or replace professional care. The principles below come from evidence-informed strategies for adult ADHD and shape every product decision.
 
 ## Sources
 
@@ -9,7 +9,7 @@ EchoDump is a **support tool, not a treatment**. It does not diagnose, treat or 
 
 ## From strategy to principle
 
-| Strategy                                | Product principle                              | Examples in EchoDump                                                                                    |
+| Strategy                                | Product principle                              | Examples in rec.to                                                                                      |
 | --------------------------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | One single capture system               | 1. Capture in under 3 seconds                  | Home has only Create note and Browse; the note opens with the keyboard up; nothing is mandatory         |
 | Reduce friction before acting           | 2. Organizing is optional and can happen later | Inbox ("Random stuff"), fuzzy search, automatic views, one-tap suggestions after saving                 |

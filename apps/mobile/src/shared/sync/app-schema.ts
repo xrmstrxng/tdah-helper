@@ -41,6 +41,8 @@ const notes = new Table(
     locked: column.integer,
     archived_at: column.text,
     last_touched_at: column.text,
+    rating: column.integer,
+    favorite: column.integer,
     ...syncedColumns,
   },
   { indexes: { last_touched: ['last_touched_at'] } },
@@ -125,6 +127,56 @@ const drafts = new Table(
   { localOnly: true },
 );
 
+const mood_entries = new Table(
+  { local_date: column.text, value: column.text, ...syncedColumns },
+  { indexes: { day: ['local_date'] } },
+);
+
+const user_preferences = new Table({
+  appearance: column.text,
+  text_size: column.text,
+  density: column.text,
+  reduce_motion: column.integer,
+  high_contrast: column.integer,
+  readable_font: column.integer,
+  home_summary: column.integer,
+  hard_day_mode: column.integer,
+  resurfacing_daily_limit: column.integer,
+  auto_escalate: column.integer,
+  auto_archive_days: column.integer,
+  quiet_start: column.text,
+  quiet_end: column.text,
+  quiet_allows_important: column.integer,
+  locale: column.text,
+  ...syncedColumns,
+});
+
+const notification_settings = new Table({
+  type: column.text,
+  enabled: column.integer,
+  default_offsets: column.text,
+  insistence: column.text,
+  repeat_every_minutes: column.integer,
+  tone: column.text,
+  time_of_day: column.text,
+  ...syncedColumns,
+});
+
+/** An image on a note; the file is in object storage (docs/domain/attachments.md). */
+const attachments = new Table(
+  {
+    note_id: column.text,
+    storage_key: column.text,
+    mime_type: column.text,
+    size_bytes: column.integer,
+    width: column.integer,
+    height: column.integer,
+    status: column.text,
+    ...syncedColumns,
+  },
+  { indexes: { note: ['note_id'] } },
+);
+
 export const AppSchema = new Schema({
   collections,
   notes,
@@ -136,6 +188,10 @@ export const AppSchema = new Schema({
   events,
   event_occurrences,
   reminders,
+  mood_entries,
+  user_preferences,
+  notification_settings,
+  attachments,
   drafts,
 });
 

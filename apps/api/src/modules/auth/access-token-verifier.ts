@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { AppError } from '@echodump/contracts';
+import { AppError } from '@recto/contracts';
 import { createLocalJWKSet, errors, jwtVerify } from 'jose';
 import { ENV, type Env } from '../../shared/config/env.js';
 import { BETTER_AUTH, type BetterAuth } from './better-auth.js';

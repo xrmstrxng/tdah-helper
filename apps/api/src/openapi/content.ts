@@ -1,5 +1,5 @@
 import type { ZodType } from 'zod';
-import { PROBLEM_JSON_CONTENT_TYPE } from '@echodump/contracts';
+import { PROBLEM_JSON_CONTENT_TYPE } from '@recto/contracts';
 
 /** `content` for a JSON request body or response. */
 export function jsonContent(schema: ZodType) {

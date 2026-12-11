@@ -1,4 +1,4 @@
-import { formatRecurrenceRule, parseRecurrenceRule } from '@echodump/core';
+import { formatRecurrenceRule, parseRecurrenceRule } from '@recto/core';
 import i18next from 'i18next';
 import { initI18n } from '../../i18n/i18n';
 import { buildCustomRule, type CustomRuleInput } from './build-custom-rule';

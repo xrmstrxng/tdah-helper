@@ -1,4 +1,4 @@
-import type { Me } from '@echodump/contracts';
+import type { Me } from '@recto/contracts';
 
 /** What survives an app restart. The access token stays in memory only. */
 export interface StoredSession {

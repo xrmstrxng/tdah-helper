@@ -38,16 +38,22 @@ step('online note saved and synced to Postgres');
 execSync(`docker compose -f "${composeFile}" stop powersync`, { stdio: 'ignore' });
 await context.setOffline(true);
 await capture('ideia offline');
-await page.getByRole('button', { name: 'Explorar' }).click();
-await page.getByText(/aguardando sincronização/).waitFor({ timeout: 15000 });
-await page.getByText(/Offline, salvo neste aparelho/).waitFor({ timeout: 30000 });
+await page.getByTestId('tab-spaces').click();
+await page
+  .getByText(/aguardando sincronização/)
+  .filter({ visible: true })
+  .waitFor({ timeout: 15000 });
+await page
+  .getByText(/Offline, salvo neste aparelho/)
+  .filter({ visible: true })
+  .waitFor({ timeout: 30000 });
 await shot('2-offline-browse');
 if (countNotes() !== 1) throw new Error('offline note reached Postgres while offline');
 step('offline note kept on device, pending counter shown, not in Postgres');
 
-await page.getByRole('button', { name: 'Coisas aleatórias' }).click();
-await page.getByText('ideia offline').waitFor();
-await page.getByText('comprar pão').waitFor();
+await page.getByTestId('browse-inbox').click();
+await page.getByText('ideia offline').filter({ visible: true }).waitFor();
+await page.getByText('comprar pão').filter({ visible: true }).waitFor();
 await shot('3-inbox-offline');
 step('Inbox lists both notes while offline');
 
@@ -62,7 +68,7 @@ await page.getByRole('button', { name: 'Mover para a lixeira' }).first().click()
 await waitUntil(() => countNotes('and deleted_at is not null') === 1, 'soft delete in Postgres');
 step('moved to Trash (soft delete synced)');
 await page.goBack();
-await page.getByRole('button', { name: 'Lixeira' }).click();
+await page.getByTestId('browse-trash').click();
 await page.getByRole('button', { name: 'Restaurar' }).waitFor();
 await shot('4-trash');
 await page.getByRole('button', { name: 'Restaurar' }).click();
@@ -73,20 +79,23 @@ step('restored from Trash (synced)');
 const otherDevice = await phoneContext(browser);
 const other = await otherDevice.newPage();
 await other.goto(baseUrl + '/sign-in');
-await other.getByText('Que bom te ver de novo').waitFor({ timeout: 60000 });
+await other
+  .getByText('Que bom te ver de novo')
+  .filter({ visible: true })
+  .waitFor({ timeout: 60000 });
 await other.getByLabel('Email').fill(email);
 await other.getByLabel('Senha', { exact: true }).fill('correct horse');
 await other.getByRole('button', { name: 'Entrar' }).click();
-await other.getByRole('button', { name: 'Explorar' }).click();
-await other.getByRole('button', { name: 'Coisas aleatórias' }).click();
-await other.getByText('ideia offline').waitFor({ timeout: 30000 });
-await other.getByText('comprar pão').waitFor();
+await other.getByTestId('tab-spaces').click();
+await other.getByTestId('browse-inbox').click();
+await other.getByText('ideia offline').filter({ visible: true }).waitFor({ timeout: 30000 });
+await other.getByText('comprar pão').filter({ visible: true }).waitFor();
 step('a second device signed in to the same account received both notes');
 
 // 6. Killing the app mid-typing keeps the draft (saved 300 ms after typing stops).
 await other.goBack();
 await other.goBack();
-await other.getByRole('button', { name: 'Criar nota' }).click();
+await other.getByTestId('tab-record').click();
 await other
   .getByLabel('O que está na sua cabeça?')
   .pressSequentially('pensamento pela metade', { delay: 20 });

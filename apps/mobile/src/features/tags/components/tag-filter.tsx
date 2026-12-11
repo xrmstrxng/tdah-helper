@@ -1,4 +1,4 @@
-import { Chip } from '@echodump/ui';
+import { Chip } from '@recto/ui';
 import { useQuery } from '@powersync/react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet } from 'react-native';

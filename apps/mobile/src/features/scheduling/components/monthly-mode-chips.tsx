@@ -1,4 +1,4 @@
-import { Chip } from '@echodump/ui';
+import { Chip } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { getWeekdayName } from '../describe-repetition';

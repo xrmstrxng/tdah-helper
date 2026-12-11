@@ -1,17 +1,14 @@
+import type { Priority } from '@recto/contracts';
 import { usePowerSync } from '@powersync/react';
-import { useEffect, useRef, useState } from 'react';
-import { AppState } from 'react-native';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { planCaptureShortcuts, type CaptureSuggestion } from '../capture-shortcuts';
 import { loadShortcutTargets } from '../load-shortcut-targets';
-import {
-  applyCapturePlan,
-  clearDraft,
-  createNote,
-  loadDraft,
-  saveDraft,
-  type Draft,
-} from '../repository';
+import { applyCapturePlan, clearDraft, createNoteInCollections } from '../repository';
+import { useDraft } from './use-draft';
+import { emitSaveEcho } from '../../../shared/motion/save-echo';
+
+export { DRAFT_DEBOUNCE_MS } from './use-draft';
 
 export interface CaptureResult {
   noteId: string;
@@ -19,102 +16,65 @@ export interface CaptureResult {
   suggestions: CaptureSuggestion[];
 }
 
-/** Domain: the draft is saved this long after typing stops (mvp-scope, autosave). */
-export const DRAFT_DEBOUNCE_MS = 300;
-
 const currentTime = () => new Date();
 
 /**
- * The capture screen's state. The draft survives the app being killed: it is written 300 ms
- * after typing stops and immediately when the app goes to the background, and restored on
- * the next open. With `collectionId` the note is created in that collection. `now` must be
- * a stable function (the default is).
+ * The capture screen's state: the draft (see `useDraft`) and the picked collections, starting
+ * with `collectionId` when capture was opened from one. `now` must be a stable function (the
+ * default is).
  */
 export function useCaptureNote(collectionId?: string, now: () => Date = currentTime) {
   const { t } = useTranslation();
   const db = usePowerSync();
-  const [draft, setDraft] = useState<Draft>({ title: '', content: '' });
-  const [isRestored, setIsRestored] = useState(false);
-  const latest = useRef(draft);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  useEffect(() => {
-    void loadDraft(db).then((stored) => {
-      if (stored) {
-        latest.current = stored;
-        setDraft(stored);
-      }
-      setIsRestored(true);
-    });
-  }, [db]);
-
-  // Leaving the app (or the OS killing it later) must not lose what was just typed.
-  useEffect(() => {
-    const subscription = AppState.addEventListener('change', (state) => {
-      if (state === 'active') return;
-      clearTimeout(timer.current);
-      void saveDraft(db, latest.current, now());
-    });
-    return () => {
-      subscription.remove();
-    };
-  }, [db, now]);
-
-  // Leaving the screen before the debounce fires saves right away instead of dropping it.
-  useEffect(
-    () => () => {
-      if (timer.current === undefined) return;
-      clearTimeout(timer.current);
-      void saveDraft(db, latest.current, now());
-    },
-    [db, now],
+  const draft = useDraft(db, now);
+  const [collectionIds, setCollectionIds] = useState<readonly string[]>(
+    collectionId ? [collectionId] : [],
   );
-
-  function updateDraft(change: Partial<Draft>): void {
-    const next = { ...latest.current, ...change };
-    latest.current = next;
-    setDraft(next);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      timer.current = undefined;
-      void saveDraft(db, next, now());
-    }, DRAFT_DEBOUNCE_MS);
-  }
+  // Priority rule 13: nothing picked means the collection default decides.
+  const [priority, setPriority] = useState<Priority | undefined>(undefined);
 
   /**
-   * Saves the note, applies its shortcuts and clears the draft. Returns what to offer next,
-   * or undefined when there was nothing to save.
+   * Saves the note, applies its shortcuts and clears the draft. `cleanContent` can take words
+   * out first, such as a date that became the event. Returns what to offer next, or undefined
+   * when there was nothing to save.
    */
-  async function finish(): Promise<CaptureResult | undefined> {
-    clearTimeout(timer.current);
-    timer.current = undefined;
-    const { title, content } = latest.current;
+  async function finish(
+    cleanContent: (content: string) => string = (content) => content,
+  ): Promise<CaptureResult | undefined> {
+    const { title, content: typed } = draft.take();
+    const content = cleanContent(typed);
     const isEmpty = title.trim() === '' && content.trim() === '';
     if (isEmpty) {
       await clearDraft(db);
       return undefined;
     }
-    const noteId = await createNote(db, { title, content }, now(), collectionId);
+    const noteId = await createNoteInCollections(
+      db,
+      { title, content, priority },
+      now(),
+      collectionIds,
+    );
     await clearDraft(db);
     const targets = await loadShortcutTargets(db, noteId, t);
-    const plan = planCaptureShortcuts(
-      `${title}
-${content}`,
-      targets,
-    );
+    const plan = planCaptureShortcuts(`${title}\n${content}`, targets, collectionIds);
     await applyCapturePlan(db, noteId, plan, now());
+    emitSaveEcho(noteId);
     return { noteId, suggestions: plan.suggestions };
   }
 
   return {
-    title: draft.title,
-    content: draft.content,
-    isRestored,
+    title: draft.draft.title,
+    content: draft.draft.content,
+    isRestored: draft.isRestored,
+    collectionIds,
+    setCollectionIds,
+    priority,
+    setPriority,
     setTitle: (title: string) => {
-      updateDraft({ title });
+      draft.update({ title });
     },
     setContent: (content: string) => {
-      updateDraft({ content });
+      draft.update({ content });
     },
     finish,
   };

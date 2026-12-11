@@ -1,6 +1,9 @@
+export * from './attachments/attachments.js';
 export * from './auth/auth.js';
 export * from './collections/collections.js';
 export * from './collections/field-suggestions.js';
+export * from './mood/mood.js';
+export * from './preferences/preferences.js';
 export * from './errors/index.js';
 export * from './notes/note-fields.js';
 export * from './notes/notes.js';
@@ -8,3 +11,4 @@ export * from './scheduling/scheduling.js';
 export * from './sync/columns.js';
 export * from './sync/sync.js';
 export * from './tags/tags.js';
+export * from './transcription/transcription.js';

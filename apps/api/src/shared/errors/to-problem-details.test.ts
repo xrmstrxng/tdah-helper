@@ -3,7 +3,7 @@ import {
   NotFoundException,
   ServiceUnavailableException,
 } from '@nestjs/common';
-import { AppError } from '@echodump/contracts';
+import { AppError } from '@recto/contracts';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { getCodeForHttpStatus, toProblemDetails } from './to-problem-details.js';

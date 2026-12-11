@@ -1,4 +1,4 @@
-import type { SearchDocument } from '@echodump/core';
+import type { SearchDocument } from '@recto/core';
 import { parseFields } from './note-fields';
 import type { SearchableNoteRow } from './queries';
 

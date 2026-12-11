@@ -1,5 +1,5 @@
 import { createParamDecorator, type ExecutionContext } from '@nestjs/common';
-import { AppError } from '@echodump/contracts';
+import { AppError } from '@recto/contracts';
 
 export interface AuthenticatedRequest {
   /** Set by the access token guard from the token's `sub`. */

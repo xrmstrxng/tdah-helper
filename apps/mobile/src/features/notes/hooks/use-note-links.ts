@@ -1,4 +1,4 @@
-import { searchDocuments } from '@echodump/core';
+import { searchDocuments } from '@recto/core';
 import { usePowerSync, useQuery } from '@powersync/react';
 import { useState } from 'react';
 import { getNotePreview } from '../note-preview';

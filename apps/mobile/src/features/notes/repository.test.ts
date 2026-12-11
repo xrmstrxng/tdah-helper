@@ -6,13 +6,14 @@ jest.mock('expo-crypto', () => ({ getRandomBytes: () => new Uint8Array(16) }));
 const NOW = new Date('2026-10-15T12:00:00.000Z');
 const CHECKLIST = { model: 'checklist', system_key: 'grocery' };
 
-function fakeDatabase() {
+function fakeDatabase(defaultPriority: string | null = null) {
   const tx = {
     execute: jest.fn((_sql: string, _params?: unknown[]) => Promise.resolve({})),
     // Only collection lookups find a row: a Grocery-like checklist.
     getOptional: jest.fn((sql: string) =>
       Promise.resolve(sql.includes('FROM collections') ? CHECKLIST : null),
     ),
+    getAll: jest.fn(() => Promise.resolve([{ default_priority: defaultPriority }])),
   };
   const db = {
     writeTransaction: jest.fn((fn: (context: typeof tx) => Promise<void>) => fn(tx)),
@@ -48,6 +49,13 @@ describe('notes repository', () => {
     expect(insertNote?.[1]).toEqual(expect.arrayContaining(['shopping_item', 'milk']));
     expect(insertMembership?.[0]).toContain('INSERT INTO note_collections');
     expect(insertMembership?.[1]).toEqual(expect.arrayContaining(['c1']));
+  });
+
+  it("starts a note with its collection's default priority (priority rule 3)", async () => {
+    const { tx, db } = fakeDatabase('high');
+    await createNote(db, { title: '', content: 'electricity bill' }, NOW, 'c1');
+    const [insertNote] = tx.execute.mock.calls;
+    expect(insertNote?.[1]).toEqual(expect.arrayContaining(['electricity bill', 'high']));
   });
 
   it('refuses to link a note to itself with NOTE_LINK_TO_SELF (rule 17)', async () => {

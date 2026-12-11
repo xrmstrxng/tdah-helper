@@ -1,9 +1,4 @@
-import type {
-  AuthSession as ApiSession,
-  Me,
-  SignInRequest,
-  SignUpRequest,
-} from '@echodump/contracts';
+import type { AuthSession as ApiSession, Me, SignInRequest, SignUpRequest } from '@recto/contracts';
 import { ApiError, isApiError } from '../api/api-error';
 import type { AuthApi } from './auth-api';
 import type { SessionStorage } from './stored-session';
@@ -77,6 +72,17 @@ export class AuthSession {
     } catch {
       // Offline or already ended: the session expires on its own within 7 days.
     }
+  }
+
+  /**
+   * Deletes the account on the server (the password typed again), then ends the session here,
+   * which clears this device like a sign-out. Unlike sign-out, nothing happens offline or on a
+   * wrong password: the API has to say yes first.
+   */
+  async deleteAccount(password: string): Promise<void> {
+    if (!this.sessionToken) throw new ApiError('SESSION_EXPIRED');
+    await this.deps.api.deleteAccount({ sessionToken: this.sessionToken, password });
+    await this.endSession();
   }
 
   /** A valid access token, refreshing it once when needed. Throws ApiError on failure. */

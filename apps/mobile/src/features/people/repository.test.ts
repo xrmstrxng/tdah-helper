@@ -22,6 +22,7 @@ function fakeDatabase(storedFields = '{}') {
 
 const pets: FieldSuggestionRow = {
   id: '00000000-0000-7000-8000-000000000006',
+  model: 'person',
   user_id: null,
   key: 'pets',
   label_key: 'fieldSuggestions.pets',

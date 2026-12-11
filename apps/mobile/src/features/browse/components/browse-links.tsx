@@ -1,34 +1,43 @@
-import { automaticViews } from '@echodump/core';
-import { Button, Chip, Text } from '@echodump/ui';
+import { automaticViews } from '@recto/core';
+import { Chip, Text, useTheme } from '@recto/ui';
 import { useRouter, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { viewTitleKeys } from '../../../shared/views/view-title-keys';
 
+/** "More" under Spaces: the Inbox, every collection as a tree, automatic views and Trash. */
 export function BrowseLinks() {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const router = useRouter();
   const places: { label: string; href: Href; testID: string }[] = [
-    { label: t('today.title'), href: '/today', testID: 'browse-today' },
-    { label: t('search.title'), href: '/search', testID: 'browse-search' },
     { label: t('collections.inbox'), href: '/inbox', testID: 'browse-inbox' },
     { label: t('collections.title'), href: '/collections', testID: 'browse-collections' },
-    { label: t('people.title'), href: '/people', testID: 'browse-people' },
+    { label: t('trash.title'), href: '/trash', testID: 'browse-trash' },
   ];
   return (
-    <View style={styles.links}>
-      {places.map((place) => (
-        <Button
-          key={place.testID}
-          label={place.label}
-          testID={place.testID}
-          variant="secondary"
-          onPress={() => {
-            router.push(place.href);
-          }}
-        />
-      ))}
-      <Text font="bodyStrong">{t('views.title')}</Text>
+    <View style={styles.section}>
+      <Text variant="label" tone="muted" accessibilityRole="header">
+        {t('spaces.more')}
+      </Text>
+      <View>
+        {places.map((place) => (
+          <Pressable
+            key={place.testID}
+            testID={place.testID}
+            accessibilityRole="link"
+            onPress={() => {
+              router.push(place.href);
+            }}
+            style={[styles.link, { borderBottomColor: colors.border }]}
+          >
+            <Text>{place.label}</Text>
+          </Pressable>
+        ))}
+      </View>
+      <Text variant="label" tone="muted" accessibilityRole="header">
+        {t('views.title')}
+      </Text>
       <View style={styles.chips}>
         {automaticViews.map((view) => (
           <Chip
@@ -40,18 +49,12 @@ export function BrowseLinks() {
           />
         ))}
       </View>
-      <Button
-        label={t('trash.title')}
-        variant="quiet"
-        onPress={() => {
-          router.push('/trash');
-        }}
-      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  links: { gap: 12, padding: 24, maxWidth: 480, width: '100%', alignSelf: 'center' },
+  section: { gap: 12 },
+  link: { minHeight: 48, justifyContent: 'center', borderBottomWidth: StyleSheet.hairlineWidth },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

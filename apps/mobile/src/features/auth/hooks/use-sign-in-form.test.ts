@@ -1,4 +1,4 @@
-import type { SignInRequest } from '@echodump/contracts';
+import type { SignInRequest } from '@recto/contracts';
 import { act, renderHook } from '@testing-library/react-native';
 import i18next from 'i18next';
 import { initI18n } from '../../../i18n/i18n';

@@ -1,4 +1,4 @@
-import { AppError } from '@echodump/contracts';
+import { AppError } from '@recto/contracts';
 import {
   addDays,
   calculateDaysInMonth,

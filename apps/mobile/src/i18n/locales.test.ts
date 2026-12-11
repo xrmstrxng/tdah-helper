@@ -1,4 +1,4 @@
-import { errorCatalog } from '@echodump/contracts';
+import { errorCatalog } from '@recto/contracts';
 import en from './locales/en.json';
 import ptBR from './locales/pt-BR.json';
 

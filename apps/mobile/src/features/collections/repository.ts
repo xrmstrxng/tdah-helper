@@ -1,5 +1,5 @@
-import { AppError, collectionRowSchema } from '@echodump/contracts';
-import { assertCanPlaceCollection, getSubtreeIds, type CollectionNode } from '@echodump/core';
+import { AppError, collectionRowSchema, prioritySchema, type Priority } from '@recto/contracts';
+import { assertCanPlaceCollection, getSubtreeIds, type CollectionNode } from '@recto/core';
 import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
 import { insertCollection, type CollectionDraft } from '../../shared/collections/insert-collection';
 
@@ -59,6 +59,62 @@ export async function setCollectionPinned(
 ): Promise<void> {
   await db.execute('UPDATE collections SET pinned = ?, updated_at = ? WHERE id = ?', [
     pinned ? 1 : 0,
+    now.toISOString(),
+    id,
+  ]);
+}
+
+/** Reminders rule 16: only notes of collections marked for resurfacing come back. */
+export async function setCollectionResurfacing(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  resurfacing: boolean,
+  now: Date,
+): Promise<void> {
+  await db.execute('UPDATE collections SET resurfacing = ?, updated_at = ? WHERE id = ?', [
+    resurfacing ? 1 : 0,
+    now.toISOString(),
+    id,
+  ]);
+}
+
+/** Notes and collections rule 23: comfort collections fill the hard day cards. */
+export async function setCollectionComfort(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  comfort: boolean,
+  now: Date,
+): Promise<void> {
+  await db.execute('UPDATE collections SET comfort = ?, updated_at = ? WHERE id = ?', [
+    comfort ? 1 : 0,
+    now.toISOString(),
+    id,
+  ]);
+}
+
+/** Lock rule 1: a locked collection hides itself, its sub-collections and their notes. */
+export async function setCollectionLocked(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  locked: boolean,
+  now: Date,
+): Promise<void> {
+  await db.execute('UPDATE collections SET locked = ?, updated_at = ? WHERE id = ?', [
+    locked ? 1 : 0,
+    now.toISOString(),
+    id,
+  ]);
+}
+
+/** "Keep images offline": the device downloads the images of its notes (attachments rule 9). */
+export async function setCollectionOfflineAttachments(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  offline: boolean,
+  now: Date,
+): Promise<void> {
+  await db.execute('UPDATE collections SET offline_attachments = ?, updated_at = ? WHERE id = ?', [
+    offline ? 1 : 0,
     now.toISOString(),
     id,
   ]);
@@ -139,4 +195,21 @@ export async function restoreCollection(
       await tx.execute('UPDATE collections SET parent_id = NULL WHERE id = ?', [id]);
     }
   });
+}
+
+/**
+ * The priority new notes in this collection start with (priority rule 3); null for none.
+ * Notes already in it keep theirs.
+ */
+export async function setCollectionDefaultPriority(
+  db: CommonPowerSyncDatabase,
+  id: string,
+  priority: Priority | null,
+  now: Date,
+): Promise<void> {
+  await db.execute('UPDATE collections SET default_priority = ?, updated_at = ? WHERE id = ?', [
+    priority === null ? null : prioritySchema.parse(priority),
+    now.toISOString(),
+    id,
+  ]);
 }

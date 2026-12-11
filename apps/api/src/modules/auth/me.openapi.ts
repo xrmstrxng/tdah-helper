@@ -1,5 +1,5 @@
 import type { OpenAPIRegistry } from '@asteasolutions/zod-to-openapi';
-import { meSchema } from '@echodump/contracts';
+import { meSchema } from '@recto/contracts';
 import type { ZodType } from 'zod';
 
 export function registerMePaths(registry: OpenAPIRegistry, problem: ZodType): void {

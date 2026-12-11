@@ -1,22 +1,28 @@
 {
   "expo": {
-    "name": "EchoDump",
-    "slug": "echodump",
+    "name": "rec.to",
+    "slug": "recto",
     "version": "0.1.0",
     "orientation": "portrait",
-    "scheme": "echodump",
+    "scheme": "recto",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#F5F5F2",
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#FFFFFF",
     "ios": {
-      "bundleIdentifier": "com.echodump.app",
+      "bundleIdentifier": "com.recto.app",
       "supportsTablet": true
     },
     "android": {
-      "package": "com.echodump.app",
-      "predictiveBackGestureEnabled": false
+      "package": "com.recto.app",
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0B0B0B"
+      }
     },
     "web": {
-      "output": "single"
+      "output": "single",
+      "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "expo-router",
@@ -24,16 +30,41 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F5F5F2",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 120,
+          "backgroundColor": "#0B0B0B",
           "dark": {
-            "backgroundColor": "#0E0E10"
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#0B0B0B"
           }
         }
       ],
       "expo-status-bar",
       "expo-localization",
       "expo-dev-client",
-      "expo-secure-store"
+      "expo-secure-store",
+      "expo-image",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "rec.to uses Face ID to open the collections you lock."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "rec.to attaches the images you pick to your notes.",
+          "cameraPermission": "rec.to opens the camera when you choose to take a photo for a note.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "rec.to records your voice when you tap Record, to turn it into a note."
+        }
+      ],
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true,

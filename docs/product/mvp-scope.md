@@ -67,7 +67,7 @@ The MVP is complete after [Phase 7](../plan/phase-7-mvp-extras.md). Rules for ea
 
 ### Personalization
 
-- 4 themes in light, dark or auto ([themes](../design/themes.md)), accent override, text size, density, reduce motion, high contrast toggle, readable font toggle (Atkinson Hyperlegible).
+- One rec.to theme in light, dark or auto ([themes](../design/themes.md), [ADR 0031](../adr/0031-single-recto-theme.md)), text size (small, default, large), density, reduce motion, high contrast toggle, readable font toggle (Atkinson Hyperlegible).
 - Manual ordering of items.
 
 ### Platform
@@ -79,4 +79,4 @@ The MVP is complete after [Phase 7](../plan/phase-7-mvp-extras.md). Rules for ea
 
 No code, tables, columns or flags for any of these:
 
-AI capture from screenshots (bill and event extraction, bring your own key) · rating 1 to 5 · daily summary notification · routines · spaced-repetition resurfacing · voice capture · share from other apps · semantic search (pgvector) · home screen widget · persistent Android notification · Google sign-in · instance admin role · Postgres row level security · metrics, tracing, Sentry or GlitchTip · Storybook · pet model (documentation example only) · user-defined collection models · LGPD and privacy tooling (account deletion flow, policy) · app store publishing.
+AI capture from screenshots (bill and event extraction, bring your own key) · rating 1 to 5 · daily summary notification · routines · spaced-repetition resurfacing · share from other apps · semantic search (pgvector) · home screen widget · persistent Android notification · Google sign-in · instance admin role · Postgres row level security · metrics, tracing, Sentry or GlitchTip · Storybook · pet model (documentation example only) · user-defined collection models · LGPD and privacy tooling (policy; account deletion itself came in on 2026-12-04 for the App Store) · app store publishing.

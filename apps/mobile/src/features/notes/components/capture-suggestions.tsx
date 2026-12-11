@@ -1,4 +1,4 @@
-import { Button, Text, useTheme } from '@echodump/ui';
+import { Button, Text, useTheme } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet } from 'react-native';
 import type { CaptureSuggestion } from '../capture-shortcuts';

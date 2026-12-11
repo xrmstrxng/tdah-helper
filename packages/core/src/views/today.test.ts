@@ -40,6 +40,12 @@ describe('buildTodayAgenda', () => {
     expect(ids(agenda.today)).toEqual(['gym', 'dentist']);
   });
 
+  it('lists the next open occurrence of each event after today (scheduling rule 26)', () => {
+    const agenda = buildTodayAgenda([rent, dentist, gym, tomorrow], { now: NOW, timeZone: TZ });
+    // The gym repeats daily but shows once; the rent is overdue and back next month.
+    expect(ids(agenda.upcoming)).toEqual(['gym', 'tomorrow', 'rent']);
+  });
+
   it('counts down to the time to leave of the next commitment (scheduling rule 16)', () => {
     const agenda = buildTodayAgenda([dentist, tomorrow], { now: NOW, timeZone: TZ });
     expect(agenda.next?.eventId).toBe('dentist');
@@ -62,6 +68,25 @@ describe('buildTodayAgenda', () => {
       ],
     };
     expect(ids(buildTodayAgenda([paid], { now: NOW, timeZone: TZ }).overdue)).toEqual([]);
+  });
+
+  it('lists a snoozed occurrence under the day it comes back (scheduling rule 20)', () => {
+    const snoozed = {
+      ...gym,
+      records: [
+        {
+          occursOn: '2027-10-14',
+          doneAt: null,
+          snoozedUntil: '2027-10-15T11:00:00.000Z',
+          skipped: false,
+        },
+      ],
+    };
+    const agenda = buildTodayAgenda([snoozed], { now: NOW, timeZone: TZ });
+    expect(ids(agenda.today)).toEqual([]);
+    expect(ids(agenda.overdue)).toEqual([]);
+    expect(agenda.upcoming[0]?.startsAt.toISOString()).toBe('2027-10-15T11:00:00.000Z');
+    expect(agenda.upcoming[0]?.status).toBe('snoozed');
   });
 });
 

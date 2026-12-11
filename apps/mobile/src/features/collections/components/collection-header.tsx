@@ -1,4 +1,4 @@
-import { Button, Chip, Text } from '@echodump/ui';
+import { Button, Chip, Text } from '@recto/ui';
 import { Stack, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { useCollection } from '../hooks/use-collection';
 import { CollectionOptions } from './collection-options';
 
-/** The top of a collection page: its sub-collections and what can be done with it. */
+/** The top of a collection page: its name, sub-collections and what can be done with it. */
 export function CollectionHeader({ collectionId }: { collectionId: string }) {
   const { t } = useTranslation();
   const router = useRouter();
@@ -19,7 +19,11 @@ export function CollectionHeader({ collectionId }: { collectionId: string }) {
 
   return (
     <View style={styles.header}>
-      <Stack.Screen options={{ title: collection.name }} />
+      {/* The name is the page's serif title, so the navigation bar stays empty. */}
+      <Stack.Screen options={{ title: '' }} />
+      <Text variant="display" accessibilityRole="header">
+        {collection.name}
+      </Text>
       {collection.children.length > 0 ? (
         <View style={styles.chips}>
           {collection.children.map((child) => (
@@ -43,7 +47,7 @@ export function CollectionHeader({ collectionId }: { collectionId: string }) {
       <View style={styles.row}>
         {collection.canAddChild ? (
           <Button
-            label={collection.isPerson ? t('people.newSection') : t('collections.newSub')}
+            label={collection.isProfile ? t('people.newSection') : t('collections.newSub')}
             variant="quiet"
             onPress={() => {
               router.push({ pathname: '/collections/new', params: { parentId: collectionId } });

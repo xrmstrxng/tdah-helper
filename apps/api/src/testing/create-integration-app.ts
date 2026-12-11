@@ -8,6 +8,7 @@ import { configureApp } from '../configure-app.js';
 import { Database } from '../shared/db/database.js';
 import { applyMigrations } from '../shared/db/migrate.js';
 import { ObjectStorage } from '../shared/storage/object-storage.js';
+import { FakeObjectStorage } from './fake-object-storage.js';
 import { startPostgres } from './start-postgres.js';
 import { createTestEnv } from './test-env.js';
 
@@ -16,6 +17,8 @@ export interface IntegrationApp {
   server: Parameters<typeof request>[0];
   /** Every log line written while the app ran, for "no secrets in logs" assertions. */
   logs: string[];
+  /** The faked object storage, to check which files were removed. */
+  storage: FakeObjectStorage;
   close: () => Promise<void>;
 }
 
@@ -38,11 +41,12 @@ export async function createIntegrationApp(
     DATABASE_URL: container.getConnectionUri(),
     ...envOverrides,
   });
+  const storage = new FakeObjectStorage();
   const moduleRef = await Test.createTestingModule({
     imports: [AppModule.register(env, { logDestination: logStream })],
   })
     .overrideProvider(ObjectStorage)
-    .useValue({ ping: () => Promise.resolve() })
+    .useValue(storage)
     .compile();
   const app = moduleRef.createNestApplication<NestExpressApplication>({ bufferLogs: true });
   configureApp(app, env);
@@ -52,6 +56,7 @@ export async function createIntegrationApp(
     app,
     server: app.getHttpServer() as Parameters<typeof request>[0],
     logs,
+    storage,
     close: async () => {
       await app.close();
       await container.stop();

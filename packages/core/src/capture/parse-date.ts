@@ -1,3 +1,4 @@
+import type { TimeOfDay } from '../reminders/quiet-hours.js';
 import { normalizeForMatching } from '../shared/text.js';
 import {
   addDays,
@@ -87,6 +88,62 @@ const WEEKDAYS: Record<string, number> = {
   sab: 6,
 };
 
+const MONTHS_EN: Record<string, number> = {
+  january: 1,
+  jan: 1,
+  february: 2,
+  feb: 2,
+  march: 3,
+  mar: 3,
+  april: 4,
+  apr: 4,
+  may: 5,
+  june: 6,
+  jun: 6,
+  july: 7,
+  jul: 7,
+  august: 8,
+  aug: 8,
+  september: 9,
+  sep: 9,
+  sept: 9,
+  october: 10,
+  oct: 10,
+  november: 11,
+  nov: 11,
+  december: 12,
+  dec: 12,
+};
+
+const MONTHS_PT: Record<string, number> = {
+  janeiro: 1,
+  jan: 1,
+  fevereiro: 2,
+  fev: 2,
+  marco: 3,
+  mar: 3,
+  abril: 4,
+  abr: 4,
+  maio: 5,
+  mai: 5,
+  junho: 6,
+  jun: 6,
+  julho: 7,
+  jul: 7,
+  agosto: 8,
+  ago: 8,
+  setembro: 9,
+  set: 9,
+  outubro: 10,
+  out: 10,
+  novembro: 11,
+  nov: 11,
+  dezembro: 12,
+  dez: 12,
+};
+
+const MONTHS = { ...MONTHS_EN, ...MONTHS_PT };
+
 const alternatives = (words: Record<string, number>) =>
   Object.keys(words)
     .sort((a, b) => b.length - a.length)
@@ -99,6 +156,13 @@ const WEEKDAY_PATTERN = new RegExp(
   `\\b(?:(?:next|proxima|proximo)\\s+)?(${alternatives(WEEKDAYS)})(?:-feira|\\s+feira)?(\\s+que\\s+vem)?\\b`,
 );
 const NUMERIC_DATE_PATTERN = /\b(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\b/;
+// "2 de dezembro", "2 dec", "December 2nd", "quarta, 2 de dezembro de 2027": a weekday before
+// the date is part of it, so it leaves the text with the date (rule 28).
+const WEEKDAY_BEFORE = `(?:(?:${alternatives(WEEKDAYS)})(?:-feira|\\s+feira)?,?\\s+)?`;
+const ORDINAL = '(?:st|nd|rd|th)?';
+const MONTH_DATE_PATTERN = new RegExp(
+  `\\b${WEEKDAY_BEFORE}(?:(\\d{1,2})${ORDINAL}\\s+(?:de\\s+)?(${alternatives(MONTHS)})|(${alternatives(MONTHS)})\\s+(\\d{1,2})${ORDINAL})(?:,?\\s+(?:de\\s+)?(\\d{4}))?\\b`,
+);
 const TIME_PATTERNS: { pattern: RegExp; read: (match: RegExpExecArray) => [number, number] }[] = [
   // 3pm, 3:30 pm, 11am
   {
@@ -113,6 +177,8 @@ const TIME_PATTERNS: { pattern: RegExp; read: (match: RegExpExecArray) => [numbe
 ];
 
 function findDay(text: string, today: LocalDate, locale: DateLocale): DayMatch | undefined {
+  const named = findMonthDate(text, today, locale);
+  if (named) return named;
   const relative = RELATIVE_PATTERN.exec(text);
   if (relative) {
     const offset = RELATIVE_DAYS[relative[1] ?? ''] ?? 0;
@@ -140,17 +206,37 @@ function findDay(text: string, today: LocalDate, locale: DateLocale): DayMatch |
   return findNumericDate(text, today, locale);
 }
 
+/** The date on `day` of `month`, this year unless given; without a year, a day already gone means next year. */
+function toDate(day: number, month: number, year: number | undefined, today: LocalDate) {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  const read = (inYear: number) => parseLocalDate(`${String(inYear)}-${pad(month)}-${pad(day)}`);
+  const date = read(year ?? today.year);
+  if (year === undefined && date && compareLocalDates(date, today) < 0) return read(today.year + 1);
+  return date;
+}
+
+const toDayMatch = (match: RegExpExecArray, date: LocalDate | undefined) =>
+  date && { index: match.index, length: match[0].length, day: date, isWeekday: false };
+
 function findNumericDate(text: string, today: LocalDate, locale: DateLocale): DayMatch | undefined {
   const match = NUMERIC_DATE_PATTERN.exec(text);
   if (!match) return undefined;
   const [first, second] = [Number(match[1]), Number(match[2])];
   const [day, month] = locale === 'en' ? [second, first] : [first, second];
-  const pad = (value: number) => String(value).padStart(2, '0');
-  const read = (year: number) => parseLocalDate(`${String(year)}-${pad(month)}-${pad(day)}`);
-  let date = match[3] ? read(Number(match[3])) : read(today.year);
-  // Without a year, a day already gone means next year.
-  if (!match[3] && date && compareLocalDates(date, today) < 0) date = read(today.year + 1);
-  return date && { index: match.index, length: match[0].length, day: date, isWeekday: false };
+  const year = match[3] ? Number(match[3]) : undefined;
+  return toDayMatch(match, toDate(day, month, year, today));
+}
+
+/** A day with its month's name. Month first ("December 2nd") takes an English month: "out 3" is not October. */
+function findMonthDate(text: string, today: LocalDate, locale: DateLocale): DayMatch | undefined {
+  const match = MONTH_DATE_PATTERN.exec(text);
+  if (!match) return undefined;
+  const isMonthFirst = match[3] !== undefined;
+  if (isMonthFirst && (locale !== 'en' || !((match[3] ?? '') in MONTHS_EN))) return undefined;
+  const day = Number(match[1] ?? match[4]);
+  const month = MONTHS[match[2] ?? match[3] ?? ''] ?? 0;
+  const year = match[5] ? Number(match[5]) : undefined;
+  return toDayMatch(match, toDate(day, month, year, today));
 }
 
 function findTime(text: string): TimeMatch | undefined {
@@ -162,6 +248,17 @@ function findTime(text: string): TimeMatch | undefined {
     return { index: match.index, length: match[0].length, hour, minute };
   }
   return undefined;
+}
+
+/** A time typed on its own ("15h", "9:30", "3pm"), or undefined when there is none. */
+export function parseTypedTime(typed: string): TimeOfDay | undefined {
+  const time = findTime(normalizeForMatching(typed.normalize('NFC')));
+  return time && { hour: time.hour, minute: time.minute };
+}
+
+/** The same local day as `day` at `time` (scheduling rule 31). */
+export function atTimeOfDay(day: Date, time: TimeOfDay, timeZone: string): Date {
+  return fromLocalDateTime({ ...toLocalDateTime(day, timeZone), ...time }, timeZone);
 }
 
 function spanText(original: string, matches: readonly Match[]): string {

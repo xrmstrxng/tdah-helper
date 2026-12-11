@@ -7,7 +7,7 @@ import {
   type SyncCredentials,
   type signInRequestSchema,
   type signUpRequestSchema,
-} from '@echodump/contracts';
+} from '@recto/contracts';
 import { APIError } from 'better-auth';
 import { decodeJwt } from 'jose';
 import type { z } from 'zod';
@@ -87,6 +87,16 @@ export class AuthService {
       // Better Auth rejects a session that expired or was already revoked: nothing to end.
       if (!(error instanceof APIError)) throw error;
     }
+  }
+
+  /**
+   * Deletes the account: Better Auth checks the password typed again, the lifecycle hook
+   * removes the files, the user row goes and every table cascades from it, sessions included.
+   */
+  async deleteAccount(sessionToken: string, password: string): Promise<void> {
+    await callBetterAuth(() =>
+      this.auth.api.deleteUser({ body: { password }, headers: toBearerHeaders(sessionToken) }),
+    );
   }
 
   /**

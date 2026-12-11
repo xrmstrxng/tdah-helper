@@ -1,4 +1,4 @@
-import { AppError } from '@echodump/contracts';
+import { AppError } from '@recto/contracts';
 import { parseLocalDate, type LocalDate } from './local-time.js';
 
 // Scheduling rules 5 and 6: repetition is stored as RFC 5545 RRULE text, limited to the

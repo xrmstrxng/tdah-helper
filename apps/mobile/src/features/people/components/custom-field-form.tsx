@@ -1,4 +1,4 @@
-import { Button, TextField } from '@echodump/ui';
+import { Button, TextField } from '@recto/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';

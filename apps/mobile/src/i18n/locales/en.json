@@ -1,9 +1,23 @@
 {
   "home": {
-    "createNote": "Create note",
-    "createNoteHint": "Opens a blank note with the keyboard ready",
-    "browse": "Browse",
-    "browseHint": "Today, collections, people and search"
+    "dump": "Dump a thought…",
+    "writtenAt": "Written {{when}}",
+    "dueOn": "For",
+    "rememberThis": "Remember this?",
+    "tagline": "Record now, recap later",
+    "searchOpen": "Search",
+    "searchClose": "Close search",
+    "importantUndated": "Important, no date",
+    "favRecap": "Fav recap",
+    "favCount_one": "{{count}} favorite",
+    "favCount_other": "{{count}} favorites",
+    "peopleDates": "Dates coming up",
+    "inDays_one": "in {{count}} day",
+    "inDays_other": "in {{count}} days",
+    "todayShort": "today",
+    "personDate": "date",
+    "fact": "Did you know",
+    "factOf": "· {{label}}"
   },
   "createNote": {
     "title": "New note"
@@ -35,7 +49,10 @@
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "signOutLosesChanges_one": "{{count}} change has not synced yet and will be lost if you sign out now.",
-    "signOutLosesChanges_other": "{{count}} changes have not synced yet and will be lost if you sign out now."
+    "signOutLosesChanges_other": "{{count}} changes have not synced yet and will be lost if you sign out now.",
+    "deleteAccount": "Delete account",
+    "deleteAccountHint": "Your notes, images, spaces and the account itself are deleted from the server and from this device, for good. Export your data first if you want to keep it. Type your password to confirm.",
+    "deleteAccountConfirm": "Delete my account for good"
   },
   "capture": {
     "titlePlaceholder": "Title (optional)",
@@ -45,7 +62,17 @@
     "linkPerson": "Put it on {{name}}’s page",
     "createPerson": "Add {{name}} to People",
     "createCollection": "Create the collection {{name}}",
-    "createNote": "Create the note “{{title}}” and link it"
+    "createNote": "Create the note “{{title}}” and link it",
+    "cancel": "Cancel",
+    "save": "Save",
+    "about": "About",
+    "spaces": "Spaces",
+    "mentionHint": "About whom?",
+    "tools": {
+      "when": "When",
+      "about": "About and spaces",
+      "priority": "Priority"
+    }
   },
   "sync": {
     "offline": "Offline, saved on this device",
@@ -78,7 +105,9 @@
     "topLevel": "Top level",
     "newNote": "New note here",
     "options": "Options",
-    "empty": "No notes here yet."
+    "empty": "No notes here yet.",
+    "keepImagesOffline": "Keep images offline",
+    "stopImagesOffline": "Stop keeping images offline"
   },
   "inbox": {
     "empty": "Nothing here yet. Notes you capture without a collection land here.",
@@ -114,8 +143,13 @@
     "collectionCycle": "A collection cannot go inside itself.",
     "systemCollectionProtected": "This collection comes with the app. You can rename it, but not delete it.",
     "tagNameTaken": "You already have a tag with this name.",
+    "attachmentNotFound": "This image is no longer available.",
+    "attachmentTooLarge": "This image is too large. The limit is 10 MB.",
+    "unsupportedMediaType": "Only JPEG, PNG, WebP and HEIC images can be attached.",
     "invalidRecurrenceRule": "This repetition is not supported. Pick one of the options.",
-    "occurrenceNotInSeries": "This event does not happen on that day."
+    "occurrenceNotInSeries": "This event does not happen on that day.",
+    "payloadTooLarge": "This is too large to send.",
+    "transcriptionUnavailable": "Voice capture isn't available right now. Type or use the keyboard's dictation."
   },
   "note": {
     "title": "Note",
@@ -130,7 +164,19 @@
     "cancel": "Cancel",
     "searchNotes": "Search notes",
     "noLinkMatches": "No notes found.",
-    "backlinks": "Notes linking here"
+    "backlinks": "Notes linking here",
+    "settings": "Settings",
+    "hideSettings": "Hide settings",
+    "rate": "Rate",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars",
+    "favorite": "Favorite",
+    "unfavorite": "Remove from favorites",
+    "moveTo": "Move to",
+    "delete": "Delete",
+    "moveHint": "The note leaves its other spaces and pages.",
+    "backToInbox": "Take out of every space (back to {{inbox}})",
+    "move": "Move"
   },
   "noteFields": {
     "ideaStatus": {
@@ -162,7 +208,14 @@
     "address": "Address",
     "allergies": "Allergies",
     "clothingSize": "Clothing size",
-    "shoeSize": "Shoe size"
+    "shoeSize": "Shoe size",
+    "species": "Species",
+    "food": "Food",
+    "vet": "Vet",
+    "vaccines": "Vaccines",
+    "order": "What to order",
+    "lookFor": "Look for",
+    "hours": "Opening hours"
   },
   "people": {
     "title": "People",
@@ -200,7 +253,51 @@
   "search": {
     "title": "Search",
     "label": "Search your notes",
-    "noResults": "Nothing found. Try fewer words."
+    "noResults": "Nothing found. Try fewer words.",
+    "filters": {
+      "title": "Filters",
+      "person": "People",
+      "place": "Places",
+      "collections": "Collections",
+      "tag": "Tags",
+      "day": "Days",
+      "status": "Status",
+      "all": "All",
+      "allPeople": "All people",
+      "allPlaces": "All places",
+      "none": "Nothing to pick yet.",
+      "done": "Done",
+      "clearAll": "Clear all",
+      "remove": "Remove the filter {{name}}",
+      "more": "+{{count}}",
+      "seeAll": "See all",
+      "searchName": "Search by name",
+      "back": "Back",
+      "rating": "Rating"
+    },
+    "day": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "week": "Next 7 days",
+      "undated": "No date"
+    },
+    "status": {
+      "overdue": "Overdue",
+      "pending": "Pending",
+      "done": "Done"
+    },
+    "orderBy": "Order",
+    "order": {
+      "recent": "Recent",
+      "upcoming": "Upcoming",
+      "priority": "Priority",
+      "rating": "Rating"
+    },
+    "empty": "Nothing here yet. What is on your mind?",
+    "rating": {
+      "stars_one": "{{count}} ★",
+      "stars_other": "{{count}} ★"
+    }
   },
   "views": {
     "title": "Views",
@@ -228,7 +325,12 @@
     "hint": "For example: friday 3pm, 10/20, tomorrow 9am",
     "notUnderstood": "Not sure what date that is. Try \"friday 3pm\".",
     "undo": "Not a date",
-    "remove": "Remove date"
+    "remove": "Remove date",
+    "save": "Save",
+    "addTime": "Time",
+    "timeLabel": "What time?",
+    "timeHint": "For example: 3pm, 9:30",
+    "timeNotUnderstood": "Not sure what time that is. Try \"3pm\"."
   },
   "repeat": {
     "none": "Does not repeat",
@@ -274,7 +376,8 @@
     "yearly_other": "Every {{count}} years",
     "endCount_one": "once",
     "endCount_other": "{{count}} times",
-    "endUntil": "until {{date}}"
+    "endUntil": "until {{date}}",
+    "title": "Repeat"
   },
   "occurrence": {
     "next": "Next: {{when}}",
@@ -282,7 +385,16 @@
     "done": "Done",
     "snooze": "Snooze 1 day",
     "skip": "Skip this one",
-    "allDone": "Nothing left to do here."
+    "allDone": "Nothing left to do here.",
+    "postpone": "Postpone",
+    "postponeTo": "Postpone to",
+    "postponePast": "Pick a moment from now on.",
+    "reschedule": "Change date",
+    "rescheduleTo": "Change to",
+    "flagHint": "Opens Done, Postpone and Change date.",
+    "holdHint": "Hold to mark done, postpone or change the date.",
+    "postponeHint": "Comes back at the picked moment; the note keeps its date.",
+    "rescheduleHint": "The note's date becomes this one."
   },
   "reminders": {
     "location": "Where (optional)",
@@ -308,18 +420,229 @@
     "at": "At {{time}}",
     "leave": "Time to leave to be there at {{time}}",
     "stillOpen": "Still open. Mark it done or snooze it.",
-    "backFromSnooze": "Back from snooze"
+    "backFromSnooze": "Back from snooze",
+    "rememberThis": "Remember this?"
   },
   "today": {
-    "title": "Today",
+    "title": "Recaps",
     "overdue": "Still open",
-    "empty": "Nothing scheduled for today.",
     "doneAt": "Done · {{when}}",
     "snoozeShort": "Tomorrow",
     "leaveIn": "Leave in",
     "nextIn": "Next in",
     "inHours": "{{hours}} h {{minutes}} min",
     "inMinutes_one": "{{count}} min",
-    "inMinutes_other": "{{count}} min"
+    "inMinutes_other": "{{count}} min",
+    "today": "Today",
+    "comingBackTitle": "Recaps today",
+    "emptyToday": "Nothing coming back today.",
+    "nextRecaps": "Next recaps"
+  },
+  "tabs": {
+    "home": "Home",
+    "echoes": "Recaps",
+    "record": "Record a thought",
+    "spaces": "Spaces",
+    "profile": "Profile"
+  },
+  "profile": {
+    "title": "Profile"
+  },
+  "echo": {
+    "later": "Later"
+  },
+  "mood": {
+    "ask": "How is today?",
+    "feeling": "Feeling {{mood}}",
+    "value": {
+      "great": "great",
+      "good": "good",
+      "okay": "okay",
+      "low": "low",
+      "rough": "rough"
+    }
+  },
+  "spaces": {
+    "title": "Spaces",
+    "subtitle": "People, pets, places and everything you keep.",
+    "newSpace": "+ New space",
+    "more": "More",
+    "model": {
+      "person": "People",
+      "pet": "Pets",
+      "place": "Places"
+    },
+    "newItem": {
+      "person": "New person",
+      "pet": "New pet",
+      "place": "New place"
+    },
+    "empty": {
+      "person": "No people yet. Add someone you want to remember things about.",
+      "pet": "No pets yet.",
+      "place": "No places yet. Add a restaurant, a park, a shop."
+    },
+    "notes_one": "{{count}} note",
+    "notes_other": "{{count}} notes",
+    "back": "Spaces"
+  },
+  "priority": {
+    "title": "Priority",
+    "high": "Important",
+    "normal": "Normal",
+    "low": "Can wait",
+    "hint": "Tap for Important. Press and hold for every level.",
+    "collectionDefault": "New notes here start as",
+    "collectionDefaultHint": "Notes already here keep their priority.",
+    "overdue": "Overdue",
+    "more_one": "+{{count}} more important",
+    "more_other": "+{{count}} more important"
+  },
+  "preferences": {
+    "title": "Preferences",
+    "looks": "How it looks",
+    "behavior": "How it behaves",
+    "on": "On",
+    "off": "Off",
+    "appearance": "Appearance",
+    "appearanceValue": {
+      "auto": "Like the system",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "textSize": "Text size",
+    "textSizeValue": {
+      "small": "Small",
+      "default": "Default",
+      "large": "Large"
+    },
+    "density": "Lists",
+    "densityValue": {
+      "comfortable": "Roomy",
+      "compact": "Compact"
+    },
+    "reduceMotion": "Reduce motion",
+    "reduceMotionHint": "Turns off animations as they arrive.",
+    "language": "Language",
+    "languageDevice": "Like the device",
+    "languageEn": "English",
+    "languagePt": "Português (Brasil)",
+    "homeSummary": "Summary on Home",
+    "homeSummaryHint": "Up to three important things for today, above the dump bar.",
+    "autoEscalate": "Raise priority as dates get close",
+    "autoEscalateHint": "Can wait counts as Normal 3 days before, anything as Important the day before.",
+    "autoArchive": "Archive untouched notes in Random stuff after",
+    "autoArchiveHint": "Archived notes are still found by search.",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "highContrast": "High contrast",
+    "highContrastHint": "Pure black and white and stronger lines, so every text is easy to read.",
+    "readableFont": "Readable font",
+    "readableFontHint": "A font drawn so similar letters, like I, l and 1, never look alike.",
+    "hardDayMode": "Hard day mode",
+    "hardDayModeHint": "Shows \"Hard day?\" on Home, opening your comfort collections as cards."
+  },
+  "notificationSettings": {
+    "title": "Notifications",
+    "hint": "Changes apply to new dates; dates you already set keep their reminders.",
+    "type": {
+      "commitment": "Commitments",
+      "bill": "Bills",
+      "birthday": "Birthdays",
+      "resurfacing": "Remember this?"
+    },
+    "enabled": "Notify me",
+    "when": "Remind me",
+    "onTheDay": "On the day",
+    "minutesBefore_one": "{{count}} minute before",
+    "minutesBefore_other": "{{count}} minutes before",
+    "hoursBefore_one": "{{count}} hour before",
+    "hoursBefore_other": "{{count}} hours before",
+    "daysBefore_one": "{{count}} day before",
+    "daysBefore_other": "{{count}} days before",
+    "timeOfDay": "At",
+    "insistence": "How many times",
+    "once": "Once",
+    "untilDone": "Until I mark it done",
+    "quiet": "Quiet hours",
+    "quietWindow": "Silence notifications",
+    "range": "{{start}} to {{end}}",
+    "quietImportant": "Important things still notify",
+    "dailyLimit": "How many a day",
+    "perDay_one": "{{count}} a day",
+    "perDay_other": "{{count}} a day"
+  },
+  "attachments": {
+    "title": "Images",
+    "none": "No images yet.",
+    "add": "Add image",
+    "adding": "Adding…",
+    "image": "Image {{number}}",
+    "pending": "waiting to upload",
+    "uploaded": "saved",
+    "failed": "couldn't upload",
+    "remove": "Remove",
+    "availableOnline": "Available when online",
+    "count_one": "{{count}} image",
+    "count_other": "{{count}} images",
+    "takePhoto": "Take photo",
+    "cameraDenied": "rec.to needs the camera to take a photo. You can allow it in Settings.",
+    "removeNumbered": "Remove image {{number}}"
+  },
+  "voice": {
+    "record": "Record",
+    "stop": "Stop recording",
+    "transcribing": "Transcribing…",
+    "offline": "Voice capture needs a connection. Type or use the keyboard's dictation.",
+    "permissionDenied": "rec.to needs the microphone to record. You can allow it in Settings.",
+    "nothingHeard": "Didn't catch anything. Try again a little closer."
+  },
+  "dataExport": {
+    "title": "Your data",
+    "hint": "Every note as a Markdown file, with its images, in one zip. Opens in Obsidian or any editor.",
+    "export": "Export as Markdown",
+    "exporting": "Exporting…",
+    "done": "Exported {{notes}} notes and {{images}} images.",
+    "missingImages_one": "{{count}} image was left out: it is not on this device and there is no connection.",
+    "missingImages_other": "{{count}} images were left out: they are not on this device and there is no connection.",
+    "importHint": "Bring notes in from a rec.to export or a zipped Obsidian vault. They are added as new notes; folders become collections.",
+    "import": "Import Markdown",
+    "importing": "Importing…",
+    "imported": "Imported {{notes}} notes, {{collections}} new collections and {{images}} images.",
+    "importFailed": "Couldn't read that file. Pick a zip with Markdown files."
+  },
+  "lock": {
+    "lockedNote": "Locked note",
+    "lockedTitle": "Locked",
+    "lockedHint": "This is in a locked collection.",
+    "unlock": "Unlock",
+    "prompt": "Unlock rec.to",
+    "failed": "Couldn't unlock. Locked collections open with Face ID, a fingerprint or the device passcode, and not on the web.",
+    "lockCollection": "Lock with Face ID",
+    "unlockCollection": "Remove the lock",
+    "unavailable": "Set a passcode or Face ID on this device to lock collections."
+  },
+  "calendar": {
+    "title": "Calendar",
+    "open": "See the month",
+    "previous": "Previous month",
+    "next": "Next month",
+    "hasNotes": "has notes",
+    "noNotes": "No notes written on this day."
+  },
+  "comfort": {
+    "title": "Hard day",
+    "hardDay": "Hard day?",
+    "intro": "Things you saved for days like this. Take your time.",
+    "empty": "Nothing here yet. Mark a collection as \"Comfort\" in its options: favorite quotes, photos, kind messages, things that help.",
+    "mark": "Comfort collection",
+    "unmark": "Not a comfort collection"
+  },
+  "resurfacing": {
+    "mark": "Bring notes back (\"Remember this?\")",
+    "unmark": "Stop bringing notes back"
+  },
+  "sheet": {
+    "close": "Close"
   }
 }

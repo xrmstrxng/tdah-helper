@@ -1,14 +1,14 @@
-# EchoDump
+# rec.to
 
-> Free up space in your mind now. The echo comes later.
+> Record now. Recover later.
 
 [Leia em português](README.pt-BR.md)
 
-EchoDump is an open source, local-first note app designed for people with ADHD. _Dump_ is getting a thought out of your head in under three seconds; _echo_ is the app bringing it back at the right moment: a reminder, a birthday, the Today view, "remember this?".
+rec.to is an open source, local-first note app designed for people with ADHD. You record a thought the second it shows up, in under three seconds, and the app brings it back when it matters: at a time you pick, on a day it picks for you, on a birthday. The name reads as "record to" and "reconnect to" (and "recto" means straight).
 
-> **EchoDump is a support tool, not a treatment.** It does not diagnose or treat ADHD and does not replace professional care. Its design draws on evidence-informed strategies for adult ADHD ([sources](docs/product/adhd-principles.md)).
+> **rec.to is a support tool, not a treatment.** It does not diagnose or treat ADHD and does not replace professional care. Its design draws on evidence-informed strategies for adult ADHD ([sources](docs/product/adhd-principles.md)).
 
-**Status:** early development. Phases 0 to 3 (foundation, accounts, capture and sync, organization) are done and Phase 4 (scheduling) is in review: besides capturing offline, organizing notes in collections and people pages and searching offline, you can give a note a date by typing it ("friday 3pm"), repeat it, mark each occurrence done, get local reminders and see Today. See the [roadmap](docs/product/roadmap.md).
+**Status:** early development. Phases 0 to 6 are built (foundation, accounts, capture and sync, organization, scheduling, the rec.to rebrand, priority and preferences, motion and accessibility) and Phase 7, the last of the MVP, is in review: attach images to notes, speak a note and see it as text, export everything as Markdown (and import it, or an Obsidian vault), lock collections behind Face ID, a monthly calendar of moods and notes, an optional hard day mode and "Remember this?", on top of capture from a sheet, recaps, people, pets and places, mood of the day, priority and notifications, all offline first. See the [roadmap](docs/product/roadmap.md).
 
 ## Principles
 
@@ -32,7 +32,7 @@ Requirements: Node.js 24, pnpm 12, Docker.
 pnpm install
 pnpm build
 docker compose -f infra/docker-compose.yml up --build   # API on http://localhost:3000
-pnpm --filter @echodump/mobile web                       # app on http://localhost:8081
+pnpm --filter @recto/mobile web                       # app on http://localhost:8081
 ```
 
 Full instructions, including Android and iOS development builds: [local setup](docs/guides/local-setup.md). Running your own instance: [self-hosting](docs/guides/self-hosting.md).
@@ -47,4 +47,4 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code
 
 ## License
 
-[AGPL-3.0](LICENSE). If you distribute a modified version or offer it as a network service, you must publish its source under the same license. This keeps EchoDump and its forks open, matching its "your data is yours" stance.
+[AGPL-3.0](LICENSE). If you distribute a modified version or offer it as a network service, you must publish its source under the same license. This keeps rec.to and its forks open, matching its "your data is yours" stance.

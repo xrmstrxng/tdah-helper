@@ -43,6 +43,62 @@
       "when": 1792161580851,
       "tag": "0005_create_scheduling_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795207249109,
+      "tag": "0006_create_mood_entries",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795208507172,
+      "tag": "0007_pet_and_place_suggestions",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795439340861,
+      "tag": "0008_create_preferences",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1795459141951,
+      "tag": "0009_add_contrast_and_font_preferences",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1795536685558,
+      "tag": "0010_create_attachments",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1795543066932,
+      "tag": "0011_add_hard_day_and_resurfacing_limit",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1795652639325,
+      "tag": "0012_add_note_rating",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1795693286266,
+      "tag": "0013_add_note_favorite",
+      "breakpoints": true
     }
   ]
 }

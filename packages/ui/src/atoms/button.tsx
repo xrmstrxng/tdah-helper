@@ -10,9 +10,16 @@ import type { ColorTokens } from '../theme/tokens';
 import { useTheme } from '../theme/theme-provider';
 import { Text } from './text';
 
-type ButtonVariant = 'primary' | 'secondary' | 'quiet';
-/** `large`: the main actions on Home. `regular`: forms and screens. */
-type ButtonSize = 'large' | 'regular';
+/**
+ * `primary`: ink fill. `accent`: wine fill, kept for the one Save of a screen. `secondary`:
+ * outlined. `quiet`: underlined text.
+ */
+type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'quiet';
+/**
+ * `large`: full-width actions. `regular`: pills in forms and toolbars. `small`: a caption-sized
+ * link in grey, without the underline ("See the month" under the mood faces).
+ */
+type ButtonSize = 'large' | 'regular' | 'small';
 
 export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   label: string;
@@ -24,11 +31,14 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
 
 function getVariantColors(variant: ButtonVariant, colors: ColorTokens) {
   if (variant === 'primary') {
+    return { container: { backgroundColor: colors.text }, text: colors.bg };
+  }
+  if (variant === 'accent') {
     return { container: { backgroundColor: colors.now }, text: colors.onNow };
   }
   if (variant === 'secondary') {
     return {
-      container: { backgroundColor: colors.surface, borderColor: colors.text, borderWidth: 2 },
+      container: { borderColor: colors.border, borderWidth: 1 },
       text: colors.text,
     };
   }
@@ -45,6 +55,7 @@ export function Button({
 }: ButtonProps) {
   const { colors } = useTheme();
   const variantColors = getVariantColors(variant, colors);
+  const isSmallLink = variant === 'quiet' && size === 'small';
   return (
     <Pressable
       accessibilityRole="button"
@@ -63,14 +74,14 @@ export function Button({
       {...props}
     >
       <Text
-        variant={size === 'large' ? 'title' : 'body'}
-        font="bodyStrong"
+        variant={size === 'large' ? 'title' : size === 'small' ? 'caption' : 'body'}
+        font={size === 'small' ? 'body' : 'bodyStrong'}
         numberOfLines={1}
         adjustsFontSizeToFit
         style={[
           styles.label,
-          { color: variantColors.text },
-          variant === 'quiet' && styles.quietText,
+          { color: isSmallLink ? colors.muted : variantColors.text },
+          variant === 'quiet' && !isSmallLink && styles.quietText,
         ]}
       >
         {label}
@@ -81,9 +92,10 @@ export function Button({
 
 const styles = StyleSheet.create({
   base: { alignItems: 'center', justifyContent: 'center' },
-  large: { minHeight: 96, paddingHorizontal: 24, borderRadius: radius.card },
-  // 48 is the minimum comfortable touch target.
-  regular: { minHeight: 52, paddingHorizontal: 20, borderRadius: radius.control },
+  large: { minHeight: 56, paddingHorizontal: 24, borderRadius: radius.card },
+  // 44 is the minimum comfortable touch target.
+  regular: { minHeight: 44, paddingHorizontal: 18, borderRadius: radius.pill },
+  small: { minHeight: 32, paddingHorizontal: 12, borderRadius: radius.pill },
   quiet: { minHeight: 44, paddingHorizontal: 0, alignSelf: 'center' },
   label: { textAlign: 'center' },
   quietText: { textDecorationLine: 'underline' },

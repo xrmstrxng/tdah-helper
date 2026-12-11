@@ -1,10 +1,12 @@
-import { DEFAULT_AUTO_ARCHIVE_DAYS, selectNotesToArchive } from '@echodump/core';
+import { selectNotesToArchive } from '@recto/core';
 import type { CommonPowerSyncDatabase } from '@powersync/common';
 import { INBOX_CANDIDATES_SQL, type InboxCandidateRow } from './queries';
+import { PREFERENCES_SQL, readPreferences } from '../../shared/preferences/preferences';
 import { archiveNotes } from './repository';
 
 /**
- * Auto-archive rule 3 on this device: Inbox notes untouched for 30 days get `archived_at`.
+ * Auto-archive rule 3 on this device: Inbox notes untouched for the preference's days (30 by
+ * default) get `archived_at`.
  * The preference to change the number of days arrives with settings; until then the
  * default applies.
  */
@@ -18,7 +20,12 @@ export async function archiveUntouchedNotes(db: CommonPowerSyncDatabase, now: Da
       deletedAt: null,
       isInInbox: true,
     })),
-    { now, autoArchiveDays: DEFAULT_AUTO_ARCHIVE_DAYS },
+    { now, autoArchiveDays: await loadAutoArchiveDays(db) },
   );
   await archiveNotes(db, ids, now);
+}
+
+async function loadAutoArchiveDays(db: CommonPowerSyncDatabase): Promise<number> {
+  const row = await db.getOptional<Record<string, unknown>>(PREFERENCES_SQL);
+  return readPreferences(row ?? undefined).auto_archive_days;
 }

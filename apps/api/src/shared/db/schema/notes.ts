@@ -2,6 +2,7 @@ import {
   boolean,
   doublePrecision,
   index,
+  integer,
   jsonb,
   pgTable,
   text,
@@ -25,6 +26,10 @@ export const notes = pgTable(
     locked: boolean('locked').notNull().default(false),
     archivedAt: timestamp('archived_at', { withTimezone: true }),
     lastTouchedAt: timestamp('last_touched_at', { withTimezone: true }).defaultNow().notNull(),
+    /** 1 to 5 stars, or none (notes and collections rule 45). */
+    rating: integer('rating'),
+    /** The heart (notes and collections rule 47). */
+    favorite: boolean('favorite').notNull().default(false),
   },
   (table) => [index('notes_user_id_idx').on(table.userId)],
 );

@@ -1,9 +1,23 @@
 {
   "home": {
-    "createNote": "Criar nota",
-    "createNoteHint": "Abre uma nota em branco com o teclado pronto",
-    "browse": "Explorar",
-    "browseHint": "Hoje, coleções, pessoas e busca"
+    "dump": "Despeje um pensamento…",
+    "writtenAt": "Escrita {{when}}",
+    "dueOn": "Para",
+    "rememberThis": "Lembra disso?",
+    "tagline": "Record now, recap later",
+    "searchOpen": "Buscar",
+    "searchClose": "Fechar a busca",
+    "importantUndated": "Importante, sem data",
+    "favRecap": "Fav recap",
+    "favCount_one": "{{count}} favorita",
+    "favCount_other": "{{count}} favoritas",
+    "peopleDates": "Datas chegando",
+    "inDays_one": "em {{count}} dia",
+    "inDays_other": "em {{count}} dias",
+    "todayShort": "hoje",
+    "personDate": "data",
+    "fact": "Curiosidade",
+    "factOf": "· {{label}}"
   },
   "createNote": {
     "title": "Nova nota"
@@ -35,7 +49,10 @@
     "showPassword": "Mostrar senha",
     "hidePassword": "Ocultar senha",
     "signOutLosesChanges_one": "{{count}} alteração ainda não sincronizou e será perdida se você sair agora.",
-    "signOutLosesChanges_other": "{{count}} alterações ainda não sincronizaram e serão perdidas se você sair agora."
+    "signOutLosesChanges_other": "{{count}} alterações ainda não sincronizaram e serão perdidas se você sair agora.",
+    "deleteAccount": "Excluir conta",
+    "deleteAccountHint": "Suas notas, imagens, espaços e a própria conta são apagados do servidor e deste aparelho, de vez. Exporte seus dados antes se quiser guardá-los. Digite sua senha para confirmar.",
+    "deleteAccountConfirm": "Excluir minha conta de vez"
   },
   "capture": {
     "titlePlaceholder": "Título (opcional)",
@@ -45,7 +62,17 @@
     "linkPerson": "Colocar na página de {{name}}",
     "createPerson": "Adicionar {{name}} em Pessoas",
     "createCollection": "Criar a coleção {{name}}",
-    "createNote": "Criar a nota “{{title}}” e ligar a ela"
+    "createNote": "Criar a nota “{{title}}” e ligar a ela",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "about": "Sobre",
+    "spaces": "Espaços",
+    "mentionHint": "Sobre quem?",
+    "tools": {
+      "when": "Quando",
+      "about": "Sobre e espaços",
+      "priority": "Prioridade"
+    }
   },
   "sync": {
     "offline": "Offline, salvo neste aparelho",
@@ -54,7 +81,7 @@
     "dismissHint": "Esconde esta mensagem"
   },
   "collections": {
-    "inbox": "Coisas aleatórias",
+    "inbox": "Aleatoriedades",
     "ideas": "Ideias",
     "shopping": "Compras",
     "grocery": "Mercado",
@@ -78,7 +105,9 @@
     "topLevel": "Nível principal",
     "newNote": "Nova nota aqui",
     "options": "Opções",
-    "empty": "Ainda não há notas aqui."
+    "empty": "Ainda não há notas aqui.",
+    "keepImagesOffline": "Guardar imagens offline",
+    "stopImagesOffline": "Parar de guardar imagens offline"
   },
   "inbox": {
     "empty": "Nada aqui ainda. As notas que você captura sem coleção aparecem aqui.",
@@ -114,8 +143,13 @@
     "collectionCycle": "Uma coleção não pode ficar dentro dela mesma.",
     "systemCollectionProtected": "Esta coleção vem com o app. Você pode renomear, mas não apagar.",
     "tagNameTaken": "Você já tem uma tag com esse nome.",
+    "attachmentNotFound": "Esta imagem não está mais disponível.",
+    "attachmentTooLarge": "Esta imagem é grande demais. O limite é 10 MB.",
+    "unsupportedMediaType": "Só dá para anexar imagens JPEG, PNG, WebP e HEIC.",
     "invalidRecurrenceRule": "Essa repetição não é aceita. Escolha uma das opções.",
-    "occurrenceNotInSeries": "Esse compromisso não acontece nesse dia."
+    "occurrenceNotInSeries": "Esse compromisso não acontece nesse dia.",
+    "payloadTooLarge": "Isso é grande demais para enviar.",
+    "transcriptionUnavailable": "A gravação de voz não está disponível agora. Digite ou use o ditado do teclado."
   },
   "note": {
     "title": "Nota",
@@ -130,7 +164,19 @@
     "cancel": "Cancelar",
     "searchNotes": "Buscar notas",
     "noLinkMatches": "Nenhuma nota encontrada.",
-    "backlinks": "Notas que ligam aqui"
+    "backlinks": "Notas que ligam aqui",
+    "settings": "Ajustes",
+    "hideSettings": "Esconder ajustes",
+    "rate": "Avaliar",
+    "stars_one": "{{count}} estrela",
+    "stars_other": "{{count}} estrelas",
+    "favorite": "Favorita",
+    "unfavorite": "Tirar dos favoritos",
+    "moveTo": "Mover para",
+    "delete": "Excluir",
+    "moveHint": "A nota sai das outras caixas e páginas.",
+    "backToInbox": "Tirar de todas as caixas (volta para {{inbox}})",
+    "move": "Mover"
   },
   "noteFields": {
     "ideaStatus": {
@@ -162,7 +208,14 @@
     "address": "Endereço",
     "allergies": "Alergias",
     "clothingSize": "Tamanho de roupa",
-    "shoeSize": "Número do sapato"
+    "shoeSize": "Número do sapato",
+    "species": "Espécie",
+    "food": "Comida",
+    "vet": "Veterinário",
+    "vaccines": "Vacinas",
+    "order": "O que pedir",
+    "lookFor": "O que procurar",
+    "hours": "Horário"
   },
   "people": {
     "title": "Pessoas",
@@ -200,7 +253,51 @@
   "search": {
     "title": "Buscar",
     "label": "Buscar nas suas notas",
-    "noResults": "Nada encontrado. Tente menos palavras."
+    "noResults": "Nada encontrado. Tente menos palavras.",
+    "filters": {
+      "title": "Filtros",
+      "person": "Pessoas",
+      "place": "Lugares",
+      "collections": "Coleções",
+      "tag": "Tags",
+      "day": "Dias",
+      "status": "Status",
+      "all": "Todas",
+      "allPeople": "Todas as pessoas",
+      "allPlaces": "Todos os lugares",
+      "none": "Nada para escolher ainda.",
+      "done": "Pronto",
+      "clearAll": "Limpar tudo",
+      "remove": "Tirar o filtro {{name}}",
+      "more": "+{{count}}",
+      "seeAll": "Ver todas",
+      "searchName": "Buscar pelo nome",
+      "back": "Voltar",
+      "rating": "Avaliação"
+    },
+    "day": {
+      "today": "Hoje",
+      "tomorrow": "Amanhã",
+      "week": "Próximos 7 dias",
+      "undated": "Sem data"
+    },
+    "status": {
+      "overdue": "Atrasado",
+      "pending": "Pendente",
+      "done": "Feito"
+    },
+    "orderBy": "Ordenar",
+    "order": {
+      "recent": "Recentes",
+      "upcoming": "Próximos",
+      "priority": "Prioridade",
+      "rating": "Avaliação"
+    },
+    "empty": "Nada aqui ainda. O que está na sua cabeça?",
+    "rating": {
+      "stars_one": "{{count}} ★",
+      "stars_other": "{{count}} ★"
+    }
   },
   "views": {
     "title": "Visões",
@@ -228,7 +325,12 @@
     "hint": "Por exemplo: sexta 15h, 20/10, amanhã 9h",
     "notUnderstood": "Não entendi a data. Tente \"sexta 15h\".",
     "undo": "Não é data",
-    "remove": "Tirar data"
+    "remove": "Tirar data",
+    "save": "Salvar",
+    "addTime": "Hora",
+    "timeLabel": "Que hora?",
+    "timeHint": "Por exemplo: 15h, 9:30",
+    "timeNotUnderstood": "Não entendi a hora. Tente \"15h\"."
   },
   "repeat": {
     "none": "Não repete",
@@ -274,7 +376,8 @@
     "yearly_other": "A cada {{count}} anos",
     "endCount_one": "1 vez",
     "endCount_other": "{{count}} vezes",
-    "endUntil": "até {{date}}"
+    "endUntil": "até {{date}}",
+    "title": "Repetir"
   },
   "occurrence": {
     "next": "Próxima: {{when}}",
@@ -282,7 +385,16 @@
     "done": "Feito",
     "snooze": "Adiar 1 dia",
     "skip": "Pular esta",
-    "allDone": "Nada pendente aqui."
+    "allDone": "Nada pendente aqui.",
+    "postpone": "Adiar",
+    "postponeTo": "Adiar para",
+    "postponePast": "Escolha um horário a partir de agora.",
+    "reschedule": "Mudar data",
+    "rescheduleTo": "Mudar para",
+    "flagHint": "Abre Feito, Adiar e Mudar data.",
+    "holdHint": "Segure para marcar feito, adiar ou mudar a data.",
+    "postponeHint": "Volta na hora escolhida; a data da nota não muda.",
+    "rescheduleHint": "A data da nota passa a ser essa."
   },
   "reminders": {
     "location": "Onde (opcional)",
@@ -308,18 +420,229 @@
     "at": "Às {{time}}",
     "leave": "Hora de sair para chegar às {{time}}",
     "stillOpen": "Ainda pendente. Marque como feito ou adie.",
-    "backFromSnooze": "Voltou do adiamento"
+    "backFromSnooze": "Voltou do adiamento",
+    "rememberThis": "Lembra disso?"
   },
   "today": {
-    "title": "Hoje",
+    "title": "Recaps",
     "overdue": "Ainda pendente",
-    "empty": "Nada marcado para hoje.",
     "doneAt": "Feito · {{when}}",
     "snoozeShort": "Amanhã",
     "leaveIn": "Sair em",
     "nextIn": "Próximo em",
     "inHours": "{{hours}} h {{minutes}} min",
     "inMinutes_one": "{{count}} min",
-    "inMinutes_other": "{{count}} min"
+    "inMinutes_other": "{{count}} min",
+    "today": "Hoje",
+    "comingBackTitle": "Recaps de hoje",
+    "emptyToday": "Nada voltando hoje.",
+    "nextRecaps": "Próximos recaps"
+  },
+  "tabs": {
+    "home": "Início",
+    "echoes": "Recaps",
+    "record": "Registrar um pensamento",
+    "spaces": "Espaços",
+    "profile": "Perfil"
+  },
+  "profile": {
+    "title": "Perfil"
+  },
+  "echo": {
+    "later": "Mais tarde"
+  },
+  "mood": {
+    "ask": "Como está hoje?",
+    "feeling": "Hoje: {{mood}}",
+    "value": {
+      "great": "ótimo",
+      "good": "bem",
+      "okay": "mais ou menos",
+      "low": "pra baixo",
+      "rough": "difícil"
+    }
+  },
+  "spaces": {
+    "title": "Espaços",
+    "subtitle": "Pessoas, pets, lugares e tudo que você guarda.",
+    "newSpace": "+ Novo espaço",
+    "more": "Mais",
+    "model": {
+      "person": "Pessoas",
+      "pet": "Pets",
+      "place": "Lugares"
+    },
+    "newItem": {
+      "person": "Nova pessoa",
+      "pet": "Novo pet",
+      "place": "Novo lugar"
+    },
+    "empty": {
+      "person": "Nenhuma pessoa ainda. Adicione alguém de quem você quer lembrar coisas.",
+      "pet": "Nenhum pet ainda.",
+      "place": "Nenhum lugar ainda. Adicione um restaurante, um parque, uma loja."
+    },
+    "notes_one": "{{count}} nota",
+    "notes_other": "{{count}} notas",
+    "back": "Espaços"
+  },
+  "priority": {
+    "title": "Prioridade",
+    "high": "Importante",
+    "normal": "Normal",
+    "low": "Pode esperar",
+    "hint": "Toque para Importante. Segure para ver todos os níveis.",
+    "collectionDefault": "Notas novas aqui começam como",
+    "collectionDefaultHint": "As notas que já estão aqui mantêm a prioridade delas.",
+    "overdue": "Atrasado",
+    "more_one": "+{{count}} importante",
+    "more_other": "+{{count}} importantes"
+  },
+  "preferences": {
+    "title": "Preferências",
+    "looks": "Aparência",
+    "behavior": "Comportamento",
+    "on": "Ligado",
+    "off": "Desligado",
+    "appearance": "Tema",
+    "appearanceValue": {
+      "auto": "Igual ao sistema",
+      "light": "Claro",
+      "dark": "Escuro"
+    },
+    "textSize": "Tamanho do texto",
+    "textSizeValue": {
+      "small": "Pequeno",
+      "default": "Padrão",
+      "large": "Grande"
+    },
+    "density": "Listas",
+    "densityValue": {
+      "comfortable": "Espaçadas",
+      "compact": "Compactas"
+    },
+    "reduceMotion": "Reduzir movimento",
+    "reduceMotionHint": "Desliga as animações conforme elas chegarem.",
+    "language": "Idioma",
+    "languageDevice": "Igual ao aparelho",
+    "languageEn": "English",
+    "languagePt": "Português (Brasil)",
+    "homeSummary": "Resumo no Início",
+    "homeSummaryHint": "Até três coisas importantes de hoje, acima da nota rápida.",
+    "autoEscalate": "Subir a prioridade quando a data chega perto",
+    "autoEscalateHint": "Pode esperar vira Normal 3 dias antes, e tudo vira Importante na véspera.",
+    "autoArchive": "Arquivar notas paradas em Aleatoriedades depois de",
+    "autoArchiveHint": "Notas arquivadas continuam aparecendo na busca.",
+    "days_one": "{{count}} dia",
+    "days_other": "{{count}} dias",
+    "highContrast": "Alto contraste",
+    "highContrastHint": "Preto e branco puros e linhas mais fortes, para ler tudo com facilidade.",
+    "readableFont": "Fonte legível",
+    "readableFontHint": "Uma fonte desenhada para letras parecidas, como I, l e 1, nunca se confundirem.",
+    "hardDayMode": "Modo dia difícil",
+    "hardDayModeHint": "Mostra \"Dia difícil?\" na Home, abrindo suas coleções de conforto como cartões."
+  },
+  "notificationSettings": {
+    "title": "Notificações",
+    "hint": "As mudanças valem para datas novas; as datas que você já marcou mantêm os lembretes.",
+    "type": {
+      "commitment": "Compromissos",
+      "bill": "Contas",
+      "birthday": "Aniversários",
+      "resurfacing": "Lembra disso?"
+    },
+    "enabled": "Me avisar",
+    "when": "Lembrar",
+    "onTheDay": "No dia",
+    "minutesBefore_one": "{{count}} minuto antes",
+    "minutesBefore_other": "{{count}} minutos antes",
+    "hoursBefore_one": "{{count}} hora antes",
+    "hoursBefore_other": "{{count}} horas antes",
+    "daysBefore_one": "{{count}} dia antes",
+    "daysBefore_other": "{{count}} dias antes",
+    "timeOfDay": "Às",
+    "insistence": "Quantas vezes",
+    "once": "Uma vez",
+    "untilDone": "Até eu marcar como feito",
+    "quiet": "Horário silencioso",
+    "quietWindow": "Silenciar notificações",
+    "range": "{{start}} às {{end}}",
+    "quietImportant": "Coisas importantes ainda avisam",
+    "dailyLimit": "Quantas por dia",
+    "perDay_one": "{{count}} por dia",
+    "perDay_other": "{{count}} por dia"
+  },
+  "attachments": {
+    "title": "Imagens",
+    "none": "Nenhuma imagem ainda.",
+    "add": "Anexar imagem",
+    "adding": "Anexando…",
+    "image": "Imagem {{number}}",
+    "pending": "esperando para enviar",
+    "uploaded": "salva",
+    "failed": "não deu para enviar",
+    "remove": "Remover",
+    "availableOnline": "Disponível quando estiver online",
+    "count_one": "{{count}} imagem",
+    "count_other": "{{count}} imagens",
+    "takePhoto": "Tirar foto",
+    "cameraDenied": "O rec.to precisa da câmera para tirar a foto. Você pode liberar nos Ajustes.",
+    "removeNumbered": "Remover imagem {{number}}"
+  },
+  "voice": {
+    "record": "Gravar",
+    "stop": "Parar de gravar",
+    "transcribing": "Transcrevendo…",
+    "offline": "A gravação de voz precisa de internet. Digite ou use o ditado do teclado.",
+    "permissionDenied": "O rec.to precisa do microfone para gravar. Você pode liberar nos Ajustes.",
+    "nothingHeard": "Não deu para entender. Tente de novo, um pouco mais perto."
+  },
+  "dataExport": {
+    "title": "Seus dados",
+    "hint": "Cada nota como um arquivo Markdown, com as imagens, num zip. Abre no Obsidian ou em qualquer editor.",
+    "export": "Exportar em Markdown",
+    "exporting": "Exportando…",
+    "done": "{{notes}} notas e {{images}} imagens exportadas.",
+    "missingImages_one": "{{count}} imagem ficou de fora: não está neste aparelho e não há internet.",
+    "missingImages_other": "{{count}} imagens ficaram de fora: não estão neste aparelho e não há internet.",
+    "importHint": "Traga notas de uma exportação do rec.to ou de um cofre do Obsidian zipado. Elas entram como notas novas; as pastas viram coleções.",
+    "import": "Importar Markdown",
+    "importing": "Importando…",
+    "imported": "{{notes}} notas, {{collections}} coleções novas e {{images}} imagens importadas.",
+    "importFailed": "Não deu para ler esse arquivo. Escolha um zip com arquivos Markdown."
+  },
+  "lock": {
+    "lockedNote": "Nota bloqueada",
+    "lockedTitle": "Bloqueado",
+    "lockedHint": "Isto está numa coleção bloqueada.",
+    "unlock": "Desbloquear",
+    "prompt": "Desbloquear o rec.to",
+    "failed": "Não deu para desbloquear. Coleções bloqueadas abrem com Face ID, digital ou o código do aparelho, e não abrem na web.",
+    "lockCollection": "Bloquear com Face ID",
+    "unlockCollection": "Tirar o bloqueio",
+    "unavailable": "Configure um código ou o Face ID neste aparelho para bloquear coleções."
+  },
+  "calendar": {
+    "title": "Calendário",
+    "open": "Ver o mês",
+    "previous": "Mês anterior",
+    "next": "Próximo mês",
+    "hasNotes": "tem notas",
+    "noNotes": "Nenhuma nota escrita neste dia."
+  },
+  "comfort": {
+    "title": "Dia difícil",
+    "hardDay": "Dia difícil?",
+    "intro": "Coisas que você guardou para dias assim. Vá no seu tempo.",
+    "empty": "Nada aqui ainda. Marque uma coleção como \"Conforto\" nas opções dela: frases, fotos, mensagens carinhosas, o que ajudar.",
+    "mark": "Coleção de conforto",
+    "unmark": "Não é coleção de conforto"
+  },
+  "resurfacing": {
+    "mark": "Trazer notas de volta (\"Lembra disso?\")",
+    "unmark": "Parar de trazer notas de volta"
+  },
+  "sheet": {
+    "close": "Fechar"
   }
 }

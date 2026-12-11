@@ -3,6 +3,9 @@ import type { ColorRole } from './tokens';
 /** WCAG 2.x AA minimum for normal size text. */
 export const WCAG_AA_TEXT_RATIO = 4.5;
 
+/** WCAG 2.x AAA for normal size text: what high contrast promises. */
+export const WCAG_AAA_TEXT_RATIO = 7;
+
 /** Every foreground/background pair the UI renders as text. Each must reach AA. */
 export const textColorPairs: readonly (readonly [foreground: ColorRole, background: ColorRole])[] =
   [
@@ -11,10 +14,15 @@ export const textColorPairs: readonly (readonly [foreground: ColorRole, backgrou
     ['muted', 'bg'],
     ['muted', 'surface'],
     ['onNow', 'now'],
+    ['onNow', 'record'],
     ['att', 'attBg'],
     ['late', 'lateBg'],
     ['done', 'bg'],
     ['done', 'surface'],
+    ['text', 'chip'],
+    ['muted', 'chip'],
+    ['att', 'bg'],
+    ['att', 'surface'],
   ];
 
 function toLinearChannel(value: number): number {

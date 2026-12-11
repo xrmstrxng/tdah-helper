@@ -1,13 +1,18 @@
-import { eventRowSchema } from '@echodump/contracts';
+import { eventRowSchema } from '@recto/contracts';
 import type { CommonPowerSyncDatabase, LockContext } from '@powersync/common';
-import { DEFAULT_REMINDER_OFFSETS } from '@echodump/core';
 import { generateId } from '../../shared/ids/generate-id';
+import { loadDefaultOffsets } from '../../shared/preferences/plan-options';
 import { insertReminders } from '../../shared/scheduling/insert-reminders';
 import { touchNote } from '../../shared/notes/touch-note';
 
 export interface When {
   startsAt: Date;
   allDay: boolean;
+}
+
+/** A note event; `later` means the app picked the day (scheduling rule 25). */
+export interface NoteEventInput extends When {
+  source?: 'note' | 'later';
 }
 
 /** Changing a note's event touches the note (auto-archive rule 1). */
@@ -23,12 +28,13 @@ async function touchEventNote(tx: LockContext, eventId: string, now: Date): Prom
 export async function createNoteEvent(
   db: CommonPowerSyncDatabase,
   noteId: string,
-  when: When,
+  when: NoteEventInput,
   now: Date,
 ): Promise<string> {
   const at = now.toISOString();
   const row = eventRowSchema.parse({
     note_id: noteId,
+    source: when.source ?? 'note',
     starts_at: when.startsAt.toISOString(),
     all_day: when.allDay,
     created_at: at,
@@ -39,10 +45,10 @@ export async function createNoteEvent(
     await tx.execute(
       `INSERT INTO events (id, note_id, source, starts_at, all_day, nag_until_done, created_at,
          updated_at)
-       VALUES (?, ?, 'note', ?, ?, 0, ?, ?)`,
-      [id, row.note_id, row.starts_at, row.all_day ? 1 : 0, at, at],
+       VALUES (?, ?, ?, ?, ?, 0, ?, ?)`,
+      [id, row.note_id, row.source, row.starts_at, row.all_day ? 1 : 0, at, at],
     );
-    await insertReminders(tx, id, DEFAULT_REMINDER_OFFSETS.commitment, now);
+    await insertReminders(tx, id, await loadDefaultOffsets(tx, 'commitment'), now);
     await touchNote(tx, noteId, now);
   });
   return id;

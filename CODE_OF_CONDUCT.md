@@ -1,6 +1,6 @@
 # Code of conduct
 
-EchoDump adopts the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/) as its code of conduct. Everyone who participates in the project (issues, pull requests, discussions, any project space) is expected to follow it.
+rec.to adopts the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/) as its code of conduct. Everyone who participates in the project (issues, pull requests, discussions, any project space) is expected to follow it.
 
 In short: be welcoming and kind, respect different viewpoints and experiences, give and accept constructive feedback gracefully, and focus on what is best for the community. Harassment, insults, personal or political attacks, and publishing others' private information are not acceptable.
 

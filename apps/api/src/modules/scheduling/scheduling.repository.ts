@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { EventSchedule } from '@echodump/core';
+import type { EventSchedule } from '@recto/core';
 import { and, eq } from 'drizzle-orm';
 import { Database } from '../../shared/db/database.js';
 import { eventOccurrences, events, reminders } from '../../shared/db/schema/index.js';

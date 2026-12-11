@@ -1,5 +1,5 @@
-import type { FieldType } from '@echodump/contracts';
-import { TextField } from '@echodump/ui';
+import type { FieldType } from '@recto/contracts';
+import { TextField } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import type { useFieldInput } from '../hooks/use-field-input';
 

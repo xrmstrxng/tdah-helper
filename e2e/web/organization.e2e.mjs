@@ -30,7 +30,7 @@ const membershipsOf = (text) =>
   );
 const goHome = async () => {
   await page.goto(baseUrl + '/');
-  await page.getByRole('button', { name: 'Criar nota' }).waitFor({ timeout: 60000 });
+  await page.getByTestId('tab-record').waitFor({ timeout: 60000 });
 };
 
 // 1. A new collection, and a note created inside it.
@@ -39,14 +39,15 @@ await page.getByLabel('Nome').fill('Livros');
 await page.getByRole('button', { name: 'Criar', exact: true }).click();
 await page.getByRole('button', { name: 'Nova nota aqui' }).click();
 await page.getByLabel('O que está na sua cabeça?').fill('Duna, reler');
-await page.getByRole('button', { name: 'Concluir' }).click();
-await page.getByText('Duna, reler').waitFor();
+await page.getByTestId('capture-done').click();
+await page.getByText('Duna, reler').filter({ visible: true }).waitFor();
 // Generous: run right after the Phase 2 script, the sync service has just restarted.
 await waitUntil(() => membershipsOf('Duna, reler') === 1, 'note in Livros in Postgres', 60000);
 step('created a collection and a note inside it');
 
 // 2. Phase 3 acceptance: a note in two collections, edited once, shows the change in both.
-await page.getByText('Duna, reler').click();
+await page.getByText('Duna, reler').filter({ visible: true }).click();
+await page.getByTestId('note-settings').click();
 await page.getByRole('button', { name: 'Mudar coleções' }).click();
 await page.getByRole('button', { name: 'Ideias' }).click();
 await page.getByRole('button', { name: 'Concluir' }).click();
@@ -55,10 +56,10 @@ await page.waitForTimeout(1000);
 await waitUntil(() => membershipsOf('Duna, reler em novembro') === 2, 'edit and second membership');
 await page.goto(baseUrl + '/collections');
 await page.getByRole('link', { name: 'Ideias' }).click();
-await page.getByText('Duna, reler em novembro').waitFor();
+await page.getByText('Duna, reler em novembro').filter({ visible: true }).waitFor();
 await page.goBack();
 await page.getByRole('link', { name: 'Livros' }).click();
-await page.getByText('Duna, reler em novembro').waitFor();
+await page.getByText('Duna, reler em novembro').filter({ visible: true }).waitFor();
 await shot('1-note-in-two-collections');
 step('the note shows the same edit in Ideias and in Livros');
 
@@ -75,7 +76,7 @@ await page.getByRole('button', { name: 'Adicionar', exact: true }).click();
 await page.getByTestId('field-invite').waitFor();
 await page.getByLabel('Aniversário').fill('25/12');
 await page.getByRole('button', { name: 'Salvar', exact: true }).click();
-await page.getByText('25 de dezembro').waitFor();
+await page.getByText('25 de dezembro').filter({ visible: true }).waitFor();
 await waitUntil(
   () =>
     sql(`select fields->>'birthday' from collections where name = 'Bia' and user_id = :user`) ===
@@ -87,27 +88,29 @@ step('created Bia and saved her birthday from the invite card');
 
 // 5. Mentioning a known person offers a one-tap link; nothing happens without the tap.
 await goHome();
-await page.getByRole('button', { name: 'Criar nota' }).click();
+await page.getByTestId('tab-record').click();
 await page.getByLabel('O que está na sua cabeça?').fill('Almoço com Bia na sexta');
-await page.getByRole('button', { name: 'Concluir' }).click();
+await page.getByTestId('capture-done').click();
 const offer = page.getByRole('button', { name: 'Colocar na página de Bia' });
 await offer.waitFor();
 await page.waitForTimeout(1500);
-if (membershipsOf('Almoço com Bia na sexta') !== 0) throw new Error('linked without a tap');
+// 'na sexta' is read as the date and leaves the text (scheduling rule 28).
+if (membershipsOf('Almoço com Bia') !== 0) throw new Error('linked without a tap');
 await shot('3-suggestion');
 await offer.click();
 await page.getByTestId('capture-suggestions-done').click();
-await waitUntil(() => membershipsOf('Almoço com Bia na sexta') === 1, 'mention linked');
+await waitUntil(() => membershipsOf('Almoço com Bia') === 1, 'mention linked');
 step('mention offered as a suggestion and linked only after the tap');
 
 // 6. Phase 3 acceptance: search ignores accents and tolerates one typo, offline.
 await goHome();
 await capture(page, 'Aniversário da Carla');
-await page.goto(baseUrl + '/search');
+await page.goto(baseUrl + '/');
+await page.getByTestId('home-search').click();
 await page.getByTestId('search-query').fill('aniversario');
-await page.getByText('Aniversário da Carla').waitFor();
+await page.getByText('Aniversário da Carla').filter({ visible: true }).waitFor();
 await page.getByTestId('search-query').fill('anivesario');
-await page.getByText('Aniversário da Carla').waitFor();
+await page.getByText('Aniversário da Carla').filter({ visible: true }).waitFor();
 await shot('4-search');
 step('search found "Aniversário" from "aniversario" and from "anivesario"');
 
@@ -129,10 +132,14 @@ await waitUntil(
 );
 // Every other note is in a collection, so the Inbox is now empty.
 await page.reload();
-await page.getByText('Nada aqui ainda.', { exact: false }).waitFor({ timeout: 60000 });
-await page.goto(baseUrl + '/search');
+await page
+  .getByText('Nada aqui ainda.', { exact: false })
+  .filter({ visible: true })
+  .waitFor({ timeout: 60000 });
+await page.goto(baseUrl + '/');
+await page.getByTestId('home-search').click();
 await page.getByTestId('search-query').fill('carla');
-await page.getByText('Aniversário da Carla').waitFor();
+await page.getByText('Aniversário da Carla').filter({ visible: true }).waitFor();
 step('an untouched note was archived, left the Inbox and is still found by search');
 
 console.log('page errors:', errors.length ? errors : 'none');

@@ -1,12 +1,16 @@
-import { Button, Text } from '@echodump/ui';
+import { Button, Text } from '@recto/ui';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useUserTimeZone } from '../../../shared/auth/use-user-time-zone';
 import { formatWhen } from '../format-when';
 import { useCurrentOccurrence } from '../hooks/use-current-occurrence';
 import type { EventRow } from '../queries';
+import { PostponeControl } from './postpone-control';
 
-/** The occurrence that needs attention, with Done, Snooze 1 day and, when repeating, Skip. */
+/**
+ * The occurrence that needs attention. Done, Postpone and, when repeating, Skip show only
+ * once it is due today or overdue (scheduling rule 27): a future one just shows its date.
+ */
 export function OccurrenceActions({ event }: { event: EventRow }) {
   const { t, i18n } = useTranslation();
   const timeZone = useUserTimeZone();
@@ -26,34 +30,33 @@ export function OccurrenceActions({ event }: { event: EventRow }) {
   );
   return (
     <View style={styles.section}>
-      <Text variant="caption" font="bodyStrong">
+      <Text variant="caption" font="bodyStrong" tone={occurrence.isOverdue ? 'late' : 'text'}>
         {occurrence.isOverdue ? t('occurrence.overdue', { when }) : t('occurrence.next', { when })}
       </Text>
-      <View style={styles.row}>
-        <Button
-          testID="occurrence-done"
-          label={t('occurrence.done')}
-          onPress={() => void occurrence.markDone()}
-        />
-        <Button
-          label={t('occurrence.snooze')}
-          variant="secondary"
-          onPress={() => void occurrence.snooze()}
-        />
-        {occurrence.isRepeating ? (
+      {occurrence.isDue ? (
+        <View style={styles.row}>
           <Button
-            testID="occurrence-skip"
-            label={t('occurrence.skip')}
-            variant="quiet"
-            onPress={() => void occurrence.skip()}
+            testID="occurrence-done"
+            label={t('occurrence.done')}
+            variant="secondary"
+            onPress={() => void occurrence.markDone()}
           />
-        ) : null}
-      </View>
+          <PostponeControl testID="occurrence-postpone" onPostpone={occurrence.postpone} />
+          {occurrence.isRepeating ? (
+            <Button
+              testID="occurrence-skip"
+              label={t('occurrence.skip')}
+              variant="quiet"
+              onPress={() => void occurrence.skip()}
+            />
+          ) : null}
+        </View>
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  section: { gap: 8 },
+  section: { gap: 12 },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 },
 });

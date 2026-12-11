@@ -30,7 +30,7 @@ Default person suggestions: birthday, favorite color, pets, address, clothing si
 15. Tag names are unique per user among non-deleted tags (`TAG_NAME_TAKEN`). Comparison ignores case and accents.
 16. A person or collection can have many tags, and a tag can be on many people and collections (`collection_tags`).
 17. Tags can be created inline while tagging.
-18. Tags are filters in Browse, People. They do not apply to notes in the MVP.
+18. Tags are filters in Browse, People. They do not apply to notes in the MVP; the search filter by tag (notes and collections rule 43) finds notes through their tagged collections.
 
 ## Added in Phase 3
 
@@ -42,7 +42,7 @@ Numbered after the rules above so existing references stay valid.
 22. Date fields are typed in the order the language writes dates (day first in pt-BR, month first in English); the year is optional. Only real dates are saved. Lists are typed separated by commas.
 23. Tags filter one at a time, in People and in Collections. A tag's name is checked on the device first, then by the API (rule 15).
 
-## Worked example: a `pet` model (documentation only, not implemented)
+## Worked example: how the `pet` model was added (Phase 4b, see rule 24)
 
 To add a pet model after the MVP:
 
@@ -52,3 +52,7 @@ To add a pet model after the MVP:
 4. If pets need special behavior (for example a vaccine reminder every year from the last vaccine date), add a pure rule in `packages/core` and test it.
 
 No table, column or migration is needed. This is why models are data.
+
+## Added in Phase 4b
+
+24. **Pets and places** are profiles like people: collections with `model = 'pet'` or `'place'`, created with only a name, with their own default field suggestions (pets: species, birthday, food, vet, vaccines; places: address, what to order, what to look for, opening hours), sections, tags and notes, and a page like a person's. A pet's birthday creates a yearly event like a person's (rule 13). Pets and places are not mentioned with `@`, which stays for people. In the UI, people, places and the top-level collections are listed together as **Spaces**. Pets left that list on 2026-11-25 (maintainer: not everyone has one, and the row took room); the model stays for pets already created, whose pages still open, and nothing offers a new one.
